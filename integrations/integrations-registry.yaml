@@ -13,8 +13,9 @@ integrations:
     note: "Existing GitHub repo is untouched. A later founder-approved rollout must add protections before publishing."
   - id: INT-DSH-RUNTIME
     type: host_runtime
-    status: adapter_untested
-    permissions: ["read-only compatibility observation only; no live profile mutation"]
+    status: isolated_guard_probe_verified_not_end_to_end
+    permissions: ["open ArmyWan ledger read-only in guard; probe uses disposable var/ database and isolated DSH_HOME; no live profile mutation or production cutover"]
+    note: "Host adapter registered on real DSH 0.3.0-rc.5 ToolGuard. Single process-local actor/case binding only; no multi-session identity mapping or model-driven tool execution test."
   - id: INT-JIANYING-MCP
     type: mcp
     status: not_called

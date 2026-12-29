@@ -9,8 +9,8 @@
     "workflows/workflow-registry.yaml": "616ef2e1b4c5360cfda09ad13a73807ec3daaad9a386c3b89f50adcd8460ca65",
     "workflows/business-growth.yaml": "bd13cbe801fd25a17d734f5c95b05b1e535e9e03365bb4f9af1681cdb0256f9c",
     "skills/skills-registry.yaml": "2d39ed627201e6e1c784ba83a502950a3c6530392637ce1e2f6f4163761de508",
-    "integrations/integrations-registry.yaml": "f099dd79ac887599db6804192eb941342c24ab60f5aa9f7a02078397175bda7e",
-    "compatibility/dsh.yaml": "31c09c6e748cf31499ab427aa06f92b839de7af3d553095b50066e5bb6ae5c66"
+    "integrations/integrations-registry.yaml": "04caf02040f301f22dfad77b14367866250fb26bad52dfa9e0ebdc808f8c34e1",
+    "compatibility/dsh.yaml": "cc93868f91a3fe2e2fb67528b1c17c36274800e8b3e53a438a813fc571e38a63"
   },
   "counts": {
     "rules": 16,

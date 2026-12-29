@@ -29,7 +29,8 @@ npm run drill
 | 内部订单异常→方向→三提案→回执→放行→验收演练 | 通过，仅内部演练 | `npm run drill` |
 | 隐私/大文件门、负向测试、fail-closed 检查 | 通过 | `npm run verify` |
 | 旧事实源全量迁移到新结构 | 仅梳理与隔离备份；未切换 | `docs/migration-report.md` |
-| DSH 0.4.0 runtime 适配/profile 热迁移 | **未实装**；目标 npm 暂 E404 | `compatibility/dsh.yaml` |
+| DSH runtime guard 原型 | **0.3.0-rc.5 隔离进程 `checkGuards` 实测通过**；非模型端到端、非 0.4.0、未迁移 profile | `docs/dsh-adapter.md`, `integrations/dsh-adapter/` |
+| DSH 0.4.0 runtime 适配/profile 热迁移 | **未实装**；目标 npm 暂 E404；`dispatch_allowed=false` | `compatibility/dsh.yaml` |
 | 真实客户/付费/外部发布/GitHub 生产授权 | **未使用** | 状态见 `OPERATIONS.md` |
 
 ## 仓库地图
@@ -39,7 +40,7 @@ npm run drill
 - `governance/schemas/`：13 类证据结构。Schema 合法只说明形状正确，不等于事情通过。
 - `workflows/`、`skills/`、`integrations/`、`compatibility/`：流程、能力目录、集成边界、兼容性实测。
 - `tools/verify.mjs`：唯一验收入口；`tools/business-drill.mjs`：内部演练；`tools/recovery-drill.mjs`：备份/损坏检测/恢复/回滚演练。
-- `docs/`：迁移报告、验收报告、旧规则到新规则的映射、待创始人完成的外部动作。
+- `docs/`：迁移报告、验收报告、旧规则到新规则的映射、待创始人完成的外部动作、DSH guard 隔离探针说明。
 
 ## 安全与审批的硬规则
 

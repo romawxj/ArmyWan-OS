@@ -50,3 +50,9 @@ npm.cmd run recovery
 ## 为什么旧 DSH 0.3 读数要小心
 
 运行包自报 0.3.0-rc.5，用户/旧资料描述 0.3.5 与目标 0.4.0；这些不能混写成一个支持版本。`compatibility/dsh.yaml` 是唯一支持矩阵；只有其中 `dispatch_allowed` 经实测和签字才可变 true。当前 Node 与目标约束也不满足，不得用“强制安装忽略引擎”来伪装兼容。
+
+## 2026-12-29 增量：DSH host guard 隔离实测（不改变放行结论）
+
+- **已实测的新增范围**：`integrations/dsh-adapter/` 已注册真实 DSH `ToolsService.guard`。在 ignored `var/dsh-adapter-runtime/home` 的独立 `DSH_HOME`/`sdk-minimal` 模板 profile 中，由 CLI `--patch` 加载实际安装的 DSH 0.3.0-rc.5，调用真实 `ctx.tools.checkGuards()` 记录三组结果：派发前 `write/apply_patch/pwsh` 均被拒绝 `ARMYWAN_DISPATCH_REQUIRED`，`read` 允许；五门收据派发后三工具均允许；case 关闭后三工具再次被拒绝。隔离进程退出码 0，证据在 `evidence/dsh-adapter-20261229/`。单元测试新增 5 项。
+- **仍未证明**：这是直接调用真实注册表 guard evaluator，不是模型请求经 `ctx.tools.execute` 执行实际工具体的端到端测试；仅单进程 `(caseId, actor)` 配置绑定，无多会话身份映射；不是 OS ACL；没有对 0.4.0、真正在运行的 desktop profile 做迁移或回滚验收。既有 G-01/G-02 仍保留，G-02 从“无 adapter”缩小为“有已实测 guard 内核、缺端到端与迁移验证”。`dispatch_allowed` 继续为 false，不能把本次增量当作正式放行。
+- **复现**：`node tools/dsh-adapter-runtime-probe.mjs` 生成 ignored 测试库/补丁；依该目录 `README.txt`，以独立 `DSH_HOME` 调用安装的 DSH CLI `--profile armywan-runtime --patch <phase>.patch.yml`。仅使用一次性测试密钥与 `internal_drill_only` 案件，不触达 live profile。

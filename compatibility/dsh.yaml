@@ -6,9 +6,10 @@ host:
   evidence: "upgrade-reports/UPG-20261229-01/00-baseline.json"
 adapters:
   - version: "0.3.0-rc.5"
-    status: STRUCTURE_OBSERVED_NOT_RUNTIME_ADAPTER_VERIFIED
+    status: RUNTIME_GUARD_PROBE_VERIFIED_NOT_END_TO_END
     profile_mutation: prohibited_by_stage
-    note: "Fresh core verified standalone; no DSH runtime integration test was executed."
+    note: "Real 0.3.0-rc.5 loaded the host adapter in isolated DSH_HOME: ctx.tools.checkGuards denied write/apply_patch/pwsh pre-dispatch, allowed them after five-gate dispatch, denied again after case close. Direct registry guard probe, not a model-driven end-to-end tool invocation or 0.4.0 validation. Live desktop profile was not modified."
+    evidence: "evidence/dsh-adapter-20261229/runtime-summary.json"
   - version: "0.4.0"
     status: BLOCKED_TARGET_NOT_FOUND
     npm_check: "E404 @deepseek-ai/dsh@0.4.0"
@@ -17,4 +18,4 @@ adapters:
     note: "dist-tag next; not stable 0.4.0 and requires Node ^24.22.3 or >=26.13.1; host Node is v24.5.0"
 rollout:
   dispatch_allowed: false
-  reason: "Target compatibility is not supported and live adapter is untested; no cutover performed."
+  reason: "A process-local guard prototype passed an isolated real-DSH guard probe on observed 0.3.0-rc.5, but the 0.4.0 target is still absent, end-to-end tool execution/profile migration is unverified, and no founder production signature exists; no cutover performed."
