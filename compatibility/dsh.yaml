@@ -1,15 +1,17 @@
 version: 1
-observed_at: "2026-12-29T21:30:00+08:00"
+observed_at: "2026-12-29T23:15:00+08:00"
 host:
   declared_by_user: "0.3.5 / target 0.4.0"
   observed_runtime: "0.3.0-rc.5"
   evidence: "upgrade-reports/UPG-20261229-01/00-baseline.json"
 adapters:
   - version: "0.3.0-rc.5"
-    status: RUNTIME_GUARD_PROBE_VERIFIED_NOT_END_TO_END
+    status: ISOLATED_TOOL_EXECUTION_PROBE_VERIFIED_NO_MODEL_E2E
     profile_mutation: prohibited_by_stage
-    note: "Real 0.3.0-rc.5 loaded the host adapter in isolated DSH_HOME: ctx.tools.checkGuards denied write/apply_patch/pwsh pre-dispatch, allowed them after five-gate dispatch, denied again after case close. Direct registry guard probe, not a model-driven end-to-end tool invocation or 0.4.0 validation. Live desktop profile was not modified."
-    evidence: "evidence/dsh-adapter-20261229/runtime-summary.json"
+    note: "In an isolated DSH_HOME, real 0.3.0-rc.5 ran two probes. First, ctx.tools.checkGuards denied write/apply_patch/pwsh pre-dispatch, allowed them after five-gate dispatch, and denied them after case close. Second, a real ctx.tools.execute raw tool batch for a harmless test-only ArmyWan tool was denied pre-dispatch, executed its body exactly once post-dispatch, and was denied after case close. No model request, built-in write-tool execution or 0.4.0 validation was performed. Live desktop profile was not modified."
+    evidence:
+      - "evidence/dsh-adapter-20261229/runtime-summary.json"
+      - "evidence/dsh-adapter-20261229/executor-summary.json"
   - version: "0.4.0"
     status: BLOCKED_TARGET_NOT_FOUND
     npm_check: "E404 @deepseek-ai/dsh@0.4.0"
@@ -18,4 +20,4 @@ adapters:
     note: "dist-tag next; not stable 0.4.0 and requires Node ^24.22.3 or >=26.13.1; host Node is v24.5.0"
 rollout:
   dispatch_allowed: false
-  reason: "A process-local guard prototype passed an isolated real-DSH guard probe on observed 0.3.0-rc.5, but the 0.4.0 target is still absent, end-to-end tool execution/profile migration is unverified, and no founder production signature exists; no cutover performed."
+  reason: "On observed 0.3.0-rc.5, an isolated real-DSH raw tool batch with a harmless test-only tool passed pre-denial, post-dispatch single execution and post-close denial through ctx.tools.execute and the process-local guard. The 0.4.0 target is still absent; model-driven end-to-end execution, built-in production tool coverage, and profile migration/rollback are unverified; no founder production signature exists. No cutover performed."

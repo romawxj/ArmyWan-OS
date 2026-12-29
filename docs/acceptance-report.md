@@ -42,7 +42,7 @@ npm.cmd run recovery
 | 编号 | 缺口 | 影响 | 解锁需要 |
 |---|---|---|---|
 | G-01 | DSH 目标 0.4.0 包当前不可安装（E404）；rc.2 要求 Node `^24.22.3`，当前 24.5.0 | 无法生成真实运行时兼容证据 | 提供目标包或批准升级 Node 并在隔离环境测试 rc |
-| G-02 | 没有 DSH 运行时 adapter/profile 切换测试 | Ledger 的强制力仅在单独进程/数据库内，不保证 DSH 的工具调用全经过它 | 实现 adapter + 工具权限集成 + 独立进程端到端测试 + 切换/回滚 |
+| G-02 | DSH adapter 已通过隔离 raw guard/execute 探针，但缺模型工具循环、内置生产工具与 profile 切换/回滚验证 | 现有证据只覆盖隔离进程中的无害测试工具，不能证明模型实际调用或 live profile 全经过有效内核 | 完成真实模型工具循环测试、内置工具权限覆盖与可回滚的隔离 profile 迁移演练 |
 | G-03 | 新 GitHub 远端未创建，保护未实际配置 | 当前仅本地 git；工作流/CODEOWNERS 模板尚未运行或无强制力 | founder 提供授权/新仓；启用保护、必需检查、审批、Dependabot、secret scanning、code/actions 权限并留证据 |
 | G-04 | 真实账号/最小权限审计、真实支付/MCP接口未接通 | 无法声明实际第三方效果 | 单独批准后按 connector 真实状态实测，失败如实记录 |
 | G-05 | 本次补丁没有单独产生独立创始人签名放行卡 | 本报告只是工程评估，不是 founder 商业签字 | 创始人阅读本报告后签发 `production.dispatch` 等回执；在此之前保持 `dispatch_allowed=false` |
@@ -56,3 +56,9 @@ npm.cmd run recovery
 - **已实测的新增范围**：`integrations/dsh-adapter/` 已注册真实 DSH `ToolsService.guard`。在 ignored `var/dsh-adapter-runtime/home` 的独立 `DSH_HOME`/`sdk-minimal` 模板 profile 中，由 CLI `--patch` 加载实际安装的 DSH 0.3.0-rc.5，调用真实 `ctx.tools.checkGuards()` 记录三组结果：派发前 `write/apply_patch/pwsh` 均被拒绝 `ARMYWAN_DISPATCH_REQUIRED`，`read` 允许；五门收据派发后三工具均允许；case 关闭后三工具再次被拒绝。隔离进程退出码 0，证据在 `evidence/dsh-adapter-20261229/`。单元测试新增 5 项。
 - **仍未证明**：这是直接调用真实注册表 guard evaluator，不是模型请求经 `ctx.tools.execute` 执行实际工具体的端到端测试；仅单进程 `(caseId, actor)` 配置绑定，无多会话身份映射；不是 OS ACL；没有对 0.4.0、真正在运行的 desktop profile 做迁移或回滚验收。既有 G-01/G-02 仍保留，G-02 从“无 adapter”缩小为“有已实测 guard 内核、缺端到端与迁移验证”。`dispatch_allowed` 继续为 false，不能把本次增量当作正式放行。
 - **复现**：`node tools/dsh-adapter-runtime-probe.mjs` 生成 ignored 测试库/补丁；依该目录 `README.txt`，以独立 `DSH_HOME` 调用安装的 DSH CLI `--profile armywan-runtime --patch <phase>.patch.yml`。仅使用一次性测试密钥与 `internal_drill_only` 案件，不触达 live profile。
+
+## 2026-12-29 增量二：真实 `ctx.tools.execute` 三步探针（不改变放行结论）
+
+- **新增已实测范围**：`integrations/dsh-adapter/executor-probe.mjs` 在同一个隔离 `DSH_HOME`、真实安装的 DSH 0.3.0-rc.5 中注册无害测试工具 `armywan_probe_effect`，经真实 `ctx.tools.execute()` 提交一个 raw `tool-call`，由 DSH 注册表调用已挂载的 ArmyWan guard。三次进程退出码均为 0：派发前 guard 拒绝 `ARMYWAN_DISPATCH_REQUIRED`，tool body 0 次、marker 不存在；五门派发后 `isError:false`、`value.called:true`，tool body 恰为 1 次、marker 一行；case 关闭后再次拒绝，body 0 次、marker 不存在。证据：`evidence/dsh-adapter-20261229/executor-summary.json` 与 `executor/`。
+- **仍然不改结论**：这是探针手动构造的 raw `tool-call`，不是模型请求、LLM 工具循环、内置 `write`/`edit`/`pwsh` 工具本体或真实文件副作用；`ctx.tools.execute` 对内置工具的经过性、调度取消、并发/外部绕过、OS ACL、0.4.0 目标、live profile 迁移与重启回滚均尚未验证。G-02 由“无 adapter/provider 集成”进一步缩小为“隔离 raw pipeline 原型已验证，缺模型端到端与迁移验证”；`dispatch_allowed` 仍为 false。
+- **复现**：`node tools/dsh-adapter-runtime-probe.mjs` 会生成 `*-executor.patch.yml`；以独立 `DSH_HOME` 和 `--profile armywan-runtime --patch var/dsh-adapter-runtime/<phase>-executor.patch.yml` 执行，具体步骤见 `docs/dsh-adapter.md` 与 ignored 目录 `README.txt`。仅使用一次性测试密钥与 `internal_drill_only` 案件。

@@ -13,6 +13,7 @@ import { fixture, lockAndBaseline, gateTokens } from '../tests/helpers.mjs';
 const ROOT = resolve(import.meta.dirname, '..');
 const BASE = resolve(ROOT, 'var', 'dsh-adapter-runtime');
 const PLUGIN = relative(BASE, resolve(ROOT, 'integrations', 'dsh-adapter', 'index.mjs')).replaceAll('\\', '/');
+const EXECUTOR_PLUGIN = relative(BASE, resolve(ROOT, 'integrations', 'dsh-adapter', 'executor-probe.mjs')).replaceAll('\\', '/');
 
 function snapshot(ledger, from, to) {
   // WAL commits live beside the main SQLite file; checkpoint before copying so
@@ -37,6 +38,22 @@ function patch(caseId, dbName, probeName) {
   ].join('\n');
 }
 
+function executorPatch(caseId, dbName, phase) {
+  return [
+    '- insert:',
+    '    - id: armywan-dsh-adapter-executor-probe',
+    `      name: ${JSON.stringify(EXECUTOR_PLUGIN)}`,
+    '      config:',
+    `        dbPath: ${JSON.stringify(resolve(BASE, dbName).replaceAll('\\', '/'))}`,
+    `        caseId: ${JSON.stringify(caseId)}`,
+    '        actor: runtime-operator',
+    `        markerPath: ${JSON.stringify(resolve(BASE, `${phase}-executor-marker.jsonl`).replaceAll('\\', '/'))}`,
+    `        resultPath: ${JSON.stringify(resolve(BASE, `${phase}-executor-result.json`).replaceAll('\\', '/'))}`,
+    `        nonce: ${JSON.stringify(`armywan-${phase}-executor-probe`)}`,
+    '',
+  ].join('\n');
+}
+
 if (!existsSync(resolve(ROOT, 'var'))) mkdirSync(resolve(ROOT, 'var'));
 rmSync(BASE, { recursive: true, force: true });
 mkdirSync(BASE, { recursive: true });
@@ -53,6 +70,7 @@ try {
 
   for (const name of ['pre', 'post', 'closed']) {
     writeFileSync(resolve(BASE, `${name}.patch.yml`), patch(c.id, `${name}.sqlite`, `${name}-probe.json`), 'utf8');
+    writeFileSync(resolve(BASE, `${name}-executor.patch.yml`), executorPatch(c.id, `${name}.sqlite`, name), 'utf8');
   }
 
   const inspect = (name) => {
@@ -78,6 +96,10 @@ try {
     'For each name in pre, post, closed run:',
     '  "<DSH_EXE>" "$env:DSH_INSTALL_DIR/lib/bin.js" --profile armywan-runtime --patch "var/dsh-adapter-runtime/<name>.patch.yml"',
     'Then inspect var/dsh-adapter-runtime/<name>-probe.json.',
+    'For the real executor pipeline (not a model request), run each name in pre, post, closed with:',
+    '  "<DSH_EXE>" "$env:DSH_INSTALL_DIR/lib/bin.js" --profile armywan-runtime --patch "var/dsh-adapter-runtime/<name>-executor.patch.yml"',
+    'Then inspect var/dsh-adapter-runtime/<name>-executor-result.json and <name>-executor-marker.jsonl.',
+    'A marker line appears only for the authorized post-dispatch call.',
     '',
   ].join('\n'), 'utf8');
   console.log(JSON.stringify(summary, null, 2));
