@@ -13,9 +13,9 @@ integrations:
     note: "Existing GitHub repo is untouched. A later founder-approved rollout must add protections before publishing."
   - id: INT-DSH-RUNTIME
     type: host_runtime
-    status: isolated_executor_probe_verified_no_model_e2e
+    status: isolated_builtin_read_write_probe_verified_no_model_e2e
     permissions: ["open ArmyWan ledger read-only in guard; probe uses disposable var/ database and isolated DSH_HOME; no live profile mutation or production cutover"]
-    note: "On real DSH 0.3.0-rc.5, isolated ctx.tools.checkGuards and a real ctx.tools.execute raw batch for a harmless test-only tool both denied pre-dispatch, allowed once post-dispatch, and denied after close. No model request, built-in production tool body, multi-session identity mapping or live profile cutover was tested."
+    note: "On real DSH 0.3.0-rc.5, isolated ctx.tools.checkGuards and real ctx.tools.execute raw batches denied before dispatch, allowed once after dispatch, and denied after close. The actual built-in dsh-tool-fs read/write bodies were exercised; read succeeded in all phases, while write created the exact expected file only post-dispatch and left no file when denied. No model request, built-in edit/apply_patch/pwsh body, multi-session identity mapping or live profile cutover was tested."
   - id: INT-JIANYING-MCP
     type: mcp
     status: not_called

@@ -6,7 +6,7 @@
 |---|---|---|
 | 新独立 staging 核心与证据 | **PASS（内部受控范围）** | verify 7/7、11/11 正负向测试、5 回执派发演练、SQLite 审计链、损坏拒绝/恢复/回滚 |
 | 旧仓到新仓保留与整理 | **PARTIAL** | 全量只读备份、权威登记簿/规则映射已有；旧 profile 与旧仓零切换、零改动；旧产线仍用旧规则 |
-| DSH 业务适配 / 实际业务受新内核约束 | **BLOCKED / UNVERIFIED** | 声明目标 0.4.0 的包 E404；真实运行 0.3.0-rc.5；没有 adapter、没有 profile 热切换/运行时实测 |
+| DSH 业务适配 / 实际业务受新内核约束 | **BLOCKED / UNVERIFIED** | 声明目标 0.4.0 的包 E404；真实运行 0.3.0-rc.5；仅在隔离 profile 实测 guard 与 raw 调用（含真实内置 read/write body），没有模型端到端、profile 热切换或生产放行 |
 | GitHub 新仓治理实际启用 | **NOT_EXECUTED** | 仅生成 `.github` 模板/CI 文件；未创建/推送新远端；旧远端未动；分支保护/owner/Secret scanning 不能冒充已开启 |
 | 真实客户、资金、外部发布 | **NOT_EXECUTED** | 无外部调用、无付款、无客户数据、无发布；内部演练不产生商业成功声明 |
 
@@ -42,7 +42,7 @@ npm.cmd run recovery
 | 编号 | 缺口 | 影响 | 解锁需要 |
 |---|---|---|---|
 | G-01 | DSH 目标 0.4.0 包当前不可安装（E404）；rc.2 要求 Node `^24.22.3`，当前 24.5.0 | 无法生成真实运行时兼容证据 | 提供目标包或批准升级 Node 并在隔离环境测试 rc |
-| G-02 | DSH adapter 已通过隔离 raw guard/execute 探针，但缺模型工具循环、内置生产工具与 profile 切换/回滚验证 | 现有证据只覆盖隔离进程中的无害测试工具，不能证明模型实际调用或 live profile 全经过有效内核 | 完成真实模型工具循环测试、内置工具权限覆盖与可回滚的隔离 profile 迁移演练 |
+| G-02 | DSH adapter 已通过隔离 raw guard/execute 探针（含真实内置 read/write），但仍缺模型工具循环、其余内置工具与 profile 切换/回滚验证 | 现有证据覆盖隔离进程中探针构造的 raw 调用，不能证明模型实际驱动或 live profile 全经过有效内核 | 完成真实模型工具循环测试、其余工具权限覆盖与可回滚的隔离 profile 迁移演练 |
 | G-03 | 新 GitHub 远端未创建，保护未实际配置 | 当前仅本地 git；工作流/CODEOWNERS 模板尚未运行或无强制力 | founder 提供授权/新仓；启用保护、必需检查、审批、Dependabot、secret scanning、code/actions 权限并留证据 |
 | G-04 | 真实账号/最小权限审计、真实支付/MCP接口未接通 | 无法声明实际第三方效果 | 单独批准后按 connector 真实状态实测，失败如实记录 |
 | G-05 | 本次补丁没有单独产生独立创始人签名放行卡 | 本报告只是工程评估，不是 founder 商业签字 | 创始人阅读本报告后签发 `production.dispatch` 等回执；在此之前保持 `dispatch_allowed=false` |
@@ -60,5 +60,11 @@ npm.cmd run recovery
 ## 2026-12-29 增量二：真实 `ctx.tools.execute` 三步探针（不改变放行结论）
 
 - **新增已实测范围**：`integrations/dsh-adapter/executor-probe.mjs` 在同一个隔离 `DSH_HOME`、真实安装的 DSH 0.3.0-rc.5 中注册无害测试工具 `armywan_probe_effect`，经真实 `ctx.tools.execute()` 提交一个 raw `tool-call`，由 DSH 注册表调用已挂载的 ArmyWan guard。三次进程退出码均为 0：派发前 guard 拒绝 `ARMYWAN_DISPATCH_REQUIRED`，tool body 0 次、marker 不存在；五门派发后 `isError:false`、`value.called:true`，tool body 恰为 1 次、marker 一行；case 关闭后再次拒绝，body 0 次、marker 不存在。证据：`evidence/dsh-adapter-20261229/executor-summary.json` 与 `executor/`。
-- **仍然不改结论**：这是探针手动构造的 raw `tool-call`，不是模型请求、LLM 工具循环、内置 `write`/`edit`/`pwsh` 工具本体或真实文件副作用；`ctx.tools.execute` 对内置工具的经过性、调度取消、并发/外部绕过、OS ACL、0.4.0 目标、live profile 迁移与重启回滚均尚未验证。G-02 由“无 adapter/provider 集成”进一步缩小为“隔离 raw pipeline 原型已验证，缺模型端到端与迁移验证”；`dispatch_allowed` 仍为 false。
+- **仍然不改结论（截至增量二）**：这是探针手动构造的 raw `tool-call`，不是模型请求、LLM 工具循环；当时也尚未验证内置 `write`/`edit`/`pwsh` 工具本体或真实文件副作用，增量三已补测内置 `read`/`write`。`ctx.tools.execute` 的调度取消、并发/外部绕过、OS ACL、0.4.0 目标、live profile 迁移与重启回滚均尚未验证。G-02 由“无 adapter/provider 集成”进一步缩小为“隔离 raw pipeline 原型已验证，缺模型端到端与迁移验证”；`dispatch_allowed` 仍为 false。
 - **复现**：`node tools/dsh-adapter-runtime-probe.mjs` 会生成 `*-executor.patch.yml`；以独立 `DSH_HOME` 和 `--profile armywan-runtime --patch var/dsh-adapter-runtime/<phase>-executor.patch.yml` 执行，具体步骤见 `docs/dsh-adapter.md` 与 ignored 目录 `README.txt`。仅使用一次性测试密钥与 `internal_drill_only` 案件。
+
+## 2026-12-29 增量三：真实内置 `read`/`write` 工具体经 `ctx.tools.execute`（不改变放行结论）
+
+- **新增已实测范围**：在 disposable `sdk-minimal` profile 中用 `--patch` 启用实际 `@deepseek-ai/dsh-tool-fs` 的 `read`/`write`。`integrations/dsh-adapter/builtin-probe.mjs` 仍是探针构造的单个 raw `tool-call`，本次未调用模型；6 个独立 DSH 进程 exit 0、`root_ready:true`。`read` 在 pre/post/closed 均返回预先写入的控制行。`write` 在 pre 与 closed 被 `ARMYWAN_DISPATCH_REQUIRED` 拒绝且没有目标文件；只有已提交五门收据派发的 post 阶段 body 执行一次、返回 `operation:create`，并在磁盘生成内容精确匹配的 `post-builtin-write.txt`。证据：`evidence/dsh-adapter-20261229/builtin-executor-summary.json` 与 `builtin/`（另含 31 项 SHA-256）。这证明实际内置工具体和成功写文件副作用确实经过 `ctx.tools.execute` 与该进程 guard；不再仅限自定义无害测试工具。
+- **仍未证明**：没有模型请求、LLM 工具循环或模型驱动授权流程；没有在内核中实测内置 `edit`/`apply_patch`/`pwsh`、subagent、MCP、网络、付费或真实业务动作；单进程单 `(caseId, actor)` 配置绑定、外部绕过/并发取消、OS ACL、0.4.0 目标、live profile 迁移与运行中热回滚、创始人签名均未验证。`dispatch_allowed` 仍为 false。
+- **复现**：重新运行 `node tools/dsh-adapter-runtime-probe.mjs` 后，用独立 `DSH_HOME` 的 `armywan-runtime` profile，对每个 phase 分别执行 `--patch var/dsh-adapter-runtime/<phase>-builtin-read.patch.yml` 与 `--patch var/dsh-adapter-runtime/<phase>-builtin-write.patch.yml`，检查对应 `*-builtin-{read,write}-result.json`。完整步骤见 `docs/dsh-adapter.md` 与 ignored `var/.../README.txt`。

@@ -6,12 +6,13 @@ host:
   evidence: "upgrade-reports/UPG-20261229-01/00-baseline.json"
 adapters:
   - version: "0.3.0-rc.5"
-    status: ISOLATED_TOOL_EXECUTION_PROBE_VERIFIED_NO_MODEL_E2E
+    status: ISOLATED_BUILTIN_READ_WRITE_VERIFIED_NO_MODEL_E2E
     profile_mutation: prohibited_by_stage
-    note: "In an isolated DSH_HOME, real 0.3.0-rc.5 ran two probes. First, ctx.tools.checkGuards denied write/apply_patch/pwsh pre-dispatch, allowed them after five-gate dispatch, and denied them after case close. Second, a real ctx.tools.execute raw tool batch for a harmless test-only ArmyWan tool was denied pre-dispatch, executed its body exactly once post-dispatch, and was denied after case close. No model request, built-in write-tool execution or 0.4.0 validation was performed. Live desktop profile was not modified."
+    note: "In an isolated DSH_HOME, real 0.3.0-rc.5 ran three probes. First, ctx.tools.checkGuards denied write/apply_patch/pwsh pre-dispatch, allowed them after five-gate dispatch, and denied them after case close. Second, a real ctx.tools.execute raw tool batch for a harmless test-only ArmyWan tool was denied pre-dispatch, executed its body exactly once post-dispatch, and was denied after case close. Third, the actual built-in dsh-tool-fs read and write tools were invoked through ctx.tools.execute: read returned the control line in all phases; write was denied before dispatch and after close, and created the exact expected file only post-dispatch. No model request, built-in edit/apply_patch/pwsh execution, or 0.4.0 validation was performed. Live desktop profile was not modified."
     evidence:
       - "evidence/dsh-adapter-20261229/runtime-summary.json"
       - "evidence/dsh-adapter-20261229/executor-summary.json"
+      - "evidence/dsh-adapter-20261229/builtin-executor-summary.json"
   - version: "0.4.0"
     status: BLOCKED_TARGET_NOT_FOUND
     npm_check: "E404 @deepseek-ai/dsh@0.4.0"
@@ -20,4 +21,4 @@ adapters:
     note: "dist-tag next; not stable 0.4.0 and requires Node ^24.22.3 or >=26.13.1; host Node is v24.5.0"
 rollout:
   dispatch_allowed: false
-  reason: "On observed 0.3.0-rc.5, an isolated real-DSH raw tool batch with a harmless test-only tool passed pre-denial, post-dispatch single execution and post-close denial through ctx.tools.execute and the process-local guard. The 0.4.0 target is still absent; model-driven end-to-end execution, built-in production tool coverage, and profile migration/rollback are unverified; no founder production signature exists. No cutover performed."
+  reason: "On observed 0.3.0-rc.5, isolated real-DSH raw tool batches passed pre-denial, post-dispatch single execution and post-close denial through ctx.tools.execute and the process-local guard. The actual built-in read/write tool bodies were exercised, including a verified post-dispatch filesystem write. The 0.4.0 target is still absent; model-driven end-to-end execution, other built-in tools, and profile migration/rollback are unverified; no founder production signature exists. No cutover performed."

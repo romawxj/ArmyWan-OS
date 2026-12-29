@@ -29,7 +29,7 @@ npm run drill
 | 内部订单异常→方向→三提案→回执→放行→验收演练 | 通过，仅内部演练 | `npm run drill` |
 | 隐私/大文件门、负向测试、fail-closed 检查 | 通过 | `npm run verify` |
 | 旧事实源全量迁移到新结构 | 仅梳理与隔离备份；未切换 | `docs/migration-report.md` |
-| DSH runtime guard 原型 | **0.3.0-rc.5 隔离进程 `checkGuards` 与 `ctx.tools.execute` 无害测试工具三步探针通过**；无模型请求、未验证内置生产工具、非 0.4.0、未迁移 profile | `docs/dsh-adapter.md`, `integrations/dsh-adapter/` |
+| DSH runtime guard 原型 | **0.3.0-rc.5 隔离进程真实 `ctx.tools.execute` 已实测内置 `read`/`write` 工具体及写文件副作用：写仅派发后成功，派发前/关闭后拒绝**；无模型请求、未验证 edit/apply_patch/pwsh 等其他工具、非 0.4.0、未迁移 profile | `docs/dsh-adapter.md`, `integrations/dsh-adapter/` |
 | DSH 0.4.0 runtime 适配/profile 热迁移 | **未实装**；目标 npm 暂 E404；`dispatch_allowed=false` | `compatibility/dsh.yaml` |
 | 真实客户/付费/外部发布/GitHub 生产授权 | **未使用** | 状态见 `OPERATIONS.md` |
 
