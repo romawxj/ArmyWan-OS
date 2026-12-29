@@ -18,6 +18,7 @@
 2. **`14-business-drill/result.json`**：kind=`internal_drill_only`，phase=`closed`，实耗 5 gates、audit 13 事件、sqlite integrity=`ok`、回执汇总 used 1/count 7；明示 `real_customer_data=false`、`paid_call_executed=false`、`external_publication=false`。
 3. **`15-recovery-drill/report.json`**：scope=`isolated_file_restore_only`；破坏活动 SQLite 后被拒绝（`corruption.detected=true`）；从带 SHA-256 的备份恢复后 audit 2 事件/完整性正常；加到备份后的临时 case 后回滚到 1 case。live_profile_touched=false。
 4. 基线：`backups/BASELINE-20261229-01/` 在后台复制完成后清点 **45,187 文件、8,668.06 MiB**（另有 356.79 MiB 旧仓全引用 bundle）；`evidence/.../01-backup-*.json` 是完成后的 SHA-256 复验，旧仓 20,499 / runtime 8,036 / updater 5 全一致；profile 16,645 一致、仅活动日志 `.dsh-market/log.ndjson` 持续写入而未保证时点一致。`upgrade-reports/UPG-20261229-01/` 含迁移前机器/账号引用及原始日志。原始 profile 或机器路径属于本地敏感证据，不收入 zip 外发。
+5. **`17-clean-clone/`**：从本仓本地 `main` 新克隆到 ignored 证据目录，独立 `npm ci` 后执行 `npm run verify`，7/7 PASS。首次克隆暴露了 Windows CRLF 会把源文件哈希改掉，已增加 `.gitattributes` 强制 LF 并重测通过；证明干净克隆可以复现，不依赖原工作区的未跟踪文件。
 
 复现命令（Node 24.5.0、npm 11.5.1）：
 
