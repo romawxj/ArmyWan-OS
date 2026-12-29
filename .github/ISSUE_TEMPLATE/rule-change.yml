@@ -1,0 +1,20 @@
+name: Rule or approval change
+description: Propose a change without silently editing runtime policy
+labels: [governance]
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: Problem and evidence}
+    validations: {required: true}
+  - type: textarea
+    id: change
+    attributes: {label: Rule text / approval matrix change}
+    validations: {required: true}
+  - type: textarea
+    id: risk
+    attributes: {label: Affected customers, money, public channels, data}
+    validations: {required: true}
+  - type: textarea
+    id: rollback
+    attributes: {label: Rollback and independent verification}
+    validations: {required: true}

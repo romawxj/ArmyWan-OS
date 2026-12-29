@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/artifact.schema.json",
+  "title": "Governed artifact manifest",
+  "type": "object",
+  "required": [
+    "artifact_id",
+    "kind",
+    "sha256",
+    "size_bytes",
+    "storage_type",
+    "storage_ref",
+    "license_ref",
+    "acceptance_ref",
+    "internal_only"
+  ],
+  "properties": {
+    "artifact_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "document",
+        "code",
+        "image",
+        "video",
+        "audio",
+        "archive",
+        "model",
+        "other"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "storage_type": {
+      "enum": [
+        "git",
+        "external_controlled",
+        "evidence_bundle"
+      ]
+    },
+    "storage_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acceptance_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "internal_only": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

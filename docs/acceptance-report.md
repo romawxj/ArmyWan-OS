@@ -1,0 +1,51 @@
+# 验收报告 — FINAL-AUD-20261229-01
+
+## 结论
+
+| 范围 | 结论 | 理由 |
+|---|---|---|
+| 新独立 staging 核心与证据 | **PASS（内部受控范围）** | verify 7/7、11/11 正负向测试、5 回执派发演练、SQLite 审计链、损坏拒绝/恢复/回滚 |
+| 旧仓到新仓保留与整理 | **PARTIAL** | 全量只读备份、权威登记簿/规则映射已有；旧 profile 与旧仓零切换、零改动；旧产线仍用旧规则 |
+| DSH 业务适配 / 实际业务受新内核约束 | **BLOCKED / UNVERIFIED** | 声明目标 0.4.0 的包 E404；真实运行 0.3.0-rc.5；没有 adapter、没有 profile 热切换/运行时实测 |
+| GitHub 新仓治理实际启用 | **NOT_EXECUTED** | 仅生成 `.github` 模板/CI 文件；未创建/推送新远端；旧远端未动；分支保护/owner/Secret scanning 不能冒充已开启 |
+| 真实客户、资金、外部发布 | **NOT_EXECUTED** | 无外部调用、无付款、无客户数据、无发布；内部演练不产生商业成功声明 |
+
+**总结：可把新仓用于独立验证与下一步 adapter 工作；不能宣布“组织全面迁移完成/可正式承接生产”。**
+
+## 可复验证据（本机 `evidence/final-audit/FINAL-AUD-20261229-01/`）
+
+1. **`16-final-verify.json`**：`npm.cmd run verify` 退出 0，7 passed / 0 failed。检查含必需布局、登记簿锁重算、13 Schema Ajv 编译、fail-closed 兼容性、隐私/秘密扫描、源文件大文件阈值、11 个核心测试。
+2. **`14-business-drill/result.json`**：kind=`internal_drill_only`，phase=`closed`，实耗 5 gates、audit 13 事件、sqlite integrity=`ok`、回执汇总 used 1/count 7；明示 `real_customer_data=false`、`paid_call_executed=false`、`external_publication=false`。
+3. **`15-recovery-drill/report.json`**：scope=`isolated_file_restore_only`；破坏活动 SQLite 后被拒绝（`corruption.detected=true`）；从带 SHA-256 的备份恢复后 audit 2 事件/完整性正常；加到备份后的临时 case 后回滚到 1 case。live_profile_touched=false。
+4. 基线：`backups/BASELINE-20261229-01/` 在后台复制完成后清点 **45,187 文件、8,668.06 MiB**（另有 356.79 MiB 旧仓全引用 bundle）；`evidence/.../01-backup-*.json` 是完成后的 SHA-256 复验，旧仓 20,499 / runtime 8,036 / updater 5 全一致；profile 16,645 一致、仅活动日志 `.dsh-market/log.ndjson` 持续写入而未保证时点一致。`upgrade-reports/UPG-20261229-01/` 含迁移前机器/账号引用及原始日志。原始 profile 或机器路径属于本地敏感证据，不收入 zip 外发。
+
+复现命令（Node 24.5.0、npm 11.5.1）：
+
+```powershell
+npm.cmd ci
+npm.cmd run generate
+npm.cmd run verify
+npm.cmd run drill
+npm.cmd run recovery
+```
+
+## 已通过的负向反例
+
+- 已过期/重放回执、伪造或错误角色、错误 action、被改过的 subject、错误 scope、自签自批均拒绝。
+- 锁方向/基线/派发不能跳阶段；五门缺任一 founder 回执时，**已消费的前两张也不会留下**，派发和审计全未提交。
+- 只读审计更新/删除被 SQLite trigger 拒绝；即使旁路篡改，`verifyAudit` 能定位哈希链断裂。
+- 真实数据库头被写坏时恢复演练不给出 PASS；备份 SHA-256 不符则恢复脚本会停止。
+
+## 未完成项（明确阻塞，不编造）
+
+| 编号 | 缺口 | 影响 | 解锁需要 |
+|---|---|---|---|
+| G-01 | DSH 目标 0.4.0 包当前不可安装（E404）；rc.2 要求 Node `^24.22.3`，当前 24.5.0 | 无法生成真实运行时兼容证据 | 提供目标包或批准升级 Node 并在隔离环境测试 rc |
+| G-02 | 没有 DSH 运行时 adapter/profile 切换测试 | Ledger 的强制力仅在单独进程/数据库内，不保证 DSH 的工具调用全经过它 | 实现 adapter + 工具权限集成 + 独立进程端到端测试 + 切换/回滚 |
+| G-03 | 新 GitHub 远端未创建，保护未实际配置 | 当前仅本地 git；工作流/CODEOWNERS 模板尚未运行或无强制力 | founder 提供授权/新仓；启用保护、必需检查、审批、Dependabot、secret scanning、code/actions 权限并留证据 |
+| G-04 | 真实账号/最小权限审计、真实支付/MCP接口未接通 | 无法声明实际第三方效果 | 单独批准后按 connector 真实状态实测，失败如实记录 |
+| G-05 | 本次补丁没有单独产生独立创始人签名放行卡 | 本报告只是工程评估，不是 founder 商业签字 | 创始人阅读本报告后签发 `production.dispatch` 等回执；在此之前保持 `dispatch_allowed=false` |
+
+## 为什么旧 DSH 0.3 读数要小心
+
+运行包自报 0.3.0-rc.5，用户/旧资料描述 0.3.5 与目标 0.4.0；这些不能混写成一个支持版本。`compatibility/dsh.yaml` 是唯一支持矩阵；只有其中 `dispatch_allowed` 经实测和签字才可变 true。当前 Node 与目标约束也不满足，不得用“强制安装忽略引擎”来伪装兼容。

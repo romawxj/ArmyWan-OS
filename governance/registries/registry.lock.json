@@ -1,0 +1,22 @@
+{
+  "schema": "armywan.registry-lock.v1",
+  "generated_by": "tools/generate-registries.mjs",
+  "policy": "generated from declared YAML sources; do not hand edit",
+  "sources": {
+    "governance/registries/approval-matrix.yaml": "f8d18acddfe696f720efdaa66273c3ddadb56d2d6aacd2bdf8778d61b880f439",
+    "governance/registries/rule-registry.yaml": "f60efa4b04329c906468f5056b8b38b0c9e707e440a772af5e2abe7feb6d9d46",
+    "governance/lifecycle/lifecycle.yaml": "3cba67a4f8f64124844de957400fb44882df8352b743a353fa77388fabdaa2bb",
+    "workflows/workflow-registry.yaml": "616ef2e1b4c5360cfda09ad13a73807ec3daaad9a386c3b89f50adcd8460ca65",
+    "workflows/business-growth.yaml": "bd13cbe801fd25a17d734f5c95b05b1e535e9e03365bb4f9af1681cdb0256f9c",
+    "skills/skills-registry.yaml": "2d39ed627201e6e1c784ba83a502950a3c6530392637ce1e2f6f4163761de508",
+    "integrations/integrations-registry.yaml": "f099dd79ac887599db6804192eb941342c24ab60f5aa9f7a02078397175bda7e",
+    "compatibility/dsh.yaml": "31c09c6e748cf31499ab427aa06f92b839de7af3d553095b50066e5bb6ae5c66"
+  },
+  "counts": {
+    "rules": 16,
+    "approval_actions": 13,
+    "workflows": 4,
+    "skills": 10,
+    "integrations": 5
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/recovery.schema.json",
+  "title": "Recovery record",
+  "type": "object",
+  "required": [
+    "operation",
+    "source_backup",
+    "target",
+    "status",
+    "started_at",
+    "checks"
+  ],
+  "properties": {
+    "operation": {
+      "enum": [
+        "restore",
+        "rollback"
+      ]
+    },
+    "source_backup": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "BLOCKED"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "additionalProperties": false
+}

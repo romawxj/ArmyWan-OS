@@ -1,0 +1,53 @@
+version: 1
+updated_at: "2026-12-29"
+notes: >
+  One approval = one action + one subject digest + one scope. Human high-impact actions
+  require the founder as approver. Review roles provide a verdict only; they do not
+  approve spending, publication, cloud upload, or production dispatch.
+actions:
+  business.lock_direction:
+    approvers: [founder]
+    one_time: true
+    reason: "继续看看 is not a lock; only explicit founder confirmation locks a direction"
+  business.baseline:
+    approvers: [founder]
+    one_time: true
+    reason: "The baseline version is a founder-owned change contract"
+  business.g1:
+    approvers: [founder]
+    one_time: true
+    reason: "G1 is founder approval of a specific direction/plan revision"
+  business.g2:
+    approvers: [founder]
+    one_time: true
+    reason: "G2 is founder approval after reviewing the first internal artifact"
+  review.pxf:
+    approvers: [dc-01-01]
+    one_time: true
+    reason: "PXF is a consumer-perspective review, not commercial approval"
+  review.dc12:
+    approvers: [dc-12]
+    one_time: true
+    reason: "DC-12 is an independent acceptance verdict, not commercial success or release approval"
+  production.dispatch:
+    approvers: [founder]
+    one_time: true
+    reason: "Execution only after the baseline and all four preceding gates are valid"
+  external.publish:
+    approvers: [founder]
+    one_time: true
+  paid.call:
+    approvers: [founder]
+    one_time: true
+  cloud.upload:
+    approvers: [founder]
+    one_time: true
+  github.main.write:
+    approvers: [founder]
+    one_time: true
+  recovery.restore:
+    approvers: [founder]
+    one_time: true
+  grant.permission:
+    approvers: [founder]
+    one_time: true

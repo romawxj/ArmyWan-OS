@@ -1,0 +1,20 @@
+version: 1
+observed_at: "2026-12-29T21:30:00+08:00"
+host:
+  declared_by_user: "0.3.5 / target 0.4.0"
+  observed_runtime: "0.3.0-rc.5"
+  evidence: "upgrade-reports/UPG-20261229-01/00-baseline.json"
+adapters:
+  - version: "0.3.0-rc.5"
+    status: STRUCTURE_OBSERVED_NOT_RUNTIME_ADAPTER_VERIFIED
+    profile_mutation: prohibited_by_stage
+    note: "Fresh core verified standalone; no DSH runtime integration test was executed."
+  - version: "0.4.0"
+    status: BLOCKED_TARGET_NOT_FOUND
+    npm_check: "E404 @deepseek-ai/dsh@0.4.0"
+  - version: "0.4.0-rc.2"
+    status: CONDITIONAL_CANDIDATE_NOT_INSTALLED
+    note: "dist-tag next; not stable 0.4.0 and requires Node ^24.22.3 or >=26.13.1; host Node is v24.5.0"
+rollout:
+  dispatch_allowed: false
+  reason: "Target compatibility is not supported and live adapter is untested; no cutover performed."

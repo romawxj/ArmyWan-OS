@@ -1,0 +1,40 @@
+id: WF-BUSINESS-GROWTH
+version: 1
+trigger: "founder describes a business goal"
+steps:
+  - id: capture
+    action: create_case
+    gate: "record verbatim brief"
+  - id: explore
+    action: begin_exploration
+    gate: ">=8 opportunities; 3..5 candidate directions; one clear recommendation and counterargument"
+  - id: ask
+    action: key_questions
+    gate: "<=3 highest-leverage questions; unanswered assumptions stay assumptions"
+  - id: lock
+    action: lock_direction
+    gate: "founder explicit signed receipt; '继续看看' is not a lock"
+  - id: baseline
+    action: record_baseline
+    gate: "founder signed baseline revision"
+  - id: gate-g1
+    action: record_receipt
+    gate: "founder business.g1"
+  - id: gate-g2
+    action: record_receipt
+    gate: "founder business.g2 after first internal artifact"
+  - id: pxf
+    action: record_receipt
+    gate: "review.pxf from dc-01-01; consumer perspective only"
+  - id: acceptance
+    action: record_receipt
+    gate: "review.dc12 from dc-12; acceptance verdict only"
+  - id: dispatch
+    action: dispatch
+    gate: "all five receipts share the baseline-bound digest and are consumed atomically"
+  - id: internal-delivery
+    action: manifest
+    gate: "internal_only=true; no external publication or paid call"
+  - id: close
+    action: close_case
+    gate: "recorded dispatch exists"

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/case.schema.json",
+  "title": "Case",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "brief",
+    "phase"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short case title"
+    },
+    "brief": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Founder brief verbatim"
+    },
+    "phase": {
+      "enum": [
+        "draft",
+        "exploring",
+        "converging",
+        "founder_locked",
+        "baseline_ready",
+        "closed"
+      ]
+    },
+    "direction_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "baseline_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

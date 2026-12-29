@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/acceptance.schema.json",
+  "title": "Independent acceptance verdict",
+  "type": "object",
+  "required": [
+    "id",
+    "case_id",
+    "artifact_id",
+    "reviewer",
+    "verdict",
+    "evidence_refs",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reviewer": {
+      "const": "dc-12"
+    },
+    "verdict": {
+      "enum": [
+        "通过",
+        "不通过"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

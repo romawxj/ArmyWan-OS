@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/mcp-connector.schema.json",
+  "title": "MCP connector permission record",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "status",
+    "permissions",
+    "requires_reauth"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "not_configured",
+        "configured",
+        "available",
+        "failed"
+      ]
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "requires_reauth": {
+      "type": "boolean"
+    },
+    "owner_role": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

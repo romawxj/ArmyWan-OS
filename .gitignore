@@ -1,0 +1,8 @@
+﻿node_modules/
+backups/
+upgrade-reports/
+evidence/
+var/
+*.sqlite*
+.worktrees/
+coverage/

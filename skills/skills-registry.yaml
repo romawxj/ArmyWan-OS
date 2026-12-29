@@ -1,0 +1,14 @@
+version: 1
+registry_owner: founder
+note: "Curated capability catalogue; entries without a tested adapter are proposals, not installed skills."
+skills:
+  - {id: SK-GOV-RECEIPT, category: governance, status: implemented_in_staging, path: core/approvals.mjs, purpose: "signed one-time approval verification"}
+  - {id: SK-GOV-AUDIT, category: governance, status: implemented_in_staging, path: core/ledger.mjs, purpose: "append-only hash-chained audit"}
+  - {id: SK-PLAN-DISCOVERY, category: planning, status: implemented_in_staging, method: "registerExploration", purpose: ">=8 opportunities and 3..5 directions"}
+  - {id: SK-PLAN-FOUNDER-LOCK, category: planning, status: implemented_in_staging, method: "lockDirection/recordBaseline", purpose: "explicit founder lock and baseline"}
+  - {id: SK-SMART-HARDWARE-VIDEO-ROUTING, category: product, status: proposed_only, purpose: "smart hardware video routing proposal; not installed or claimed validated"}
+  - {id: SK-APP-UI-AUTHENTICITY, category: design, status: proposed_only, purpose: "real UI evidence instead of invented screens"}
+  - {id: SK-UI-MOTION-DESIGN, category: design, status: proposed_only}
+  - {id: SK-SCREEN-COMPOSITING, category: content, status: proposed_only}
+  - {id: SK-APP-INTERACTION-STORYBOARD, category: content, status: proposed_only}
+  - {id: SK-UI-SCREEN-ACCEPTANCE, category: governance, status: proposed_only}

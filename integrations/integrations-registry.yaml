@@ -1,0 +1,25 @@
+version: 1
+credentials_policy: "Store only references and hashes; never values. No production integration is enabled by this staging repo."
+integrations:
+  - id: INT-INTERNAL-LEDGER
+    type: local_runtime
+    status: available_in_staging
+    permissions: ["local sqlite file under operator-chosen path"]
+    network: false
+  - id: INT-GITHUB-STAGING
+    type: git_remote
+    status: not_published
+    permissions: ["not granted by this repository"]
+    note: "Existing GitHub repo is untouched. A later founder-approved rollout must add protections before publishing."
+  - id: INT-DSH-RUNTIME
+    type: host_runtime
+    status: adapter_untested
+    permissions: ["read-only compatibility observation only; no live profile mutation"]
+  - id: INT-JIANYING-MCP
+    type: mcp
+    status: not_called
+    permissions: []
+  - id: INT-PAID-MEDIA
+    type: paid_api
+    status: not_configured_not_called
+    permissions: []

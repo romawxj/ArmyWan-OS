@@ -1,0 +1,6 @@
+# This is an enforcement template, not proof that GitHub rules are enabled.
+# A GitHub team slug must exist before merge protection can use this file.
+* @armywan-founders/reviewers
+/.github/ @armywan-founders/reviewers
+/core/ @armywan-founders/reviewers
+/governance/ @armywan-founders/reviewers

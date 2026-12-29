@@ -1,0 +1,20 @@
+version: 1
+updated_at: "2026-12-29"
+authority: "governance/registries/rule-registry.yaml"
+rules:
+  - {id: AW-GOV-001, priority: 100, status: active, owner: founder, version: "1.0", scope: "all", statement: "One-time approval receipts bind task, action, subject digest, scope, approver, issue time and expiry; defaults deny."}
+  - {id: AW-GOV-002, priority: 100, status: active, owner: founder, version: "1.0", scope: "all", statement: "Separate proposing, reviewing, approving and executing identities; a reviewer cannot substitute for founder approval."}
+  - {id: AW-GOV-003, priority: 100, status: active, owner: founder, version: "1.0", scope: "all", statement: "No silent pass: missing, skipped or blocked evidence cannot be reported as PASS."}
+  - {id: AW-GOV-004, priority: 95, status: active, owner: founder, version: "1.0", scope: "business", statement: "Exploring, converging and founder_locked are distinct phases; only an explicit signed receipt locks a direction or baseline."}
+  - {id: AW-GOV-005, priority: 95, status: active, owner: founder, version: "1.0", scope: "business", statement: "Production dispatch requires baseline_ready plus five valid one-time receipts: G1, G2, PXF, DC-12 and founder dispatch."}
+  - {id: AW-SEC-001, priority: 100, status: active, owner: founder, version: "1.0", scope: "security", statement: "Approval private keys and account credentials never enter Git, evidence bundles or logs; ledgers verify with a public key only."}
+  - {id: AW-SEC-002, priority: 95, status: active, owner: founder, version: "1.0", scope: "security", statement: "Tool read-only is not OS isolation; effective permissions must be verified per profile and reported as untested when unavailable."}
+  - {id: AW-SEC-003, priority: 95, status: active, owner: founder, version: "1.0", scope: "security", statement: "Destructive or public-external operations require founder approval and rollback evidence; this staging repository never overwrites the production remote."}
+  - {id: AW-DATA-001, priority: 90, status: active, owner: founder, version: "1.0", scope: "data", statement: "Audit events are append-only, hash-chained and verified; a write or integrity failure blocks the associated mutation."}
+  - {id: AW-DATA-002, priority: 90, status: active, owner: founder, version: "1.0", scope: "data", statement: "Large binary media and raw customer evidence stay outside ordinary Git; only manifests and approved references belong in the repository."}
+  - {id: AW-REL-001, priority: 100, status: active, owner: founder, version: "1.0", scope: "release", statement: "Formal business acceptance requires all P1, P2-A, P2-B baseline and DSH target compatibility gates to pass plus a founder-signed release card."}
+  - {id: AW-REL-002, priority: 95, status: active, owner: founder, version: "1.0", scope: "release", statement: "A DSH version change is UNVERIFIED until audited; never auto-dispatch after an unaudited update."}
+  - {id: AW-MIG-001, priority: 95, status: active, owner: founder, version: "1.0", scope: "migration", statement: "Back up before change, build the new source of truth before migration, keep legacy read-only, and record each old-to-new path."}
+  - {id: AW-MIG-002, priority: 90, status: active, owner: founder, version: "1.0", scope: "migration", statement: "This delivery is an isolated staging implementation; old repo and live profile are not cut over and remain active until founder approval."}
+  - {id: AW-QUAL-001, priority: 90, status: active, owner: founder, version: "1.0", scope: "quality", statement: "Generated registries are reproducible from their declared source; hand drift is detected by the verify command."}
+  - {id: AW-QUAL-002, priority: 85, status: active, owner: founder, version: "1.0", scope: "quality", statement: "An internal drill can only be labelled internal; it does not claim external publication, payment or commercial success."}

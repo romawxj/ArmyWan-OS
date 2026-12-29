@@ -1,0 +1,16 @@
+version: 1
+workflows:
+  - id: WF-BUSINESS-GROWTH
+    file: workflows/business-growth.yaml
+    purpose: "Founder-led growth exploration through internal controlled delivery"
+    external_side_effects: false
+    runtime: core/ledger.mjs
+  - id: WF-INTERNAL-DRILL
+    file: workflows/internal-drill.yaml
+    purpose: "Reproducible local drill only; never counted as commercial success"
+  - id: WF-UPGRADE
+    file: workflows/upgrade.yaml
+    purpose: "Audited DSH version change; unaudited version blocks dispatch"
+  - id: WF-RECOVERY
+    file: workflows/recovery.yaml
+    purpose: "Backup, restore into isolated location, rollback after checks"

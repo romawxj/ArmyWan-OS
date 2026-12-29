@@ -1,0 +1,56 @@
+# ArmyWan Organization OS — v0.2.0 隔离演算仓
+
+这是基于 2026-12-29 审计建立的**独立验证仓**，不是旧军团的原地改名。目标是让组织先有可验证的规则、授权、证据与回滚，再接入真实业务执行。
+
+> **当前放行结论：内部受控演练可复验，正式业务承接不放行。**
+> 正式承接需要 DSH 0.4.0 的实装适配、真实账号最小权限、创始人确认后才可改变这一状态。
+
+## 一分钟验证
+
+要求 Windows + Node.js >= 24.5.0（使用内置 `node:sqlite`；实验警告不改变结果）。
+
+```powershell
+npm ci
+npm run generate
+npm run verify
+npm run drill
+```
+
+`npm run verify` 只有全部硬门通过才退出 0；缺失项只能是 `FAIL`/`BLOCKED`，不能写成 PASS。内部演练的证据在 `evidence/`，被 Git 忽略。
+
+## 本仓实际交付
+
+| 能力 | 状态 | 可复验入口 |
+|---|---|---|
+| 台账 SQLite 生命周期、审计哈希链 | 隔离仓可用 | `core/ledger.mjs`, `tests/ledger.test.mjs` |
+| Ed25519 一次性、绑定 subject/action/scope 的批准回执 | 隔离仓可用；私钥不进仓 | `core/approvals.mjs`, `core/issuer.mjs` |
+| 规则/审批矩阵/技能/集成/兼容 YAML 与可复现锁 | 可复验 | `npm run generate`, `governance/registries/registry.lock.json` |
+| 13 类 JSON Schema | 可编译 | `governance/schemas/` |
+| 内部订单异常→方向→三提案→回执→放行→验收演练 | 通过，仅内部演练 | `npm run drill` |
+| 隐私/大文件门、负向测试、fail-closed 检查 | 通过 | `npm run verify` |
+| 旧事实源全量迁移到新结构 | 仅梳理与隔离备份；未切换 | `docs/migration-report.md` |
+| DSH 0.4.0 runtime 适配/profile 热迁移 | **未实装**；目标 npm 暂 E404 | `compatibility/dsh.yaml` |
+| 真实客户/付费/外部发布/GitHub 生产授权 | **未使用** | 状态见 `OPERATIONS.md` |
+
+## 仓库地图
+
+- `core/`：最小授权内核。`Ledger` 在单事务里消费审批并写状态，失败整体回滚。
+- `governance/registries/`：权威登记簿；`rule-registry.yaml` 是唯一规则来源，`approval-matrix.yaml` 定义谁可批什么，`registry.lock.json` 记录源哈希防止手改漂移。
+- `governance/schemas/`：13 类证据结构。Schema 合法只说明形状正确，不等于事情通过。
+- `workflows/`、`skills/`、`integrations/`、`compatibility/`：流程、能力目录、集成边界、兼容性实测。
+- `tools/verify.mjs`：唯一验收入口；`tools/business-drill.mjs`：内部演练；`tools/recovery-drill.mjs`：备份/损坏检测/恢复/回滚演练。
+- `docs/`：迁移报告、验收报告、旧规则到新规则的映射、待创始人完成的外部动作。
+
+## 安全与审批的硬规则
+
+1. 五阶段为 `exploring → converging → founder_locked → baseline_ready → closed`。探索只可记录机会/方向，不冒充批准。
+2. `direction-lock`、`baseline` 必须由 founder 回执；G1/G2/正式派发也是 founder。PXF（DC-01-01）和 DC-12 不能代替商业批准。
+3. 回执一次性、含 `subject_hash`、`action`、`scope`、`approver`、`issued_at`、`expires_at`、`nonce`；批准人不能同执行人。
+4. 正式派发在同一事务里要求 5 张有效且绑定同一基线修订的回执；任一缺失则状态、审计与回执全部不落地。
+5. 工具“只读”不是系统沙箱隔离。当前 profile 还有旧插件，未切到新内核；不要把配置值当作机器隔离证明。
+
+## 边界
+
+新仓位于旧 ArmyWan 与 DSH profile 之外，零改动旧仓业务内容、零修改旧 profile、零外部发布、零付费调用。旧仓的 `verify` 曾 PASS≠总体验收 PASS：profiler 缺失模型、合同漂移/旧副本仍在，详见 `docs/acceptance-report.md`。
+
+许可证见 `LICENSE`（内部专有，不授权外传）。

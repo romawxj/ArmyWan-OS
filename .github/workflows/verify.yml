@@ -1,0 +1,44 @@
+name: verify
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.5.0"
+          cache: npm
+      - run: npm ci
+      - run: npm run generate
+      - name: Generated files must be committed
+        shell: pwsh
+        run: git diff --exit-code -- governance/registries governance/schemas
+      - run: npm run verify
+      - run: npm run drill
+      - run: npm run recovery
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-evidence
+          path: |
+            evidence/final-audit/FINAL-AUD-20261229-01/14-business-drill
+            evidence/final-audit/FINAL-AUD-20261229-01/15-recovery-drill
+          retention-days: 14

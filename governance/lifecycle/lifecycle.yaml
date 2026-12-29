@@ -1,0 +1,16 @@
+version: 1
+updated_at: "2026-12-29"
+states: [draft, exploring, converging, founder_locked, baseline_ready, closed]
+initial: draft
+transitions:
+  - {from: draft, to: exploring, guard: "steward starts read-only exploration", receipt: null}
+  - {from: exploring, to: converging, guard: ">=8 opportunities, 3..5 directions, one recorded recommendation", receipt: null}
+  - {from: converging, to: founder_locked, guard: "founder has not merely said continue; explicit signed direction lock", receipt: business.lock_direction}
+  - {from: founder_locked, to: baseline_ready, guard: "founder-approved immutable baseline revision", receipt: business.baseline}
+  - {from: baseline_ready, to: baseline_ready, guard: "production dispatch consumes G1, G2, review.pxf, review.dc12, production.dispatch atomically", receipt: production.dispatch}
+  - {from: baseline_ready, to: closed, guard: "recorded dispatch exists; close is internal cycle completion", receipt: null}
+forbidden_claims:
+  continue_means_lock: false
+  pxf_means_commercial_approval: false
+  dc12_means_founder_release: false
+  internal_drill_means_external_publication: false
