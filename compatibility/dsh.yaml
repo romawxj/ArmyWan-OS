@@ -1,5 +1,5 @@
 version: 1
-observed_at: "2026-12-29T23:15:00+08:00"
+observed_at: "2026-12-30T00:36:10+08:00"
 host:
   declared_by_user: "0.3.5 / target 0.4.0"
   observed_runtime: "0.3.0-rc.5"
@@ -17,8 +17,14 @@ adapters:
     status: BLOCKED_TARGET_NOT_FOUND
     npm_check: "E404 @deepseek-ai/dsh@0.4.0"
   - version: "0.4.0-rc.2"
-    status: CONDITIONAL_CANDIDATE_NOT_INSTALLED
-    note: "dist-tag next; not stable 0.4.0 and requires Node ^24.22.3 or >=26.13.1; host Node is v24.5.0"
+    status: ISOLATED_CANDIDATE_RAW_PROBES_VERIFIED_NOT_STABLE_NOT_LIVE_MIGRATED
+    note: "Dist-tag next, installed only under ignored var/dsh-0.4.0-rc.2-candidate. System npm 11.5.1/Node v24.5.0 emitted EBADENGINE during --ignore-scripts installation; all 12 probe processes ran successfully under the candidate-supported bundled Node v24.22.3 (Electron run as Node). With freshly generated fixtures and an isolated DSH_HOME/sdk-minimal-based armywan-runtime profile, 12 separate real CLI processes exited 0 with empty stderr. Guard pre/closed denied write/apply_patch/pwsh; post allowed them; read was allowed. Through real ctx.tools.execute, the harmless test executor ran once only post-dispatch; actual built-in tool-fs read worked in all phases, actual built-in write was blocked pre/closed and created the exact expected file only post-dispatch. This is prerelease raw-probe compatibility evidence only: stable 0.4.0 was not tested, no model/LLM loop, no live profile migration or rollback, and no founder release signature."
+    runtime: "bundled Electron Node v24.22.3; candidate requires ^24.22.3 or >=26.13.1"
+    evidence:
+      - "evidence/dsh-adapter-20261229/candidate-0.4.0-rc.2-summary.json"
+    reproduction:
+      - "tools/dsh-candidate-probe.mjs"
+      - "docs/dsh-adapter.md"
 rollout:
   dispatch_allowed: false
-  reason: "On observed 0.3.0-rc.5, isolated real-DSH raw tool batches passed pre-denial, post-dispatch single execution and post-close denial through ctx.tools.execute and the process-local guard. The actual built-in read/write tool bodies were exercised, including a verified post-dispatch filesystem write. The 0.4.0 target is still absent; model-driven end-to-end execution, other built-in tools, and profile migration/rollback are unverified; no founder production signature exists. No cutover performed."
+  reason: "On observed 0.3.0-rc.5 and separately on prerelease 0.4.0-rc.2, isolated real-DSH raw probes passed pre-denial, post-dispatch single execution and post-close denial through ctx.tools.execute and the process-local guard. The actual built-in read/write tool bodies were exercised, including a verified post-dispatch filesystem write. Stable 0.4.0 is still absent from npm (E404); model-driven end-to-end execution, other built-in tools, and live profile migration/rollback are unverified; no founder production signature exists. No cutover performed."

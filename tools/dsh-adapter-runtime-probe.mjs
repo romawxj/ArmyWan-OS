@@ -11,7 +11,11 @@ import { DatabaseSync } from 'node:sqlite';
 import { fixture, lockAndBaseline, gateTokens } from '../tests/helpers.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
-const BASE = resolve(ROOT, 'var', 'dsh-adapter-runtime');
+const PROBE_SUBDIR = process.env.ARMYWAN_DSH_PROBE_SUBDIR ?? 'dsh-adapter-runtime';
+if (!/^[a-z0-9][a-z0-9.-]*$/i.test(PROBE_SUBDIR)) {
+  throw new Error('ARMYWAN_DSH_PROBE_SUBDIR must be one safe directory name below var/');
+}
+const BASE = resolve(ROOT, 'var', PROBE_SUBDIR);
 const PLUGIN = relative(BASE, resolve(ROOT, 'integrations', 'dsh-adapter', 'index.mjs')).replaceAll('\\', '/');
 const EXECUTOR_PLUGIN = relative(BASE, resolve(ROOT, 'integrations', 'dsh-adapter', 'executor-probe.mjs')).replaceAll('\\', '/');
 const BUILTIN_PLUGIN = relative(BASE, resolve(ROOT, 'integrations', 'dsh-adapter', 'builtin-probe.mjs')).replaceAll('\\', '/');
@@ -118,7 +122,7 @@ try {
   };
   const summary = {
     schema: 'armywan.dsh-adapter-fixtures.v1',
-    root: 'var/dsh-adapter-runtime',
+    root: `var/${PROBE_SUBDIR}`,
     caseId: c.id,
     actor: 'runtime-operator',
     ephemeral_keys: true,
@@ -127,20 +131,21 @@ try {
     builtin_tool_probes: ['read', 'write'],
   };
   writeFileSync(resolve(BASE, 'fixture-summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+  const probeRel = `var/${PROBE_SUBDIR}`;
   writeFileSync(resolve(BASE, 'README.txt'), [
-    'Isolated real-DSH adapter probe (run from E:\\ArmyWan).',
-    'Set DSH_HOME=E:\\ArmyWan\\var\\dsh-adapter-runtime\\home and ELECTRON_RUN_AS_NODE=1.',
+    `Isolated real-DSH adapter probe (run from ${ROOT}).`,
+    `Set DSH_HOME=${resolve(BASE, 'home')} and ELECTRON_RUN_AS_NODE=1.`,
     'For each name in pre, post, closed run:',
-    '  "<DSH_EXE>" "$env:DSH_INSTALL_DIR/lib/bin.js" --profile armywan-runtime --patch "var/dsh-adapter-runtime/<name>.patch.yml"',
-    'Then inspect var/dsh-adapter-runtime/<name>-probe.json.',
+    `  "<DSH_EXE>" "$env:DSH_INSTALL_DIR/lib/bin.js" --profile armywan-runtime --patch "${probeRel}/<name>.patch.yml"`,
+    `Then inspect ${probeRel}/<name>-probe.json.`,
     'For the real executor pipeline (not a model request), run each name in pre, post, closed with:',
-    '  "<DSH_EXE>" "$env:DSH_INSTALL_DIR/lib/bin.js" --profile armywan-runtime --patch "var/dsh-adapter-runtime/<name>-executor.patch.yml"',
-    'Then inspect var/dsh-adapter-runtime/<name>-executor-result.json and <name>-executor-marker.jsonl.',
+    `  "<DSH_EXE>" "$env:DSH_INSTALL_DIR/lib/bin.js" --profile armywan-runtime --patch "${probeRel}/<name>-executor.patch.yml"`,
+    `Then inspect ${probeRel}/<name>-executor-result.json and <name>-executor-marker.jsonl.`,
     'A marker line appears only for the authorized post-dispatch call.',
     'For the built-in DSH read and write tools through ctx.tools.execute (not a model request), run each name in pre, post, closed with:',
-    '  "<DSH_EXE>" "$env:DSH_INSTALL_DIR/lib/bin.js" --profile armywan-runtime --patch "var/dsh-adapter-runtime/<name>-builtin-write.patch.yml"',
-    '  "<DSH_EXE>" "$env:DSH_INSTALL_DIR/lib/bin.js" --profile armywan-runtime --patch "var/dsh-adapter-runtime/<name>-builtin-read.patch.yml"',
-    'Then inspect var/dsh-adapter-runtime/<name>-builtin-{write,read}-result.json.',
+    `  "<DSH_EXE>" "$env:DSH_INSTALL_DIR/lib/bin.js" --profile armywan-runtime --patch "${probeRel}/<name>-builtin-write.patch.yml"`,
+    `  "<DSH_EXE>" "$env:DSH_INSTALL_DIR/lib/bin.js" --profile armywan-runtime --patch "${probeRel}/<name>-builtin-read.patch.yml"`,
+    `Then inspect ${probeRel}/<name>-builtin-{write,read}-result.json.`,
     'Expected: read succeeds in all phases; write fails closed pre/closed and creates only post-builtin-write.txt after dispatch.',
     '',
   ].join('\n'), 'utf8');

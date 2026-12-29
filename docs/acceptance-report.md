@@ -6,7 +6,7 @@
 |---|---|---|
 | 新独立 staging 核心与证据 | **PASS（内部受控范围）** | verify 7/7、11/11 正负向测试、5 回执派发演练、SQLite 审计链、损坏拒绝/恢复/回滚 |
 | 旧仓到新仓保留与整理 | **PARTIAL** | 全量只读备份、权威登记簿/规则映射已有；旧 profile 与旧仓零切换、零改动；旧产线仍用旧规则 |
-| DSH 业务适配 / 实际业务受新内核约束 | **BLOCKED / UNVERIFIED** | 声明目标 0.4.0 的包 E404；真实运行 0.3.0-rc.5；仅在隔离 profile 实测 guard 与 raw 调用（含真实内置 read/write body），没有模型端到端、profile 热切换或生产放行 |
+| DSH 业务适配 / 实际业务受新内核约束 | **BLOCKED / UNVERIFIED** | 稳定 0.4.0 包 E404；真实运行 0.3.0-rc.5，且仅隔离实测了 `next` 候选 0.4.0-rc.2；仅有 guard 与 raw 调用证据（含真实内置 read/write body），没有模型端到端、live profile 热切换或生产放行 |
 | GitHub 新仓治理实际启用 | **NOT_EXECUTED** | 仅生成 `.github` 模板/CI 文件；未创建/推送新远端；旧远端未动；分支保护/owner/Secret scanning 不能冒充已开启 |
 | 真实客户、资金、外部发布 | **NOT_EXECUTED** | 无外部调用、无付款、无客户数据、无发布；内部演练不产生商业成功声明 |
 
@@ -41,15 +41,15 @@ npm.cmd run recovery
 
 | 编号 | 缺口 | 影响 | 解锁需要 |
 |---|---|---|---|
-| G-01 | DSH 目标 0.4.0 包当前不可安装（E404）；rc.2 要求 Node `^24.22.3`，当前 24.5.0 | 无法生成真实运行时兼容证据 | 提供目标包或批准升级 Node 并在隔离环境测试 rc |
-| G-02 | DSH adapter 已通过隔离 raw guard/execute 探针（含真实内置 read/write），但仍缺模型工具循环、其余内置工具与 profile 切换/回滚验证 | 现有证据覆盖隔离进程中探针构造的 raw 调用，不能证明模型实际驱动或 live profile 全经过有效内核 | 完成真实模型工具循环测试、其余工具权限覆盖与可回滚的隔离 profile 迁移演练 |
+| G-01 | 稳定 DSH 0.4.0 仍不可安装（E404）；`next` 候选 rc.2 已在隔离目录用兼容的 bundled Node v24.22.3 实测通过 raw 探针，但系统安装器 Node v24.5.0 不满足 rc.2 的 `^24.22.3 || >=26.13.1`（npm 安装警告 `EBADENGINE`） | 没有稳定目标版本的验收依据，不能把 rc.2 候选结果写成 0.4.0 已验收 | 提供稳定 0.4.0 包，或在 founder 明确接受 prerelease 的条件下固定 rc.2 并升级受支持 Node 后再做 live 隔离迁移演练 |
+| G-02 | DSH adapter 已在 0.3.0-rc.5 与候选 0.4.0-rc.2 隔离通过 raw guard/execute 探针（含真实内置 read/write），但仍缺模型工具循环、其余内置工具与 live profile 切换/回滚验证 | 现有证据覆盖隔离进程中探针构造的 raw 调用，不能证明模型实际驱动或 live profile 全经过有效内核 | 完成真实模型工具循环测试、其余工具权限覆盖与可回滚的 live profile 迁移演练 |
 | G-03 | 新 GitHub 远端未创建，保护未实际配置 | 当前仅本地 git；工作流/CODEOWNERS 模板尚未运行或无强制力 | founder 提供授权/新仓；启用保护、必需检查、审批、Dependabot、secret scanning、code/actions 权限并留证据 |
 | G-04 | 真实账号/最小权限审计、真实支付/MCP接口未接通 | 无法声明实际第三方效果 | 单独批准后按 connector 真实状态实测，失败如实记录 |
 | G-05 | 本次补丁没有单独产生独立创始人签名放行卡 | 本报告只是工程评估，不是 founder 商业签字 | 创始人阅读本报告后签发 `production.dispatch` 等回执；在此之前保持 `dispatch_allowed=false` |
 
 ## 为什么旧 DSH 0.3 读数要小心
 
-运行包自报 0.3.0-rc.5，用户/旧资料描述 0.3.5 与目标 0.4.0；这些不能混写成一个支持版本。`compatibility/dsh.yaml` 是唯一支持矩阵；只有其中 `dispatch_allowed` 经实测和签字才可变 true。当前 Node 与目标约束也不满足，不得用“强制安装忽略引擎”来伪装兼容。
+真实运行包自报 0.3.0-rc.5，用户/旧资料描述 0.3.5 与目标 0.4.0；这些不能混写成一个支持版本。`compatibility/dsh.yaml` 是唯一支持矩阵；只有其中 `dispatch_allowed` 经实测和签字才可变 true。候选 rc.2 已用其支持范围内的 bundled Node v24.22.3 做隔离探针；系统 Node v24.5.0 下的 `--ignore-scripts` 安装仅产生了 `EBADENGINE` 警告，不构成引擎已兼容的证明，也不得用“忽略引擎/脚本”来伪装稳定 0.4.0 兼容。
 
 ## 2026-12-29 增量：DSH host guard 隔离实测（不改变放行结论）
 
@@ -68,3 +68,9 @@ npm.cmd run recovery
 - **新增已实测范围**：在 disposable `sdk-minimal` profile 中用 `--patch` 启用实际 `@deepseek-ai/dsh-tool-fs` 的 `read`/`write`。`integrations/dsh-adapter/builtin-probe.mjs` 仍是探针构造的单个 raw `tool-call`，本次未调用模型；6 个独立 DSH 进程 exit 0、`root_ready:true`。`read` 在 pre/post/closed 均返回预先写入的控制行。`write` 在 pre 与 closed 被 `ARMYWAN_DISPATCH_REQUIRED` 拒绝且没有目标文件；只有已提交五门收据派发的 post 阶段 body 执行一次、返回 `operation:create`，并在磁盘生成内容精确匹配的 `post-builtin-write.txt`。证据：`evidence/dsh-adapter-20261229/builtin-executor-summary.json` 与 `builtin/`（另含 31 项 SHA-256）。这证明实际内置工具体和成功写文件副作用确实经过 `ctx.tools.execute` 与该进程 guard；不再仅限自定义无害测试工具。
 - **仍未证明**：没有模型请求、LLM 工具循环或模型驱动授权流程；没有在内核中实测内置 `edit`/`apply_patch`/`pwsh`、subagent、MCP、网络、付费或真实业务动作；单进程单 `(caseId, actor)` 配置绑定、外部绕过/并发取消、OS ACL、0.4.0 目标、live profile 迁移与运行中热回滚、创始人签名均未验证。`dispatch_allowed` 仍为 false。
 - **复现**：重新运行 `node tools/dsh-adapter-runtime-probe.mjs` 后，用独立 `DSH_HOME` 的 `armywan-runtime` profile，对每个 phase 分别执行 `--patch var/dsh-adapter-runtime/<phase>-builtin-read.patch.yml` 与 `--patch var/dsh-adapter-runtime/<phase>-builtin-write.patch.yml`，检查对应 `*-builtin-{read,write}-result.json`。完整步骤见 `docs/dsh-adapter.md` 与 ignored `var/.../README.txt`。
+
+## 2026-12-30 增量四：候选 0.4.0-rc.2 隔离兼容通过（不改变放行结论）
+
+- **已实测范围**：稳定 `0.4.0` 检查仍 E404；`next` 候选 `0.4.0-rc.2` 只安装于 ignored `var/dsh-0.4.0-rc.2-candidate/`。`tools/dsh-adapter-runtime-probe.mjs` 用 `ARMYWAN_DSH_PROBE_SUBDIR` 在 ignored `var/dsh-0.4.0-rc.2-runtime/` 全新生成数据，候选 CLI 在独立 `DSH_HOME` 的 `sdk-minimal` 派生 profile 上运行。`tools/dsh-candidate-probe.mjs` 实测 **12 个独立真实 CLI 进程全部 exit 0、stderr 为空、`root_ready:true`**：三阶段 guard、三阶段自定义无害 executor、各三阶段真实内置 `read` 和 `write`。结果与 0.3 一致：guard 对 `write`/`apply_patch`/`pwsh` 派发前/关闭后拒绝、派发后允许，`read` 始终允许；原始 `ctx.tools.execute` 的测试工具 body 仅派发后执行一次；真实内置 `read` 各阶段返回控制行，真实 `write` 仅派发后执行一次 `operation:create` 并写出精确内容，派发前/关闭后无目标文件。证据摘要 `evidence/dsh-adapter-20261229/candidate-0.4.0-rc.2-summary.json`，含 33 项清单及原始输出。
+- **引擎与安装边界**：系统 npm 11.5.1/Node v24.5.0 使用 `--ignore-scripts --no-package-lock` 安装时列 `EBADENGINE`，因为 rc.2 要求 Node `^24.22.3 || >=26.13.1`；测试显式改用 bundled Electron Node **v24.22.3**（`ELECTRON_RUN_AS_NODE=1`），不是系统 Node。该安装只用于隔离探针，不代表系统 Node 已升级或兼容。
+- **没有证明/没有改变放行**：rc.2 是 prerelease，不是稳定 0.4.0，也不是 0.3.5 实装；没有模型/LLM 工具循环，没有 live profile 迁移或回滚，没有启用新 GitHub 远端，没有创始人签名。`compatibility/dsh.yaml` 的 `dispatch_allowed` 仍为 false；G-01/G-02 保留，只新增候选隔离兼容证据。

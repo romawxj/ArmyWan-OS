@@ -10,7 +10,7 @@
     "workflows/business-growth.yaml": "bd13cbe801fd25a17d734f5c95b05b1e535e9e03365bb4f9af1681cdb0256f9c",
     "skills/skills-registry.yaml": "2d39ed627201e6e1c784ba83a502950a3c6530392637ce1e2f6f4163761de508",
     "integrations/integrations-registry.yaml": "9ceda23e6249dd466c1f92d76651edf75958bbccaa01e81ed0e2e8b06817808a",
-    "compatibility/dsh.yaml": "084ff8e6b14a1c3961f887344644333560d701b857c239d81058c3a86cdc917a"
+    "compatibility/dsh.yaml": "5d5b829a6ab8a77252a5414249609d42c0192e591296cc96e36224f81b28382c"
   },
   "counts": {
     "rules": 16,

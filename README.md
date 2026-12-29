@@ -29,8 +29,9 @@ npm run drill
 | 内部订单异常→方向→三提案→回执→放行→验收演练 | 通过，仅内部演练 | `npm run drill` |
 | 隐私/大文件门、负向测试、fail-closed 检查 | 通过 | `npm run verify` |
 | 旧事实源全量迁移到新结构 | 仅梳理与隔离备份；未切换 | `docs/migration-report.md` |
-| DSH runtime guard 原型 | **0.3.0-rc.5 隔离进程真实 `ctx.tools.execute` 已实测内置 `read`/`write` 工具体及写文件副作用：写仅派发后成功，派发前/关闭后拒绝**；无模型请求、未验证 edit/apply_patch/pwsh 等其他工具、非 0.4.0、未迁移 profile | `docs/dsh-adapter.md`, `integrations/dsh-adapter/` |
-| DSH 0.4.0 runtime 适配/profile 热迁移 | **未实装**；目标 npm 暂 E404；`dispatch_allowed=false` | `compatibility/dsh.yaml` |
+| DSH runtime guard 原型 | **0.3.0-rc.5 隔离进程真实 `ctx.tools.execute` 已实测内置 `read`/`write` 工具体及写文件副作用：写仅派发后成功，派发前/关闭后拒绝**；无模型请求、未验证 edit/apply_patch/pwsh 等其他工具、未迁移 profile | `docs/dsh-adapter.md`, `integrations/dsh-adapter/` |
+| DSH 0.4.0-rc.2 候选兼容 | **已安装到 ignored 候选目录；guard/executor/真实内置 read/write 共 12 个隔离进程全部 exit 0、stderr 空**；与 0.3 探针结论一致。是 `next` 预发行包，不是稳定 0.4.0；无模型循环、无 live profile 切换、未放行 | `docs/dsh-adapter.md`, `tools/dsh-candidate-probe.mjs` |
+| DSH 稳定 0.4.0 与 live profile 热迁移 | **未实装/未执行**；稳定 `0.4.0` npm 仍 E404；`dispatch_allowed=false` | `compatibility/dsh.yaml` |
 | 真实客户/付费/外部发布/GitHub 生产授权 | **未使用** | 状态见 `OPERATIONS.md` |
 
 ## 仓库地图
@@ -49,6 +50,16 @@ npm run drill
 3. 回执一次性、含 `subject_hash`、`action`、`scope`、`approver`、`issued_at`、`expires_at`、`nonce`；批准人不能同执行人。
 4. 正式派发在同一事务里要求 5 张有效且绑定同一基线修订的回执；任一缺失则状态、审计与回执全部不落地。
 5. 工具“只读”不是系统沙箱隔离。当前 profile 还有旧插件，未切到新内核；不要把配置值当作机器隔离证明。
+
+候选兼容探针（需要本机已按 `docs/dsh-adapter.md` 准备忽略目录的 rc.2 候选和隔离 profile；不改 live profile）：
+
+```powershell
+$env:ARMYWAN_DSH_PROBE_SUBDIR = 'dsh-0.4.0-rc.2-runtime'
+$env:DSH_CANDIDATE_NODE = 'D:\deepseek harness\DeepSeek Harness.exe'
+node tools/dsh-candidate-probe.mjs
+```
+
+它只运行原始工具调用探针，不启动模型，也不把 rc.2 通过写成稳定 0.4.0 已验收。
 
 ## 边界
 

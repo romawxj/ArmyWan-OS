@@ -1,6 +1,6 @@
 # DSH host adapter — isolated guard and raw tool-execution probes
 
-Date: 2026-12-29. Status: **isolated real-DSH guard and raw `ctx.tools.execute` probes verified for the actual built-in `read`/`write` tools; no model end-to-end, not 0.4.0, not production.**
+Date: 2026-12-29; candidate addendum 2026-12-30. Status: **isolated real-DSH guard and raw `ctx.tools.execute` probes verified for the actual built-in `read`/`write` tools on 0.3.0-rc.5 and separately on prerelease 0.4.0-rc.2; stable 0.4.0 not tested, no model end-to-end, not production.**
 
 ## What exists
 
@@ -60,10 +60,39 @@ This verifies the real DSH built-in tool bodies in an isolated profile, includin
 4. For the built-in probe, run separate CLI processes with `--patch var/dsh-adapter-runtime/<phase>-builtin-read.patch.yml` and `--patch var/dsh-adapter-runtime/<phase>-builtin-write.patch.yml`, then inspect the corresponding `*-builtin-{read,write}-result.json` files.
 5. Only disposable test keys and an `internal_drill_only` case are used. Do not point `DSH_HOME` at the live profile.
 
+## Pre-release candidate compatibility: 0.4.0-rc.2 (2026-12-30)
+
+Stable `@deepseek-ai/dsh@0.4.0` still returned npm E404. The `next` prerelease `0.4.0-rc.2` was installed only in ignored `var/dsh-0.4.0-rc.2-candidate/` with the system npm and `--ignore-scripts --no-package-lock --save-exact`; npm emitted `EBADENGINE` because the installer Node was v24.5.0, while the candidate declares Node `^24.22.3 || >=26.13.1`. Every runtime probe used the bundled Electron runtime as Node **v24.22.3** (`ELECTRON_RUN_AS_NODE=1`), not the installer Node. No live profile was touched.
+
+The 12 real candidate CLI processes all exited 0 with empty stderr and `root_ready:true`. They used freshly generated fixtures under ignored `var/dsh-0.4.0-rc.2-runtime/` (the generator now accepts `ARMYWAN_DSH_PROBE_SUBDIR`; default is unchanged) and a separate candidate `DSH_HOME`/`sdk-minimal`-based `armywan-runtime` profile:
+
+| Area | Candidate result |
+|---|---|
+| Guard evaluator, 3 phases | `read` allowed in pre/post/closed; `write`/`apply_patch`/`pwsh` denied `ARMYWAN_DISPATCH_REQUIRED` pre/closed and allowed post |
+| Harmless executor through real `ctx.tools.execute`, 3 phases | pre/closed `isError:true`, tool body 0, no marker; post `isError:false`, body exactly once, one nonce marker |
+| Actual built-in `read`, 3 phases | returned the control line in every phase through real `ctx.tools.execute` |
+| Actual built-in `write`, 3 phases | pre/closed denied `ARMYWAN_DISPATCH_REQUIRED`, target absent; post ran once with `operation:create` and wrote the exact expected content |
+
+`tools/dsh-candidate-probe.mjs` runs that matrix and rejects an engine version outside the candidate's declared range before starting. It reads only the ignored candidate/runtime paths; archived copies and validation results are in ignored `evidence/dsh-adapter-20261229/candidate-0.4.0-rc.2-summary.json` (schema `armywan.dsh-candidate-compat-evidence.v1`, 33 manifest entries including raw JSON/logs and hashes).
+
+Reproduction sketch (PowerShell; use a waitable process call so Electron/CLI initialization completes):
+
+```powershell
+$env:ARMYWAN_DSH_PROBE_SUBDIR = 'dsh-0.4.0-rc.2-runtime'
+node tools/dsh-adapter-runtime-probe.mjs
+# Initialize %DSH_HOME%\profiles\armywan-runtime from the *candidate* CLI with
+# --from-default-profile sdk-minimal --dump-config, using ELECTRON_RUN_AS_NODE=1.
+# The candidate version is evidence only; do not copy an old 0.3 home profile.
+$env:DSH_CANDIDATE_NODE = 'D:\deepseek harness\DeepSeek Harness.exe'
+node tools/dsh-candidate-probe.mjs
+```
+
+This closes only the "candidate package can be installed in isolation and passes the existing raw probes" gap. It is not stable 0.4.0 acceptance, not a model tool loop, not a live migration, and does not change `dispatch_allowed: false`.
+
 ## Limits that keep rollout blocked
 
 - The raw executor probes used manually submitted `tool-call` blocks. No model request or LLM loop was exercised. Actual built-in `read` and `write` bodies and the post-dispatch write's filesystem side effect were verified; built-in `edit`/`apply_patch`/`pwsh`, subagent, MCP, network, paid or production actions were not executed through `ctx.tools.execute`.
 - The guard binds one actor/case per DSH process by config. There is no dynamic multi-session identity mapping, per-call approval issuance, or proof for tool calls dispatched outside the guarded registry.
 - The tool registry guard is an in-process runtime control, not an OS filesystem ACL or a substitute for sandbox confinement. Host/OS fallback behavior is untested.
-- No 0.4.0 package exists at the target (`BLOCKED_TARGET_NOT_FOUND`); the observed package self-reports `0.3.0-rc.5`, not the user-declared 0.3.5.
+- Stable `0.4.0` is still unavailable from npm (`BLOCKED_TARGET_NOT_FOUND`, E404). The observed installed package self-reports `0.3.0-rc.5`, not the user-declared 0.3.5; prerelease `0.4.0-rc.2` was tested separately only as a disposable candidate.
 - No live profile migration, rollback-on-running-desktop test, client acceptance, real account/paid/MCP action, or founder signature was performed. `dispatch_allowed` remains false.
