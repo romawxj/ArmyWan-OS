@@ -1,22 +1,92 @@
 {
   "schema": "armywan.release-manifest.v2",
-  "audit_id": "FINAL-AUD-20261230-01",
+  "audit_id": "FINAL-AUD-20261230-02",
   "product": "ArmyWan Organization OS staging",
   "version": "0.2.0-internal.1",
-  "generated_at": "2026-12-30T04:03:53.932Z",
+  "generated_at": "2026-12-30T06:45:08.339Z",
   "repo_path": "E:\\ArmyWan",
   "environment": "staging",
-  "implementation_commit": "0ed3ee10ede9aee530d7bf672bc24d74cf3021de",
-  "implementation_commit_short": "0ed3ee1",
-  "implementation_commit_subject": "feat(staging): add final requirements control plane contracts",
-  "previous_audit_id": "FINAL-AUD-20261229-01",
-  "historical_manifest": "deliverables/history/RELEASE-MANIFEST-20261229-01.json",
+  "implementation_commit": "be3768a3c8d14f9ddb4cbbb206f1bc2ddda70020",
+  "implementation_commit_short": "be3768a",
+  "implementation_commit_subject": "feat(staging): verify HappyWan video generation paths",
+  "previous_audit_id": "FINAL-AUD-20261230-01",
+  "historical_manifest": "deliverables/history/RELEASE-MANIFEST-20261230-01.json",
   "verdict": {
     "overall": "BLOCKED_NO_GO",
     "configuration_valid": true,
     "ready": false,
     "production_dispatch_allowed": false,
-    "reason": "Executable staging contracts and a fail-closed pure control plane are implemented and tested. Real model configuration/runtime, reviewed knowledge, platform/account staging validation, desktop-host/recovery evidence and founder release authorization remain missing."
+    "reason": "HappyWan was discovered in the legacy desktop configuration, rebound automatically only in isolated staging, and passed real 480P/5s text-to-video and image-plus-text-to-video calls. This is a narrow staging evidence update. Other model roles and skills, reviewed knowledge, platform/account staging validation, desktop-host/recovery evidence and founder release authorization remain missing."
+  },
+  "happywan_staging_verification": {
+    "status": "RUNTIME_TEST_PASSED_STAGING_ONLY",
+    "current_state": "RUNTIME_TEST_PASSED",
+    "model_id": "happywan",
+    "role": "independent_video_model",
+    "assigned_roles": [],
+    "configured_in_dsh_settings": true,
+    "runtime_verified_for_recorded_staging_scope": true,
+    "runtime_verified_generally": false,
+    "owner_manual_action_required": false,
+    "configuration_owner_action": "DSH automatically discovered the existing legacy declaration and secure-store reference read-only, then rebound the target reference in isolated staging. No YAML, command, profile migration or MCP configuration was delegated to the founder.",
+    "staging_default_resolution": "480P",
+    "tested_resolution": "480P",
+    "tested_duration_seconds": 5,
+    "configured_future_resolutions": ["480P", "720P", "1080P"],
+    "future_resolutions_tested": false,
+    "region": "cn-beijing",
+    "account_ref": "dsh-credential-ref:QWEN_HAPPYWAN_API_KEY",
+    "vault_credential_reference": "QWEN_HAPPYWAN_API_KEY",
+    "legacy_compatible_reference": "QWEN_API_KEY",
+    "secret_value_stored_in_repository": false,
+    "provider_cost_status": "NOT_CONFIRMED",
+    "provider_cost_amount": null,
+    "provider_cost_currency": null,
+    "provider_tasks_expected": 2,
+    "provider_tasks_succeeded": 2,
+    "failed_attempts_before_provider_dispatch": 1,
+    "real_provider_calls": 2,
+    "customer_data_sent": false,
+    "external_distribution_performed": false,
+    "platform_publish_calls": 0,
+    "live_profile_modified": false,
+    "production_dispatch_performed": false,
+    "live_profile_switch_performed": false,
+    "release_effect": "NONE: staging-only bounded video verification; not production release",
+    "formal_evidence_record": "integrations/happywan-staging/verification.json",
+    "modes": [
+      {
+        "mode": "t2v",
+        "label": "text_to_video",
+        "result": "PASS",
+        "provider_status": "succeeded",
+        "resolution": "480P",
+        "duration_seconds": 5,
+        "output_bytes": 2064757,
+        "output_sha256": "4603adf670def5363bfc1af29b504cbcd0dd66ba2f7257a87ac52deb5df68101",
+        "output_technical": "MP4 H.264 yuv420p 854x480 24fps AAC 48kHz stereo; container 5.041667s; full decode PASS",
+        "raw_output_path_ignored": "evidence/happywan-staging-20261230/generated/video_20261230_141007_1.mp4"
+      },
+      {
+        "mode": "i2v",
+        "label": "image_plus_text_to_video",
+        "result": "PASS",
+        "provider_status": "succeeded",
+        "resolution": "480P",
+        "duration_seconds": 5,
+        "output_bytes": 1073760,
+        "output_sha256": "d540f6af5b5bc4354f79df92256fc6d16769e0b1fb619cc638802385167ba6a6",
+        "output_technical": "MP4 H.264 yuv420p 854x480 24fps AAC 48kHz stereo; container 5.041667s; full decode PASS; first-frame mean PSNR 42.172064 dB vs the internal harmless source image",
+        "input_jpg_bytes": 18672,
+        "input_jpg_sha256": "45ab147ea37dff32510b5e7d3f962d7802141225ad2224c9472bbd4b3c2339eb",
+        "raw_output_path_ignored": "evidence/happywan-staging-20261230/generated/video_20261230_141212_1.mp4"
+      }
+    ],
+    "provider_documentation_caveats": [
+      "Current official HappyWan API documentation requires a workspace-specific maas.aliyuncs.com host and says dashscope.aliyuncs.com is unsupported; the installed staging plugin's legacy DashScope host actually returned succeeded happywan tasks for both modes. This is a migration/support risk, not a claim of production compliance.",
+      "Official API reference lists a provider default resolution of 1080P; DSH staging explicitly configured and requested 480P. Vendor default must not be confused with the DSH staging default.",
+      "Actual billing amount, billing account identity, quota and long-term availability were not supplied by the response and remain unconfirmed."
+    ]
   },
   "release": {
     "production_dispatch_allowed": false,
@@ -27,26 +97,26 @@
     "founder_signature_verified": false
   },
   "verification": {
-    "evidence_directory": "evidence/final-requirements/20261230",
+    "evidence_directory": "evidence/final-requirements/20261230-02",
     "tests": {
-      "passed": 40,
+      "passed": 41,
       "failed": 0,
       "cancelled": 0,
       "skipped": 0,
-      "log": "evidence/final-requirements/20261230/tests.log"
+      "log": "evidence/final-requirements/20261230-02/tests.log"
     },
     "root_verify": {
       "result": "PASS",
       "passed": 8,
       "failed": 0,
-      "report": "evidence/final-requirements/20261230/verify.json"
+      "privacy_scan_files": 110,
+      "report": "evidence/final-requirements/20261230-02/verify.json"
     },
-    "new_control_plane_tests": 16,
+    "stage_control_tests_passed": 17,
     "configuration_valid": true,
     "ready": false,
     "verdict": "BLOCKED",
     "unresolved_blockers": [
-      "HAPPYWAN_NOT_CONFIGURED_OR_RUNTIME_VERIFIED",
       "MODEL_ROLE_UNASSIGNED_PRIMARY-PLANNER",
       "MODEL_ROLE_UNASSIGNED_INTERNAL-TEST",
       "NO_DSH_SKILL_BINDING_COLLECTED",
@@ -59,6 +129,8 @@
     "counts": {
       "model_categories": 5,
       "happywan_registered": true,
+      "happywan_staging_runtime_verified": true,
+      "happywan_staging_modes_verified": 2,
       "knowledge_sources": 0,
       "platforms": 6,
       "platforms_staging_verified": 0,
@@ -66,37 +138,57 @@
       "active_skill_bindings": 0
     },
     "subject": {
-      "armywan_commit": "0ed3ee10ede9aee530d7bf672bc24d74cf3021de",
+      "armywan_commit": "be3768a3c8d14f9ddb4cbbb206f1bc2ddda70020",
       "working_tree": "CLEAN",
       "environment": "staging",
       "profile_id": "desktop-isolated",
       "observed_dsh": "0.4.0-rc.2",
       "settings_fingerprint": "NOT_COLLECTED"
     },
-    "evidence_performed_by_this_check": [],
-    "limits": "PASS covers contracts, routing and negative gates; it is not real LLM, provider, platform, account, paid-call, desktop-host or live-migration acceptance."
+    "evidence_performed_by_root_verify": [],
+    "limits": "Root verify PASS covers contracts, routing and negative gates after the recorded HappyWan staging calls; the two real provider calls were performed by the bounded staging driver and independently checked locally. It is not a text-planner LLM, platform, account, paid-action authorization, desktop-host, production or live-migration acceptance."
   },
   "artifacts": {
     "report": {
-      "path": "deliverables/FINAL-AUD-20261230-01.md",
-      "bytes": 11230,
-      "sha256": "600edbc19dfedc02aae834a7d5fd8cc50663b2410c3a10fb3cd7f1e6f0e11e47"
+      "path": "deliverables/FINAL-AUD-20261230-02.md",
+      "bytes": 11891,
+      "sha256": "b45704e2aeb2436e0394b224ca7c5153b546bddf124bd8f8412ed96ec637d597"
     },
     "evidence_archive": {
-      "path": "deliverables/FINAL-AUD-20261230-01-evidence.zip",
-      "bytes": 6392,
-      "sha256": "5d202b9c5db0c3fdd55568da5fbc2fa236737d91ca28eca27f632c2dc6361408"
+      "path": "deliverables/FINAL-AUD-20261230-02-evidence.zip",
+      "bytes": 3515069,
+      "sha256": "eb4c2ac5882888f8c98596c3358b3943f19ede42285cd71267c2c95a05f514e8"
     },
     "source_archive": {
-      "path": "deliverables/ArmyWan-0.2.0-staging-0ed3ee1-source.zip",
-      "bytes": 194637,
-      "sha256": "004e157028df1b4a66c5d7f543ee6e737402a1afbf441c1188541ae88c05731d"
+      "path": "deliverables/ArmyWan-0.2.0-staging-be3768a-source.zip",
+      "bytes": 234458,
+      "sha256": "166f4ae948455dd23f406e58cef69f6f3c1f3fa8e0542eb828e9783dfc176a61"
+    },
+    "tracked_verification_record": {
+      "path": "integrations/happywan-staging/verification.json",
+      "bytes": 17168,
+      "sha256": "1dc239646acbc5822d6c530dcf200faf9ae9808d4a20fe1d0b1eb543d84e9098"
+    },
+    "verification_note": {
+      "path": "docs/happywan-staging-verification.md",
+      "bytes": 6751,
+      "sha256": "a2a58e7205889e58cd69d0318a2a2da27479d5501842ef7a8c147c0d50ff695a"
+    },
+    "checker_report": {
+      "path": "evidence/final-requirements/20261230-02/final-requirements-report.json",
+      "bytes": 3888,
+      "sha256": "a4ad091d79098167c533d8e60195a6b68a9e97a29b56998accffcc1f67a119b4"
     }
   },
   "historical_deliverables_retained": [
-    "deliverables/ArmyWan-交付总报告.md",
+    "deliverables/FINAL-AUD-20261230-01.md",
+    "deliverables/FINAL-AUD-20261230-01-evidence.zip",
+    "deliverables/ArmyWan-0.2.0-staging-0ed3ee1-source.zip",
     "deliverables/ArmyWan-0.2.0-staging-source.zip",
+    "deliverables/ArmyWan-交付总报告.md",
     "deliverables/FINAL-AUD-20261229-01-evidence.zip",
+    "deliverables/history/RELEASE-MANIFEST-20261230-01.json",
+    "deliverables/history/SHA256SUMS-20261230-01.txt",
     "deliverables/history/RELEASE-MANIFEST-20261229-01.json",
     "deliverables/history/SHA256SUMS-20261229-01.txt"
   ],
@@ -107,9 +199,11 @@
     "private keys",
     "real customer data"
   ],
-  "real_provider_calls": 0,
+  "real_provider_calls": 2,
+  "real_provider_models": ["happywan"],
   "real_platform_calls": 0,
-  "paid_calls": 0,
+  "paid_calls": null,
+  "billing_confirmation": "NOT_CONFIRMED: provider responses contained no actual charge amount; this release does not authorize paid actions",
   "production_dispatch_performed": false,
   "live_profile_switch_performed": false,
   "founder_signed_release_card": null
