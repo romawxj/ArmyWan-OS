@@ -1,22 +1,22 @@
 {
   "schema": "armywan.release-manifest.v2",
-  "audit_id": "FINAL-AUD-20261230-04",
+  "audit_id": "FINAL-AUD-20261230-05",
   "product": "ArmyWan Organization OS staging",
   "version": "0.2.0-internal.1",
-  "generated_at": "2026-12-30T08:34:14.248Z",
+  "generated_at": "2026-12-30T09:35:04.174Z",
   "repo_path": "E:\\ArmyWan",
   "environment": "staging",
-  "implementation_commit": "01cdec5e41471a896772fab02af07e6b2c27fc3d",
-  "implementation_commit_short": "01cdec5",
-  "implementation_commit_subject": "test: keep settings checks independent of ignored evidence",
-  "previous_audit_id": "FINAL-AUD-20261230-03",
-  "historical_manifest": "deliverables/history/RELEASE-MANIFEST-20261230-03.json",
+  "implementation_commit": "911c5ddbbf460e3c21aebffa67fc7f99c123f85d",
+  "implementation_commit_short": "911c5dd",
+  "implementation_commit_subject": "fix: resolve recovery drill output safely in CI",
+  "previous_audit_id": "FINAL-AUD-20261230-04",
+  "historical_manifest": "deliverables/history/RELEASE-MANIFEST-20261230-04.json",
   "verdict": {
     "overall": "BLOCKED_NO_GO",
     "configuration_valid": true,
     "ready": false,
     "production_dispatch_allowed": false,
-    "reason": "In isolated staging, a real configured text model loaded the single enabled low-risk content-preflight Skill and produced a contract-valid internal draft from the sleep-pillow brief without external actions. The draft is not verified knowledge or publishable content. Four real blockers remain: missing reviewed knowledge, six platforms not staging-validated, six accounts not validated and account collection not completed. Health still reports 4 PASS / 7 BLOCKED with settings fingerprint NOT_COLLECTED. All release flags remain false."
+    "reason": "GitHub public staging delivery is real and verified: main CI passes at 911c5dd, branch protection rejects a deliberately failing PR, all three Dependabot PR checks pass, a fresh clean clone passes 52/52 tests and verify 8/8, and the legacy repository has only a retained-history migration notice. These are engineering evidence only. The staging content/account/platform blockers and all release flags are unchanged."
   },
   "happywan_staging_verification": {
     "status": "RUNTIME_TEST_PASSED_STAGING_ONLY",
@@ -101,19 +101,21 @@
     "founder_signature_verified": false
   },
   "verification": {
-    "evidence_directory": "evidence/final-requirements/20261230-04",
+    "evidence_directory": "evidence/github-migration-20261230-01",
     "tests": {
-      "passed": 50,
+      "passed": 52,
       "failed": 0,
       "cancelled": 0,
       "skipped": 0,
-      "log": "evidence/final-requirements/20261230-04/tests.log"
+      "log": "evidence/github-migration-20261230-01/clean-clone-tests.log",
+      "source": "fresh_clean_clone_at_911c5dd"
     },
     "root_verify": {
       "result": "PASS",
       "passed": 8,
       "failed": 0,
-      "report": "evidence/final-requirements/20261230-04/root-verify.json"
+      "report": "evidence/github-migration-20261230-01/clean-clone-verify.log",
+      "source": "fresh_clean_clone_at_911c5dd"
     },
     "stage_control_and_content_rehearsal_tests_passed": 25,
     "configuration_valid": true,
@@ -139,9 +141,11 @@
       "owner_action_cards_waiting_for_owner": 7
     },
     "subject": {
-      "armywan_commit": "01cdec5e41471a896772fab02af07e6b2c27fc3d",
+      "armywan_commit": "911c5ddbbf460e3c21aebffa67fc7f99c123f85d",
       "working_tree": "CLEAN",
       "environment": "staging",
+      "github_repository": "romawxj/ArmyWan-OS",
+      "github_visibility": "public",
       "profile_id": "armywan-staging",
       "candidate_dsh": "0.4.0-rc.2",
       "settings_health_profile_id": "desktop-isolated",
@@ -170,66 +174,67 @@
       "migration_ready": false,
       "production_dispatch_allowed": false,
       "settings_fingerprint": "NOT_COLLECTED",
-      "log": "evidence/final-requirements/20261230-04/settings-health.log"
+      "log": "evidence/final-requirements/20261230-04/settings-health.log",
+      "carried_forward_from_audit": "FINAL-AUD-20261230-04",
+      "rerun_in_github_delivery_audit": false
     },
     "clean_clone_retest": {
-      "commit": "01cdec5e41471a896772fab02af07e6b2c27fc3d",
-      "path_ignored": "var/clean-clone-20261230-04-01cdec5",
-      "tests_passed": 50,
+      "commit": "911c5ddbbf460e3c21aebffa67fc7f99c123f85d",
+      "path": "var/github-clean-clone-911c5dd",
+      "remote": "https://github.com/romawxj/ArmyWan-OS.git",
+      "head_branch": "main",
+      "working_tree": "CLEAN",
+      "tests_passed": 52,
       "tests_failed": 0,
       "root_verify_result": "PASS",
       "root_verify_passed": 8,
       "final_requirements_verdict": "BLOCKED",
-      "note": "Initial clean clone of 4a2984e exposed two settings tests depending on ignored evidence; 01cdec5 makes them independent of ignored raw evidence, preserves the positive gate test, and re-running a fresh clean clone passes."
+      "github_actions_run_id": 52717596242,
+      "github_actions_conclusion": "success",
+      "negative_control_run_id": 52717989685,
+      "negative_control_result": "FAILURE",
+      "negative_control_merge_http_status": 405,
+      "note": "First main CI failed at 4435394 because the recovery default path used argv[0]. Commit 911c5dd fixed it. Fresh GitHub clean clone and hosted main CI are green; failing negative control is intentionally rejected."
     },
-    "limits": "Root verify PASS covers contracts, routing, privacy and negative gates on the committed tree. Twenty total real provider calls comprise 16 prior text requests, two prior HappyWan provider tasks (one failed before provider dispatch) and this increment’s two real text-model requests. The skill rehearsal used read-only permission with only the skill tool enabled. It does not establish production install, platform publishing, paid authorization, reviewed knowledge or founder release. Provider billing remains NOT_CONFIRMED; DSH token usage is not an invoice."
+    "limits": "This increment is GitHub delivery and CI hardening only. No new provider, platform, paid or production call was made. Root verify PASS covers contracts, routing, privacy and negative gates on the committed tree. Previous real-provider evidence totals are carried forward from FINAL-AUD-20261230-04 and are not a new invoice. The prior four staging blockers, settings health state and all six false release flags remain unchanged."
   },
   "artifacts": {
     "report": {
-      "path": "deliverables/FINAL-AUD-20261230-04.md",
-      "bytes": 13184,
-      "sha256": "334b246d6767b8c43d1053121d238ff4a4764d5df8b98b6c5381c54a9364dd67"
+      "path": "deliverables/FINAL-AUD-20261230-05.md",
+      "bytes": 8548,
+      "sha256": "3ebefc070b3ddc6ad177a868c43b3c59616e0a93a8f12861c96b253890f396cf"
     },
     "evidence_archive": {
-      "path": "deliverables/FINAL-AUD-20261230-04-evidence.zip",
-      "bytes": 60149,
-      "sha256": "b91138ace9e58878466c12e972be3f088a15584345072c500bceaa9d7fdd6a9c"
+      "path": "deliverables/FINAL-AUD-20261230-05-evidence.zip",
+      "bytes": 70305,
+      "sha256": "788f2a1944984d83d8f7763607dbe3385977331b3b1e63b2ba8d5d25aa22c175"
     },
     "source_archive": {
-      "path": "deliverables/ArmyWan-0.2.0-staging-01cdec5-source.zip",
-      "bytes": 317877,
-      "sha256": "d652569c4e7165ad669561da7a1b5a8196eeafd5552ff76446aae8b4fa4feace"
+      "path": "deliverables/ArmyWan-0.2.0-staging-911c5dd-source.zip",
+      "bytes": 341986,
+      "sha256": "32ae01323379740b0695ab251d1e7fa7eab8d6847c575fedb7bc833b26a5508e"
     },
-    "tracked_content_rehearsal_verification": {
-      "path": "integrations/content-rehearsal/verification.json",
-      "bytes": 30063,
-      "sha256": "8e9d492cfe9dd4053ac9d5311f5b7b844ea81269a5761395749653519baae0b3"
+    "tracked_github_actions_workflow": {
+      "path": ".github/workflows/verify.yml",
+      "bytes": 1614,
+      "sha256": "35bea5b3109ea077170ef6672577cdf36da77514c52a293295e4f5ff15ed5a6f"
     },
-    "tracked_content_preflight_draft": {
-      "path": "integrations/content-rehearsal/pillow-preflight-20261230-01.json",
-      "bytes": 25961,
-      "sha256": "dc27d6b8426bf38e7fd32104327d67cc298a2e0a7ac410bcc0877b9472260dc0"
+    "tracked_recovery_fix": {
+      "path": "tools/recovery-output-path.mjs",
+      "bytes": 669,
+      "sha256": "02def0f0e6051277d6acc871bb3c4dd1e5b2b0680b105e70aab302c8adef831a"
     },
-    "tracked_owner_action_cards": {
-      "path": "integrations/content-rehearsal/owner-action-cards.yaml",
-      "bytes": 12809,
-      "sha256": "70c49c71444149ae4ef0ed6fedceef908a7c36acefd835767b800e46fa405332"
+    "tracked_recovery_drill": {
+      "path": "tools/recovery-drill.mjs",
+      "bytes": 5206,
+      "sha256": "48b78e4224a6075a4006428c4197de4cc8d846eac485cfdf514369f38dfa20e9"
     },
-    "tracked_skill_source": {
-      "path": "skills/armywan-content-preflight/SKILL.md",
-      "bytes": 6751,
-      "sha256": "03a65f641f02b7bf0b9cd7297dbe2a4755fe324e287599ab28ca898fd932f94a"
+    "tracked_recovery_regression_tests": {
+      "path": "tests/recovery-drill.test.mjs",
+      "bytes": 1138,
+      "sha256": "196128e802fd6da9211ed984bd38bc91e62dd59523e15d167943ef3f895f4506"
     },
-    "checker_report": {
-      "path": "evidence/final-requirements/20261230-04/final-requirements.json",
-      "bytes": 4328,
-      "sha256": "38062c08475a45026ddb7671b455aa98b0e39c8827e80eac8aec1bbce299b423"
-    },
-    "settings_health_report": {
-      "path": "evidence/final-requirements/20261230-04/settings-health.json",
-      "bytes": 4172,
-      "sha256": "32ca7ca7a0a40c1cdcebb7c83f5e9fc03af1bd0d836557774b4d3f408b80ca89"
-    }
+    "tracked_legacy_migration_notice_source": "Reviewed from legacy repository commit 38647b88e9eeb03ec61a42aae168b8fe2ea36cc0; not copied into new repository."
   },
   "historical_deliverables_retained": [
     "deliverables/FINAL-AUD-20261230-01.md",
@@ -251,7 +256,11 @@
     "deliverables/FINAL-AUD-20261230-03-evidence.zip",
     "deliverables/ArmyWan-0.2.0-staging-01f3a91-source.zip",
     "deliverables/history/RELEASE-MANIFEST-20261230-03.json",
-    "deliverables/history/SHA256SUMS-20261230-03.txt"
+    "deliverables/history/SHA256SUMS-20261230-03.txt",
+    "deliverables/FINAL-AUD-20261230-04.md",
+    "deliverables/FINAL-AUD-20261230-04-evidence.zip",
+    "deliverables/history/RELEASE-MANIFEST-20261230-04.json",
+    "deliverables/history/SHA256SUMS-20261230-04.txt"
   ],
   "sensitive_material_excluded_from_bundles": [
     "backups",
@@ -271,8 +280,8 @@
   "production_dispatch_performed": false,
   "live_profile_switch_performed": false,
   "founder_signed_release_card": null,
-  "delivery_base_commit": "01cdec5e41471a896772fab02af07e6b2c27fc3d",
-  "delivery_base_commit_short": "01cdec5",
+  "delivery_base_commit": "911c5ddbbf460e3c21aebffa67fc7f99c123f85d",
+  "delivery_base_commit_short": "911c5dd",
   "dsh_real_text_model_verification": {
     "status": "RUNTIME_TEST_PASSED_STAGING_ONLY",
     "current_state": "RUNTIME_TEST_PASSED",
@@ -601,5 +610,181 @@
     "formal_evidence_record": "integrations/content-rehearsal/verification.json",
     "tracked_draft": "integrations/content-rehearsal/pillow-preflight-20261230-01.json",
     "tracked_owner_action_cards": "integrations/content-rehearsal/owner-action-cards.yaml"
-  }
+  },
+  "github_delivery_verification": {
+    "schema": "armywan.github-migration-summary.v1",
+    "generated_at": "2026-12-30T17:32:10.9497381+08:00",
+    "authority": "EVIDENCE_ONLY_NOT_RELEASE_AUTHORIZATION",
+    "subject": {
+      "implementation_commit": "911c5ddbbf460e3c21aebffa67fc7f99c123f85d",
+      "implementation_subject": "fix: resolve recovery drill output safely in CI",
+      "branch": "main",
+      "initial_ci_failure_commit": "4435394",
+      "initial_ci_failure_run_id": 52716584436,
+      "initial_ci_failure_reason": "recovery-drill.mjs treated argv[0] as default output and removed the running node.exe during CI"
+    },
+    "active_repository": {
+      "full_name": "romawxj/ArmyWan-OS",
+      "url": "https://github.com/romawxj/ArmyWan-OS",
+      "visibility": "public",
+      "default_branch": "main",
+      "implementation_head": "911c5ddbbf460e3c21aebffa67fc7f99c123f85d",
+      "ci_run_id": 52717596242,
+      "ci_status": "completed",
+      "ci_conclusion": "success",
+      "ci_url": "https://github.com/romawxj/ArmyWan-OS/actions/runs/52717596242"
+    },
+    "security": {
+      "secret_scanning": "enabled",
+      "secret_scanning_push_protection": "enabled",
+      "dependabot_security_updates": "enabled",
+      "private_vulnerability_reporting": "enabled",
+      "secret_scanning_non_provider_patterns": "disabled",
+      "secret_scanning_validity_checks": "disabled",
+      "enabled_without_claim": "Only controls reported enabled by GitHub REST are claimed.",
+      "actions": {
+        "github_owned_allowed": true,
+        "verified_allowed": false,
+        "patterns_allowed": [],
+        "sha_pinning_required": true,
+        "workflow_default_permissions": "read",
+        "workflow_can_approve_pr": false
+      }
+    },
+    "branch_protection": {
+      "protected": true,
+      "required_status_checks": {
+        "strict": true,
+        "contexts": [
+          "verify"
+        ],
+        "app_id": 15368
+      },
+      "required_pull_request_reviews": {
+        "required_approving_review_count": 0,
+        "dismiss_stale_reviews": true,
+        "require_code_owner_reviews": false,
+        "require_last_push_approval": false,
+        "reason": "single maintainer; required status check plus admin enforcement provide the independent gate"
+      },
+      "enforce_admins": true,
+      "required_linear_history": true,
+      "allow_force_pushes": false,
+      "allow_deletions": false,
+      "required_conversation_resolution": true,
+      "allow_fork_syncing": false,
+      "note": "allow_fork_syncing=true was requested but GitHub reports false; not a required control."
+    },
+    "independent_gate_evidence": {
+      "negative_control_pr": 4,
+      "url": "https://github.com/romawxj/ArmyWan-OS/pull/4",
+      "purpose": "Deliberate failing test on disposable branch; never a release candidate.",
+      "run_id": 52717989685,
+      "check": "verify",
+      "result": "FAILURE",
+      "merge_method": "squash",
+      "merge_http_status": 405,
+      "merge_message": "Required status check \"verify\" is failing.",
+      "merged": false,
+      "state": "CLOSED",
+      "merged_at": null
+    },
+    "dependabot": {
+      "all_open_prs_verified_green": true,
+      "updates_schedule_status": true,
+      "prs": [
+        {
+          "number": 1,
+          "title": "actions/checkout 4.2.2 -> 7.0.1",
+          "head": "fe5df8034e03b26ca8ae5972d28a25f4c696e6b0",
+          "verify": "SUCCESS"
+        },
+        {
+          "number": 2,
+          "title": "actions/setup-node 4.3.0 -> 7.2.0",
+          "head": "536bbef1e3d7dec12177b173a33819292d1e7493",
+          "verify": "SUCCESS"
+        },
+        {
+          "number": 3,
+          "title": "actions/upload-artifact 4.6.2 -> 7.0.2",
+          "head": "0cc9039135f877f4c1e10da0cc73b80df2318e80",
+          "verify": "SUCCESS"
+        }
+      ],
+      "note": "Green only proves required verify for these dependency bumps. No major upgrade was merged."
+    },
+    "clean_clone": {
+      "commit": "911c5ddbbf460e3c21aebffa67fc7f99c123f85d",
+      "branch": "main",
+      "working_tree": "clean",
+      "npm_ci_exit_code": 0,
+      "npm_generate_exit_code": 0,
+      "generated_tree_clean": true,
+      "tests": {
+        "passed": 52,
+        "failed": 0,
+        "cancelled": 0,
+        "skipped": 0
+      },
+      "verify": {
+        "result": "PASS",
+        "passed": 8,
+        "failed": 0
+      },
+      "final_checker": {
+        "configuration_valid": true,
+        "ready": false,
+        "verdict": "BLOCKED",
+        "blockers": [
+          "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+          "PLATFORMS_NOT_VALIDATED_IN_STAGING_6",
+          "PLATFORM_ACCOUNTS_NOT_VALIDATED_6",
+          "PLATFORM_ACCOUNTS_NOT_COLLECTED"
+        ]
+      }
+    },
+    "legacy_repository": {
+      "full_name": "romawxj/ArmyWan",
+      "disposition": "RETAINED_AND_DERECOGNIZED_NOT_DELETED",
+      "before_head": "461deaddcd403ba630da691f130737560d1b195e",
+      "after_head": "38647b88e9eeb03ec61a42aae168b8fe2ea36cc0",
+      "change": "One migration notice added. Existing files and history not rewritten or deleted.",
+      "pr_url": "https://github.com/romawxj/ArmyWan/pull/2",
+      "merge_method": "squash",
+      "notice": "MIGRATION.md",
+      "notice_additions": 41,
+      "notice_deletions": 0,
+      "readme_before_sha": "052e37c97c846c61d8ebe0af4b76cd0545332259",
+      "readme_after_sha": "052e37c97c846c61d8ebe0af4b76cd0545332259",
+      "branch_protection_preserved": true,
+      "strict": true,
+      "required_context": "verify",
+      "enforce_admins": true,
+      "force_pushes": false,
+      "deletions": false,
+      "active_direction": "https://github.com/romawxj/ArmyWan-OS"
+    },
+    "release": {
+      "production_dispatch_allowed": false,
+      "migration_ready": false,
+      "external_publish_allowed": false,
+      "paid_action_allowed": false,
+      "live_profile_switch_allowed": false,
+      "founder_signature_verified": false
+    },
+    "evidence_directory": "evidence/github-migration-20261230-01",
+    "note": "GitHub migration and CI hardening only. Prior staging status remains BLOCKED_NO_GO. No provider credential was copied into this repository or evidence.",
+    "increment": {
+      "real_provider_calls": 0,
+      "real_platform_calls": 0,
+      "paid_calls": 0,
+      "production_dispatch_performed": false,
+      "live_profile_switch_performed": false,
+      "new_credentials_or_secret_values_publicly_disclosed": false,
+      "release_authorization_effect": "NONE; evidence only"
+    }
+  },
+  "prior_report": "deliverables/FINAL-AUD-20261230-04.md",
+  "final_conclusion": "BLOCKED_NO_GO"
 }
