@@ -41,7 +41,7 @@
 
 1. **获取真实目标版本**：稳定 DSH 0.4.0 包仍 E404。rc.2 已在 ignored 目录使用其要求的 bundled Node v24.22.3 完成部分隔离 raw/mock 探针；是否接受 prerelease 仍须创始人决定，不把 rc.2 写成稳定 0.4.0 或已支持系统 Node v24.5.0。
 2. **补完 adapter 并验证真实工具面**：现有隔离原型只绑定单进程固定 `(caseId, actor)`，并只覆盖内置 `read`/`write` 等受控路径；还需真实模型工具循环、其余受保护工具、并发/取消、subagent/MCP 等边界和 OS ACL 防护。不得用提示词或单个只读 flag 冒充系统隔离。
-3. **先让隔离 profile 可装载再谈切换**：2026-12-30 的 rc.2 `--dump-config` 探针仅部分装载（6 个 bundle 跳过、3 个 patch 条目缺失，`migration_ready=false`）。应先处理不兼容/不可解析插件与缺失条目，不能伪造豁免；之后再在 disposable `DSH_HOME` 注入 adapter 测试正常流、负向流、断线、升级/回滚，最终经创始人签批后才切换 live profile。至今未做 live 切换、桌面 host 验收或运行中热回滚。
+3. **先让隔离 profile 可装载再谈切换**：2026-12-30 初始 rc.2 `--dump-config` 只部分装载（6 个 bundle 跳过、3 个 patch 条目缺失，`migration_ready=false`）。随后仅在 ignored `desktop-isolated` 副本升级 qwen/wecom/sidechat/blender 并清理 3 条有证据的 disabled patch 后，配置层收敛为 **2 个 bundle 跳过（viewer 无兼容发行；desktop-host 来源未解决）、0 个 patch 缺失**；4 个升级 bundle 只被配置接受，尚未 runtime/UI/账户/MCP/真实 LLM 验证。`integrations/dsh-settings/healthcheck.mjs` 当前 BLOCKED（2 PASS / 9 BLOCKED，`migration_ready=false`）。未伪造豁免；仍需真正的 desktop host、真实设置页脱敏导出、内部业务验证与可运行的回滚，经创始人签批后才能切换 live profile。至今未做 live 切换、桌面 host 验收或运行中热回滚。
 4. **GitHub 新 staging 治理**：模板已写；是否启用新远端、保护、审核和 Secret scanning 仍需 founder 提供明确目标与控制权授权。旧生产远端只读观察，不冒充已改或已启用新保护；相关证据只记作待授权项。
 
 回滚点：旧 profile、旧仓和 8.29 GiB 备份原地保留。新仓可整目录删除，不影响旧系统。由于 native profile 从未被改，今天不需要执行 native 回滚，只需不切换。

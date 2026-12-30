@@ -1,0 +1,61 @@
+{
+  "schema": "armywan.dsh-account-status.v1",
+  "generated_from": "integrations/dsh-settings/account-references.yaml",
+  "collection_status": "NOT_COLLECTED",
+  "source_of_truth": "DSH Settings account page",
+  "privacy_rule": "Only an opaque DSH-issued reference or irreversible fingerprint is recorded, never an email, login token, secret, cookie or raw credential-store object.",
+  "allowed_statuses": [
+    "PRESENT_AND_VALID",
+    "PRESENT_BUT_EXPIRED",
+    "MISSING",
+    "REAUTH_REQUIRED",
+    "SCOPE_CHANGED",
+    "NOT_TESTED"
+  ],
+  "account_slots": [
+    {
+      "slot": "primary-planner",
+      "status": "NOT_TESTED",
+      "account_ref": null,
+      "provider_ref": null,
+      "model_ref": null,
+      "purpose": "Primary planner and reviewer",
+      "role": "primary-planner",
+      "skills": [
+        "armywan-governance"
+      ],
+      "mcps": [],
+      "minimum_scopes": [
+        "model.text",
+        "model.tool_call",
+        "model.structured_output"
+      ],
+      "paid_or_external_actions": "none for read-only planning; any paid, network, MCP or publishing action needs a separate approved dispatch",
+      "founder_authorization_required": true,
+      "verification_path": "DSH Settings -> Accounts -> select account -> verify status and scopes; then run the harmless internal test"
+    },
+    {
+      "slot": "internal-test",
+      "status": "NOT_TESTED",
+      "account_ref": null,
+      "provider_ref": null,
+      "model_ref": null,
+      "purpose": "Internal harmless loop verification only",
+      "role": "internal-test",
+      "skills": [
+        "armywan-governance"
+      ],
+      "mcps": [],
+      "minimum_scopes": [
+        "model.text",
+        "model.tool_call"
+      ],
+      "paid_or_external_actions": "must be zero paid calls, zero outbound publishing and no customer data; confirm before use",
+      "founder_authorization_required": true,
+      "verification_path": "Owner selects an authorized internal test account in DSH Settings; verify model reply plus guard-denied and dispatch-allowed tool events"
+    }
+  ],
+  "notes": [
+    "No actual account has been selected or inspected for staging. Both slots remain NOT_TESTED and the collector remains NOT_COLLECTED."
+  ]
+}

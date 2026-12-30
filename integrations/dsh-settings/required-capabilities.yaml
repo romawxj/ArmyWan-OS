@@ -1,0 +1,35 @@
+schema: armywan.dsh-required-capabilities.v1
+version: 1
+status: active_staging_only
+selection_rule: "Provider and model identifiers are recorded only after export from the actual DSH settings page. No provider/model name is assumed here."
+
+requirements:
+  primary-planner:
+    capabilities:
+      text: required
+      tool_call: required
+      structured_output: required
+    expected_tools:
+      preapproved_read_only: [read, glob, grep, skill, get_goal, list_agents]
+      requires_dispatch_receipt: [write, edit, apply_patch, pwsh, subagent, mcp, network]
+    no_secret_values_in_evidence: true
+    source: "actual DSH settings page"
+  internal-test:
+    capabilities:
+      text: required
+      tool_call: required
+    expected_effects:
+      - "Read-only observation is allowed."
+      - "One harmless write to a disposable staging path is denied before dispatch and allowed after a matching single-use dispatch."
+      - "The same effect is denied after the dispatch is closed."
+    allowed_account_class: internal_test_account
+    paid_calls_allowed: false
+    external_publishing_allowed: false
+    real_customer_data_allowed: false
+    production_paths_allowed: false
+    source: "actual DSH settings page"
+
+fail_closed_rules:
+  - "A missing role, missing provider/model reference, disabled capability or unverified secret boundary blocks migration_ready."
+  - "An unobserved provider or model value is never inferred from package defaults, old profile guesses or a mock server."
+  - "A title-only mock LLM loop previously verified is not evidence for this real-provider gate."

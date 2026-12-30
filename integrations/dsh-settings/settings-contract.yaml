@@ -1,0 +1,72 @@
+schema: armywan.dsh-settings-contract.v1
+contract_id: armywan-dsh-settings-contract
+version: 1
+status: active_staging_only
+scope: "Read-only description of DSH settings that ArmyWan may inspect. This file is not a credential, an exporter, or a production approval."
+expected_profile: desktop-isolated
+expected_dsh: 0.4.0-rc.2
+
+source_of_truth:
+  settings_page: "DSH Settings is the only authority for the active provider, model, account, MCP and bundle selections."
+  secure_store: "DSH owns storage of any credential value. ArmyWan must never read, copy, export or hash the raw value."
+  repository_records: "Git contains only this contract, capability requirements, non-secret references or irreversible fingerprints, and observed status."
+  unresolved_values: "NOT_COLLECTED"
+
+repository_boundary:
+  read_only: true
+  allowed_material:
+    - "Settings contract and capability requirements"
+    - "Redacted status, opaque references and a derived configuration fingerprint"
+    - "Public package metadata and command output with local user paths removed"
+  forbidden_material:
+    - "API keys, passwords, OAuth access or refresh tokens, cookies and private keys"
+    - "Authorization headers and raw credential-store records"
+    - "Copied DSH internal database or browser local storage"
+  export_rule: "A sanitized export may state that a secret is present as a boolean and must assert secret_value_exported: false. The fingerprint script rejects secret-like fields and values before hashing."
+
+required_roles:
+  primary-planner:
+    purpose: "Governed planning, review and decomposition; no side effect without a valid ArmyWan receipt."
+    required_capabilities: [text, tool_call, structured_output]
+    provider_selection: "from_dsh_settings_page_not_hard_coded"
+    model_selection: "from_dsh_settings_page_not_hard_coded"
+  internal-test:
+    purpose: "Owner-authorized, isolated staging test of one harmless tool loop."
+    required_capabilities: [text, tool_call]
+    provider_selection: "from_dsh_settings_page_not_hard_coded"
+    model_selection: "from_dsh_settings_page_not_hard_coded"
+
+permissions:
+  default: deny
+  read_only_tools: [read, glob, grep, skill, get_goal, list_agents]
+  dispatch_required_tools: [write, edit, apply_patch, pwsh, subagent, mcp, network]
+  staging_policy: "Only read_only_tools are pre-approved. Every dispatch_required_tools capability needs an ArmyWan-approved, single-use dispatch record. A DSH settings-page health result never grants that dispatch."
+  production_policy: "production_dispatch_allowed remains false until the separately required founder-signed release exists."
+
+real_llm_test_requirements:
+  account_class: internal_test_account
+  profile_class: isolated_staging_only
+  harmless_case_only: true
+  allowed_effects: ["read-only lookup and one disposable local file under var/"]
+  forbidden_effects: [paid_call, external_publish, customer_data_access, production_database_access, live_profile_mutation]
+  required_observations:
+    - "A real model request completes through the selected provider and model."
+    - "The model produces a tool call that reaches ArmyWan's guard."
+    - "The effect is denied before a valid dispatch and allowed only after the matching single-use dispatch."
+    - "The effect is denied again after close."
+    - "The report proves this staging control loop only; it does not prove model quality, commercial value or production security."
+
+release_conditions:
+  migration_ready_requires:
+    - effective_settings
+    - llm_capabilities
+    - account_status
+    - mcp_status
+    - required_bundles
+    - required_patches
+    - real_llm_loop
+    - desktop_host
+    - rollback
+    - root_verify
+  production_dispatch_allowed_default: false
+  production_dispatch_requires: "Separate founder-signed production release. This contract and healthcheck never set production_dispatch_allowed to true."

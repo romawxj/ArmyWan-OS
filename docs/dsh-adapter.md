@@ -134,7 +134,21 @@ Also, `cordis.patch.yml` entries `deep-view`, `dot` and `dot-attribution` had no
 
 Evidence is in `evidence/dsh-profile-migration-20261230/` (`summary.json`, the 9-line stderr, redacted stdout, README and SHA-256 manifest). The script also produces `candidate-dump-config.out` in ignored `var/`; that raw output is local-only because it echoes a workstation user path, so the archived stdout/stderr apply a path redaction and the summary records both raw and redacted hashes. Reproduction: `node tools/dsh-profile-migration-probe.mjs` from the repo root (requires the existing backup and ignored rc.2 candidate).
 
-This proves only that an isolated CLI config load is partial and therefore **blocks** cutover. It is not an Electron desktop-host run, not a real-model or tool-loop test, not a live profile switch/hot-rollback test, not a successful plugin migration, and not acceptance of stable 0.4.0. No plugin was exempted or upgraded, the live profile and desktop app were not touched, and `dispatch_allowed` stays `false`.
+This proves only that an isolated CLI config load is partial and therefore **blocks** cutover. It is not an Electron desktop-host run, not a real-model or tool-loop test, not a live profile switch/hot-rollback test, not a successful plugin migration, and not acceptance of stable 0.4.0. In that initial probe no plugin was exempted or upgraded, the live profile and desktop app were not touched, and `dispatch_allowed` stays `false`.
+
+### Isolated upgrade and settings contract (2026-12-30 later increment; still NO-GO)
+
+Only the ignored `desktop-isolated` copy was then modified. Using `pnpm@11.28.5 --ignore-scripts` and the existing v11 store, qwen was upgraded 1.7.0→1.8.0, wecom/sidechat→0.4.0-rc.2, and dsh-blender-mcp was reinstalled 1.0.0 from the live registry; three original disabled dsh-market patch remnants were removed from the isolated `cordis.patch.yml`. The candidate rc.2 `--dump-config` now exits 0 with **two** skipped bundles (`@crosery/dsh-viewer`, `@deepseek-ai/dsh-desktop-host`) and **zero** missing patch entries. Four upgraded bundles are only `INSTALLED_CONFIG_ACCEPTED_RUNTIME_NOT_TESTED`, not loaded/verified. The pre-upgrade snapshot restores byte-identically in a separate disposable drill, but the restored state still shows 6 skip + 3 missing under rc.2 and no old desktop runtime handback was tested. See `evidence/dsh-settings-20261230/isolated-upgrade-summary.json`, `rollback-drill.json`, and `desktop-host-inspection.json`; the old app.asar contains only a private 0.3.0-rc.5 host with 13 rc.5-pinned deps, not a matching rc.2 host.
+
+`integrations/dsh-settings/` implements the owner design: DSH Settings pages + secure storage stay the sole authority for real provider/model/account/MCP configuration; ArmyWan stores a contract, redacted opaque references and a fingerprint of a sanitized export, never raw secrets. Generate derived status and run the fail-closed gate from the repo root:
+
+```powershell
+node tools/build-dsh-settings-status.mjs
+node integrations/dsh-settings/healthcheck.mjs --json-out var/dsh-settings-health.json
+node integrations/dsh-settings/fingerprint.mjs --input <sanitized-export.json> --out <fingerprint.json>
+```
+
+Current committed state: `NOT_COLLECTED` settings placeholder; 11 gates with 2 PASS (`permission_boundary`, `required_patches`) and 9 BLOCKED; `migration_ready=false`, `production_dispatch_allowed=false`, exit 1. The four config-accepted bundles remain counted unresolved until runtime evidence; the two missing bundles also remain. A fingerprint is accepted only from a well-formed sanitized export and never implies account authorization. Pending real evidence: actual candidate Settings-page export and capabilities, account/MCP verification, isolated real-provider harmless tool loop, candidate desktop host with all required bundles, a rollback that returns to a tested runnable state, and root verify for that migration set. Until then no live switch or founder release is claimed.
 
 ## Limits that keep rollout blocked
 
@@ -142,5 +156,5 @@ This proves only that an isolated CLI config load is partial and therefore **blo
 - The guard binds one actor/case per DSH process by config. There is no dynamic multi-session identity mapping, per-call approval issuance, or proof for tool calls dispatched outside the guarded registry.
 - The tool registry guard is an in-process runtime control, not an OS filesystem ACL or a substitute for sandbox confinement. Host/OS fallback behavior is untested.
 - Stable `0.4.0` is still unavailable from npm (`BLOCKED_TARGET_NOT_FOUND`, E404). The observed installed package self-reports `0.3.0-rc.5`, not the user-declared 0.3.5; prerelease `0.4.0-rc.2` was tested separately only as a disposable candidate.
-- The isolated rc.2 profile config-load probe returned partial (six bundles skipped, three patch entries missing). It provides migration-blocking evidence only; no migrated profile has been validated in the desktop host and no switch/rollback was executed.
+- The initial isolated rc.2 config-load probe returned partial (six bundles skipped, three patch entries missing). After isolated-only upgrades/cleanup it still skips two bundles and no longer misses patch entries; four upgraded bundles have config acceptance only, not runtime evidence. No migrated profile has been validated in the desktop host, real LLM has not been run through the adapter, and no live switch/rollback was executed.
 - No live profile migration, rollback-on-running-desktop test, client acceptance, real account/paid/MCP action, or founder signature was performed. `dispatch_allowed` remains false.

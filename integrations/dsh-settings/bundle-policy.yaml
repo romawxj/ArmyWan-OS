@@ -1,0 +1,88 @@
+schema: armywan.dsh-bundle-policy.v1
+version: 1
+status: active_staging_only
+profile: "var/dsh-profile-migration-20261230/home/profiles/desktop-isolated"
+observed_rc2_dump: "evidence/dsh-profile-migration-20261230/summary.json"
+observation_scope: "Configuration dump under isolated DSH_HOME only; no live profile was modified and no model was called."
+required_for_parity: true
+accepted_final_resolutions: [LOADED_AND_VERIFIED, OWNER_APPROVED_DISABLED_WITH_EVIDENCE]
+
+bundles:
+  - id: "@dsh-gis/dsh-qwen-image-generate"
+    kind: profile_bundle
+    scope_in_old_profile: "media generation"
+    original_version: "1.7.0"
+    installed_version: "1.8.0"
+    observed_loading: CONFIG_ACCEPTED_AFTER_ISOLATED_UPGRADE
+    resolution_status: INSTALLED_CONFIG_ACCEPTED_RUNTIME_NOT_TESTED
+    registry_observation:
+      latest_version: "1.8.0"
+      candidate_requirement: "dsh ^0.4.0-rc.1"
+      node_requirement: ">=20"
+      metadata_note: "The isolated profile copy was upgraded to 1.8.0 with pnpm 11.28.5 and --ignore-scripts. Candidate --dump-config no longer reports this bundle skipped. Actual runtime initialization, API/provider configuration and media calls were not exercised."
+    next_step: "After owner confirmation of provider/model and credentials, perform a harmless runtime capability check; do not make paid or external calls."
+  - id: "@crosery/dsh-viewer"
+    kind: profile_bundle
+    scope_in_old_profile: "viewer UI"
+    installed_version: "0.5.0"
+    observed_loading: SKIPPED_BY_RC2_PROFILE_CONFIG_LOAD
+    resolution_status: NO_COMPATIBLE_REGISTRY_RELEASE_FOUND
+    registry_observation:
+      latest_version: "0.5.0"
+      candidate_requirement: "dsh >=0.1.0-0 <0.4.0-0"
+      node_requirement: "^22.19 || >=24"
+      metadata_note: "The available release excludes 0.4.0 prereleases. Candidate --dump-config still skips it after the other isolated upgrades. No replacement has been selected and no owner-approved disable is recorded. No version exemption was granted."
+    next_step: "Find an owner-approved replacement or explicit owner-approved disable with documented behavior loss; do not bypass the compatibility range."
+  - id: "@deepseek-ai/dsh-wecom"
+    kind: profile_bundle
+    scope_in_old_profile: "WeCom connector"
+    original_version: "0.3.0-rc.5"
+    installed_version: "0.4.0-rc.2"
+    observed_loading: CONFIG_ACCEPTED_AFTER_ISOLATED_UPGRADE
+    resolution_status: INSTALLED_CONFIG_ACCEPTED_RUNTIME_NOT_TESTED
+    registry_observation:
+      latest_version: "0.4.0-rc.2"
+      candidate_requirement: "depends on matching 0.4.0-rc.2 DSH packages"
+      metadata_note: "The isolated copy was upgraded to 0.4.0-rc.2 with pnpm 11.28.5 and --ignore-scripts. Candidate --dump-config no longer reports this bundle skipped. Connector initialization, account login, tool calls and data access were not exercised."
+    next_step: "Verify runtime loading and least-privilege account scope only after owner authorization; do not connect a production account for testing."
+  - id: "@deepseek-ai/dsh-client-ui-sidechat"
+    kind: profile_bundle
+    scope_in_old_profile: "side-chat UI"
+    original_version: "0.3.0-rc.5"
+    installed_version: "0.4.0-rc.2"
+    observed_loading: CONFIG_ACCEPTED_AFTER_ISOLATED_UPGRADE
+    resolution_status: INSTALLED_CONFIG_ACCEPTED_RUNTIME_NOT_TESTED
+    registry_observation:
+      latest_version: "0.4.0-rc.2"
+      candidate_requirement: "depends on matching 0.4.0-rc.2 DSH agent/session packages"
+      metadata_note: "The isolated copy was upgraded to 0.4.0-rc.2 with pnpm 11.28.5 and --ignore-scripts. Candidate --dump-config no longer reports this bundle skipped. Interactive UI rendering and side-chat behavior were not exercised."
+    next_step: "Verify runtime loading in the desktop host when a host distribution is available; do not claim an interactive UI test yet."
+  - id: "dsh-blender-mcp"
+    kind: profile_bundle
+    scope_in_old_profile: "Blender MCP bridge"
+    installed_version: "1.0.0"
+    observed_loading: CONFIG_ACCEPTED_AFTER_ISOLATED_UPGRADE
+    resolution_status: INSTALLED_CONFIG_ACCEPTED_RUNTIME_NOT_TESTED
+    registry_observation:
+      latest_version: "1.0.0"
+      installed_manifest_requirement: "dsh ^0.3.0-rc.2"
+      live_registry_requirement: "dsh >=0.2.1-rc.1"
+      metadata_note: "Reinstalled 1.0.0 from the live npm registry into the disposable profile copy; its installed manifest now reports dsh >=0.2.1-rc.1 and candidate --dump-config no longer reports it skipped. The Blender process/MCP execution was not exercised."
+    next_step: "Verify actual MCP startup only in a separately approved harmless test; semver and config acceptance are not proof of runtime compatibility."
+  - id: "@deepseek-ai/dsh-desktop-host"
+    kind: profile_bundle
+    scope_in_old_profile: "desktop host bundle referenced by the copied profile"
+    installed_version: null
+    observed_loading: SKIPPED_BY_RC2_PROFILE_CONFIG_LOAD
+    resolution_status: UNRESOLVED_DISTRIBUTION_SOURCE
+    registry_observation:
+      npm_registry_result: "404 Not Found"
+      installed_in_isolated_profile: false
+      metadata_note: "Absence from npm and this profile copy does not prove incompatibility; it may be shipped with a desktop distribution. Candidate --dump-config still reports it skipped after isolated upgrades. Source is unresolved."
+    next_step: "Locate an official signed 0.4.0 desktop-host distribution or explicitly approve a parity trade-off; do not attempt the candidate desktop app until then."
+
+unknowns_and_limits:
+  - "An exit code of zero from DSH config dump is not a clean migration: skipped bundles are counted from stderr."
+  - "No candidate release with stable 0.4.0 is claimed; this policy only concerns the isolated 0.4.0-rc.2 candidate."
+  - "After isolated upgrades the rc.2 config dump still reports exactly two skipped bundles: @crosery/dsh-viewer and @deepseek-ai/dsh-desktop-host. Four upgraded/reinstalled bundles are accepted by config composition but have not been runtime-tested."
+  - "No owner has approved permanently disabling any of these six bundles, and no exact-version exemption or compatibility-range bypass was granted."

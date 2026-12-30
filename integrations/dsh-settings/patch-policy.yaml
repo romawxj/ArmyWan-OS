@@ -1,0 +1,46 @@
+schema: armywan.dsh-patch-policy.v1
+version: 1
+status: active_staging_only
+profile: "var/dsh-profile-migration-20261230/home/profiles/desktop-isolated"
+observed_rc2_dump: "evidence/dsh-profile-migration-20261230/summary.json"
+accepted_final_resolutions: [LOADED_AND_VERIFIED, REPLACED_WITH_EVIDENCE, OBSOLETE_REMOVED_WITH_EVIDENCE]
+no_blind_deletion: true
+isolated_cleanup:
+  performed_on: "var/dsh-profile-migration-20261230/home/profiles/desktop-isolated/cordis.patch.yml only"
+  baseline_backup_modified: false
+  live_profile_modified: false
+  removed_disabled_rows: 3
+  before_sha256: "72fa96d82798924e605abb0a9d1d7e01d5082db7356866eac0e97f1795a0658b"
+  after_sha256: "ba92d017a227bd0e291a4078a79fbbb2ce878ac0149b278a236e21848d9c02e5"
+  post_cleanup_observation: "Candidate 0.4.0-rc.2 --dump-config no longer emits missing patch-entry warnings for any of the three rows; exit code remains 0."
+
+patches:
+  - id: dot-attribution
+    observed_rc2_result: ENTRY_NOT_FOUND_WARNING
+    resolution_status: OBSOLETE_REMOVED_WITH_EVIDENCE
+    original_profile_lines: [128, 129, 130]
+    original_disabled: true
+    original_name: "ds-dot/attribution"
+    provenance: "Old profile comments attribute the row to dsh-market package-switch ds-dot."
+    disposition: "DISABLED_LEFTOVER_OBSOLETE: original row is explicitly disabled and annotated as a dsh-market package-switch remnant. The bundle name ds-dot is installed as a dependency but is not listed in dsh.profile.bundles. Row removed only from the disposable isolated copy; --dump-config warning disappeared."
+  - id: deep-view
+    observed_rc2_result: ENTRY_NOT_FOUND_WARNING
+    resolution_status: OBSOLETE_REMOVED_WITH_EVIDENCE
+    original_profile_lines: [131, 132, 133]
+    original_disabled: true
+    original_name: "@klarkxy/dsh-deep-view"
+    provenance: "Old profile comments attribute the row to dsh-market package-switch ds-dot."
+    disposition: "DISABLED_LEFTOVER_OBSOLETE: original row is explicitly disabled and annotated as a dsh-market package-switch remnant. @klarkxy/dsh-deep-view is a nested dependency of ds-dot, while ds-dot is not an enabled profile bundle; the row adds no enabled behavior. Row removed only from the disposable isolated copy; --dump-config warning disappeared."
+  - id: dot
+    observed_rc2_result: ENTRY_NOT_FOUND_WARNING
+    resolution_status: OBSOLETE_REMOVED_WITH_EVIDENCE
+    original_profile_lines: [134, 135, 136]
+    original_disabled: true
+    original_name: "ds-dot"
+    provenance: "Old profile comments attribute the row to dsh-market package-switch ds-dot."
+    disposition: "DISABLED_LEFTOVER_OBSOLETE: original row is explicitly disabled and annotated as a dsh-market package-switch remnant. ds-dot is not listed in dsh.profile.bundles. The disabled row contributes no enabled behavior. Row removed only from the disposable isolated copy; --dump-config warning disappeared."
+
+next_evidence_required:
+  - "Before any future edit, preserve and inspect the original baseline row and installed package state."
+  - "Keep the old profile and live profile untouched; repeat cleanup only against a fresh disposable copy."
+  - "Re-run --dump-config and require zero entry-not-found warnings for these ids."

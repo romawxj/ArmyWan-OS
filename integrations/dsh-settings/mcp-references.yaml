@@ -1,0 +1,34 @@
+schema: armywan.dsh-mcp-references.v1
+version: 1
+status: active_staging_only
+collection_status: NOT_COLLECTED
+source_of_truth: "DSH Settings MCP servers page"
+privacy_rule: "Record connector reference, transport class, status and tool names only. Never record environment values, authorization headers, command-line tokens or raw endpoint credentials."
+
+allowed_statuses:
+  - CONNECTED_AND_VALID
+  - DISABLED_BY_OWNER
+  - CONFIGURED_NOT_TESTED
+  - NOT_CONFIGURED_AND_CONFIRMED
+  - ERROR
+  - NOT_TESTED
+
+required_fields:
+  - reference
+  - purpose
+  - transport
+  - status
+  - tools
+  - read_only_tool_names
+  - side_effect_tool_names
+  - scopes
+  - paid_or_external_actions
+  - founder_authorization_required
+  - verification_path
+
+connectors: []
+
+notes:
+  - "[] with collection_status NOT_COLLECTED means no verified inventory exists; it does not assert that zero MCP servers are configured."
+  - "ArmyWan core currently uses no MCP connector for the internal staging health loop. Any connector later listed as required must be CONNECTED_AND_VALID or explicitly DISABLED_BY_OWNER with evidence."
+  - "No connector was called, no credentials were read and no connector configuration was changed by this collector."

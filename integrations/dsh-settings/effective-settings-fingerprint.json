@@ -1,0 +1,10 @@
+{
+  "schema": "armywan.dsh-effective-settings-fingerprint.v1",
+  "status": "NOT_COLLECTED",
+  "profile_id": "desktop-isolated",
+  "observed_dsh": "0.4.0-rc.2",
+  "runtime": null,
+  "collected_at": null,
+  "settings_fingerprint": null,
+  "reason": "No sanitized export from the real DSH 0.4.0-rc.2 staging Settings page has been collected. This placeholder is not a fingerprint and does not assert provider, model or account values."
+}
