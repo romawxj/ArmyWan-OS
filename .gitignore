@@ -2,7 +2,12 @@ node_modules/
 backups/
 upgrade-reports/
 evidence/
-deliverables/
+# Delivery archives stay local; only the reviewed final report/manifest/checksum
+# are tracked so a clean clone can evaluate the final contract.
+deliverables/*
+!deliverables/FINAL-AUD-20261230-01.md
+!deliverables/RELEASE-MANIFEST.json
+!deliverables/SHA256SUMS.txt
 var/
 *.sqlite*
 .worktrees/

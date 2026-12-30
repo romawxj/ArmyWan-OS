@@ -1,0 +1,116 @@
+{
+  "schema": "armywan.release-manifest.v2",
+  "audit_id": "FINAL-AUD-20261230-01",
+  "product": "ArmyWan Organization OS staging",
+  "version": "0.2.0-internal.1",
+  "generated_at": "2026-12-30T04:03:53.932Z",
+  "repo_path": "E:\\ArmyWan",
+  "environment": "staging",
+  "implementation_commit": "0ed3ee10ede9aee530d7bf672bc24d74cf3021de",
+  "implementation_commit_short": "0ed3ee1",
+  "implementation_commit_subject": "feat(staging): add final requirements control plane contracts",
+  "previous_audit_id": "FINAL-AUD-20261229-01",
+  "historical_manifest": "deliverables/history/RELEASE-MANIFEST-20261229-01.json",
+  "verdict": {
+    "overall": "BLOCKED_NO_GO",
+    "configuration_valid": true,
+    "ready": false,
+    "production_dispatch_allowed": false,
+    "reason": "Executable staging contracts and a fail-closed pure control plane are implemented and tested. Real model configuration/runtime, reviewed knowledge, platform/account staging validation, desktop-host/recovery evidence and founder release authorization remain missing."
+  },
+  "release": {
+    "production_dispatch_allowed": false,
+    "migration_ready": false,
+    "external_publish_allowed": false,
+    "paid_action_allowed": false,
+    "live_profile_switch_allowed": false,
+    "founder_signature_verified": false
+  },
+  "verification": {
+    "evidence_directory": "evidence/final-requirements/20261230",
+    "tests": {
+      "passed": 40,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "log": "evidence/final-requirements/20261230/tests.log"
+    },
+    "root_verify": {
+      "result": "PASS",
+      "passed": 8,
+      "failed": 0,
+      "report": "evidence/final-requirements/20261230/verify.json"
+    },
+    "new_control_plane_tests": 16,
+    "configuration_valid": true,
+    "ready": false,
+    "verdict": "BLOCKED",
+    "unresolved_blockers": [
+      "HAPPYWAN_NOT_CONFIGURED_OR_RUNTIME_VERIFIED",
+      "MODEL_ROLE_UNASSIGNED_PRIMARY-PLANNER",
+      "MODEL_ROLE_UNASSIGNED_INTERNAL-TEST",
+      "NO_DSH_SKILL_BINDING_COLLECTED",
+      "SKILL_REGISTRY_IS_CATALOGUE_ONLY",
+      "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+      "PLATFORMS_NOT_VALIDATED_IN_STAGING_6",
+      "PLATFORM_ACCOUNTS_NOT_VALIDATED_6",
+      "PLATFORM_ACCOUNTS_NOT_COLLECTED"
+    ],
+    "counts": {
+      "model_categories": 5,
+      "happywan_registered": true,
+      "knowledge_sources": 0,
+      "platforms": 6,
+      "platforms_staging_verified": 0,
+      "accounts_not_validated": 6,
+      "active_skill_bindings": 0
+    },
+    "subject": {
+      "armywan_commit": "0ed3ee10ede9aee530d7bf672bc24d74cf3021de",
+      "working_tree": "CLEAN",
+      "environment": "staging",
+      "profile_id": "desktop-isolated",
+      "observed_dsh": "0.4.0-rc.2",
+      "settings_fingerprint": "NOT_COLLECTED"
+    },
+    "evidence_performed_by_this_check": [],
+    "limits": "PASS covers contracts, routing and negative gates; it is not real LLM, provider, platform, account, paid-call, desktop-host or live-migration acceptance."
+  },
+  "artifacts": {
+    "report": {
+      "path": "deliverables/FINAL-AUD-20261230-01.md",
+      "bytes": 11230,
+      "sha256": "600edbc19dfedc02aae834a7d5fd8cc50663b2410c3a10fb3cd7f1e6f0e11e47"
+    },
+    "evidence_archive": {
+      "path": "deliverables/FINAL-AUD-20261230-01-evidence.zip",
+      "bytes": 6392,
+      "sha256": "5d202b9c5db0c3fdd55568da5fbc2fa236737d91ca28eca27f632c2dc6361408"
+    },
+    "source_archive": {
+      "path": "deliverables/ArmyWan-0.2.0-staging-0ed3ee1-source.zip",
+      "bytes": 194637,
+      "sha256": "004e157028df1b4a66c5d7f543ee6e737402a1afbf441c1188541ae88c05731d"
+    }
+  },
+  "historical_deliverables_retained": [
+    "deliverables/ArmyWan-交付总报告.md",
+    "deliverables/ArmyWan-0.2.0-staging-source.zip",
+    "deliverables/FINAL-AUD-20261229-01-evidence.zip",
+    "deliverables/history/RELEASE-MANIFEST-20261229-01.json",
+    "deliverables/history/SHA256SUMS-20261229-01.txt"
+  ],
+  "sensitive_material_excluded_from_bundles": [
+    "backups",
+    "raw local profile",
+    "raw credentials or tokens",
+    "private keys",
+    "real customer data"
+  ],
+  "real_provider_calls": 0,
+  "real_platform_calls": 0,
+  "paid_calls": 0,
+  "production_dispatch_performed": false,
+  "live_profile_switch_performed": false,
+  "founder_signed_release_card": null
+}
