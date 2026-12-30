@@ -1,13 +1,37 @@
 schema: armywan.dsh-settings-skill-registry.v1
-registry_version: 1
-generated_at: "2026-12-30T11:45:00+08:00"
-status: catalogued_not_installed_by_this_addition
+registry_version: 2
+generated_at: "2026-12-30T16:10:00+08:00"
+status: one_low_risk_skill_verified_in_isolated_staging_not_released
 authority: "DSH Settings/DSH skill loader exposes active skills. This file records non-secret inventory and lifecycle state."
-active_bindings: []
+active_bindings:
+  - id: SK-CONTENT-PREFLIGHT
+    name: armywan-content-preflight
+    kind: dsh_skill
+    environment: staging
+    profile_id: armywan-staging
+    status: STAGING_REAL_MODEL_LOAD_AND_OUTPUT_CONTRACT_VERIFIED_NOT_RELEASED
+    installed: true
+    installed_scope: isolated_staging_profile_home_only
+    source_path: skills/armywan-content-preflight/SKILL.md
+    source_sha256: sha256:03a65f641f02b7bf0b9cd7297dbe2a4755fe324e287599ab28ca898fd932f94a
+    installed_path_ref: var/armywan-staging-20261230/home/skills/armywan-content-preflight/SKILL.md
+    installed_hash_matches_source: true
+    risk_class: low_risk_read_only_content_planning_preflight
+    permission_scope: [content_planning_preflight, no_media_generation, no_external_actions, no_publish]
+    allowed_tools_during_rehearsal: [skill]
+    evidence_ref: integrations/content-rehearsal/verification.json
+    evidence_kind: real_provider_catalog_discovery_skill_call_and_strict_json_contract
+    provider: qwen-token-plan-cn
+    model: deepseek-v4.1-flash-1214
+    model_assistant_messages_observed: 2
+    model_skill_tool_calls_observed: 1
+    live_profile_modified: false
+    production_install_or_release_granted: false
 candidate_assets:
   - {id: SK-GOV-RECEIPT, kind: armywan_module, status: implemented_in_staging, path: core/approvals.mjs}
   - {id: SK-GOV-AUDIT, kind: armywan_module, status: implemented_in_staging, path: core/ledger.mjs}
   - {id: SK-PLAN-DISCOVERY, kind: armywan_module, status: implemented_in_staging, path: governance/lifecycle/lifecycle.yaml}
+  - {id: SK-CONTENT-PREFLIGHT, kind: dsh_skill, status: installed_in_isolated_staging_verified, path: skills/armywan-content-preflight/SKILL.md}
   - {id: SK-SMART-HARDWARE-VIDEO-ROUTING, kind: proposed_skill, status: proposed_only, installed: false}
   - {id: SK-APP-UI-AUTHENTICITY, kind: proposed_skill, status: proposed_only, installed: false}
   - {id: SK-SCREEN-COMPOSITING, kind: proposed_skill, status: proposed_only, installed: false}

@@ -34,6 +34,10 @@ export const REQUIRED_FINAL_FILES = Object.freeze([
   'docs/content/content-production-and-review.md',
   'docs/content/platform-capability-matrix.md',
   'docs/capability/skill-mcp-plugin-lifecycle.md',
+  'integrations/content-rehearsal/verification.json',
+  'integrations/content-rehearsal/pillow-preflight-20261230-01.json',
+  'integrations/content-rehearsal/owner-action-cards.yaml',
+  'skills/armywan-content-preflight/SKILL.md',
 ]);
 
 export const FINAL_DELIVERABLES = Object.freeze([
@@ -63,6 +67,9 @@ export function readControlDocs(root = ROOT) {
     mcpStatus: j('integrations/dsh-settings/mcp-status.json'),
     bundleStatus: j('integrations/dsh-settings/bundle-status.json'),
     patchStatus: j('integrations/dsh-settings/patch-status.json'),
+    contentRehearsal: j('integrations/content-rehearsal/verification.json'),
+    contentRehearsalDraft: j('integrations/content-rehearsal/pillow-preflight-20261230-01.json'),
+    ownerActionCards: y('integrations/content-rehearsal/owner-action-cards.yaml'),
   };
 }
 
@@ -192,6 +199,50 @@ export function validateHappyWanStagingVerification(record) {
   need(Array.isArray(record.limitations_and_risks) && record.limitations_and_risks.length >= 4, 'LIMITATIONS_MISSING');
   need(Array.isArray(record.official_sources) && record.official_sources.length >= 2, 'OFFICIAL_SOURCES_MISSING');
   return { accepted: errors.length === 0, errors, modes: tests.map((x) => x.mode).sort() };
+}
+
+/**
+ * Validate the narrow, non-secret record of one real text-model rehearsal that
+ * loaded the low-risk planning Skill in isolated staging. This is evidence of
+ * a Skill load and an internal draft only: it is never an external action, a
+ * fact verification, a platform-authorization result or a release approval.
+ */
+export function validateContentRehearsal(record, trackedDraft) {
+  const errors = [];
+  const need = (condition, message) => { if (!condition) errors.push(message); };
+  if (!record || typeof record !== 'object') return { accepted: false, errors: ['REHEARSAL_RECORD_MISSING'] };
+  need(record.schema === 'armywan.dsh-skill-rehearsal-verification.v1', 'SCHEMA_UNKNOWN');
+  need(record.environment === 'staging' && record.rehearsal_only === true, 'NOT_ISOLATED_STAGING_REHEARSAL');
+  need(record.passed === true && Array.isArray(record.validation_errors) && record.validation_errors.length === 0, 'VALIDATION_NOT_PASSED');
+  need(record.runtime?.candidate_dsh === '0.4.0-rc.2' && record.runtime?.profile === 'armywan-staging', 'UNEXPECTED_RUNTIME_OR_PROFILE');
+  need(record.runtime?.provider === 'qwen-token-plan-cn' && record.runtime?.model === 'deepseek-v4.1-flash-1214', 'UNEXPECTED_REAL_MODEL_BINDING');
+  need(record.runtime?.real_provider_model_calls_observed === 2 && record.runtime?.process_exit_code === 0 && record.runtime?.signal === null && record.runtime?.timed_out === false, 'MODEL_RUNTIME_EVIDENCE_MISSING');
+  need(record.skill?.name === 'armywan-content-preflight' && record.skill?.live_profile_modified === false, 'LIVE_PROFILE_OR_SKILL_NAME_MISMATCH');
+  need(record.skill?.installed_hash_matches_source === true && /^sha256:[0-9a-f]{64}$/.test(record.skill?.source_sha256 ?? ''), 'SKILL_HASH_EVIDENCE_MISSING');
+  need(record.skill?.permissions_environment?.dsh_permission_mode === 'read-only', 'REHEARSAL_NOT_READ_ONLY');
+  need(JSON.stringify(record.skill?.permissions_environment?.enabled_model_tools) === JSON.stringify(['skill']), 'ONLY_SKILL_TOOL_MUST_BE_ENABLED');
+  need(JSON.stringify(record.activation_evidence?.model_tool_call_names_in_order) === JSON.stringify(['skill']), 'MODEL_DID_NOT_LOAD_ONLY_SKILL_TOOL');
+  need(record.activation_evidence?.catalog_entry_matches_frontmatter?.name === 'armywan-content-preflight' && record.activation_evidence?.skill_result_is_error === false && record.activation_evidence?.skill_result_contains_loaded_skill_body === true, 'SKILL_ACTIVATION_NOT_OBSERVED');
+  const model = record.model_output;
+  need(model?.stage_marker === 'ARMYWAN_STAGING_CONTENT_PREFLIGHT_V1' && model?.rehearsal_only === true, 'MODEL_OUTPUT_NOT_MARKED_INTERNAL_STAGING');
+  need(model?.publishability === 'CONTENT_BLOCKED_KNOWLEDGE_MISSING', 'KNOWLEDGE_BLOCK_NOT_PRESERVED');
+  const firewall = model?.fact_firewall;
+  if (!firewall || typeof firewall !== 'object') {
+    errors.push('FACT_FIREWALL_MISSING');
+  } else {
+    for (const key of ['verified_product_facts', 'verified_brand_rules', 'verified_audience_evidence', 'verified_scientific_evidence', 'authorized_asset_hashes']) {
+      need(Array.isArray(firewall[key]) && firewall[key].length === 0, `UNEXPECTED_VERIFIED_FACT_${key}`);
+    }
+  }
+  need(Array.isArray(model?.missing_knowledge_requests) && model.missing_knowledge_requests.length === 7, 'KNOWLEDGE_GAPS_NOT_RECORDED');
+  need(Array.isArray(model?.platform_variants) && model.platform_variants.length === 6 && model.platform_variants.every((v) => v.status === 'DRAFT_PLATFORM_RULES_NOT_REVALIDATED'), 'PLATFORM_VARIANTS_OVERCLAIMED');
+  need(model?.review_status && Object.values(model.review_status).every((status) => String(status).startsWith('BLOCKED_')), 'REVIEW_NOT_BLOCKED');
+  need(Array.isArray(model?.external_actions_performed) && model.external_actions_performed.length === 0, 'EXTERNAL_ACTIONS_OVERCLAIM');
+  const modelHash = sha256Text(JSON.stringify(model));
+  need(trackedDraft?.evidence_ref === 'integrations/content-rehearsal/verification.json', 'TRACKED_DRAFT_EVIDENCE_REF_MISSING');
+  need(trackedDraft?.model_output_sha256 === modelHash, 'TRACKED_DRAFT_MODEL_HASH_MISMATCH');
+  need(JSON.stringify(trackedDraft?.model_output) === JSON.stringify(model), 'TRACKED_DRAFT_OUTPUT_MISMATCH');
+  return { accepted: errors.length === 0, errors, model_output_sha256: modelHash };
 }
 
 export function capabilityEscalationMissingFields(gap, registry) {
@@ -492,6 +543,18 @@ export function evaluateFinalRequirements(docs = readControlDocs()) {
   const unverifiedAccounts = (docs.accounts?.accounts ?? []).filter((a) => a.status !== 'PRESENT_AND_VALID' || !a.account_ref || !a.secret_ref);
   if (unverifiedAccounts.length) blockers.push(`PLATFORM_ACCOUNTS_NOT_VALIDATED_${unverifiedAccounts.length}`);
   if (docs.accounts?.collection_status !== 'COLLECTED') blockers.push('PLATFORM_ACCOUNTS_NOT_COLLECTED');
+  const rehearsalVerification = validateContentRehearsal(docs.contentRehearsal, docs.contentRehearsalDraft);
+  if (!rehearsalVerification.accepted) {
+    blockers.push('CONTENT_PREFLIGHT_REHEARSAL_NOT_VERIFIED');
+    for (const error of rehearsalVerification.errors) blockers.push(`CONTENT_REHEARSAL_VERIFICATION:${error}`);
+  }
+  const rehearsalBinding = activeSkills.find((skill) => skill.name === 'armywan-content-preflight' && skill.environment === 'staging' && skill.installed === true && skill.live_profile_modified === false);
+  if (activeSkills.length > 0 && !rehearsalBinding) invariantErrors.push('active Skill binding lacks the isolated staging rehearsal record');
+  if (rehearsalBinding && rehearsalBinding.source_sha256 !== docs.contentRehearsal?.skill?.source_sha256) invariantErrors.push('active Skill source hash differs from rehearsal evidence');
+  const ownerCards = Array.isArray(docs.ownerActionCards?.cards) ? docs.ownerActionCards.cards : [];
+  if (!ownerCards.some((card) => card.kind === 'BUSINESS_FACTS_AND_ASSETS' && String(card.status).startsWith('WAITING_FOR_OWNER'))) blockers.push('OWNER_CONTENT_FACT_INPUT_CARD_MISSING');
+  const authorizationPlatforms = new Set(ownerCards.filter((card) => card.kind === 'ACCOUNT_LOGIN_AND_PERMISSION').map((card) => card.platform));
+  if (authorizationPlatforms.size !== 6 || ownerCards.some((card, index) => ownerCards.findIndex((other) => other.id === card.id) !== index)) invariantErrors.push('owner action cards must cover one business-facts card and six distinct platform authorization cards');
 
   const missingFiles = REQUIRED_FINAL_FILES.filter((p) => !existsSync(resolve(ROOT, p)));
   const missingDeliverables = FINAL_DELIVERABLES.filter((p) => !existsSync(resolve(ROOT, p)));
@@ -527,6 +590,8 @@ export function evaluateFinalRequirements(docs = readControlDocs()) {
       platforms_staging_verified: (docs.platforms?.platforms ?? []).length - unverifiedPlatforms.length,
       accounts_not_validated: unverifiedAccounts.length,
       active_skill_bindings: activeSkills.length,
+      content_preflight_rehearsal_passed: rehearsalVerification.accepted && Boolean(rehearsalBinding),
+      owner_action_cards_waiting_for_owner: ownerCards.filter((card) => String(card.status).startsWith('WAITING_FOR_OWNER')).length,
     },
     evidence_performed_by_this_check: [],
     note: 'Declarative and pure-control checks only. Real provider, desktop host, platform, OAuth, GitHub and founder-release evidence must come from separate observed runs.',

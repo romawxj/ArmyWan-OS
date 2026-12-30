@@ -1,7 +1,8 @@
 schema: armywan.content-knowledge-registry.v1
-registry_version: 1
-generated_at: "2026-12-30T11:45:00+08:00"
+registry_version: 2
+generated_at: "2026-12-30T16:08:00+08:00"
 collection_status: NOT_COLLECTED
+verified_source_count: 0
 authority: "Founder-owned product and brand knowledge is an input, not something the model may invent."
 no_source_means: [NOT_FACT_VERIFIED, CONTENT_BLOCKED_KNOWLEDGE_MISSING]
 source_categories:
@@ -15,4 +16,54 @@ source_categories:
 required_source_fields: [id, category, title, source, version, owner, valid_from, valid_to, credibility, content_hash, licence_or_authorization, truth_status]
 allowed_truth_statuses: [VERIFIED, OWNER_APPROVED, EXPIRED, UNVERIFIED, REVOKED]
 health_and_therapy_rule: "A statement about sleep, health, therapy, body or psychology may not be published as a certain medical claim without reviewed evidence and a matching evidence source reference."
+rehearsal_context:
+  id: CONTENT-REHEARSAL-20261230-01
+  brief: "我想做一个智能睡眠抱枕的视频，重点是让消费者产生共鸣并愿意传播。"
+  evidence_ref: integrations/content-rehearsal/verification.json
+  review_result: CONTENT_BLOCKED_KNOWLEDGE_MISSING
+  verified_facts_available: 0
+  note: "The seven records below are owner-facing requests for evidence, not facts or approved content. A request remains NOT_COLLECTED until a traceable source with version, owner, validity and hash is actually supplied and reviewed."
+pending_sources:
+  - id: KR-REHEARSAL-01
+    category: product
+    status: NOT_COLLECTED
+    request_to_owner: "请提供已核实的产品参数、说明书、包装清单、价格与售后政策，以及产品可被确认的名称和基础信息。"
+    why_blocking: "目前无法确认产品到底能做什么、不能做什么，任何功能画面或参数旁白都没有事实依据。"
+    verified_claim: null
+  - id: KR-REHEARSAL-02
+    category: brand
+    status: NOT_COLLECTED
+    request_to_owner: "请提供品牌手册、品牌名称与标识、品牌语气、禁用表达、品类称谓和品牌故事。"
+    why_blocking: "当前无法核对品牌事实和语气，也无法避免品牌名称、口号归属或品牌禁忌被误用。"
+    verified_claim: null
+  - id: KR-REHEARSAL-03
+    category: audience
+    status: NOT_COLLECTED
+    request_to_owner: "请提供目标人群定义、用户访谈或调研记录、购买阻力、真实使用场景、已有用户原话及其授权。"
+    why_blocking: "当前所有用户画像、痛点和传播动机都是假设，共鸣点与传播钩子无法验证。"
+    verified_claim: null
+  - id: KR-REHEARSAL-04
+    category: evidence
+    status: NOT_COLLECTED
+    request_to_owner: "请提供与睡眠、情绪、身体感受相关的科学或临床证据、实验数据、专家意见及其适用范围。"
+    why_blocking: "当前无法判断任何健康、睡眠或身体相关表述是否可以使用，所有此类表达必须被阻断。"
+    verified_claim: null
+  - id: KR-REHEARSAL-05
+    category: business_goal
+    status: NOT_COLLECTED
+    request_to_owner: "请明确本轮视频的具体目标（品牌认知、种草、转化或拉新）、目标平台、受众、预算与节奏，以及能否采用分平台版本。"
+    why_blocking: "没有这些信息，无法判断共鸣与传播是用于品牌、转化还是跨平台测试，平台语气也只能停留在草案。"
+    verified_claim: null
+  - id: KR-REHEARSAL-06
+    category: asset
+    status: NOT_COLLECTED
+    request_to_owner: "请提供已授权可用的产品图、包装、人物肖像、场景素材、音乐、字体和 Logo，并注明授权范围与可用期限。"
+    why_blocking: "当前无法确认任何画面、人物、音乐、字体或标识的合法使用，所有镜头素材都只能列为待拍或待授权请求。"
+    verified_claim: null
+  - id: KR-REHEARSAL-07
+    category: platform_rule
+    status: NOT_COLLECTED
+    request_to_owner: "请提供目标平台的广告、健康内容、达人合作、账号与视频规格等最新规则清单。"
+    why_blocking: "六平台版本只调整了语气，尚未按各平台规则复核，无法判断标题、短文和画面是否触达平台限制。"
+    verified_claim: null
 sources: []

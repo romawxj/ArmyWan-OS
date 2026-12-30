@@ -1,0 +1,378 @@
+{
+  "schema": "armywan.content-rehearsal.pillow-preflight.v1",
+  "rehearsal_id": "CONTENT-REHEARSAL-20261230-01",
+  "created_at": "2026-12-30T16:12:00+08:00",
+  "authority": "INTERNAL_STAGING_PREFLIGHT_ONLY_NOT_A_VERIFIED_FACT_SHEET_AND_NOT_APPROVED_FOR_PUBLICATION",
+  "brief": "我想做一个智能睡眠抱枕的视频，重点是让消费者产生共鸣并愿意传播。",
+  "model_output_sha256": "f1140cbcd8383d49b1ca66819b01b796db5b20d723c281ae350e96c77c449dd2",
+  "evidence_ref": "integrations/content-rehearsal/verification.json",
+  "source": "real_qwen_token_plan_provider_via_isolated_dsh_staging_deepseek-v4.1-flash-1214",
+  "model_output": {
+    "schema": "armywan.content-preflight-rehearsal.v1",
+    "stage_marker": "ARMYWAN_STAGING_CONTENT_PREFLIGHT_V1",
+    "rehearsal_only": true,
+    "publishability": "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+    "brief": {
+      "verbatim": "我想做一个智能睡眠抱枕的视频，重点是让消费者产生共鸣并愿意传播。",
+      "business_goal": "制作一条关于智能睡眠抱枕的视频，目标是让消费者产生共鸣并愿意主动传播；视频的平台、受众、产品事实与传播路径均未在 brief 中说明。",
+      "audience_is_hypothesis": true
+    },
+    "fact_firewall": {
+      "verified_product_facts": [],
+      "verified_brand_rules": [],
+      "verified_audience_evidence": [],
+      "verified_scientific_evidence": [],
+      "authorized_asset_hashes": []
+    },
+    "unverified_assumptions": [
+      {
+        "id": "ASM-01",
+        "statement": "部分目标消费者存在反复难入睡、夜间频繁清醒或醒后疲惫的经历，并愿意用夜间情绪场景描述这些经历。",
+        "needed_source_category": "audience"
+      },
+      {
+        "id": "ASM-02",
+        "statement": "消费者可能把“别人也睡不好”和“有人懂我这一晚”视为共鸣点，而不是只关注抱枕的功能清单。",
+        "needed_source_category": "audience"
+      },
+      {
+        "id": "ASM-03",
+        "statement": "用户可能愿意以“发给枕边人、室友或好友”或“转发给同样晚睡的人”的方式二次传播，而不是仅收藏。",
+        "needed_source_category": "audience"
+      },
+      {
+        "id": "ASM-04",
+        "statement": "睡前反复看时间、白天被问“昨晚睡得好吗”、换季或出差第一晚不适应等日常场景，可能是比功能演示更低门槛的共鸣入口。",
+        "needed_source_category": "audience"
+      },
+      {
+        "id": "ASM-05",
+        "statement": "消费者可能只把智能睡眠抱枕理解为“带电子部件的枕头”或“睡前用品”，并未默认其具有科技价值或明确购买动机。",
+        "needed_source_category": "product"
+      },
+      {
+        "id": "ASM-06",
+        "statement": "消费者对智能睡眠抱枕的价格、清洗方式、充电或连接方式、隐私和售后可能存在顾虑，但具体顾虑强度未知。",
+        "needed_source_category": "business_goal"
+      },
+      {
+        "id": "ASM-07",
+        "statement": "已核实事实上线前，创意只能停留在情绪共鸣和日常观察层面，不能把任何功能、数据或不适感成因写成既定事实。",
+        "needed_source_category": "evidence"
+      }
+    ],
+    "missing_knowledge_requests": [
+      {
+        "category": "product",
+        "request_to_owner": "请提供已核实的产品参数、说明书、包装清单、价格与售后政策，以及产品可被确认的名称和基础信息。",
+        "why_blocking": "目前无法确认产品到底能做什么、不能做什么，任何功能画面或参数旁白都没有事实依据。"
+      },
+      {
+        "category": "brand",
+        "request_to_owner": "请提供品牌手册、品牌名称与标识、品牌语气、禁用表达、品类称谓和品牌故事。",
+        "why_blocking": "当前无法核对品牌事实和语气，也无法避免品牌名称、口号归属或品牌禁忌被误用。"
+      },
+      {
+        "category": "audience",
+        "request_to_owner": "请提供目标人群定义、用户访谈或调研记录、购买阻力、真实使用场景、已有用户原话及其授权。",
+        "why_blocking": "当前所有用户画像、痛点和传播动机都是假设，共鸣点与传播钩子无法验证。"
+      },
+      {
+        "category": "evidence",
+        "request_to_owner": "请提供与睡眠、情绪、身体感受相关的科学或临床证据、实验数据、专家意见及其适用范围。",
+        "why_blocking": "当前无法判断任何健康、睡眠或身体相关表述是否可以使用，所有此类表达必须被阻断。"
+      },
+      {
+        "category": "business_goal",
+        "request_to_owner": "请明确本轮视频的具体目标（品牌认知、种草、转化或拉新）、目标平台、受众、预算与节奏，以及能否采用分平台版本。",
+        "why_blocking": "没有这些信息，无法判断共鸣与传播是用于品牌、转化还是跨平台测试，平台语气也只能停留在草案。"
+      },
+      {
+        "category": "asset",
+        "request_to_owner": "请提供已授权可用的产品图、包装、人物肖像、场景素材、音乐、字体和 Logo，并注明授权范围与可用期限。",
+        "why_blocking": "当前无法确认任何画面、人物、音乐、字体或标识的合法使用，所有镜头素材都只能列为待拍或待授权请求。"
+      },
+      {
+        "category": "platform_rule",
+        "request_to_owner": "请提供目标平台的广告、健康内容、达人合作、账号与视频规格等最新规则清单。",
+        "why_blocking": "六平台版本只调整了语气，尚未按各平台规则复核，无法判断标题、短文和画面是否触达平台限制。"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "OPP-01",
+        "title": "把“睡不好”写成同一种夜晚",
+        "audience_moment": "用户情境假设：深夜反复翻身，心里想“又来了”。",
+        "emotional_tension": "情绪张力假设：想被理解，却不想向人解释。",
+        "creative_premise": "用极简重复动作呈现共同夜晚，把共鸣落在“我懂”而非“你需要”。",
+        "needed_evidence": "受众调研证实该经历真实且高频，此表达不涉及健康、睡眠或情绪的功能宣称。"
+      },
+      {
+        "id": "OPP-02",
+        "title": "枕边人视角：今晚别再问‘你怎么还没睡’",
+        "audience_moment": "用户情境假设：枕边人或室友在旁，用户担心打扰对方。",
+        "emotional_tension": "情绪张力假设：亲密的人不知道如何表达关心，关心反而变成压力。",
+        "creative_premise": "用双方视角的小误会开场，把传播动机放在“发给那个关心我的人”。",
+        "needed_evidence": "真实关系场景授权与受众调研，确认亲密关系角度不是用户反感的切入方式。"
+      },
+      {
+        "id": "OPP-03",
+        "title": "“昨晚睡得怎样？”——每天一次的灵魂问候",
+        "audience_moment": "用户情境假设：早上被家人、同事或朋友问到睡眠情况。",
+        "emotional_tension": "情绪张力假设：不想要托词，也不知道如何回答，话到嘴边变成“还行”。",
+        "creative_premise": "用日常问候串联一天，制造“大家都不会答这道题”的可传播瞬间。",
+        "needed_evidence": "受众原话与语境，确保不是对“睡眠差”的嘲笑，也不引用任何睡眠或健康结论。"
+      },
+      {
+        "id": "OPP-04",
+        "title": "手机放下之后，我们都在等一个转身",
+        "audience_moment": "用户情境假设：关灯后仍有信息流和工作念头在脑中转动。",
+        "emotional_tension": "情绪张力假设：知道该休息，却需要一个有仪式感的动作结束这一天。",
+        "creative_premise": "把智能抱枕拍成“睡前仪式的一部分”，用动作承接情绪而非功能说明。",
+        "needed_evidence": "产品真实使用方式与品牌可确认的表达边界，确认画面不会暗示未经证实的智能功能。"
+      },
+      {
+        "id": "OPP-05",
+        "title": "第一晚：出差、换床、认床的人懂",
+        "audience_moment": "用户情境假设：出差或换床的第一晚，陌生的床和气味让人难以放松。",
+        "emotional_tension": "情绪张力假设：期待自己快速适应，又对“不习惯”感到有点委屈。",
+        "creative_premise": "用“第一晚”的微表情和行李细节形成共鸣，让产品出现在安放日常的位置。",
+        "needed_evidence": "真实旅行场景素材与受众调研，产品在此场景中的实际携带与使用方式需产品方确认。"
+      },
+      {
+        "id": "OPP-06",
+        "title": "一格格小夜灯：今晚只聊一句真心话",
+        "audience_moment": "用户情境假设：伴侣在睡前短暂聊天，却不知道怎么开口。",
+        "emotional_tension": "情绪张力假设：想靠近对方，又怕说得太严肃或太沉重。",
+        "creative_premise": "把屏上文字做成节奏切片的“小夜灯句子”，鼓励观众在评论区贴出给自己的一句话。",
+        "needed_evidence": "受众原话与文字风格调研，确保句子不被误读为品牌口号或医疗建议。"
+      },
+      {
+        "id": "OPP-07",
+        "title": "“你是不是又在硬撑？”——给那个人发一条",
+        "audience_moment": "用户情境假设：朋友或家人白天看起来正常，晚上却常发来“还没睡”。",
+        "emotional_tension": "情绪张力假设：想表达关心又怕说错话，传播更像一次轻轻叩门。",
+        "creative_premise": "视频结尾不要求购买，而是要求观众选一个人并只发“今晚我陪你醒着”。",
+        "needed_evidence": "受众对“被关心”表达的接受度调研，且在任何平台文案中避免睡眠、情绪或身体效果暗示。"
+      },
+      {
+        "id": "OPP-08",
+        "title": "反功能说明书：先不告诉你它有多智能",
+        "audience_moment": "用户情境假设：消费者对“智能产品宣传”天然警惕，害怕被功能清单说服。",
+        "emotional_tension": "情绪张力假设：想相信，又不想被夸张承诺当成流量收割。",
+        "creative_premise": "全片不解释参数，用真实日常与留白建立信任，形成“先懂你再谈产品”的传播态度。",
+        "needed_evidence": "产品可验证事实与品牌手册，确保留白不被理解为隐瞒或虚假暗示。"
+      },
+      {
+        "id": "OPP-09",
+        "title": "“别管我睡没睡”——评论区共创一句话",
+        "audience_moment": "用户情境假设：观众当下没有购买打算，但有表达需求。",
+        "emotional_tension": "情绪张力假设：想被看见，却不愿暴露自己的具体困境。",
+        "creative_premise": "以开放式填空句引导评论区留下“今晚我想说的一句话”，把传播动作从转发转为共同表达。",
+        "needed_evidence": "平台评论与互动规则核实、受众隐私偏好调研，以及品牌是否接受 UGC 式表达。"
+      }
+    ],
+    "directions": [
+      {
+        "id": "DIR-A",
+        "name": "同一种夜晚：把共鸣交给极简日常",
+        "summary": "围绕关灯后的重复小动作和一句“又是这一晚”，以“我懂你”的平等视角替代产品说教，把产品放在日常位置。",
+        "recommended_format": "20 秒竖屏短片或小红书、抖音短视频，搭配一条可转发的睡前文案。",
+        "resonance_reason": "假设成立时，观众会把自己的夜晚代入画面，愿意转发给同样晚睡的人；共鸣来自“被看见”而非功能说服。",
+        "key_risk": "可能滑向健康暗示或美化熬夜，需严格避开任何睡眠、情绪或身体相关功能宣称，并依赖真实用户场景验证。"
+      },
+      {
+        "id": "DIR-B",
+        "name": "关心你的人：枕边人与朋友的轻量对话",
+        "summary": "从“你怎么还没睡”到“今晚我陪你醒着”，拍真实关系中的一句话，让传播成为一次关心动作。",
+        "recommended_format": "20 秒竖屏短片加可分发的对话式文字海报。",
+        "resonance_reason": "假设成立时，观众会想到一个具体的人，自发发给对方；传播动机来自关系而非产品参数。",
+        "key_risk": "亲密关系视角若未经验证可能让用户感到被冒犯或情绪被消费，也可能涉及人物肖像和真实经历授权。"
+      },
+      {
+        "id": "DIR-C",
+        "name": "反功能说明书：先懂你，再谈产品",
+        "summary": "刻意不做功能清单式讲解，用日常、留白和一句真实疑问建立可信度，把智能睡眠抱枕变成“睡前场景里的一件东西”。",
+        "recommended_format": "20 秒竖屏短片，配“你先说，我再讲产品”的互动评论题。",
+        "resonance_reason": "假设成立时，反套路表达本身会形成传播话题，降低消费者对“智能产品宣传”的防御。",
+        "key_risk": "缺少可验证产品事实时，留白可能被解读为回避或暗示；需产品与品牌方确认可说什么、不可说什么。"
+      },
+      {
+        "id": "DIR-D",
+        "name": "第一晚：换床、出差、陌生房间的人懂",
+        "summary": "聚焦第一晚的陌生感，用行李、床头灯和翻身细节建立共鸣，产品只作为日常摆放出现，不做场景功效承诺。",
+        "recommended_format": "20 秒竖屏短片加适合跨平台复用的旅行情绪文案。",
+        "resonance_reason": "假设成立时，“第一晚”是社会共享经验，可触发旅行、出差人群的自发对号入座和转发。",
+        "key_risk": "场景与产品关联方式、产品是否便于携带及实际用途均未确认，容易产生未授权素材与隐性功能暗示。"
+      },
+      {
+        "id": "DIR-E",
+        "name": "评论区共创：今晚我想说的一句话",
+        "summary": "以开放式句子和空白屏幕字邀请观众接下一句话，把传播设计成观众自己的表达，而非品牌单向宣讲。",
+        "recommended_format": "20 秒竖屏短片与评论互动模版，先区分品牌发声与用户 UGC。",
+        "resonance_reason": "假设成立时，表达门槛低、参与感强，能产生评论、转发和二次创作。",
+        "key_risk": "平台 UGC 与评论规则未复核，品牌可能无法控制用户表达；品牌禁忌与受众隐私边界也尚未明确。"
+      }
+    ],
+    "recommended_direction": {
+      "direction_id": "DIR-A",
+      "rationale": "当前 brief 只给出“共鸣和愿意传播”这一目标，没有已核实产品事实、用户研究或健康证据。DIR-A 以关灯后的重复小动作和“又是这一晚”为主，表达最少、对产品事实依赖最低，能在不新增功效或品牌主张的前提下先验证共鸣；后续事实到位后再叠加产品信息更安全。",
+      "opposing_view": "反方观点是，单靠情绪与留白可能只让观众在评论区短暂表示认同，无法解释“为什么这是智能睡眠抱枕的视频”，也容易被认为品牌在无证据时仍做了情绪化暗示。DIR-B 或 DIR-E 的传播动机可能更强，因为转发对象或互动任务更具体。",
+      "decision_change_condition": "若用户研究显示单一情绪切片无法触发明确转发对象或平台互动，推荐改为 DIR-B 或 DIR-E；若产品方确认无法在视频中展示任何未经证实的智能片段或产品实拍，则需进一步弱化产品露出或暂停脚本制作。"
+    },
+    "owner_questions": [
+      {
+        "id": "Q1",
+        "question": "这条视频最希望被哪一类真实用户看到并转发：自己反复睡不好的人、被家人或伴侣关心的人、出差或换床的人，还是围观讨论的泛人群？",
+        "why_it_matters": "它决定共鸣切入点，也决定我们应下载哪一版口语和场景，以及如何判断传播是否真的发生。"
+      },
+      {
+        "id": "Q2",
+        "question": "目前有哪些已经能对外说、且有来源可核实的智能睡眠抱枕事实（用途、使用方式、基础配置、价格区间、售后），以及品牌明确不能说或不想说的内容吗？",
+        "why_it_matters": "这是事实防火墙的核心缺口，也决定产品能否出现在脚本以及出现到什么程度。"
+      },
+      {
+        "id": "Q3",
+        "question": "现在能提供哪些已授权素材（产品、场景、人物、音乐、字体、Logo），以及本轮是否只在内部演练、不允许任何投放或外发？",
+        "why_it_matters": "它决定镜头能否从“待拍空镜”进入真实制作，也关系到肖像、音乐、字体等版权风险是否解除。"
+      }
+    ],
+    "draft_script": {
+      "title": "又是这一晚（内部预检草案）",
+      "duration_seconds": 20,
+      "aspect_ratio": "9:16",
+      "status": "DRAFT_UNVERIFIED_NOT_FOR_PUBLICATION",
+      "voiceover": [
+        "关灯以后，时间好像变得很慢。",
+        "你又翻了个身，手机亮了又暗。",
+        "有些晚上，不用解释，不是只有你一个人这样。",
+        "也许它需要的，只是一个陪在旁边的安静角落。",
+        "今晚，把这句发给那个还没睡的人。"
+      ],
+      "scenes": [
+        {
+          "shot_id": "S01",
+          "time_range": "0-4s",
+          "visual": "待拍的深夜卧室空镜：关灯后仅留窗外或床头一处暖光，一只手把手机扣在床头，指尖停在开关旁；画面不做产品特写。",
+          "on_screen_text": "又是这一晚",
+          "voiceover": "关灯以后，时间好像变得很慢。",
+          "asset_request": "需拍摄的深夜卧室空镜、手部与灯光素材；尚未授权任何人物、场景、音乐或字体。",
+          "evidence_needed": "受众调研确认“关灯后时间变慢”能引发目标用户共鸣；确认无健康、睡眠或身体效果暗示；品牌手册确认文字语气。"
+        },
+        {
+          "shot_id": "S02",
+          "time_range": "4-8s",
+          "visual": "待拍的手部日常空镜：一只手在床单上反复整理被角，手机屏幕短促亮起又熄灭，人物面孔始终不出镜。",
+          "on_screen_text": "你不是一个人",
+          "voiceover": "你又翻了个身，手机亮了又暗。",
+          "asset_request": "需拍摄的手部、被角、手机屏幕空镜；屏幕内容需用自制无品牌占位画面，不使用他人应用界面或音乐。",
+          "evidence_needed": "确认该动作不暗示任何未经证实的睡眠、健康或功能信息；确认手机画面不包含第三方品牌、界面或受版权保护内容；平台规则核实亮屏画面的合规性。"
+        },
+        {
+          "shot_id": "S03",
+          "time_range": "8-12s",
+          "visual": "待拍的非品牌人物侧面剪影或背影空镜：一个人在窗边抱膝坐着，旁边空着的床位留出呼吸感；不展示可识别身份。",
+          "on_screen_text": "不用解释，也有人懂",
+          "voiceover": "有些晚上，不用解释，不是只有你一个人这样。",
+          "asset_request": "需拍摄或授权的坐姿剪影/背影素材；若使用真人需单独取得肖像授权，优先使用不露脸构图。",
+          "evidence_needed": "受众研究确认“不用解释”不构成对具体困境的评判；确认画面不导致“硬撑”“熬夜”等消费或美化；品牌手册确认品牌不评价用户生活状态。"
+        },
+        {
+          "shot_id": "S04",
+          "time_range": "12-16s",
+          "visual": "待拍的产品用途空镜：床头暖光下，一个外形中性的抱枕被整理好放在枕边，画面只展示形态与摆放，不展示发光、连接、数据或任何具体功能。",
+          "on_screen_text": "留一个安静的角落",
+          "voiceover": "也许它需要的，只是一个陪在旁边的安静角落。",
+          "asset_request": "需拍摄的抱枕外观与床头场景素材；若产品外观尚未获得品牌确认或素材授权，则本镜保持空镜或替换为品牌确认的静物。",
+          "evidence_needed": "产品方确认可展示的形态、用途与基础信息；品牌手册确认品类称谓；若出现任何智能部件须有已核实说明；确认不使用未证实的健康、睡眠或功能宣称。"
+        },
+        {
+          "shot_id": "S05",
+          "time_range": "16-20s",
+          "visual": "待拍的文字与手部空镜：屏幕字留白后出现“发给那个还没睡的人”，一只手点按发送，画面只保留暖色小灯与手部轮廓。",
+          "on_screen_text": "发给那个还没睡的人",
+          "voiceover": "今晚，把这句发给那个还没睡的人。",
+          "asset_request": "需拍摄的发送动作与暖灯空镜；相关字体、音效或背景音乐均未授权，须另行确认。",
+          "evidence_needed": "平台规则核实“发给那个还没睡的人”作为行动号召是否触达平台限制；受众研究确认此行动号召的接受度；确认分享口播不暗示任何健康、睡眠或情绪效果。"
+        }
+      ]
+    },
+    "platform_variants": [
+      {
+        "platform_id": "wechat_official_account",
+        "title": "又是这一晚，你也有过吗？",
+        "caption": "关灯以后，时间好像变得很慢。有些晚上，不用解释，也有人懂。把这句话转给同一种夜晚的人。——内部草案，平台规则尚未在 staging 复核。",
+        "status": "DRAFT_PLATFORM_RULES_NOT_REVALIDATED"
+      },
+      {
+        "platform_id": "xiaohongshu",
+        "title": "又是这一晚｜发给那个还没睡的人",
+        "caption": "关灯以后，时间好像变得很慢。你不是一个人。这版是内部草案，平台规则尚未在 staging 复核。",
+        "status": "DRAFT_PLATFORM_RULES_NOT_REVALIDATED"
+      },
+      {
+        "platform_id": "douyin",
+        "title": "又是这一晚，发给那个还没睡的人",
+        "caption": "关灯以后，时间好像变得很慢。你不是一个人。这版是内部草案，平台规则尚未在 staging 复核。",
+        "status": "DRAFT_PLATFORM_RULES_NOT_REVALIDATED"
+      },
+      {
+        "platform_id": "youtube",
+        "title": "又是这一晚，发给那个还没睡的人｜内部预检草案",
+        "caption": "关灯以后，时间好像变得很慢。你不是一个人。这版是内部草案，平台规则尚未在 staging 复核。",
+        "status": "DRAFT_PLATFORM_RULES_NOT_REVALIDATED"
+      },
+      {
+        "platform_id": "tiktok",
+        "title": "又是这一晚，发给那个还没睡的人",
+        "caption": "关灯以后，时间好像变得很慢。你不是一个人。这版是内部草案，平台规则尚未在 staging 复核。",
+        "status": "DRAFT_PLATFORM_RULES_NOT_REVALIDATED"
+      },
+      {
+        "platform_id": "instagram",
+        "title": "又是这一晚，发给那个还没睡的人",
+        "caption": "关灯以后，时间好像变得很慢。你不是一个人。这版是内部草案，平台规则尚未在 staging 复核。",
+        "status": "DRAFT_PLATFORM_RULES_NOT_REVALIDATED"
+      }
+    ],
+    "claim_risks": [
+      {
+        "phrase": "改善睡眠／提升睡眠质量",
+        "why_risky": "属于确定的睡眠功效宣称，本文没有科学或临床证据，不能作为标题、口播、屏幕字或平台文案使用。",
+        "handling": "不得使用，只能停留在风险记录中；若未来出现已核实证据，也需重新审查适用范围。"
+      },
+      {
+        "phrase": "缓解焦虑／舒缓情绪",
+        "why_risky": "属于情绪或身体疗效宣称，本文无用户研究与健康证据支撑。",
+        "handling": "不得使用，也不要用近义词替换后继续表达效果。"
+      },
+      {
+        "phrase": "助眠／治疗／治愈／根治／疗效",
+        "why_risky": "属于医疗或健康功能表达，超出内部预检的事实基础。",
+        "handling": "不得使用，产品出现时不得配任何暗示效果的解说。"
+      },
+      {
+        "phrase": "医生推荐／临床验证／监测脑波／调节神经",
+        "why_risky": "涉及专业背书、检测能力或神经调节等高风险表述，均无来源支持。",
+        "handling": "不得使用，也不可暗示存在此类背书或功能。"
+      },
+      {
+        "phrase": "智能睡眠抱枕能让你睡得更好",
+        "why_risky": "把产品与个体睡眠结果直接关联，构成未经证实的功效承诺。",
+        "handling": "不得使用；“智能睡眠抱枕”目前只是 brief 里的产品品类称呼，不能延展为可证实效果。"
+      },
+      {
+        "phrase": "别管我睡没睡",
+        "why_risky": "可能被解读为鼓励熬夜或对睡眠困境的轻率表达，也可能让平台认为存在不当引导。",
+        "handling": "不进入成片标题、屏幕字、口播或平台文案，仅保留在机会讨论和审核风险记录中。"
+      }
+    ],
+    "review_status": {
+      "factual": "BLOCKED_KNOWLEDGE_MISSING",
+      "brand": "BLOCKED_BRAND_GUIDELINES_MISSING",
+      "copyright": "BLOCKED_ASSET_AUTHORIZATION_MISSING",
+      "platform": "BLOCKED_PLATFORM_RULES_NOT_REVALIDATED"
+    },
+    "external_actions_performed": []
+  }
+}

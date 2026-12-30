@@ -1,6 +1,6 @@
 # 能力缺口、Skill/MCP、插件与补丁生命周期
 
-状态：2026-12-30。此文档是 staging 的能力自增长契约，不是“员工已经升级”或“插件已安装”的证明。当前 `skill-registry.yaml` 中 `active_bindings=[]`，bundle/patch 仅保留历史候选状态；生产放行仍关闭。
+状态：2026-12-30。此文档是 staging 的能力自增长契约，不是“员工已经升级”或“插件已安装”的证明。当前 `skill-registry.yaml` 有一个经真实模型加载验证的低风险只读 Skill `armywan-content-preflight`：仅安装在隔离 `var/armywan-staging-20261230/home`，无生产安装或发布授权。bundle/patch 仅保留历史候选状态；生产放行仍关闭。
 
 ## 1. 员工不会做时，先形成能力缺口，不换个说法重试
 
@@ -48,9 +48,9 @@
 
 通过隔离验证的 Skill/MCP/bundle 只进入 PR/契约和版本清单；至少 staging 三个连续内部任务、独立恢复和回滚测试后再成为生产候选。权限矩阵要显式写 default deny、read-only、dispatch-required 与人工确认类型，不能把“已装成功”当“已获许可”。
 
-## 5. 本轮实际差距
+## 5. 本轮实际进展与差距
 
-- `skill-registry.yaml` 仅目录与建议，`active_bindings:[]`、`installed:false`；未向任何 DSH profile 安装 Skill。
-- MCP 注册仅占位且 `NOT_COLLECTED`，没有真实连接器健康或授权证据。
-- 候选 DSH 的部分 bundle/patch 状态记录为 staging 观察，尚未解决为允许生产的状态；本新增没有安装、启停或升级任何 bundle/patch。
-- 任何真实缺口仍应在 staging 记录，获创始人审批前不得把候选改为 live 或宣称员工已获增强。
+- 已验证一个低风险 Skill：`skills/armywan-content-preflight/SKILL.md` 的副本安装到隔离 `var/armywan-staging-20261230/home/skills/armywan-content-preflight/SKILL.md`，哈希与源一致；真实调用只开放 `skill` 工具，DSH 目录发现该 Skill、模型发出了唯一 `skill` 调用并读取正文，最终草稿通过合同校验（见 `integrations/content-rehearsal/verification.json`）。这只是 staging 生效，不是生产启用或能力全面升级。
+- `skill-registry.yaml` 记录该 staging active binding（真实 model assistant 消息 2 条、tool 调用 1 个），其余仍为候选/建议；未安装或切换到任何 live profile，也未安装/启停/升级 bundle、patch 或 MCP。
+- MCP 注册仍为空/NOT_COLLECTED，没有真实连接器健康或平台授权证据；平台能力缺口应通过老板操作卡请求必要登录，技术配置和健康检查由 DSH 负责。
+- 候选 DSH 的部分 bundle/patch 状态仍是 staging 观察，未解决为允许生产的状态；没有创始人放行就不得改 live 或宣称员工已获增强。至少三个连续内部任务、独立恢复/回滚等生产候选前置证据尚未由本次 Skill 演练满足。

@@ -1,6 +1,6 @@
 # 内容生产、协作审核与发布契约（staging）
 
-状态：2026-12-30。`integrations/stage-control/control-plane.mjs` 已实现纯校验函数；**未进行真实内容生成、真实平台调用或公开发布**。知识源、平台与账号注册当前均为 `NOT_COLLECTED`，没有任何已批准的平台或真实账号。
+状态：2026-12-30。`integrations/stage-control/control-plane.mjs` 已实现纯校验函数。隔离 staging 中的真实文本模型已加载 `armywan-content-preflight` Skill，针对“智能睡眠抱枕”方向生成并通过**内部预检合同**；该草稿是待审假设，不是事实页或发布物。本轮**未生成真实视频/图片、未调用任何平台发布接口、未公开发布**。知识源、平台与账号注册当前仍为 `NOT_COLLECTED`，没有任何已验证的平台账号或发布批准。
 
 ## 1. 先有知识，再有内容
 
@@ -65,6 +65,10 @@
 - 撤回不是本地删文件：停止后续派发，撤销未提交，若平台支持则请求删除/隐藏/下架，记录曝光范围、保留回执并通知创始人。
 - 账号过期/范围变化/二次验证/风控：标 `REAUTH_REQUIRED`、`SCOPE_CHANGED` 或交人工处理；不得绕过验证码、风控或审核申请。
 
-## 7. 当前缺口
+## 7. 本轮 internal preflight 的结果与边界
 
-事实知识源为空（`NOT_COLLECTED`）；没有真实模型、账号或平台的一手 staging 记录；六平台均为 `staging_verified:false`；因此 `evaluateFinalRequirements()` 报 `CONTENT_BLOCKED_KNOWLEDGE_MISSING` 与账号/平台未验证。不能把本文件当实际内容成果或发布清单。
+- 真实调用证据：`integrations/content-rehearsal/verification.json`。隔离 staging 的 `qwen-token-plan-cn / deepseek-v4.1-flash-1214` 真实读取目录并调用唯一 `skill` 工具加载 `armywan-content-preflight`；工具结果回传了 Skill 正文，最终模型消息为严格 JSON，`passed:true`、`validation_errors:[]`。观测到 2 条 model assistant 消息（一次加载 Skill、一次给出最终内容），没有改派其他模型。
+- 该次模型输出保存在 `integrations/content-rehearsal/pillow-preflight-20261230-01.json`（模型原始输出 SHA-256：`f1140cbcd8383d49b1ca66819b01b796db5b20d723c281ae350e96c77c449dd2`）。它是 `ARMYWAN_STAGING_CONTENT_PREFLIGHT_V1` 内部草案，`publishability=CONTENT_BLOCKED_KNOWLEDGE_MISSING`；其中 `fact_firewall` 五类已核实事实/授权资产数组全为空，`external_actions_performed=[]`。
+- Skill 产出 7 类知识缺口请求、9 个只作机会假设的洞察、5 个方向（推荐 DIR-A：同一夜晚的极简日常叙事）、七类缺口未补齐时不写成事实，给出五镜 20 秒 9:16 草案、六平台语气草案及四审阻断项。知识缺口请求登记在 `integrations/content-knowledge/knowledge-source-registry.yaml` 的 `pending_sources`，每项 `status: NOT_COLLECTED`、`verified_claim: null`，不是已核实事实。
+- 真实缺口/授权操作卡在 `integrations/content-rehearsal/owner-action-cards.yaml`：一张业务事实输入卡、六张平台登录/授权卡；全部为 `WAITING_FOR_OWNER_*`，明确没有自动付费或外发权限。技术 YAML/MCP/bundle/patch/配置由 DSH 负责，老板只提供业务事实或完成必要授权。
+- 模型是 `read-only`，只启用了 `skill` 工具；写文件、网络、子代理、插件等工具被禁用。平台规则仍只是待 staging 复核的官方来源声明，六平台 `staging_verified:false`、账号 `NOT_TESTED`，未验证任何平台发布入口或权限。因此 `evaluateFinalRequirements()` 当前仍因知识源为空、平台/账号未验证等阻断；不能把内部预检草案当实际发布清单或业务成果。

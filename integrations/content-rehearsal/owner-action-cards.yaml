@@ -1,0 +1,151 @@
+schema: armywan.owner-action-cards.v1
+card_set_id: OWNER-ACTIONS-20261230-01
+generated_at: "2026-12-30T16:12:00+08:00"
+audience: founder_boss_only
+language: zh-CN
+truth_status: OWNER_INPUT_AND_AUTH_NOT_YET_PROVIDED
+technical_setup_owner: DSH_NOT_OWNER
+note: "These cards ask only for business decisions, business documents, account login or platform consent. DSH owns YAML, MCP, bundle, patch, migration, credentials storage, health checks and evidence. A card is not a publication approval, payment authorization or legal opinion."
+cards:
+  - id: OWNER-CONTENT-FACTS-20261230-01
+    kind: BUSINESS_FACTS_AND_ASSETS
+    status: WAITING_FOR_OWNER
+    priority: HIGH
+    title: "提供智能睡眠抱枕的真实产品、品牌、受众、证据与可用素材"
+    why_needed: "真实模型已加载审核 Skill 并产出内部预检草案，但缺少可核验来源。内容被正确阻断；不能靠猜测把产品功能、健康作用、用户故事或素材当作事实。"
+    owner_simply_do:
+      - "按下面七项回复或上传文件/授权素材；无需编辑 YAML、运行命令或安装任何技术组件。"
+      - "只需提供你知道且可核实的内容；不确定的请写“不确定”，不要为了通过审核补写疗效或数据。"
+    requested_items:
+      - category: product
+        ask: "可核实的产品名称、官方参数/说明书、包装清单、价格与售后政策。"
+      - category: brand
+        ask: "品牌名称/手册/Logo 使用规范、品牌语气、禁用表达和品牌故事。"
+      - category: audience
+        ask: "目标人群、真实用户访谈或调研、已授权的用户原话和典型使用场景。"
+      - category: evidence
+        ask: "任何睡眠、情绪、身体相关表述的科学/临床证据及适用范围；没有证据也可直接说没有。"
+      - category: business_goal
+        ask: "本条视频要达成什么（认知/种草/转化/拉新）、目标平台/市场、目标人群、预算与可用素材期限。"
+      - category: asset
+        ask: "已授权可用的产品/人物/场景照片或视频、音乐、字体、Logo 及授权范围与期限。"
+      - category: platform_rule
+        ask: "已确认的目标平台账号类型及最新平台规则；没有的话由 DSH 后续查官方规则并复核。"
+    dsh_settings_location: "无需配置。直接在对话回复或提供业务文件/素材即可。"
+    permissions_needed: "仅真实业务资料所有权或提供授权；不得提供平台密码或 API key 明文。"
+    fees: "无费用。若未来需购买素材/服务或付费生成，DSH 会先在真正触发前单独列明金额并请求授权。"
+    dsh_will_automatically_continue_after_owner_input:
+      - "登记并校验知识来源、有效期、负责人、版本、可信度与内容哈希。"
+      - "仅把已核实来源转为可用事实；随后重新生成预检草案并逐平台复核规则。"
+      - "仍不发布；公开内容继续等最终高影响批准。"
+    blocks: [CONTENT_BLOCKED_KNOWLEDGE_MISSING, FINAL_PUBLICATION_APPROVAL_STILL_REQUIRED]
+  - id: OWNER-PLATFORM-WECHAT-20261230-01
+    kind: ACCOUNT_LOGIN_AND_PERMISSION
+    platform: WeChat
+    status: WAITING_FOR_OWNER_AUTH
+    priority: MEDIUM
+    title: "微信公众平台：登录授权并发起 staging 草稿测试"
+    why_needed: "旧账号状态和授权均未从旧资料中得到可复用凭据，不能假定已开通自动发布接口。"
+    owner_simply_do:
+      - "在电脑官方微信公众平台登录管理员账号（建议只用一次性扫码/官方 OAuth，不要把密码、密钥发到对话）。"
+      - "确认认证主体、账号管理权限和是否可申请或已获草稿/发布相关 API 权限。"
+    dsh_settings_location: "DSH Settings → 平台账号与权限 → 微信公众平台 → 开始登录/授权。若该入口尚未显示，告诉 DSH 补齐；老板不要手工改配置。"
+    permissions_needed: "已认证公众号管理员登录；官方允许的草稿/发布接口权限及相应 openid/账号引用。DSH 只保存安全存储引用。"
+    fees: "平台认证、认证年审或接口权限可能有平台费用，当前金额未核实；不会自动支付，发生费用前由 DSH 单独请求确认。"
+    dsh_will_automatically_continue_after_authorization:
+      - "自动读取账号类型/认证状态与已授予权限，记录账号引用而不记录秘密。"
+      - "若允许，执行至多一次私密、无客户数据、无外发通知的 staging 草稿测试并保存平台回执；否则保留准确阻断原因。"
+    external_publish_allowed: false
+  - id: OWNER-PLATFORM-XIAOHONGSHU-20261230-01
+    kind: ACCOUNT_LOGIN_AND_PERMISSION
+    platform: Xiaohongshu
+    status: WAITING_FOR_OWNER_AUTH
+    priority: MEDIUM
+    title: "小红书：登录专业号并确认可用的官方内容能力"
+    why_needed: "当前只有平台规则来源待复核，没有已授权账号引用。OAuth 登录本身不等于拥有自动笔记发布权限。"
+    owner_simply_do:
+      - "打开官方小红书专业号/开放平台页面，以管理员登录并查看可申请或已开通的权限。"
+      - "如果是企业/专业号，确认主体、账号和可用能力；只授权官方页面列出的范围。"
+    dsh_settings_location: "DSH Settings → 平台账号与权限 → 小红书 → 开始登录/授权。未出现入口时由 DSH 补齐，不要求老板配置 MCP/YAML。"
+    permissions_needed: "专业号/开放平台管理员授权；以官方当前开放能力为准。若没有可自动发笔记的权限，测试应停在草稿或如实标记无能力，不绕过验证码或风控。"
+    fees: "账号认证、平台服务或接口可能有费用，当前金额与是否收费未核实；不会自动付费。"
+    dsh_will_automatically_continue_after_authorization:
+      - "只读核对实际账号类型、区域、scope 和设备码用途；按官方文档做无发布通知的最小草稿测试，或保留阻断。"
+    external_publish_allowed: false
+  - id: OWNER-PLATFORM-DOUYIN-20261230-01
+    kind: ACCOUNT_LOGIN_AND_PERMISSION
+    platform: Douyin
+    status: WAITING_FOR_OWNER_AUTH
+    priority: MEDIUM
+    title: "抖音开放平台：登录并确认已审核应用与发布权限"
+    why_needed: "没有已授权抖音账号引用或经审核应用证明。视频上传 API 需要审过应用能力，不能假定普通账号可直接调用。"
+    owner_simply_do:
+      - "登录抖音开放平台和对应抖音账号，查看现有应用是否已通过审核及可选的视频发布 scope。"
+      - "如果是新应用或缺少权限，按官方提示提交；可授权 DSH 读取官方回调与权限页，不提供账号密码。"
+    dsh_settings_location: "DSH Settings → 平台账号与权限 → 抖音 → 开始登录/授权。入口缺失属 DSH 实现待办。"
+    permissions_needed: "经审核的抖音开放平台应用及视频发布/上传相关授权 scope；具体以官方当前页面为准。"
+    fees: "平台开发者资质/认证或服务费用未核实，可能需企业主体；不会自动付费或购买接口。"
+    dsh_will_automatically_continue_after_authorization:
+      - "核对应用审计状态、账号引用和已授予 scope；仅执行官方允许的最小私有 staging 测试并记录回执，不发布公开内容。"
+    external_publish_allowed: false
+  - id: OWNER-PLATFORM-YOUTUBE-20261230-01
+    kind: ACCOUNT_LOGIN_AND_PERMISSION
+    platform: YouTube
+    status: WAITING_FOR_OWNER_AUTH
+    priority: MEDIUM
+    title: "YouTube：登录频道并授权上传到非公开测试状态"
+    why_needed: "没有已验证的频道授权或 YouTube Data API 上传配额；不能默认公开上传。"
+    owner_simply_do:
+      - "用拥有目标 YouTube 频道管理权限的 Google 账号登录官方授权页面。"
+      - "同意官方 youtube.upload 等最小权限；确认测试频道可接收 private/unlisted 上传。"
+    dsh_settings_location: "DSH Settings → 平台账号与权限 → YouTube → 开始登录/授权。技术客户端凭证、回调地址、MCP 与配额核验由 DSH 处理。"
+    permissions_needed: "目标频道管理权限；Google OAuth 的 youtube.upload（及其他实际必需最小范围）与可用 API 配额。"
+    fees: "Google API 配额通常有免费额度/配额规则，超额费用或不可充值事项以官方为准且未核实；不会自动购买或设置付款。"
+    dsh_will_automatically_continue_after_authorization:
+      - "先读取频道状态并检查上传配额；若允许且成本受控，只做至多一次私密/未列出 staging 测试并记录结果，绝不设为公开或unlisted后擅自public。"
+    external_publish_allowed: false
+  - id: OWNER-PLATFORM-TIKTOK-20261230-01
+    kind: ACCOUNT_LOGIN_AND_PERMISSION
+    platform: TikTok
+    status: WAITING_FOR_OWNER_AUTH
+    priority: MEDIUM
+    title: "TikTok：登录并确认 Direct Post 或草稿上传资格"
+    why_needed: "没有已授权 TikTok 账号或审过的客户端权限。video.upload 只用于草稿上传，Direct Post 需视频发布权限与审核，二者不能混为一谈。"
+    owner_simply_do:
+      - "登录 official TikTok Developers / TikTok 账号，检查已审应用、目标账号地区和可用 Direct Post 权限。"
+      - "授权官方页面列出的最小权限；若只有草稿能力，告诉 DSH 选择仅私密草稿测试。"
+    dsh_settings_location: "DSH Settings → 平台账号与权限 → TikTok → 开始登录/授权。技术项由 DSH 配好，老板不需编辑配置。"
+    permissions_needed: "经审核的 TikTok 应用与 video.upload 或 video.publish 等实际可用最小权限；账号地区/内容发布设置须符合官方限制。"
+    fees: "TikTok 应用审核、广告或开发者服务可能产生资格或费用要求，当前是否收费未核实；不会自动付费。"
+    dsh_will_automatically_continue_after_authorization:
+      - "读取实际账号与 scopes；只有官方允许且风险受控时做至多一次私密 staging 草稿测试，无权限则不重试、不绕风控。"
+    external_publish_allowed: false
+  - id: OWNER-PLATFORM-INSTAGRAM-20261230-01
+    kind: ACCOUNT_LOGIN_AND_PERMISSION
+    platform: Instagram
+    status: WAITING_FOR_OWNER_AUTH
+    priority: MEDIUM
+    title: "Instagram：登录专业账号并确认 Meta 应用与内容权限"
+    why_needed: "没有已验证的 Instagram 专业账号和 Meta 应用授权。内容发布需要公开可获取媒体与正确容器/发布权限，不能假定普通账号可用。"
+    owner_simply_do:
+      - "使用管理目标 Instagram 专业账号的 Meta 账号登录官方 Meta 开发者/权限页面，确认账号为 Professional/Business 类型。"
+      - "授权 Instagram 内容发布等相关最小权限，并了解 PAA（专业账号授权）、令牌与 24 小时容器限制。"
+    dsh_settings_location: "DSH Settings → 平台账号与权限 → Instagram → 开始登录/授权。技术配置、回调与媒体获取验证由 DSH 负责。"
+    permissions_needed: "必要的 Meta 应用审核、Instagram 专业账号授权与内容发布权限；可公开获取的测试媒体 URL/hosting（由 DSH 准备，不能公开客户资料）。"
+    fees: "Meta 应用审核/平台账号可能免费或有商业要求，具体当前费用未核实；公开素材托管也可能有费用，触发前单独确认。"
+    dsh_will_automatically_continue_after_authorization:
+      - "核对专业号类型、授权范围、媒体可获取性和 quota；仅由官方流程执行至多一次私密/非公开 staging 测试，记录容器和发布状态，不公开发布。"
+    external_publish_allowed: false
+not_yet_required_cards:
+  - id: OWNER-FINAL-PUBLISH-APPROVAL
+    status: NOT_REQUESTED_CONTENT_NOT_READY
+    note: "待真实事实补齐、平台规则复核与四审完成后再向老板提交最终发布卡。"
+  - id: OWNER-PAID-ACTION-AUTH
+    status: NOT_REQUESTED_NO_PAID_CALL_PLANNED
+    note: "不会自动开通会员、投放或付费接口。真正需要付费时先展示金额、用途、上限与撤销方式。"
+  - id: OWNER-HAPPYWAN-REAUTH
+    status: NOT_REQUIRED_CURRENT_REBIND_AND_STAGING_RUNTIME_TESTS_VERIFIED
+    note: "HappyWan 已由 DSH 从旧设置只读发现并在隔离 staging 重新绑定；本阶段无需老板重新授权。若未来 provider 返回密钥失效/过期，再自动生成重新授权卡。"
+  - id: OWNER-TEXT-MODEL-CONFIGURATION
+    status: NOT_REQUIRED_DSH_AUTO_REBOUND_AND_RUNTIME_VERIFIED
+    note: "文本模型已在隔离 staging 绑定并实测 primary-planner/internal-test 工具循环；不向老板索要 API key 或手动配置。"
