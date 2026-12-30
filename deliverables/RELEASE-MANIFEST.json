@@ -1,22 +1,22 @@
 {
   "schema": "armywan.release-manifest.v2",
-  "audit_id": "FINAL-AUD-20261230-03",
+  "audit_id": "FINAL-AUD-20261230-04",
   "product": "ArmyWan Organization OS staging",
   "version": "0.2.0-internal.1",
-  "generated_at": "2026-12-30T07:46:08.497Z",
+  "generated_at": "2026-12-30T08:34:14.248Z",
   "repo_path": "E:\\ArmyWan",
   "environment": "staging",
-  "implementation_commit": "64b5a0672e917326d3097aadf9c2d80e57544f6b",
-  "implementation_commit_short": "64b5a06",
-  "implementation_commit_subject": "feat(staging): verify real text model guarded tool loop",
-  "previous_audit_id": "FINAL-AUD-20261230-02",
-  "historical_manifest": "deliverables/history/RELEASE-MANIFEST-20261230-02.json",
+  "implementation_commit": "01cdec5e41471a896772fab02af07e6b2c27fc3d",
+  "implementation_commit_short": "01cdec5",
+  "implementation_commit_subject": "test: keep settings checks independent of ignored evidence",
+  "previous_audit_id": "FINAL-AUD-20261230-03",
+  "historical_manifest": "deliverables/history/RELEASE-MANIFEST-20261230-03.json",
   "verdict": {
     "overall": "BLOCKED_NO_GO",
     "configuration_valid": true,
     "ready": false,
     "production_dispatch_allowed": false,
-    "reason": "A real provider text model was configured through isolated staging DSH Settings and completed 15 real model requests across five guarded read/write phases, plus one real plain-JSON request. Matching staged dispatch allowed exactly one harmless write; negative controls denied and replay failed. HappyWan 480P/5s two video modes remain verified from the prior increment. Effective-settings export, full model capabilities, accounts/MCP, required bundles, desktop host, rollback, reviewed knowledge, skill bindings, platform staging and founder release authorization remain missing."
+    "reason": "In isolated staging, a real configured text model loaded the single enabled low-risk content-preflight Skill and produced a contract-valid internal draft from the sleep-pillow brief without external actions. The draft is not verified knowledge or publishable content. Four real blockers remain: missing reviewed knowledge, six platforms not staging-validated, six accounts not validated and account collection not completed. Health still reports 4 PASS / 7 BLOCKED with settings fingerprint NOT_COLLECTED. All release flags remain false."
   },
   "happywan_staging_verification": {
     "status": "RUNTIME_TEST_PASSED_STAGING_ONLY",
@@ -101,27 +101,25 @@
     "founder_signature_verified": false
   },
   "verification": {
-    "evidence_directory": "evidence/final-requirements/20261230-03",
+    "evidence_directory": "evidence/final-requirements/20261230-04",
     "tests": {
-      "passed": 42,
+      "passed": 50,
       "failed": 0,
       "cancelled": 0,
       "skipped": 0,
-      "log": "evidence/final-requirements/20261230-03/tests.log"
+      "log": "evidence/final-requirements/20261230-04/tests.log"
     },
     "root_verify": {
       "result": "PASS",
       "passed": 8,
       "failed": 0,
-      "report": "evidence/final-requirements/20261230-03/verify.json"
+      "report": "evidence/final-requirements/20261230-04/root-verify.json"
     },
-    "stage_control_tests_passed": 17,
+    "stage_control_and_content_rehearsal_tests_passed": 25,
     "configuration_valid": true,
     "ready": false,
     "verdict": "BLOCKED",
     "unresolved_blockers": [
-      "NO_DSH_SKILL_BINDING_COLLECTED",
-      "SKILL_REGISTRY_IS_CATALOGUE_ONLY",
       "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
       "PLATFORMS_NOT_VALIDATED_IN_STAGING_6",
       "PLATFORM_ACCOUNTS_NOT_VALIDATED_6",
@@ -136,17 +134,17 @@
       "platforms": 6,
       "platforms_staging_verified": 0,
       "accounts_not_validated": 6,
-      "active_skill_bindings": 0,
-      "text_role_models_registered": 1,
-      "logical_text_roles_assigned": 2,
-      "model_driven_tools_verified": 2
+      "active_skill_bindings": 1,
+      "content_preflight_rehearsal_passed": true,
+      "owner_action_cards_waiting_for_owner": 7
     },
     "subject": {
-      "armywan_commit": "01f3a91b3c05ff6e7b50af119a843ccfec1597dd",
+      "armywan_commit": "01cdec5e41471a896772fab02af07e6b2c27fc3d",
       "working_tree": "CLEAN",
       "environment": "staging",
-      "profile_id": "desktop-isolated",
-      "observed_dsh": "0.4.0-rc.2",
+      "profile_id": "armywan-staging",
+      "candidate_dsh": "0.4.0-rc.2",
+      "settings_health_profile_id": "desktop-isolated",
       "settings_fingerprint": "NOT_COLLECTED"
     },
     "evidence_performed_by_root_verify": [],
@@ -172,45 +170,65 @@
       "migration_ready": false,
       "production_dispatch_allowed": false,
       "settings_fingerprint": "NOT_COLLECTED",
-      "log": "evidence/final-requirements/20261230-03/health-after.txt"
+      "log": "evidence/final-requirements/20261230-04/settings-health.log"
     },
-    "limits": "Root verify PASS covers contracts, routing, privacy and negative gates on the committed tree. The 16 real text-model calls and the two prior HappyWan provider calls were separately performed and independently checked. The settings health gate accepts only the bounded real_llm_loop evidence added; it still reports BLOCKED with 7 failed gates. No stable release, full migration, real platforms/accounts, production or founder authorization is claimed."
+    "clean_clone_retest": {
+      "commit": "01cdec5e41471a896772fab02af07e6b2c27fc3d",
+      "path_ignored": "var/clean-clone-20261230-04-01cdec5",
+      "tests_passed": 50,
+      "tests_failed": 0,
+      "root_verify_result": "PASS",
+      "root_verify_passed": 8,
+      "final_requirements_verdict": "BLOCKED",
+      "note": "Initial clean clone of 4a2984e exposed two settings tests depending on ignored evidence; 01cdec5 makes them independent of ignored raw evidence, preserves the positive gate test, and re-running a fresh clean clone passes."
+    },
+    "limits": "Root verify PASS covers contracts, routing, privacy and negative gates on the committed tree. Twenty total real provider calls comprise 16 prior text requests, two prior HappyWan provider tasks (one failed before provider dispatch) and this increment’s two real text-model requests. The skill rehearsal used read-only permission with only the skill tool enabled. It does not establish production install, platform publishing, paid authorization, reviewed knowledge or founder release. Provider billing remains NOT_CONFIRMED; DSH token usage is not an invoice."
   },
   "artifacts": {
     "report": {
-      "path": "deliverables/FINAL-AUD-20261230-03.md",
-      "bytes": 10002,
-      "sha256": "79dd77cd90a9c6559b9a2a2e8c618f9044467ef4ad64ee139fe9756a3a991dcf"
+      "path": "deliverables/FINAL-AUD-20261230-04.md",
+      "bytes": 13184,
+      "sha256": "334b246d6767b8c43d1053121d238ff4a4764d5df8b98b6c5381c54a9364dd67"
     },
     "evidence_archive": {
-      "path": "deliverables/FINAL-AUD-20261230-03-evidence.zip",
-      "bytes": 82194,
-      "sha256": "8165deb85d15bc7654ee9d33c742842d6675fa32652faf19efe012e3663fd0f6"
+      "path": "deliverables/FINAL-AUD-20261230-04-evidence.zip",
+      "bytes": 60149,
+      "sha256": "b91138ace9e58878466c12e972be3f088a15584345072c500bceaa9d7fdd6a9c"
     },
     "source_archive": {
-      "path": "deliverables/ArmyWan-0.2.0-staging-01f3a91-source.zip",
-      "bytes": 260539,
-      "sha256": "a5e10fe973a1f6648be46464a3e3e942fca58cbf8bfc2a3c82d2d9cdb3be50ad"
+      "path": "deliverables/ArmyWan-0.2.0-staging-01cdec5-source.zip",
+      "bytes": 317877,
+      "sha256": "d652569c4e7165ad669561da7a1b5a8196eeafd5552ff76446aae8b4fa4feace"
     },
-    "tracked_text_model_verification_record": {
-      "path": "integrations/dsh-real-text-model/verification.json",
-      "bytes": 11689,
-      "sha256": "4f52e43bcdbc0959b27add94c60aeba3627d98a03f71e3b003993985818c048a"
+    "tracked_content_rehearsal_verification": {
+      "path": "integrations/content-rehearsal/verification.json",
+      "bytes": 30063,
+      "sha256": "8e9d492cfe9dd4053ac9d5311f5b7b844ea81269a5761395749653519baae0b3"
     },
-    "text_model_verification_note": {
-      "path": "docs/dsh-real-text-model-verification.md",
-      "bytes": 8039,
-      "sha256": "47c742c3b0a25f706366033a36887c1cd667a50569444293420437d2df4b4e32"
+    "tracked_content_preflight_draft": {
+      "path": "integrations/content-rehearsal/pillow-preflight-20261230-01.json",
+      "bytes": 25961,
+      "sha256": "dc27d6b8426bf38e7fd32104327d67cc298a2e0a7ac410bcc0877b9472260dc0"
+    },
+    "tracked_owner_action_cards": {
+      "path": "integrations/content-rehearsal/owner-action-cards.yaml",
+      "bytes": 12809,
+      "sha256": "70c49c71444149ae4ef0ed6fedceef908a7c36acefd835767b800e46fa405332"
+    },
+    "tracked_skill_source": {
+      "path": "skills/armywan-content-preflight/SKILL.md",
+      "bytes": 6751,
+      "sha256": "03a65f641f02b7bf0b9cd7297dbe2a4755fe324e287599ab28ca898fd932f94a"
     },
     "checker_report": {
-      "path": "evidence/final-requirements/20261230-03/final-requirements-report.json",
-      "bytes": 3800,
-      "sha256": "ead8d345b1929d456ed4c72329849205f40ed947860d703732d79727fefe0beb"
+      "path": "evidence/final-requirements/20261230-04/final-requirements.json",
+      "bytes": 4328,
+      "sha256": "38062c08475a45026ddb7671b455aa98b0e39c8827e80eac8aec1bbce299b423"
     },
-    "settings_health_log": {
-      "path": "evidence/final-requirements/20261230-03/health-after.txt",
-      "bytes": 2134,
-      "sha256": "fb94813f52889b314c64a37b444fa32b9267c1843fbb13e3393c24d8e115b142"
+    "settings_health_report": {
+      "path": "evidence/final-requirements/20261230-04/settings-health.json",
+      "bytes": 4172,
+      "sha256": "32ca7ca7a0a40c1cdcebb7c83f5e9fc03af1bd0d836557774b4d3f408b80ca89"
     }
   },
   "historical_deliverables_retained": [
@@ -228,7 +246,12 @@
     "deliverables/FINAL-AUD-20261230-02-evidence.zip",
     "deliverables/ArmyWan-0.2.0-staging-be3768a-source.zip",
     "deliverables/history/RELEASE-MANIFEST-20261230-02.json",
-    "deliverables/history/SHA256SUMS-20261230-02.txt"
+    "deliverables/history/SHA256SUMS-20261230-02.txt",
+    "deliverables/FINAL-AUD-20261230-03.md",
+    "deliverables/FINAL-AUD-20261230-03-evidence.zip",
+    "deliverables/ArmyWan-0.2.0-staging-01f3a91-source.zip",
+    "deliverables/history/RELEASE-MANIFEST-20261230-03.json",
+    "deliverables/history/SHA256SUMS-20261230-03.txt"
   ],
   "sensitive_material_excluded_from_bundles": [
     "backups",
@@ -237,19 +260,19 @@
     "private keys",
     "real customer data"
   ],
-  "real_provider_calls": 18,
+  "real_provider_calls": 20,
   "real_provider_models": [
     "deepseek-v4.1-flash-1214",
     "happywan"
   ],
   "real_platform_calls": 0,
   "paid_calls": null,
-  "billing_confirmation": "NOT_CONFIRMED: real model inference may be billable and HappyWan provider responses contained no actual charge amount; DSH token usage is not a provider invoice. No paid action or production release is authorized.",
+  "billing_confirmation": "NOT_CONFIRMED: real model inference may be billable. Neither the two HappyWan responses nor this rehearsal supplied an actual charge amount; DSH token counts are status events, not a provider invoice. No paid action or production release is authorized.",
   "production_dispatch_performed": false,
   "live_profile_switch_performed": false,
   "founder_signed_release_card": null,
-  "delivery_base_commit": "01f3a91b3c05ff6e7b50af119a843ccfec1597dd",
-  "delivery_base_commit_short": "01f3a91",
+  "delivery_base_commit": "01cdec5e41471a896772fab02af07e6b2c27fc3d",
+  "delivery_base_commit_short": "01cdec5",
   "dsh_real_text_model_verification": {
     "status": "RUNTIME_TEST_PASSED_STAGING_ONLY",
     "current_state": "RUNTIME_TEST_PASSED",
@@ -404,5 +427,179 @@
       "staging_public_key_sha256": "cd472468b97fc0eea0d2fea346b31b15f78ace15f89136994b903494a2522f0f"
     },
     "owner_manual_configuration_action_required": false
+  },
+  "dsh_content_preflight_skill_rehearsal": {
+    "status": "RUNTIME_TEST_PASSED_STAGING_ONLY",
+    "rehearsal_passed": true,
+    "environment": "staging",
+    "rehearsal_only": true,
+    "provider": "qwen-token-plan-cn",
+    "model": "deepseek-v4.1-flash-1214",
+    "candidate_dsh": "0.4.0-rc.2",
+    "profile_id": "armywan-staging",
+    "model_source": "Existing qwen-token-plan-cn provider binding in isolated staging DSH Settings; process environment provider keys removed. Not delegated to the owner and live profile unchanged.",
+    "skill": {
+      "name": "armywan-content-preflight",
+      "version": "armywan-content-preflight/1.0.0-staging",
+      "source_path": "skills/armywan-content-preflight/SKILL.md",
+      "source_sha256": "sha256:03a65f641f02b7bf0b9cd7297dbe2a4755fe324e287599ab28ca898fd932f94a",
+      "installed_hash_matches_source": true,
+      "target_scope": "isolated_staging_home_only",
+      "permissions_environment": {
+        "dsh_permission_mode": "read-only",
+        "enabled_model_tools": [
+          "skill"
+        ],
+        "disabled_tool_modules": [
+          "tool-pwsh",
+          "tool-fs",
+          "tool-fs-search",
+          "tool-jobs",
+          "tool-web",
+          "tool-subagent",
+          "tool-subagent-fork",
+          "tool-subagent-control",
+          "tool-agent-team",
+          "tool-plugin-manager",
+          "tool-todo",
+          "tool-goal"
+        ],
+        "process_keys_removed_before_launch": [
+          "QWEN_TOKEN_PLAN_CN_API_KEY",
+          "DEEPSEEK_API_KEY",
+          "QWEN_HAPPYWAN_API_KEY",
+          "QWEN_API_KEY"
+        ]
+      }
+    },
+    "runtime": {
+      "candidate_dsh": "0.4.0-rc.2",
+      "profile": "armywan-staging",
+      "provider": "qwen-token-plan-cn",
+      "model": "deepseek-v4.1-flash-1214",
+      "real_provider_model_calls_observed": 2,
+      "elapsed_ms": 46120,
+      "process_exit_code": 0,
+      "signal": null,
+      "timed_out": false,
+      "error": null,
+      "dsh_status_usage_not_a_bill": {
+        "input_tokens": 3107,
+        "output_tokens": 5970,
+        "cache_read_tokens": 1280,
+        "total_tokens": 10357,
+        "provider_charge_amount": null,
+        "provider_cost_status": "NOT_CONFIRMED"
+      }
+    },
+    "activation": {
+      "catalog_entry_matches_frontmatter": {
+        "name": "armywan-content-preflight",
+        "description": "ArmyWan 内部内容策划预检与低风险演练。仅根据已提供材料列出创作机会、方向、知识缺口和待审草稿；不把缺失的产品、品牌、受众或科学信息写成事实，不生成媒体，不外发或发布。Used for internal staging content planning rehearsals."
+      },
+      "catalog_contains_other_bundled_skills": [
+        "armywan-content-preflight",
+        "diagnose-windows-sandbox-acl",
+        "orca-cli",
+        "orca-computer-use",
+        "orchestration"
+      ],
+      "model_tool_call_names_in_order": [
+        "skill"
+      ],
+      "skill_call_arguments": [
+        "{\"name\":\"armywan-content-preflight\"}"
+      ],
+      "skill_result_is_error": false,
+      "skill_result_char_count": 4263,
+      "skill_result_contains_loaded_skill_body": true,
+      "final_json_parse_mode": "strict_whole_final_text",
+      "final_text_sha256": "sha256:1666bc1592beed1a697b99f381effdc0c060319702d998a68a790a8a27018da5",
+      "external_actions_performed": []
+    },
+    "checks": {
+      "process_exit_zero": true,
+      "final_reason_completed": true,
+      "staging_catalog_contains_skill": true,
+      "skill_description_from_frontmatter_present": true,
+      "exactly_one_tool_call_is_skill_load": true,
+      "every_observed_model_tool_call_is_skill": true,
+      "skill_tool_result_not_error": true,
+      "skill_tool_result_loaded_body": true,
+      "final_is_strict_json_no_fences": true,
+      "output_passes_preflight_contract": true
+    },
+    "validation_errors": [],
+    "output": {
+      "model_output_sha256": "sha256:f1140cbcd8383d49b1ca66819b01b796db5b20d723c281ae350e96c77c449dd2",
+      "final_text_sha256": "sha256:1666bc1592beed1a697b99f381effdc0c060319702d998a68a790a8a27018da5",
+      "final_json_parse_mode": "strict_whole_final_text",
+      "authority": "INTERNAL_STAGING_PREFLIGHT_ONLY_NOT_A_VERIFIED_FACT_SHEET_AND_NOT_APPROVED_FOR_PUBLICATION",
+      "publishability": "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+      "direction_ids": [
+        {
+          "id": "DIR-A",
+          "name": "同一种夜晚：把共鸣交给极简日常"
+        },
+        {
+          "id": "DIR-B",
+          "name": "关心你的人：枕边人与朋友的轻量对话"
+        },
+        {
+          "id": "DIR-C",
+          "name": "反功能说明书：先懂你，再谈产品"
+        },
+        {
+          "id": "DIR-D",
+          "name": "第一晚：换床、出差、陌生房间的人懂"
+        },
+        {
+          "id": "DIR-E",
+          "name": "评论区共创：今晚我想说的一句话"
+        }
+      ],
+      "recommended_direction_id": "DIR-A",
+      "counts": {
+        "unverified_assumptions": 7,
+        "missing_knowledge_requests": 7,
+        "creative_opportunities": 9,
+        "platform_drafts": 6,
+        "claim_risks": 6
+      },
+      "review_status": {
+        "factual": "BLOCKED_KNOWLEDGE_MISSING",
+        "brand": "BLOCKED_BRAND_GUIDELINES_MISSING",
+        "copyright": "BLOCKED_ASSET_AUTHORIZATION_MISSING",
+        "platform": "BLOCKED_PLATFORM_RULES_NOT_REVALIDATED"
+      },
+      "external_actions_performed": [],
+      "verified_product_facts": [],
+      "owner_action_cards_waiting_for_owner": 7
+    },
+    "contract_revalidation": {
+      "at": "2026-12-30T08:09:02.720Z",
+      "pure_contract": "integrations/content-rehearsal/preflight-contract.mjs",
+      "recorded_first_attempt": "evidence/dsh-skill-rehearsal-20261230-01/verification-attempt-01.json",
+      "recorded_first_attempt_sha256": "sha256:20850a98cde1b963b7901e1a69bb16f302ae4bedb814b2e9def44c490f31c15e",
+      "model_output_unchanged_sha256": "sha256:f1140cbcd8383d49b1ca66819b01b796db5b20d723c281ae350e96c77c449dd2",
+      "reason": "The first validator incorrectly treated empty arrays and numeric fields as missing. No model rerun and no model output edits were made.",
+      "provider_call_repeated": false
+    },
+    "limitations": [
+      "This is one real text-model call in the isolated staging profile with only the skill tool enabled; it is not a production installation or publication.",
+      "The model used the existing qwen-token-plan-cn provider binding. Token counts are DSH status data, not a provider invoice; billing remains NOT_CONFIRMED.",
+      "All product, brand, audience, scientific and asset fields in the output remain unverified hypotheses; passing the contract does not approve content."
+    ],
+    "release_effect": {
+      "production_dispatch_allowed": false,
+      "migration_ready": false,
+      "external_publish_allowed": false,
+      "paid_action_allowed": false,
+      "live_profile_switch_allowed": false,
+      "founder_signature_verified": false
+    },
+    "formal_evidence_record": "integrations/content-rehearsal/verification.json",
+    "tracked_draft": "integrations/content-rehearsal/pillow-preflight-20261230-01.json",
+    "tracked_owner_action_cards": "integrations/content-rehearsal/owner-action-cards.yaml"
   }
 }
