@@ -57,9 +57,9 @@ DSH 把模型、能力与执行权限分开管理：
 
 截至 2026-12-30 的独立 staging 快照：
 
-- `npm test`：**50/50 passed**
+- `npm test`：**52/52 passed**（含 recovery-drill 输出参数回归测试）
 - `npm run verify`：**PASS 8/8**
-- 全新干净克隆复测（在提交 `01cdec5` 上）：**50/50、verify 8/8、最终检查器一致为 BLOCKED**
+- 全新干净克隆复测：以本快照实际的 `main` 提交和其 GitHub Actions `verify` 结果为准；历史 `01cdec5` 的 50/50 记录不替代本次复测
 - 最终要求检查器：`configuration_valid=true`、`ready=false`、`verdict=BLOCKED_NO_GO`
 - DSH 设置健康门：**4 PASS / 7 BLOCKED**；`effective-settings-fingerprint` 目前为 `NOT_COLLECTED`，不能当成已采集的脱敏指纹
 - 真实外部发布、付费动作、生产账号改动：**0**

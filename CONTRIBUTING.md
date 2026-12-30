@@ -15,7 +15,7 @@
    node tools/check-final-requirements.mjs
    ```
 
-   当前基线为 50/50 测试、`verify` 8/8 PASS；最终检查器应报告 `configuration_valid=true`、`ready=false`、`verdict=BLOCKED_NO_GO`。不要把退出 0 或 BLOCKED 解释成生产放行；`npm run verify` 必须所有硬门通过才退出 0。
+   当前基线为 52/52 测试、`verify` 8/8 PASS；最终检查器应报告 `configuration_valid=true`、`ready=false`、`verdict=BLOCKED_NO_GO`。不要把退出 0 或 BLOCKED 解释成生产放行；`npm run verify` 必须所有硬门通过才退出 0。
 4. 规则、审批矩阵或生成式文档变化时，修改对应 YAML/生成源并运行 `npm run generate`，确认 `git diff` 只包含预期的锁/登记簿/Schema 变化；不要手改锁文件。
 5. 修 bug 先加一个能重现问题的负向测试；不要删除或弱化现有 fail-closed 断言来换绿色。
 6. PR 描述请写清：变更目的/影响范围、风险、实际执行的验证命令与结果、回滚方式、是否涉及账号、费用、外部发布、数据迁移或生产环境。没有执行过的验证写“未执行”，不要推测 PASS。

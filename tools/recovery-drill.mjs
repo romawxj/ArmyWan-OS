@@ -2,12 +2,13 @@
 // Isolated, local-only recovery drill. It never opens the live profile or the old repo.
 import { generateKeyPairSync } from 'node:crypto';
 import { mkdirSync, rmSync, cpSync, writeFileSync, readFileSync, openSync, writeSync, fsyncSync, closeSync, statSync, existsSync, readdirSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { join } from 'node:path';
 import { ROOT, parseYamlFile } from './generate-registries.mjs';
+import { resolveRecoveryOutput } from './recovery-output-path.mjs';
 import { Ledger } from '../core/ledger.mjs';
 import { sha256Hex, canonical } from '../core/canonical.mjs';
 
-const out = resolve(ROOT, process.argv[process.argv.indexOf('--out') + 1] || 'evidence/final-audit/FINAL-AUD-20261229-01/15-recovery-drill');
+const out = resolveRecoveryOutput(process.argv, ROOT);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'active'), { recursive: true });
 mkdirSync(join(out, 'backup'), { recursive: true });
