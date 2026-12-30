@@ -1,0 +1,39 @@
+schema: armywan.worker-pools.v1
+version: 1
+pools:
+  - name: research-worker
+    concurrency: 4
+    timeout_ms: 30000
+    circuit_breaker: { failure_threshold: 3, cooldown_ms: 60 }
+  - name: text-worker
+    concurrency: 4
+    timeout_ms: 30000
+    circuit_breaker: { failure_threshold: 3, cooldown_ms: 60 }
+  - name: review-worker
+    concurrency: 3
+    timeout_ms: 30000
+    circuit_breaker: { failure_threshold: 3, cooldown_ms: 60 }
+  - name: image-worker
+    concurrency: 2
+    timeout_ms: 60000
+    circuit_breaker: { failure_threshold: 2, cooldown_ms: 100 }
+  - name: video-worker
+    concurrency: 1
+    timeout_ms: 120000
+    circuit_breaker: { failure_threshold: 2, cooldown_ms: 200 }
+  - name: audio-worker
+    concurrency: 2
+    timeout_ms: 60000
+    circuit_breaker: { failure_threshold: 2, cooldown_ms: 100 }
+  - name: browser-worker
+    concurrency: 1
+    timeout_ms: 60000
+    circuit_breaker: { failure_threshold: 2, cooldown_ms: 100 }
+  - name: publish-worker
+    concurrency: 1
+    timeout_ms: 60000
+    circuit_breaker: { failure_threshold: 2, cooldown_ms: 100 }
+  - name: report-worker
+    concurrency: 2
+    timeout_ms: 60000
+    circuit_breaker: { failure_threshold: 3, cooldown_ms: 60 }

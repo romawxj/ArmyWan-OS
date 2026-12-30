@@ -57,10 +57,10 @@ DSH 把模型、能力与执行权限分开管理：
 
 截至 2026-12-30 的独立 staging 快照：
 
-- `npm test`：**52/52 passed**（含 recovery-drill 输出参数回归测试）
-- `npm run verify`：**PASS 8/8**
+- `npm test`：**65/65 passed**（含模块化 DAG、恢复、交付与路径安全正负例）
+- `npm run verify`：**PASS 11/11**（新增分支基线、旧路径残留、声明式登记表与模块化运行时）
 - 全新干净克隆复测：以本快照实际的 `main` 提交和其 GitHub Actions `verify` 结果为准；历史 `01cdec5` 的 50/50 记录不替代本次复测
-- 最终要求检查器：`configuration_valid=true`、`ready=false`、`verdict=BLOCKED_NO_GO`
+- 最终要求检查器：`configuration_valid=true`、`ready=false`、`verdict=BLOCKED`（放行结论仍为 `BLOCKED_NO_GO`）
 - DSH 设置健康门：**4 PASS / 7 BLOCKED**；`effective-settings-fingerprint` 目前为 `NOT_COLLECTED`，不能当成已采集的脱敏指纹
 - 真实外部发布、付费动作、生产账号改动：**0**
 - 内部商业演练、台账/一次性回执、恢复与隔离候选 DSH 证据可复验；DSH `0.4.0-rc.2` 是预发行候选而非稳定 `0.4.0` 验收，live profile 未迁移
@@ -85,7 +85,18 @@ npm run verify
 node tools/check-final-requirements.mjs
 ```
 
-说明：在前述 staging 快照下，最后一条应输出 `configuration_valid=true ready=false verdict=BLOCKED_NO_GO` 并以 0 退出，表示控制面自洽且**仍未 ready**；加 `--require-ready` 才会把任何阻断升级为失败。`npm run verify` 只有全部硬门通过才退出 0，缺失或阻断项不得写成 PASS。内部演练可用 `npm run drill`、`npm run recovery` 单独运行。
+说明：在前述 staging 快照下，最后一条应输出 `configuration_valid=true ready=false verdict=BLOCKED` 并以 0 退出，表示控制面自洽且**仍未 ready**；加 `--require-ready` 才会把任何阻断升级为失败。`npm run verify` 只有全部硬门通过才退出 0，缺失或阻断项不得写成 PASS。内部演练可用 `npm run drill`、`npm run recovery` 单独运行。
+
+## 模块化运行时与本地富媒体交付（staging）
+
+分支 `feat/modular-runtime-rich-delivery` 在保留旧目录和旧功能路径的前提下，新增 `apps/`、`packages/`、声明式登记表、SQLite 迁移与本地交付流水线。受控任务图支持并行依赖、局部重试、幂等副作用、暂停恢复、独立 worker 池、超时与熔断；正式交付格式为 `report.html + report.pdf + report.md + 原始媒体 + manifest.json + index.json`，HTML 仅使用已登记的本地相对资源。
+
+```powershell
+npm run deliver
+node --test tests/modular-runtime.test.mjs
+```
+
+详细的模块边界、状态模型、安全门与 DSH 呈现边界见 [`docs/modular-runtime-and-rich-delivery.md`](docs/modular-runtime-and-rich-delivery.md)。该演示只产生内部 preview、待审稿与离线交付证据，不调用付费模型、不发布、不切 live；放行矩阵仍全部为 `false`。
 
 GitHub 上的 [`verify`](.github/workflows/verify.yml) 工作流在 `windows-latest` 上以只读令牌运行测试、验证、最终要求检查器、内部演练并上传脱敏测试证据。默认工作流权限与仓库最小权限是外部 GitHub 设置，不由 YAML 自己声明完成。
 
@@ -94,6 +105,8 @@ GitHub 上的 [`verify`](.github/workflows/verify.yml) 工作流在 `windows-lat
 | 路径 | 内容 |
 |---|---|
 | [`core/`](core/) | 最小授权内核：单事务 Ledger、Ed25519 一次性批准回执、审计哈希链 |
+| [`apps/`](apps/)、[`packages/`](packages/) | 模块化单体：组合根、短生命周期 worker、任务 DAG、策略、审计、内容流水线、交付与恢复 |
+| [`capabilities/`](capabilities/)、[`policies/`](policies/)、[`roles/`](roles/)、[`schemas/`](schemas/)、[`migrations/`](migrations/) | 能力/角色/模型/策略登记表、JSON Schema、旧路径映射与 SQLite 迁移 |
 | [`governance/`](governance/) | 规则、审批矩阵、生命周期、13 类 Schema 与可复现锁 |
 | [`integrations/stage-control/`](integrations/stage-control/) | 模型路由、知识/发布门、能力缺口状态机与最终要求评估 |
 | [`integrations/dsh-settings/`](integrations/dsh-settings/) | DSH 设置契约、模型与能力登记、设置健康门与脱敏指纹 |
@@ -108,7 +121,7 @@ GitHub 上的 [`verify`](.github/workflows/verify.yml) 工作流在 `windows-lat
 - **默认拒绝 / 失败关闭**：高影响动作需要绑定主体、动作、范围与时间窗的一次性批准；批准人不能自我执行，回执不可重放。工具配置不是操作系统沙箱，裸模型不能直接派发生产任务。
 - **凭据零入仓**：仓库只保留脱敏引用、状态与不可逆摘要；不保存 API key、OAuth token、cookie、会话数据库、原始 profile、真实客户数据。GitHub 仓库启用 Secret Scanning、Push Protection 与 Dependabot；本地验证扫描 Git 候选源码集，两者职责不同、都不能替代秘密轮换。
 - **合并门**：`main` 的目标保护是禁止强推/删除、要求通过 `verify` 状态检查后由 PR 合并；`CODEOWNERS` 指向真实维护者 [`@romawxj`](.github/CODEOWNERS)。单一维护者场景下不虚报独立双人评审已完成；涉及创始人签署、资金或对外行为仍需额外原生授权。
-- **公开审计快照**：可复核报告见 [最终增量报告 04](deliverables/FINAL-AUD-20261230-04.md)、[报告 03](deliverables/FINAL-AUD-20261230-03.md)、[报告 02](deliverables/FINAL-AUD-20261230-02.md)、[报告 01](deliverables/FINAL-AUD-20261230-01.md)；机器可读交付见 [发布清单](deliverables/RELEASE-MANIFEST.json) 与 [SHA-256 清单](deliverables/SHA256SUMS.txt)。被 Git 忽略的运行证据保存在受控归档，不把原始日志/凭据/个人路径公开。
+- **公开审计快照**：可复核报告见 [最终增量报告 06](deliverables/FINAL-AUD-20261230-06.md)、[报告 05](deliverables/FINAL-AUD-20261230-05.md)、[报告 04](deliverables/FINAL-AUD-20261230-04.md)、[报告 03](deliverables/FINAL-AUD-20261230-03.md)、[报告 02](deliverables/FINAL-AUD-20261230-02.md)、[报告 01](deliverables/FINAL-AUD-20261230-01.md)；机器可读交付见 [发布清单](deliverables/RELEASE-MANIFEST.json) 与 [SHA-256 清单](deliverables/SHA256SUMS.txt)。被 Git 忽略的运行证据保存在受控归档，不把原始日志/凭据/个人路径公开。
 - **漏洞报告**：请按 [`SECURITY.md`](SECURITY.md) 私下报告，不要在公开 issue 贴密钥、cookie、客户数据或未修复漏洞细节。
 
 ## 边界与许可

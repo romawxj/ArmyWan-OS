@@ -1,0 +1,75 @@
+version: 1
+description: >-
+  Explicit retention and retirement map for legacy ArmyWan paths. Nothing is
+  deleted by this registry. mapped/migrated paths remain on disk as compatibility
+  paths until a reviewed removal commit; blocked paths have no approved drop-in
+  replacement and must not be removed. New apps/, packages/ and scripts/ code
+  must import new modules only. The merge gate validates this file against
+  schemas/legacy-path-map.schema.json before old paths may be archived.
+entries:
+  - old_path: core/canonical.mjs
+    new_path: packages/domain/index.mjs
+    status: migrated
+    owner: platform-core
+    removal_commit: null
+    reason: New domain canonicalJson is used by the runtime; legacy copy stays until existing tools no longer import it.
+  - old_path: core/errors.mjs
+    new_path: packages/domain/index.mjs
+    status: mapped
+    owner: platform-core
+    removal_commit: null
+    reason: Domain error types are available in the new package; legacy callers have not all been cut over.
+  - old_path: core/issuer.mjs
+    new_path: packages/policy-engine/index.mjs
+    status: mapped
+    owner: policy-governance
+    removal_commit: null
+    reason: PolicyEngine carries the new role/action decision path; legacy issuer/receipt behaviour still serves existing workflow tests.
+  - old_path: core/approvals.mjs
+    new_path: packages/policy-engine/index.mjs
+    status: mapped
+    owner: policy-governance
+    removal_commit: null
+    reason: Approval decisions move behind the policy boundary; legacy matrix consumers require parity work before cutover.
+  - old_path: core/ledger.mjs
+    new_path: packages/task-engine/engine.mjs
+    status: blocked
+    owner: platform-core
+    removal_commit: null
+    reason: The new DAG engine is not a drop-in replacement for the legacy workflow ledger; tools/verify.mjs still exercises that ledger.
+  - old_path: governance/registries/rule-registry.yaml
+    new_path: policies/runtime-policy.yaml
+    status: mapped
+    owner: policy-governance
+    removal_commit: null
+    reason: Runtime policy now declares actions, flags and budgets; the legacy rule registry remains for old workflow generation.
+  - old_path: governance/registries/approval-matrix.yaml
+    new_path: policies/runtime-policy.yaml
+    status: mapped
+    owner: policy-governance
+    removal_commit: null
+    reason: Founder-approval actions are modelled by the policy engine; legacy approval-matrix tests still depend on the YAML registry.
+  - old_path: workflows/workflow-registry.yaml
+    new_path: packages/task-engine/engine.mjs
+    status: blocked
+    owner: platform-core
+    removal_commit: null
+    reason: Legacy workflow YAML loading has not been ported to the DAG engine; removal is blocked until all business workflows are registered as task graphs.
+  - old_path: workflows/business-growth.yaml
+    new_path: packages/task-engine/engine.mjs
+    status: blocked
+    owner: platform-core
+    removal_commit: null
+    reason: The existing business-growth plan remains the current drill path; replacing it needs an approved graph migration and parity evidence.
+  - old_path: compatibility/dsh.yaml
+    new_path: integrations/integrations-registry.yaml
+    status: blocked
+    owner: integrations
+    removal_commit: null
+    reason: The compatibility file records historical DSH adapter evidence and cannot be dropped or overwritten by the new integration registry yet.
+  - old_path: install/verify-backup.mjs
+    new_path: packages/recovery/backup.mjs
+    status: blocked
+    owner: reliability
+    removal_commit: null
+    reason: Legacy recovery drills still invoke this verifier; the new transactional backup module needs a drill parity review before retirement.

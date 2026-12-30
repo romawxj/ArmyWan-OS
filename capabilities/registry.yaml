@@ -1,0 +1,77 @@
+schema: armywan.capability-registry.v1
+version: 1
+registry_version: 2
+release_flags:
+  production_dispatch_allowed: false
+  external_publish_allowed: false
+  paid_action_allowed: false
+  migration_ready: false
+  live_profile_switch_allowed: false
+capabilities:
+  - id: research.local
+    kind: built-in
+    version: 1.0.0
+    status: reviewed
+    owner_role: researcher
+    entry: apps/steward/demo-delivery.mjs
+    permissions: [local-read, task-state]
+    description: 本地研究整理与引用缺口标注，不联网，不生成已核实事实。
+  - id: draft.local
+    kind: built-in
+    version: 1.0.0
+    status: reviewed
+    owner_role: copywriter
+    entry: apps/steward/demo-delivery.mjs
+    permissions: [task-state]
+    description: 基于已声明的内部输入起草可审阅文本。
+  - id: review.local
+    kind: built-in
+    version: 1.0.0
+    status: reviewed
+    owner_role: reviewer
+    entry: packages/delivery/validate.mjs
+    permissions: [local-read, task-state]
+    description: 只读一致性与策略审核，不修改被审对象。
+  - id: generate.preview
+    kind: built-in
+    version: 1.0.0
+    status: reviewed
+    owner_role: producer
+    entry: apps/steward/demo-delivery.mjs
+    permissions: [local-write, task-state]
+    description: 仅生成本地低成本 preview、缩略图和 contact sheet；高规格 master 需审核后另建。
+  - id: deliver.package
+    kind: built-in
+    version: 1.0.0
+    status: reviewed
+    owner_role: auditor
+    entry: apps/steward/demo-delivery.mjs
+    permissions: [local-write, task-state]
+    description: 生成并校验本地富媒体交付包；不执行云同步或外部发布。
+  - id: publish.external
+    kind: mcp
+    version: 0.1.0
+    status: blocked
+    owner_role: publisher
+    entry: null
+    permissions: [external-publish]
+    requires_release_flag: external_publish_allowed
+    description: 外部发布能力占位；release flags 与平台账号证据均未放行。
+  - id: media.generate.master
+    kind: mcp
+    version: 0.1.0
+    status: blocked
+    owner_role: producer
+    entry: null
+    permissions: [paid-generation]
+    requires_release_flag: paid_action_allowed
+    description: 高成本 master 生成占位，等待付费与质量门。
+  - id: browser.publish
+    kind: connector
+    version: 0.1.0
+    status: blocked
+    owner_role: publisher
+    entry: null
+    permissions: [browser, external-publish]
+    requires_release_flag: external_publish_allowed
+    description: 浏览器发布占位；当前没有已核实账号或已启用的浏览器 worker。

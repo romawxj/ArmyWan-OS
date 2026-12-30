@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased — modular runtime and local rich-media delivery (staging only)
+
+- Added the in-process modular monolith under `apps/` and `packages/`: composition root, short-lived worker entry, SQLite DAG task engine, policy engine, capability/knowledge/model registries, audit, content pipeline, delivery and recovery modules. Existing directories and release flags are preserved; no live profile, external platform, paid model or migration was touched.
+- Added seven versioned declarative registries with JSON Schemas and fail-closed validators, SQLite migrations, a legacy-path/deprecation map, linked-worktree baseline gate and residue scanner. `verify` now runs 11 checks.
+- Added 13 runtime tests covering doctor/config validation, parallel DAG execution, local retries with exactly-once effects, paused-process resume, timeout/circuit breaker, product/account cache isolation, corrupt-state restore, path/report traversal, manifest integrity, stale-branch blocking and legacy residue rejection. Full suite: 65/65.
+- Added offline local rich-media delivery: a 41-file, 6.6 MB preview package (HTML/PDF/Markdown, PNG/JPG, 720p preview video with AAC audio and captions, synthesized audio, manifest/index and review records), manifest hash checks, media decoding checks and relocated-headless-Edge desktop/mobile evidence. The package is staging evidence; all production/publish/paid/migration/live flags remain `false`.
+- **Still blocked / not claimed**: real content facts and platform accounts are not verified, cloud-drive adapters are contract-only and disabled, no paid master was generated, and this does not alter `BLOCKED_NO_GO`.
+
 ## 0.2.0-internal.1 — 2026-12-29
 
 - 建立独立验证仓：SQLite Ledger、Ed25519 一次性回执、五阶段、五门正式派发。

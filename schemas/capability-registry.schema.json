@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/capability-registry.schema.json",
+  "title": "ArmyWan capability registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "registry_version", "release_flags", "capabilities"],
+  "properties": {
+    "schema": {"const": "armywan.capability-registry.v1"},
+    "version": {"const": 1},
+    "registry_version": {"type": "integer", "minimum": 1},
+    "release_flags": {"type": "object", "additionalProperties": {"type": "boolean"}},
+    "capabilities": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "version", "status", "owner_role", "entry", "permissions", "description"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]+$"},
+          "kind": {"enum": ["built-in", "skill", "mcp", "plugin", "connector"]},
+          "version": {"type": "string"}, "status": {"enum": ["reviewed", "disabled", "blocked"]},
+          "owner_role": {"type": "string"}, "entry": {"type": ["string", "null"]},
+          "permissions": {"type": "array", "items": {"enum": ["local-read", "local-write", "task-state", "external-publish", "paid-generation", "browser", "external-network"]}},
+          "requires_release_flag": {"type": "string"}, "description": {"type": "string"}
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,12 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import { ROOT, parseYamlFile, lockMatches } from './generate-registries.mjs';
 import { sha256Hex } from '../core/canonical.mjs';
 import { evaluateFinalRequirements } from '../integrations/stage-control/control-plane.mjs';
+import { evaluateMergeBaseline } from '../packages/recovery/merge-baseline.mjs';
+import { runLegacyMergeGate, loadLegacyRegistry, validateLegacyRegistry } from '../packages/recovery/legacy-paths.mjs';
+import { PolicyEngine, loadPolicy } from '../packages/policy-engine/index.mjs';
+import { CapabilityRegistry } from '../packages/capability/index.mjs';
+import { ModelRouter } from '../packages/model-router/index.mjs';
+import { KnowledgeRegistry } from '../packages/knowledge/index.mjs';
 
 const checks = [];
 const scan = (id, fn) => { try { const detail = fn(); checks.push({ id, status: 'PASS', ...(detail ?? {}) }); } catch (e) { checks.push({ id, status: 'FAIL', error: e.message }); } };
@@ -23,6 +29,11 @@ const forbidden = [
 scan('required-layout', () => {
   for (const p of ['README.md','GOVERNANCE.md','OPERATIONS.md','SECURITY.md','CONTRIBUTING.md','CHANGELOG.md','LICENSE','core/ledger.mjs','core/approvals.mjs','tools/verify.mjs','governance/registries/rule-registry.yaml','governance/registries/approval-matrix.yaml','governance/lifecycle/lifecycle.yaml']) need(existsSync(resolve(ROOT, p)), `missing ${p}`);
   return { files: 'present' };
+});
+scan('merge-baseline-current', () => {
+  const baseline = evaluateMergeBaseline({ root: ROOT });
+  need(baseline.ok, `${baseline.code}: ${baseline.message}`);
+  return baseline;
 });
 let counted = {};
 scan('registry-lock-reproducible', () => {
@@ -47,6 +58,26 @@ scan('schema-catalogue-13', () => {
   const names = new Set(files.map((x) => x.split('/').at(-1).replace('.schema.json','')));
   for (const n of ['case','planning','member','approval','acceptance','artifact','change','audit-event','upgrade','recovery','account-reference','mcp-connector','skill-manifest']) need(names.has(n), `missing schema ${n}`);
   return { schemas: files.length };
+});
+scan('declarative-runtime-registries', () => {
+  const runtimeDir = resolve(ROOT, 'schemas');
+  const runtimeSchemas = readdirSync(runtimeDir).filter((x) => x.endsWith('.schema.json'));
+  const policy = loadPolicy(ROOT);
+  const capabilities = CapabilityRegistry.fromRoot(ROOT);
+  const router = ModelRouter.fromRoot(ROOT, new PolicyEngine(policy));
+  const knowledge = KnowledgeRegistry.fromRoot(ROOT);
+  const legacy = loadLegacyRegistry(ROOT);
+  const legacyCheck = validateLegacyRegistry(ROOT);
+  need(runtimeSchemas.length === 7, `expected 7 runtime schemas, got ${runtimeSchemas.length}`);
+  need(policy.pools.pools.length >= 7 && capabilities.list().length > 0 && router.list().length > 0 && knowledge.list().length >= 2 && legacyCheck.entries > 0, 'runtime registry loaded empty');
+  return {
+    runtime_schemas: runtimeSchemas.length,
+    worker_pools: policy.pools.pools.length,
+    capabilities: capabilities.list().length,
+    adapters: router.list().length,
+    knowledge_sources: knowledge.list().length,
+    legacy_paths: legacy.registry.entries.length,
+  };
 });
 scan('fail-closed-compatibility', () => {
   const dsh = parseYamlFile('compatibility/dsh.yaml');
@@ -76,13 +107,17 @@ scan('large-binary-git-gate', () => {
   need(big.length === 0, `unmanaged large files in source set: ${JSON.stringify(big)}`);
   return { scanned: files.length, threshold_bytes: 5 * 1024 * 1024 };
 });
+scan('legacy-path-map-and-residue', () => {
+  const gate = runLegacyMergeGate({ root: ROOT });
+  return { registry: gate.registry, residue: { candidates: gate.residue.candidates, source_files_scanned: gate.residue.source_files_scanned, violations: gate.residue.violations.length } };
+});
 scan('core-unit-and-negative-tests', () => {
   const run = spawnSync(process.execPath, ['--test', ...rels('tests').filter((x) => x.endsWith('.test.mjs')).map((x) => resolve(ROOT, x))], { cwd: ROOT, encoding: 'utf8', timeout: 120000 });
   const stdout = run.stdout ?? ''; const stderr = run.stderr ?? '';
   let passed = 0, failed = 0;
   for (const m of stdout.matchAll(/pass (\d+)/g)) passed += Number(m[1]);
   for (const m of stdout.matchAll(/fail (\d+)/g)) failed += Number(m[1]);
-  need(run.status === 0 && failed === 0 && passed >= 11, `unit tests failed (exit ${run.status}, pass ${passed}, fail ${failed}) ${stderr.slice(-400)}`);
+  need(run.status === 0 && failed === 0 && passed >= 23, `unit tests failed (exit ${run.status}, pass ${passed}, fail ${failed}) ${stderr.slice(-400)}`);
   return { exit_code: run.status, tests_passed: passed, tests_failed: failed };
 });
 scan('final-requirements-control-plane', () => {

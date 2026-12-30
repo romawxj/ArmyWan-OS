@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/roles.schema.json",
+  "title": "ArmyWan role contract registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "roles"],
+  "properties": {
+    "schema": {"const": "armywan.role-registry.v1"},
+    "version": {"const": 1},
+    "roles": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "description", "allowed_node_types", "allowed_pools", "allowed_capabilities", "max_parallel_per_case"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,63}$"},
+          "description": {"type": "string", "minLength": 4},
+          "allowed_node_types": {"type": "array", "items": {"type": "string"}},
+          "allowed_pools": {"type": "array", "items": {"type": "string"}},
+          "allowed_capabilities": {"type": "array", "items": {"type": "string"}},
+          "max_parallel_per_case": {"type": "integer", "minimum": 1, "maximum": 64}
+        }
+      }
+    }
+  }
+}

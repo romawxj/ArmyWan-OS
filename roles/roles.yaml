@@ -1,0 +1,51 @@
+schema: armywan.role-registry.v1
+version: 1
+roles:
+  - id: steward
+    description: 管家的调度权限；只编排本地低风险节点，不代表商业审批。
+    allowed_node_types: [research, draft, review, generate, deliver]
+    allowed_pools: [research-worker, text-worker, review-worker, image-worker, video-worker, audio-worker, report-worker]
+    allowed_capabilities: [research.local, draft.local, review.local, generate.preview, deliver.package]
+    max_parallel_per_case: 8
+  - id: researcher
+    description: 短生命周期研究 worker，产出带引用的研究节点结果。
+    allowed_node_types: [research]
+    allowed_pools: [research-worker]
+    allowed_capabilities: [research.local]
+    max_parallel_per_case: 4
+  - id: analyst
+    description: 数据分析与摘要 worker。
+    allowed_node_types: [research]
+    allowed_pools: [research-worker, text-worker]
+    allowed_capabilities: [research.local, draft.local]
+    max_parallel_per_case: 3
+  - id: copywriter
+    description: 文案与分镜文本 worker。
+    allowed_node_types: [draft]
+    allowed_pools: [text-worker]
+    allowed_capabilities: [draft.local]
+    max_parallel_per_case: 3
+  - id: reviewer
+    description: 独立审核 worker；不修改被审对象。
+    allowed_node_types: [review]
+    allowed_pools: [review-worker]
+    allowed_capabilities: [review.local]
+    max_parallel_per_case: 3
+  - id: producer
+    description: 生成低成本本地 preview 的媒体 worker；正式昂贵生成未放行。
+    allowed_node_types: [generate]
+    allowed_pools: [image-worker, video-worker, audio-worker]
+    allowed_capabilities: [generate.preview]
+    max_parallel_per_case: 2
+  - id: auditor
+    description: 交付前一致性与审计复核。
+    allowed_node_types: [review, deliver]
+    allowed_pools: [review-worker, report-worker]
+    allowed_capabilities: [review.local, deliver.package]
+    max_parallel_per_case: 2
+  - id: publisher
+    description: 外部发布岗位契约。当前所有发布均被 staging 政策拒绝。
+    allowed_node_types: [publish]
+    allowed_pools: [publish-worker]
+    allowed_capabilities: [publish.external]
+    max_parallel_per_case: 1

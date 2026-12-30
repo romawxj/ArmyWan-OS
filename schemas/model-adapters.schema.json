@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/model-adapters.schema.json",
+  "title": "ArmyWan model adapter registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "registry_version", "adapters"],
+  "properties": {
+    "schema": {"const": "armywan.model-adapters.v1"},
+    "version": {"const": 1}, "registry_version": {"type": "integer", "minimum": 1},
+    "adapters": {
+      "type": "array", "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "provider", "status", "cost_policy", "production", "external", "capabilities", "description"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]+$"},
+          "kind": {"enum": ["text", "image", "video", "audio", "retrieval"]},
+          "provider": {"type": "string"}, "status": {"enum": ["available", "gated", "disabled"]},
+          "cost_policy": {"enum": ["free", "paid", "unknown"]},
+          "production": {"type": "boolean"}, "external": {"type": "boolean"},
+          "capabilities": {"type": "array", "items": {"type": "string"}},
+          "description": {"type": "string"}
+        }
+      }
+    }
+  }
+}
