@@ -19,26 +19,34 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.4.0
         with:
           node-version: "24.5.0"
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run generate
       - name: Generated files must be committed
         shell: pwsh
         run: git diff --exit-code -- governance/registries governance/schemas
+      - name: Unit and negative tests
+        run: npm test
       - run: npm run verify
+      - name: Evaluate final staging gates (not a release authorization)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path evidence/ci | Out-Null
+          node tools/check-final-requirements.mjs --json-out evidence/ci/final-requirements.json
       - run: npm run drill
       - run: npm run recovery
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: verification-evidence
           path: |
+            evidence/ci/final-requirements.json
             evidence/final-audit/FINAL-AUD-20261229-01/14-business-drill
             evidence/final-audit/FINAL-AUD-20261229-01/15-recovery-drill
           retention-days: 14
