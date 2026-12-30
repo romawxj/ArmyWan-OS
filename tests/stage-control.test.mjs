@@ -130,7 +130,23 @@ function publishFixture() {
   return { platform, knowledge, account, baseline, variant, request, context };
 }
 
-test('actual committed model state records bounded HappyWan staging verification and cannot enter planning', () => {
+test('actual committed model state assigns the verified text model and keeps HappyWan out of planning', () => {
+  const text = docs.models.models.find((m) => m.id === 'deepseek-v4.1-flash-1214');
+  assert.ok(text);
+  assert.equal(text.category, 'text_reasoning');
+  assert.equal(text.configured_in_dsh_settings, true);
+  assert.equal(text.runtime_verified, true);
+  assert.equal(text.supports.text, true);
+  assert.equal(text.supports.tool_call, true);
+  assert.equal(text.supports.structured_output, true);
+  assert.equal(text.supports.video_generation, false);
+  assert.equal(docs.models.role_assignments['primary-planner'], 'deepseek-v4.1-flash-1214');
+  assert.equal(docs.models.role_assignments['internal-test'], 'deepseek-v4.1-flash-1214');
+  const textPlan = evaluateModelRoute('executive_planning', text, docs.capabilities);
+  assert.equal(textPlan.code, MODEL_BLOCK_CODE);
+  assert.equal(textPlan.reason, 'CONTRACT_MATCH_ONLY_NOT_EXECUTED');
+  assert.equal(textPlan.compatible, true);
+  assert.equal(textPlan.execution_ready, true);
   const happywan = docs.models.models.find((m) => m.id === 'happywan');
   assert.ok(happywan);
   assert.equal(happywan.category, 'video');
@@ -140,8 +156,9 @@ test('actual committed model state records bounded HappyWan staging verification
   assert.equal(happywan.runtime_verified, true);
   assert.equal(happywan.verified_scope.tested_resolution, '480P');
   assert.equal(happywan.verified_scope.wider_use_verified, false);
-  assert.equal(docs.models.role_assignments['primary-planner'], null);
-  assert.equal(docs.models.role_assignments['internal-test'], null);
+  assert.deepEqual(happywan.assigned_roles, []);
+  assert.equal(docs.models.role_assignments['primary-planner'] === happywan.id, false);
+  assert.equal(docs.models.role_assignments['internal-test'] === happywan.id, false);
   const verification = validateHappyWanStagingVerification(docs.happywanVerification);
   assert.equal(verification.accepted, true, verification.errors.join('; '));
   assert.deepEqual(verification.modes, ['i2v', 't2v']);
@@ -504,8 +521,6 @@ test('final requirements guard is internally valid but blocked on real evidence 
   assert.equal(report.counts.platforms_staging_verified, 0);
   assert.equal(report.counts.active_skill_bindings, 0);
   for (const blocker of [
-    'MODEL_ROLE_UNASSIGNED_PRIMARY-PLANNER',
-    'MODEL_ROLE_UNASSIGNED_INTERNAL-TEST',
     'NO_DSH_SKILL_BINDING_COLLECTED',
     'CONTENT_BLOCKED_KNOWLEDGE_MISSING',
     'PLATFORMS_NOT_VALIDATED_IN_STAGING_6',
@@ -513,6 +528,8 @@ test('final requirements guard is internally valid but blocked on real evidence 
   ]) assert.ok(report.blockers.includes(blocker), `missing blocker ${blocker}`);
   assert.equal(report.blockers.includes('HAPPYWAN_NOT_CONFIGURED_OR_RUNTIME_VERIFIED'), false);
   assert.equal(report.blockers.includes('HAPPYWAN_STAGING_VERIFICATION_INCOMPLETE'), false);
+  assert.equal(report.blockers.includes('MODEL_ROLE_UNASSIGNED_PRIMARY-PLANNER'), false);
+  assert.equal(report.blockers.includes('MODEL_ROLE_UNASSIGNED_INTERNAL-TEST'), false);
   assert.deepEqual(report.evidence_performed_by_this_check, []);
 });
 

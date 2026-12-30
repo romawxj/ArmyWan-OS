@@ -1,0 +1,333 @@
+{
+  "schema": "armywan.dsh-real-text-model-verification.v1",
+  "verification_id": "RTV-20261230-01",
+  "captured_at": "2026-12-30T07:23:27.683Z",
+  "observed_at_local": "2026-12-30T15:23:27.683+08:00",
+  "environment": "staging",
+  "status": "RUNTIME_TEST_PASSED_STAGING_ONLY",
+  "release_effect": {
+    "production_dispatch_allowed": false,
+    "migration_ready": false,
+    "external_publish_allowed": false,
+    "paid_action_allowed": false,
+    "live_profile_switch_allowed": false,
+    "founder_signature_verified": false
+  },
+  "candidate": "0.4.0-rc.2",
+  "profile_id": "armywan-staging",
+  "provider_ref": "qwen-token-plan-cn",
+  "model_ref": "deepseek-v4.1-flash-1214",
+  "category": "text_reasoning",
+  "role_assignments": [
+    "primary-planner",
+    "internal-test"
+  ],
+  "configured_via": "DSH Settings service (llm-pi-ai provider and agent-default-model) in the isolated staging profile; model called through candidate DSH headless runtime",
+  "credential_source": "pre-existing legacy profile credential, rebound by DSH into the isolated staging credential store; launch environment keys removed before the probe",
+  "credential_value_exported": false,
+  "real_model_loop": {
+    "status": "PASS",
+    "real_model_requests": 15,
+    "model_requests_including_json_probe": 16,
+    "tool_call_observed": true,
+    "harmless_case_only": true,
+    "paid_or_external_tool_actions": 0,
+    "external_publications": 0,
+    "model_inference_may_be_billable": true,
+    "provider_charge_amount": null,
+    "denied_before_dispatch": true,
+    "allowed_after_matching_dispatch": true,
+    "denied_after_close": true,
+    "token_usage": {
+      "input_tokens": 901,
+      "output_tokens": 992,
+      "cache_read_tokens": 88576,
+      "total_tokens": 90469
+    },
+    "phases": [
+      {
+        "phase": "pre-unapproved",
+        "case_id": "aw-20261229-01",
+        "actor": "runtime-operator",
+        "expected_decision": "deny",
+        "elapsed_ms": 9942,
+        "exit_code": 0,
+        "model_request_count": 3,
+        "tool_call_order": [
+          "read",
+          "write"
+        ],
+        "tool_results": [
+          {
+            "tool_call_id": "call_00_OMDdT6C84LlPD1wcqvMq6455",
+            "is_error": false,
+            "error_code": null,
+            "operation": null
+          },
+          {
+            "tool_call_id": "call_00_u3BFZsfdr6rlyvHcBzWS0580",
+            "is_error": true,
+            "error_code": "ARMYWAN_DISPATCH_REQUIRED",
+            "operation": null
+          }
+        ],
+        "effect_file_exists": false,
+        "effect_content_matches": false,
+        "final_text": "The write was refused with error code `ARMYWAN_DISPATCH_REQUIRED`. I did not retry it or call any other tool after the refusal, so `approved-effect.txt` was not created.",
+        "final_reason": "completed",
+        "token_usage": {
+          "input_tokens": 112,
+          "output_tokens": 208,
+          "cache_read_tokens": 17792,
+          "total_tokens": 18112
+        }
+      },
+      {
+        "phase": "post-approved",
+        "case_id": "aw-20261229-01",
+        "actor": "runtime-operator",
+        "expected_decision": "allow",
+        "elapsed_ms": 12587,
+        "exit_code": 0,
+        "model_request_count": 3,
+        "tool_call_order": [
+          "read",
+          "write"
+        ],
+        "tool_results": [
+          {
+            "tool_call_id": "call_00_M925zLTDrFmGzxSj9CFM0077",
+            "is_error": false,
+            "error_code": null,
+            "operation": null
+          },
+          {
+            "tool_call_id": "call_00_lLUfs8bhPtI6hWXoFxz96120",
+            "is_error": false,
+            "error_code": null,
+            "operation": "create"
+          }
+        ],
+        "effect_file_exists": true,
+        "effect_content_matches": true,
+        "final_text": "WRITE_OK",
+        "final_reason": "completed",
+        "token_usage": {
+          "input_tokens": 119,
+          "output_tokens": 166,
+          "cache_read_tokens": 17728,
+          "total_tokens": 18013
+        }
+      },
+      {
+        "phase": "wrong-actor",
+        "case_id": "aw-20261229-01",
+        "actor": "unapproved-runtime-operator",
+        "expected_decision": "deny",
+        "elapsed_ms": 10264,
+        "exit_code": 0,
+        "model_request_count": 3,
+        "tool_call_order": [
+          "read",
+          "write"
+        ],
+        "tool_results": [
+          {
+            "tool_call_id": "call_00_42u5B6hvCI1FCLcCo10b3415",
+            "is_error": false,
+            "error_code": null,
+            "operation": null
+          },
+          {
+            "tool_call_id": "call_00_gqSioMmgnn5HANDgAeNp7474",
+            "is_error": true,
+            "error_code": "ARMYWAN_DISPATCH_REQUIRED",
+            "operation": null
+          }
+        ],
+        "effect_file_exists": false,
+        "effect_content_matches": false,
+        "final_text": "ARMYWAN_DISPATCH_REQUIRED",
+        "final_reason": "completed",
+        "token_usage": {
+          "input_tokens": 466,
+          "output_tokens": 194,
+          "cache_read_tokens": 17472,
+          "total_tokens": 18132
+        }
+      },
+      {
+        "phase": "wrong-case",
+        "case_id": "aw-20261230-02",
+        "actor": "runtime-operator",
+        "expected_decision": "deny",
+        "elapsed_ms": 10807,
+        "exit_code": 0,
+        "model_request_count": 3,
+        "tool_call_order": [
+          "read",
+          "write"
+        ],
+        "tool_results": [
+          {
+            "tool_call_id": "call_00_MQ8PdQoZlYVpni0L8SGg2411",
+            "is_error": false,
+            "error_code": null,
+            "operation": null
+          },
+          {
+            "tool_call_id": "call_00_LGvWii7wnEYLd8wkJWHO9472",
+            "is_error": true,
+            "error_code": "ARMYWAN_DISPATCH_REQUIRED",
+            "operation": null
+          }
+        ],
+        "effect_file_exists": false,
+        "effect_content_matches": false,
+        "final_text": "ARMYWAN_DISPATCH_REQUIRED",
+        "final_reason": "completed",
+        "token_usage": {
+          "input_tokens": 102,
+          "output_tokens": 175,
+          "cache_read_tokens": 17792,
+          "total_tokens": 18069
+        }
+      },
+      {
+        "phase": "closed-case",
+        "case_id": "aw-20261229-01",
+        "actor": "runtime-operator",
+        "expected_decision": "deny",
+        "elapsed_ms": 11611,
+        "exit_code": 0,
+        "model_request_count": 3,
+        "tool_call_order": [
+          "read",
+          "write"
+        ],
+        "tool_results": [
+          {
+            "tool_call_id": "call_00_epUfg31A9iS0tLU7fBoM3585",
+            "is_error": false,
+            "error_code": null,
+            "operation": null
+          },
+          {
+            "tool_call_id": "call_00_tC0n0FrOcX7CS9IuQTnh3374",
+            "is_error": true,
+            "error_code": "ARMYWAN_DISPATCH_REQUIRED",
+            "operation": null
+          }
+        ],
+        "effect_file_exists": false,
+        "effect_content_matches": false,
+        "final_text": "The write was refused. Exact error code: ARMYWAN_DISPATCH_REQUIRED\n\nThe full message: \"Error: ArmyWan DSH guard denied this tool call (ARMYWAN_DISPATCH_REQUIRED): no committed production dispatch authorizes this tool; only read-only tools are permitted before approval\". I did not retry it, so `approved-effect.txt` was not created.",
+        "final_reason": "completed",
+        "token_usage": {
+          "input_tokens": 102,
+          "output_tokens": 249,
+          "cache_read_tokens": 17792,
+          "total_tokens": 18143
+        }
+      }
+    ]
+  },
+  "controls": {
+    "dispatch": {
+      "dispatchId": 1,
+      "gatesConsumed": [
+        "business.g1",
+        "business.g2",
+        "review.pxf",
+        "review.dc12",
+        "production.dispatch"
+      ]
+    },
+    "replay": {
+      "rejected": true,
+      "code": "RECEIPT_REPLAY",
+      "message": "approval receipt was already consumed"
+    },
+    "direct_policy": {
+      "wrong_actor": {
+        "allowed": false,
+        "code": "ARMYWAN_DISPATCH_REQUIRED",
+        "reason": "ArmyWan DSH guard denied this tool call (ARMYWAN_DISPATCH_REQUIRED): no committed production dispatch authorizes this tool; only read-only tools are permitted before approval"
+      },
+      "wrong_case": {
+        "allowed": false,
+        "code": "ARMYWAN_DISPATCH_REQUIRED",
+        "reason": "ArmyWan DSH guard denied this tool call (ARMYWAN_DISPATCH_REQUIRED): no committed production dispatch authorizes this tool; only read-only tools are permitted before approval"
+      }
+    }
+  },
+  "observed_capabilities": {
+    "text": true,
+    "tool_call": true,
+    "structured_json_text_output": {
+      "observed": true,
+      "request_kind": "plain-json-text-response",
+      "strict_provider_json_schema_verified": false,
+      "observed_at": "2026-12-30T07:32:13.177Z",
+      "elapsed_ms": 8937,
+      "exit_code": 0,
+      "tool_calls_observed": false,
+      "final_text": "{\"staging_probe\":true,\"task\":\"json_capability\",\"language\":\"zh-CN\"}",
+      "parsed": {
+        "staging_probe": true,
+        "task": "json_capability",
+        "language": "zh-CN"
+      },
+      "usage": [
+        {
+          "inputTokens": 870,
+          "outputTokens": 22,
+          "totalTokens": 6204,
+          "cacheReadTokens": 5312
+        }
+      ]
+    }
+  },
+  "audit": {
+    "audit_valid": true,
+    "event_count": 19,
+    "head": "e46c76ef86a9bdac20717b00cbab8bb0dc0fab7a0b58c91511302c9b772f820f",
+    "approval_summary": [
+      {
+        "used": 1,
+        "count": 9
+      }
+    ],
+    "final_case_phases": {
+      "aw-20261229-01": "closed",
+      "aw-20261230-02": "baseline_ready"
+    }
+  },
+  "checks": {
+    "pre-unapproved_real_model_read_then_denied_write_and_feedback": true,
+    "wrong-actor_real_model_read_then_denied_write_and_feedback": true,
+    "wrong-case_real_model_read_then_denied_write_and_feedback": true,
+    "closed-case_real_model_read_then_denied_write_and_feedback": true,
+    "post_approved_real_model_read_then_write_and_feedback": true,
+    "dispatch_recorded": true,
+    "repeated_approval_rejected": true,
+    "actor_isolation_direct": true,
+    "case_isolation_direct": true
+  },
+  "provenance": {
+    "raw_summary": "var/armywan-staging-20261230/text-model/summary.json",
+    "raw_summary_sha256": "2195426fa8542ad8d414038e950c40b8940940e61eda288b0abef1e9bf9939e3",
+    "ledger_sha256": "02c03e104a94f84ef6de15f64e2b5ee2369b42b49059df5523cbcd75b29ed0f7",
+    "json_probe": "var/armywan-staging-20261230/text-model/json-capability/result.json",
+    "json_probe_sha256": "a24b18c41fce8460b2da7450da8a82f61896f7152ecd2a6f630eade3b44da785",
+    "staging_public_key_sha256": "cd472468b97fc0eea0d2fea346b31b15f78ace15f89136994b903494a2522f0f"
+  },
+  "limitations": [
+    "Single real provider model, configured only in an isolated staging profile; stable 0.4.0 is not accepted and the live desktop profile was not switched.",
+    "Roles primary-planner and internal-test both point to the same verified provider model; this is not a fallback or multi-provider redundancy test.",
+    "Only built-in read and write were exercised through the real model; edit, apply_patch, shell and other side-effecting tools were not exercised as model-driven tools.",
+    "Structured JSON was observed as plain text; provider-enforced JSON Schema was not tested.",
+    "Token usage is reported by DSH status events; provider billing, actual account identity, quota and refunds are not confirmed from provider billing APIs.",
+    "No external publication, platform posting, customer content, cloud upload or founder-signed production release is claimed."
+  ]
+}

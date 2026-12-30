@@ -1,7 +1,7 @@
 schema: armywan.model-registry.v1
-registry_version: 1
-generated_at: "2026-12-30T14:36:15+08:00"
-status: staging_video_paths_verified_not_released
+registry_version: 2
+generated_at: "2026-12-30T15:34:00+08:00"
+status: staging_text_and_video_paths_runtime_verified_not_released
 authority:
   configured_models: "DSH Settings pages only"
   secret_values: "DSH secure store only"
@@ -9,8 +9,8 @@ authority:
   provider_or_model_configured: true
   scope: "isolated staging only; live profile was read-only for discovery and was not changed"
 role_assignments:
-  primary-planner: null
-  internal-test: null
+  primary-planner: deepseek-v4.1-flash-1214
+  internal-test: deepseek-v4.1-flash-1214
 categories:
   - {id: text_reasoning, purpose: "planning, collaboration, review, code and governed tool loops"}
   - {id: image, purpose: "brand images, product images, covers and posters"}
@@ -18,6 +18,47 @@ categories:
   - {id: speech_audio, purpose: "TTS, ASR, music and sound effects"}
   - {id: embedding_retrieval, purpose: "embeddings and knowledge retrieval"}
 models:
+  - id: deepseek-v4.1-flash-1214
+    official_name: DeepSeek-V4.1-Flash
+    category: text_reasoning
+    provider_ref: qwen-token-plan-cn
+    model_ref: deepseek-v4.1-flash-1214
+    status: STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED
+    configured_in_dsh_settings: true
+    runtime_verified: true
+    verification_ref: integrations/dsh-real-text-model/verification.json
+    assigned_roles: [primary-planner, internal-test]
+    verified_scope:
+      environment: staging
+      profile_id: armywan-staging
+      candidate_dsh: 0.4.0-rc.2
+      route: qwen-token-plan-cn/deepseek-v4.1-flash-1214
+      runtime: "bundled Electron Node v24.22.3; configured through the candidate DSH Settings service"
+      real_model_requests: 15
+      model_loop_phases: [pre-unapproved, post-approved, wrong-actor, wrong-case, closed-case]
+      observed_tools: [read, write]
+      exact_verification: RUNTIME_TEST_PASSED_STAGING_ONLY
+      structured_json_text_observed: true
+      provider_json_schema_enforced: false
+      wider_use_verified: false
+    supports:
+      text: true
+      tool_call: true
+      structured_output: true
+      image_generation: false
+      video_generation: false
+      speech_generation: false
+      embedding: false
+    capability_evidence_notes:
+      structured_output: "A separate real staging request returned parseable plain JSON text. Provider-enforced JSON Schema was not tested; tool-call arguments were also observed as structured JSON."
+      external_actions: "None. The model exercised only local guarded read/write tools on disposable staging fixtures."
+    cost_record:
+      model_inference_may_be_billable: true
+      provider_charge_amount: null
+      reporting_basis: "15 loop status events plus one structured-output request; DSH reported 901 input, 992 output and 88,576 cache-read tokens for the loop; provider billing is NOT_CONFIRMED."
+    assigned_roles_scope: "Both logical roles point to the same real provider model; this is not multi-provider redundancy. Separate runtime role identities were not tested."
+    missing_or_unverified_result: MODEL_CAPABILITY_BLOCKED
+    notes: "2026-12-30: the pre-existing legacy credential was rebound by DSH into the isolated staging secure store; no secret value is exported. A real provider model drove actual candidate DSH built-in read/write tools through the ArmyWan guard. Unapproved, wrong-actor, wrong-case and closed-case writes were refused with ARMYWAN_DISPATCH_REQUIRED and produced no file; a matching five-gate dispatch permitted exactly one guarded create with WRITE_OK. Reusing the same receipts was rejected with RECEIPT_REPLAY. This is staging evidence only; it does not make 0.4.0 stable, migrate the live profile, validate every model-driven tool, or authorize production."
   - id: happywan
     official_name: HappyWan
     category: video

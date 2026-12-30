@@ -1,8 +1,10 @@
 schema: armywan.capability-registry.v1
 registry_version: 1
 generated_at: "2026-12-30T14:36:15+08:00"
-status: default_deny_with_bounded_staging_video_evidence
-evidence_ref: integrations/happywan-staging/verification.json
+status: default_deny_with_bounded_staging_text_and_video_evidence
+evidence_refs:
+  - integrations/dsh-real-text-model/verification.json
+  - integrations/happywan-staging/verification.json
 match_policy:
   default: deny
   all_required_boolean_flags_must_be_true: true

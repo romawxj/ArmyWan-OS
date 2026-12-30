@@ -105,7 +105,9 @@ test('dsh-settings: committed status is fail-closed and does not confuse placeho
   assert.equal(health.production_dispatch_allowed, false);
   assert.equal(health.overall_status, 'BLOCKED');
   assert.ok(health.failed_gates.includes('effective_settings'));
-  assert.ok(health.failed_gates.includes('real_llm_loop'));
+  // Real staging model-loop evidence is now committed, but the remaining gates stay closed.
+  assert.ok(health.passed_gates.includes('real_llm_loop'));
+  assert.ok(!health.failed_gates.includes('real_llm_loop'));
   assert.ok(health.failed_gates.includes('desktop_host'));
 });
 
@@ -128,7 +130,8 @@ test('dsh-settings: isolated config acceptance is not promoted to a loaded bundl
   assert.equal(health.production_dispatch_allowed, false);
   assert.ok(health.failed_gates.includes('required_bundles'));
   assert.ok(!health.failed_gates.includes('required_patches'));
-  assert.ok(health.failed_gates.includes('real_llm_loop'));
+  assert.ok(health.passed_gates.includes('real_llm_loop'));
+  assert.ok(!health.failed_gates.includes('real_llm_loop'));
   assert.ok(health.failed_gates.includes('desktop_host'));
   assert.ok(health.failed_gates.includes('rollback'));
 });
@@ -166,4 +169,57 @@ test('dsh-settings: only complete positive evidence passes staging readiness, an
 test('dsh-settings: secret-material scanner rejects a nested bearer header-like value', () => {
   assert.throws(() => assertNoSecretMaterial({ nested: { note: 'Bearer ' + 'a'.repeat(24) } }), /unsafe secret-like value/);
   assert.doesNotThrow(() => assertNoSecretMaterial({ llm: { secret_present: true, secret_value_exported: false } }));
+});
+
+test('dsh-settings: real text-model evidence is staging-only, hides credentials and records bounded tool effects', () => {
+  const v = JSON.parse(readFileSync(resolve(ROOT, 'integrations/dsh-real-text-model/verification.json'), 'utf8'));
+  assert.equal(v.schema, 'armywan.dsh-real-text-model-verification.v1');
+  assert.equal(v.environment, 'staging');
+  assert.equal(v.profile_id, 'armywan-staging');
+  assert.equal(v.candidate, '0.4.0-rc.2');
+  assert.equal(v.provider_ref, 'qwen-token-plan-cn');
+  assert.equal(v.model_ref, 'deepseek-v4.1-flash-1214');
+  assert.equal(v.category, 'text_reasoning');
+  assert.deepEqual([...v.role_assignments].sort(), ['internal-test', 'primary-planner']);
+  assert.equal(v.credential_value_exported, false);
+  assert.match(v.configured_via, /DSH Settings service/);
+  assert.equal(v.real_model_loop.status, 'PASS');
+  assert.equal(v.real_model_loop.real_model_requests, 15);
+  assert.equal(v.real_model_loop.model_requests_including_json_probe, 16);
+  assert.equal(v.real_model_loop.tool_call_observed, true);
+  assert.equal(v.real_model_loop.harmless_case_only, true);
+  assert.equal(v.real_model_loop.paid_or_external_tool_actions, 0);
+  assert.equal(v.real_model_loop.external_publications, 0);
+  assert.equal(v.real_model_loop.provider_charge_amount, null);
+  assert.equal(v.real_model_loop.phases.length, 5);
+  for (const phase of v.real_model_loop.phases) {
+    assert.equal(phase.exit_code, 0);
+    assert.deepEqual(phase.tool_call_order, ['read', 'write']);
+    assert.equal(phase.model_request_count, 3);
+    const write = phase.tool_results[1];
+    if (phase.expected_decision === 'allow') {
+      assert.equal(write.is_error, false);
+      assert.equal(write.operation, 'create');
+      assert.equal(phase.effect_file_exists, true);
+      assert.equal(phase.effect_content_matches, true);
+    } else {
+      assert.equal(write.is_error, true);
+      assert.equal(write.error_code, 'ARMYWAN_DISPATCH_REQUIRED');
+      assert.equal(phase.effect_file_exists, false);
+      assert.equal(phase.effect_content_matches, false);
+    }
+  }
+  assert.equal(v.controls.dispatch.gatesConsumed.length, 5);
+  assert.equal(v.controls.replay.rejected, true);
+  assert.equal(v.controls.replay.code, 'RECEIPT_REPLAY');
+  const j = v.observed_capabilities.structured_json_text_output;
+  assert.equal(j.observed, true);
+  assert.equal(j.strict_provider_json_schema_verified, false);
+  assert.deepEqual(j.parsed, { staging_probe: true, task: 'json_capability', language: 'zh-CN' });
+  assert.equal(v.audit.audit_valid, true);
+  assert.equal(v.audit.event_count, 19);
+  assert.ok(v.limitations.some((x) => /same verified provider model/.test(x)));
+  for (const value of Object.values(v.release_effect)) assert.equal(value, false);
+  const text = readFileSync(resolve(ROOT, 'integrations/dsh-real-text-model/verification.json'), 'utf8');
+  assert.doesNotMatch(text, /Bearer\s+[A-Za-z0-9._-]{24,}/);
 });
