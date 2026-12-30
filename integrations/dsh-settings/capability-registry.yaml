@@ -1,7 +1,8 @@
 schema: armywan.capability-registry.v1
 registry_version: 1
-generated_at: "2026-12-30T11:45:00+08:00"
-status: contract_only_no_live_capability_claim
+generated_at: "2026-12-30T14:36:15+08:00"
+status: default_deny_with_bounded_staging_video_evidence
+evidence_ref: integrations/happywan-staging/verification.json
 match_policy:
   default: deny
   all_required_boolean_flags_must_be_true: true
@@ -47,6 +48,7 @@ routes:
 explicit_non_routes:
   - {route: executive_planning, forbidden_category: video, reason: "HappyWan lacks function calling and structured output"}
   - {route: department_review, forbidden_category: video, reason: "video generation cannot replace text/tool reasoning"}
+  - {route: internal-test, forbidden_category: video, reason: "HappyWan is an independent video model and must not be assigned the internal-test role"}
 proactive_escalation:
   required_fields: [business_goal, current_model_limit, verified_failure_evidence, required_model_category_and_capabilities, recommended_provider_and_model, estimated_cost_and_permissions, new_credentials_or_account_needed, staging_validation_plan, alternative_without_new_model]
   silent_downgrade_to_weaker_model_allowed: false

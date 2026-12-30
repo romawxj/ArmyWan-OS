@@ -58,6 +58,7 @@ export function readControlDocs(root = ROOT) {
     accounts: y('integrations/content-platforms/account-references.yaml'),
     publishPolicy: y('integrations/content-platforms/publish-policy.yaml'),
     settingsFingerprint: j('integrations/dsh-settings/effective-settings-fingerprint.json'),
+    happywanVerification: j('integrations/happywan-staging/verification.json'),
     accountStatus: j('integrations/dsh-settings/account-status.json'),
     mcpStatus: j('integrations/dsh-settings/mcp-status.json'),
     bundleStatus: j('integrations/dsh-settings/bundle-status.json'),
@@ -115,6 +116,82 @@ export function evaluateModelRoute(routeId, model, capabilityRegistry) {
     execution_ready: configured,
     missing: [],
   };
+}
+
+/**
+ * Validate the narrow, non-secret HappyWan staging evidence record. Acceptance
+ * means only that the recorded 480P/5s text-to-video and image-to-text-to-video
+ * staging calls are internally consistent. It does not make the model a
+ * planner, execute a tool, confirm a bill or permit production/public use.
+ */
+export function validateHappyWanStagingVerification(record) {
+  const errors = [];
+  const need = (condition, message) => { if (!condition) errors.push(message); };
+  if (!record || typeof record !== 'object') return { accepted: false, errors: ['VERIFICATION_RECORD_MISSING'], modes: [] };
+  need(record.schema === 'armywan.happywan-staging.verification.v1', 'SCHEMA_UNKNOWN');
+  need(record.environment === 'staging', 'ENVIRONMENT_NOT_STAGING');
+  need(record.status === 'RUNTIME_TEST_PASSED_STAGING_ONLY', 'STATUS_NOT_RUNTIME_TEST_PASSED_STAGING_ONLY');
+  need(record.current_state === 'RUNTIME_TEST_PASSED', 'CURRENT_STATE_NOT_RUNTIME_TEST_PASSED');
+  need(record.model?.id === 'happywan' && record.model?.category === 'video', 'MODEL_NOT_HAPPYWAN_VIDEO');
+  need(record.model?.role === 'independent_video_model', 'MODEL_NOT_INDEPENDENT_VIDEO');
+  need(Array.isArray(record.model?.assigned_roles) && record.model.assigned_roles.length === 0, 'HAPPYWAN_HAS_ASSIGNED_ROLE');
+  need(record.model?.configured_in_dsh_settings === true, 'MODEL_NOT_CONFIGURED_IN_DSH');
+  need(record.model?.runtime_verified_for_recorded_staging_scope === true, 'RUNTIME_SCOPE_NOT_VERIFIED');
+  need(record.model?.runtime_verified_generally === false, 'BROAD_RUNTIME_VERIFICATION_OVERCLAIM');
+  need(record.model?.selected_and_tested_resolution === '480P', 'TESTED_RESOLUTION_NOT_480P');
+  need(record.model?.dsh_staging_default_resolution === '480P', 'DSH_DEFAULT_RESOLUTION_NOT_480P');
+  need(Array.isArray(record.model?.declared_resolution_options) && ['480P', '720P', '1080P'].every((r) => record.model.declared_resolution_options.includes(r)), 'FUTURE_RESOLUTIONS_NOT_CONFIGURABLE');
+  need(record.model?.future_resolution_switch_supported_in_configuration === true && record.model?.future_resolution_switch_tested === false, 'FUTURE_RESOLUTION_CLAIM_NOT_HONEST');
+  need(record.owner_manual_action_required === false && record.owner_action_card === null, 'OWNER_ACTION_NOT_AUTOMATICALLY_RESOLVED');
+
+  const states = record.state_assessment?.states ?? {};
+  for (const state of ['FOUND_IN_LEGACY_PROFILE', 'FOUND_IN_DSH_SETTINGS', 'REBOUND_IN_STAGING', 'HEALTH_CHECK_PASSED', 'RUNTIME_TEST_PASSED']) {
+    need(states[state]?.observed === true, `STATE_NOT_OBSERVED_${state}`);
+  }
+  need(states.REAUTH_REQUIRED?.observed === false && states.NOT_FOUND?.observed === false, 'LEGACY_CONFIG_MISCLASSIFIED');
+  need(record.discovery?.live_configuration_was_declared === true && record.discovery?.live_profile_opened_for_write === false && record.discovery?.secret_values_read_for_reporting === false, 'LEGACY_DISCOVERY_NOT_READ_ONLY');
+  need(record.staging_configuration?.secure_store?.reference === 'QWEN_HAPPYWAN_API_KEY' && record.staging_configuration?.secure_store?.set_completed === true && record.staging_configuration?.secure_store?.roundtrip_match === true, 'STAGING_REBIND_NOT_VERIFIED');
+  need(record.staging_configuration?.secure_store?.plaintext_secret_value_recorded === false && record.staging_configuration?.secure_store?.legacy_secret_written_or_returned === false, 'SECRET_HANDLING_NOT_REDACTED');
+  need(record.staging_configuration?.secure_store?.live_before_and_after_unchanged === true, 'LIVE_BASELINE_NOT_UNCHANGED');
+  need(record.staging_configuration?.non_secret_values_discovered_read_only?.default_video_model === 'happywan', 'DISCOVERED_DSH_MODEL_NOT_HAPPYWAN');
+  need(record.staging_configuration?.non_secret_values_discovered_read_only?.default_video_resolution === '480P', 'DISCOVERED_DSH_DEFAULT_NOT_480P');
+  need(record.staging_configuration?.region?.id === 'cn-beijing', 'REGION_NOT_RECORDED_CN_BEIJING');
+  need(record.staging_configuration?.account?.reauth_required === false, 'ACCOUNT_STILL_REQUIRES_REAUTH');
+  need(record.health_check?.result === 'PASS_FOR_RECORDED_SCOPE' && record.health_check?.dsh_tool_registry_ready === true && record.health_check?.credential_configured_writable_resolvable === true, 'STAGING_HEALTH_NOT_PASSED');
+
+  const tests = Array.isArray(record.tests) ? record.tests : [];
+  need(tests.length === 2, 'EXPECTED_TWO_RUNTIME_MODES');
+  for (const [mode, label] of [['t2v', 'text_to_video'], ['i2v', 'image_plus_text_to_video']]) {
+    const t = tests.find((x) => x.mode === mode);
+    need(Boolean(t), `MISSING_MODE_${mode.toUpperCase()}`);
+    if (!t) continue;
+    need(t.label === label && t.result === 'PASS' && t.provider_status === 'succeeded', `${mode}:RESULT_NOT_PASS`);
+    need(t.model_id === 'happywan', `${mode}:MODEL_NOT_HAPPYWAN`);
+    need(t.requested?.resolution === '480P' && t.requested?.duration_seconds === 5 && t.requested?.model === 'happywan', `${mode}:REQUEST_NOT_480P_5S_HAPPYWAN`);
+    need(typeof t.provider_task_id === 'string' && t.provider_task_id.length > 0, `${mode}:TASK_ID_MISSING`);
+    need(typeof t.prompt_version === 'string' && t.prompt_version.length > 0 && /^[0-9a-f]{64}$/.test(t.prompt_sha256 ?? ''), `${mode}:PROMPT_EVIDENCE_MISSING`);
+    need(typeof t.account_ref === 'string' && t.account_ref.length > 0 && t.region === 'cn-beijing', `${mode}:ACCOUNT_OR_REGION_MISSING`);
+    need(typeof t.configuration_source === 'string' && t.configuration_source.length > 0, `${mode}:CONFIGURATION_SOURCE_MISSING`);
+    need(t.cost?.amount === null && t.cost?.currency === null && t.cost?.status === 'NOT_CONFIRMED', `${mode}:COST_OVERCLAIM_OR_OMISSION`);
+    need(t.output?.media_type === 'video/mp4' && Number.isInteger(t.output?.bytes) && t.output.bytes > 0 && /^[0-9a-f]{64}$/.test(t.output?.sha256 ?? ''), `${mode}:OUTPUT_EVIDENCE_MISSING`);
+    need(t.output?.technical?.width === 854 && t.output?.technical?.height === 480 && t.output?.technical?.fps === 24, `${mode}:OUTPUT_DIMENSIONS_UNEXPECTED`);
+    need(t.output?.technical?.decoded_all_frames_without_error === true && t.output?.technical?.video_codec === 'h264' && t.output?.technical?.audio_codec === 'aac', `${mode}:OUTPUT_TECHNICAL_CHECK_MISSING`);
+    need(t.checks?.dsh_tool_execute_ok === true && t.checks?.provider_success === true && t.checks?.internal_harmless_authorisation_flags === true && t.checks?.output_hash_matches_existing_file === true && t.checks?.full_ffmpeg_decode === true, `${mode}:CHECK_FLAGS_MISSING`);
+    if (mode === 'i2v') {
+      need(Array.isArray(t.input_assets) && t.input_assets.length === 1 && /^[0-9a-f]{64}$/.test(t.input_assets[0]?.sha256 ?? '') && Number.isInteger(t.input_assets[0]?.bytes), 'i2v:INPUT_ASSET_MISSING');
+      need(typeof t.checks?.first_frame_similarity_to_input?.average_psnr_db === 'number', 'i2v:FIRST_FRAME_CHECK_MISSING');
+    } else {
+      need(Array.isArray(t.input_assets) && t.input_assets.length === 0, 't2v:INPUT_ASSET_UNEXPECTED');
+    }
+  }
+
+  const external = record.external_effects ?? {};
+  need(external.public_publication_calls === 0 && external.external_distribution === false && external.customer_data_sent === false && external.platform_publish_calls === 0, 'EXTERNAL_USE_OVERCLAIM');
+  need(external.live_profile_modified === false && external.production_dispatch_performed === false && external.live_profile_switch_performed === false && external.founder_release_granted === false, 'RELEASE_OR_LIVE_OVERCLAIM');
+  need(String(record.release_effect ?? '').startsWith('NONE:'), 'RELEASE_EFFECT_NOT_NONE');
+  need(Array.isArray(record.limitations_and_risks) && record.limitations_and_risks.length >= 4, 'LIMITATIONS_MISSING');
+  need(Array.isArray(record.official_sources) && record.official_sources.length >= 2, 'OFFICIAL_SOURCES_MISSING');
+  return { accepted: errors.length === 0, errors, modes: tests.map((x) => x.mode).sort() };
 }
 
 export function capabilityEscalationMissingFields(gap, registry) {
@@ -387,7 +464,15 @@ export function evaluateFinalRequirements(docs = readControlDocs()) {
   const happywan = (docs.models?.models ?? []).find((m) => m.id === 'happywan');
   required(Boolean(happywan), 'happywan registry entry is required');
   required(happywan?.supports?.function_calling === false && happywan?.supports?.structured_output === false, 'happywan must explicitly not claim function calling or structured output');
-  if (!happywan?.configured_in_dsh_settings || !happywan?.runtime_verified) blockers.push('HAPPYWAN_NOT_CONFIGURED_OR_RUNTIME_VERIFIED');
+  const happywanVerification = validateHappyWanStagingVerification(docs.happywanVerification);
+  if (!happywanVerification.accepted) {
+    blockers.push('HAPPYWAN_STAGING_VERIFICATION_INCOMPLETE');
+    for (const error of happywanVerification.errors) blockers.push(`HAPPYWAN_VERIFICATION:${error}`);
+  }
+  const happywanMarkedReady = happywan?.configured_in_dsh_settings === true && happywan?.runtime_verified === true;
+  if (happywanMarkedReady && !happywanVerification.accepted) invariantErrors.push('happywan cannot claim configured/runtime-verified without an accepted staging verification record');
+  if (!happywanMarkedReady || !happywanVerification.accepted) blockers.push('HAPPYWAN_NOT_CONFIGURED_OR_RUNTIME_VERIFIED');
+  required((docs.models?.role_assignments ?? {})['primary-planner'] !== 'happywan' && (docs.models?.role_assignments ?? {})['internal-test'] !== 'happywan', 'HappyWan must never fill primary-planner or internal-test roles');
   const planning = evaluateModelRoute('executive_planning', happywan, docs.capabilities);
   required(planning.compatible === false && planning.code === MODEL_BLOCK_CODE, 'video model must not be planner-capable');
 
@@ -435,6 +520,8 @@ export function evaluateFinalRequirements(docs = readControlDocs()) {
     counts: {
       model_categories: categoryIds.size,
       happywan_registered: Boolean(happywan),
+      happywan_staging_runtime_verified: happywanMarkedReady && happywanVerification.accepted,
+      happywan_staging_modes_verified: happywanMarkedReady && happywanVerification.accepted ? happywanVerification.modes.length : 0,
       knowledge_sources: knowledgeState.count,
       platforms: docs.platforms?.platforms?.length ?? 0,
       platforms_staging_verified: (docs.platforms?.platforms ?? []).length - unverifiedPlatforms.length,

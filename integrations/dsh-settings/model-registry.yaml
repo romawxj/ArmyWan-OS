@@ -1,12 +1,13 @@
 schema: armywan.model-registry.v1
 registry_version: 1
-generated_at: "2026-12-30T11:45:00+08:00"
-status: contract_only_no_live_provider_verified
+generated_at: "2026-12-30T14:36:15+08:00"
+status: staging_video_paths_verified_not_released
 authority:
   configured_models: "DSH Settings pages only"
   secret_values: "DSH secure store only"
   repository_role: "Non-secret model/capability contracts and evidence state; never a credential store."
-  provider_or_model_configured: false
+  provider_or_model_configured: true
+  scope: "isolated staging only; live profile was read-only for discovery and was not changed"
 role_assignments:
   primary-planner: null
   internal-test: null
@@ -21,10 +22,20 @@ models:
     official_name: HappyWan
     category: video
     provider: alibaba-cloud-model-studio
-    model_ref: null
-    status: NOT_CONFIGURED
-    configured_in_dsh_settings: false
-    runtime_verified: false
+    model_ref: happywan
+    status: STAGING_RUNTIME_VERIFIED_VIDEO_ONLY_NOT_RELEASED
+    configured_in_dsh_settings: true
+    runtime_verified: true
+    verification_ref: integrations/happywan-staging/verification.json
+    verified_scope:
+      environment: staging
+      modes: [text_to_video, image_plus_text_to_video]
+      tested_resolution: 480P
+      tested_duration_seconds: 5
+      provider_tasks: 2
+      exact_verification: RUNTIME_TEST_PASSED_STAGING_ONLY
+      wider_use_verified: false
+    assigned_roles: []
     intended_use: "controlled reference-video generation or editing; never planning or tool calling"
     supports:
       video_generation: true
@@ -46,11 +57,12 @@ models:
       pricing_basis: [output_seconds, output_resolution]
       region_rate_limits: "must be checked in the account's Model Studio console"
     claims_review:
-      status: OWNER_PROVIDED_PENDING_STAGING_RECHECK
-      evidence_kind: "owner-supplied capability statement, not a provider account test"
+      status: OFFICIAL_DOCS_REVIEWED_AND_LIMITED_STAGING_RUNTIME_TESTED
+      evidence_kind: "official API reference plus two observed staging calls; not an account billing, production or full capability audit"
       official_sources:
         - https://docs.modelstudio.console.alibabacloud.com/en/model-studio/happywan
         - https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference
+      caveat: "Official docs list a provider default of 1080P; DSH staging explicitly configures and tested 480P. Official HappyWan docs require a workspace-specific domain, while the installed plugin's legacy dashscope.aliyuncs.com host actually passed both staging calls; treated as a migration/support risk, not production compliance."
     required_before_use: [DSH Settings configuration, account validity, harmless staging call, cost record, output asset manifest]
     missing_or_unverified_result: MODEL_CAPABILITY_BLOCKED
-    notes: "No happywan account, quota, cost, credential or actual call has been verified by this registry."
+    notes: "2026-12-30 staging evidence: existing HappyWan config was found read-only in the old desktop profile; the key reference was rebound through the isolated staging DSH secure store. Real calls returned succeeded for text-to-video and image-plus-text-to-video at 480P/5s with no customer data or publication. Actual charge was absent from responses and remains NOT_CONFIRMED; real account identity, quota, 720P/1080P, longer clips and production use remain unverified. Never a planner or internal-test model. Registry verification is not production release."

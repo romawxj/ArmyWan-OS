@@ -1,0 +1,372 @@
+{
+  "schema": "armywan.happywan-staging.verification.v1",
+  "verification_id": "HAPPYWAN-STAGING-20261230-01",
+  "captured_at": "2026-12-30T06:36:15.372Z",
+  "environment": "staging",
+  "status": "RUNTIME_TEST_PASSED_STAGING_ONLY",
+  "current_state": "RUNTIME_TEST_PASSED",
+  "release_effect": "NONE: this record does not enable production, public publishing, paid actions, migration or live-profile switch.",
+  "model": {
+    "id": "happywan",
+    "provider": "alibaba-cloud-model-studio",
+    "category": "video",
+    "role": "independent_video_model",
+    "assigned_roles": [],
+    "configured_in_dsh_settings": true,
+    "runtime_verified_for_recorded_staging_scope": true,
+    "runtime_verified_generally": false,
+    "dsh_plugin": {
+      "name": "@dsh-gis/dsh-qwen-image-generate",
+      "version": "1.7.0"
+    },
+    "declared_resolution_options": [
+      "480P",
+      "720P",
+      "1080P"
+    ],
+    "selected_and_tested_resolution": "480P",
+    "dsh_staging_default_resolution": "480P",
+    "provider_documented_api_default_resolution": "1080P",
+    "future_resolution_switch_supported_in_configuration": true,
+    "future_resolution_switch_tested": false,
+    "notes": "DSH config sends an explicit 480P value; the vendor API document lists a different default. Only 480P was exercised here. 720P/1080P remain configurable but unverified and may cost more."
+  },
+  "owner_manual_action_required": false,
+  "owner_action_card": null,
+  "owner_action_note": "Safe automatic rebind from the discovered legacy profile succeeded. No YAML editing, manual profile migration or owner credential re-entry was needed.",
+  "state_assessment": {
+    "summary": "FOUND_IN_LEGACY_PROFILE -> FOUND_IN_DSH_SETTINGS -> REBOUND_IN_STAGING -> HEALTH_CHECK_PASSED -> RUNTIME_TEST_PASSED",
+    "states": {
+      "FOUND_IN_LEGACY_PROFILE": {
+        "observed": true,
+        "detail": "Read-only discovery saw HappyWan configuration in the existing desktop plugin patch. The store had QWEN_API_KEY but no QWEN_HAPPYWAN_API_KEY alias; no value was exported."
+      },
+      "FOUND_IN_DSH_SETTINGS": {
+        "observed": true,
+        "detail": "Staging DSH credential service reported the target reference configured, writable and resolvable."
+      },
+      "REBOUND_IN_STAGING": {
+        "observed": true,
+        "detail": "The existing legacy reference was copied through the DSH credential service into isolated staging under QWEN_HAPPYWAN_API_KEY; roundtrip matched and live hashes stayed unchanged."
+      },
+      "HEALTH_CHECK_PASSED": {
+        "observed": true,
+        "detail": "DSH tool registry was ready with qwen_video_generate and the staging credential resolved. This is a tool/config health result, not a text-model health claim."
+      },
+      "RUNTIME_TEST_PASSED": {
+        "observed": true,
+        "detail": "Two real DSH-tool provider calls returned succeeded and locally verified MP4 outputs: text-to-video and image-plus-text-to-video, both 480P/5s."
+      },
+      "REAUTH_REQUIRED": {
+        "observed": false,
+        "detail": "Not required for the two recorded staging tests because the existing discovered credential was valid."
+      },
+      "NOT_FOUND": {
+        "observed": false,
+        "detail": "The HappyWan declaration and compatible legacy credential were found. Only the target alias was absent before rebind; the effective capability was not classified NOT_FOUND."
+      }
+    }
+  },
+  "discovery": {
+    "evidence_file": "evidence/happywan-staging-20261230/results/discovery.json",
+    "live_configuration_was_declared": true,
+    "live_profile_opened_for_write": false,
+    "secret_values_read_for_reporting": false,
+    "legacy_credential_names": [
+      "ANTHROPIC_API_KEY",
+      "QWEN_API_KEY",
+      "QWEN_TOKEN_PLAN_API_KEY",
+      "QWEN_TOKEN_PLAN_CN_API_KEY"
+    ],
+    "legacy_source_ref": "QWEN_API_KEY",
+    "target_ref": "QWEN_HAPPYWAN_API_KEY",
+    "target_ref_present_before_rebind": false,
+    "live_baseline": {
+      "observed_at": "2026-12-30T05:51:35.432Z",
+      "credentials": {
+        "bytes": 1100,
+        "sha256": "e141c349c8b71c0fa9aba860da5b644625eae44324d08579522cf1f57ac5cb7c",
+        "modified": false
+      },
+      "live_patch": {
+        "bytes": 963136,
+        "sha256": "72fa96d82798924e605abb0a9d1d7e01d5082db7356866eac0e97f1795a0658b",
+        "modified": false
+      }
+    }
+  },
+  "staging_configuration": {
+    "non_secret_values_discovered_read_only": {
+      "plugin": "@dsh-gis/dsh-qwen-image-generate",
+      "version": "1.7.0",
+      "api_key_ref": "QWEN_HAPPYWAN_API_KEY",
+      "base_url": "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+      "video_synthesis_url": "https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+      "default_video_model": "happywan",
+      "default_video_resolution": "480P",
+      "default_video_ratio": "16:9",
+      "default_video_duration": 5,
+      "video_timeout_ms": 180000,
+      "video_wait_ms": 90000,
+      "video_poll_interval_ms": 5000
+    },
+    "secure_store": {
+      "backend": "DSH credentials service in isolated staging home",
+      "reference": "QWEN_HAPPYWAN_API_KEY",
+      "set_completed": true,
+      "roundtrip_match": true,
+      "plaintext_secret_value_recorded": false,
+      "legacy_secret_written_or_returned": false,
+      "live_before_and_after_unchanged": true
+    },
+    "region": {
+      "id": "cn-beijing",
+      "name": "China (Beijing)",
+      "endpoint_host": "dashscope.aliyuncs.com",
+      "evidence": "Official Model Studio regions page maps cn-beijing to this DashScope host; account console region was not opened."
+    },
+    "account": {
+      "staging_ref": "dsh-credential-ref:QWEN_HAPPYWAN_API_KEY",
+      "upstream_legacy_ref": "QWEN_API_KEY",
+      "ref_is_non_secret": true,
+      "real_account_owner_or_billing_id_collected": false,
+      "reauth_required": false
+    }
+  },
+  "health_check": {
+    "evidence_file": "evidence/happywan-staging-20261230/results/preflight-summary.json",
+    "result": "PASS_FOR_RECORDED_SCOPE",
+    "dsh_tool_registry_ready": true,
+    "dsh_tools": [
+      "qwen_image_generate",
+      "qwen_image_list",
+      "qwen_video_generate"
+    ],
+    "credential_configured_writable_resolvable": true,
+    "credential_source": "file",
+    "secret_value_recorded": false
+  },
+  "tests": [
+    {
+      "mode": "t2v",
+      "label": "text_to_video",
+      "phase": "t2v-02",
+      "result": "PASS",
+      "provider_status": "succeeded",
+      "provider_task_id": "121e9e73-151d-4e5b-b8bf-9ade2a896d95",
+      "provider_request_id": "4961878d-c9d0-9846-9131-bec9e3cc125a",
+      "generated_at": "2026-12-30T06:10:07.586Z",
+      "elapsed_ms": 121608,
+      "model_id": "happywan",
+      "configuration_source": "isolated staging DSH settings, non-secret values discovered read-only in legacy profile; credential reference rebound through staging DSH secure store",
+      "account_ref": "dsh-credential-ref:QWEN_HAPPYWAN_API_KEY",
+      "legacy_source_ref": "QWEN_API_KEY",
+      "region": "cn-beijing",
+      "endpoint_host": "dashscope.aliyuncs.com",
+      "prompt_version": "armywan-happywan-staging-20261230-v1",
+      "prompt_sha256": "56c4dbaf58637f42acbc776706d2322bd99b21ac488c0e424549cccc35353f04",
+      "prompt_extend": false,
+      "input_assets": [],
+      "requested": {
+        "resolution": "480P",
+        "duration_seconds": 5,
+        "ratio": "16:9",
+        "model": "happywan"
+      },
+      "cost": {
+        "amount": null,
+        "currency": null,
+        "status": "NOT_CONFIRMED",
+        "basis": [
+          "output_seconds",
+          "output_resolution"
+        ],
+        "note": "Actual charged amount was not present in the DSH tool result or manifest; no billing statement was queried and no amount is invented."
+      },
+      "output": {
+        "path": "evidence/happywan-staging-20261230/generated/video_20261230_141007_1.mp4",
+        "media_type": "video/mp4",
+        "bytes": 2064757,
+        "sha256": "4603adf670def5363bfc1af29b504cbcd0dd66ba2f7257a87ac52deb5df68101",
+        "technical": {
+          "container": "mp4",
+          "duration_seconds": 5.041667,
+          "width": 854,
+          "height": 480,
+          "fps": 24,
+          "video_codec": "h264",
+          "pixel_format": "yuv420p",
+          "audio_codec": "aac",
+          "audio_channels": 2,
+          "audio_sample_rate_hz": 48000,
+          "decoded_all_frames_without_error": true,
+          "black_segments_detected_at_threshold": [],
+          "audio_mean_volume_db": -27.3,
+          "audio_max_volume_db": -11.8
+        }
+      },
+      "checks": {
+        "dsh_tool_execute_ok": true,
+        "provider_success": true,
+        "internal_harmless_authorisation_flags": true,
+        "task_id_matches_local_manifest": true,
+        "output_hash_matches_existing_file": true,
+        "ffprobe_resolution_and_duration": true,
+        "full_ffmpeg_decode": true
+      },
+      "warnings": [
+        "wait_seconds (120s) is longer than the configured default (90s), so this turn blocks until the render finishes or the wait ends; a smaller wait_seconds answers sooner and resumes with the task_id."
+      ]
+    },
+    {
+      "mode": "i2v",
+      "label": "image_plus_text_to_video",
+      "phase": "i2v-01",
+      "result": "PASS",
+      "provider_status": "succeeded",
+      "provider_task_id": "079a8a5c-7652-4add-bfc0-db21a9ebc7ed",
+      "provider_request_id": "64efd534-baf8-9fe5-9d60-c1e5c8b26ea9",
+      "generated_at": "2026-12-30T06:12:12.666Z",
+      "elapsed_ms": 104912,
+      "model_id": "happywan",
+      "configuration_source": "isolated staging DSH settings, non-secret values discovered read-only in legacy profile; credential reference rebound through staging DSH secure store",
+      "account_ref": "dsh-credential-ref:QWEN_HAPPYWAN_API_KEY",
+      "legacy_source_ref": "QWEN_API_KEY",
+      "region": "cn-beijing",
+      "endpoint_host": "dashscope.aliyuncs.com",
+      "prompt_version": "armywan-happywan-staging-20261230-v1",
+      "prompt_sha256": "ae7709d5f39541ba1e028aafd41d712f335d27c699e2f7e0419af78b299dc23f",
+      "prompt_extend": false,
+      "input_assets": [
+        {
+          "path": "evidence/happywan-staging-20261230/input/harmless-abstract-input.jpg",
+          "mime": "image/jpeg",
+          "bytes": 18672,
+          "sha256": "45ab147ea37dff32510b5e7d3f962d7802141225ad2224c9472bbd4b3c2339eb"
+        }
+      ],
+      "requested": {
+        "resolution": "480P",
+        "duration_seconds": 5,
+        "ratio": "adaptive_from_first_frame",
+        "model": "happywan"
+      },
+      "cost": {
+        "amount": null,
+        "currency": null,
+        "status": "NOT_CONFIRMED",
+        "basis": [
+          "output_seconds",
+          "output_resolution"
+        ],
+        "note": "Actual charged amount was not present in the DSH tool result or manifest; no billing statement was queried and no amount is invented."
+      },
+      "output": {
+        "path": "evidence/happywan-staging-20261230/generated/video_20261230_141212_1.mp4",
+        "media_type": "video/mp4",
+        "bytes": 1073760,
+        "sha256": "d540f6af5b5bc4354f79df92256fc6d16769e0b1fb619cc638802385167ba6a6",
+        "technical": {
+          "container": "mp4",
+          "duration_seconds": 5.041667,
+          "width": 854,
+          "height": 480,
+          "fps": 24,
+          "video_codec": "h264",
+          "pixel_format": "yuv420p",
+          "audio_codec": "aac",
+          "audio_channels": 2,
+          "audio_sample_rate_hz": 48000,
+          "decoded_all_frames_without_error": true,
+          "black_segments_detected_at_threshold": [],
+          "audio_mean_volume_db": -31.4,
+          "audio_max_volume_db": -12.6
+        }
+      },
+      "checks": {
+        "dsh_tool_execute_ok": true,
+        "provider_success": true,
+        "internal_harmless_authorisation_flags": true,
+        "task_id_matches_local_manifest": true,
+        "output_hash_matches_existing_file": true,
+        "ffprobe_resolution_and_duration": true,
+        "full_ffmpeg_decode": true,
+        "first_frame_similarity_to_input": {
+          "compared_against": "evidence/happywan-staging-20261230/input/harmless-abstract-input.jpg",
+          "extracted_first_frame_path": "evidence/happywan-staging-20261230/verification/i2v-first-frame.png",
+          "method": "ffmpeg scale 960x540 -> 854x480 bicubic, yuv420p PSNR against first generated frame",
+          "average_psnr_db": 42.172064
+        }
+      },
+      "warnings": [
+        "wait_seconds (120s) is longer than the configured default (90s), so this turn blocks until the render finishes or the wait ends; a smaller wait_seconds answers sooner and resumes with the task_id."
+      ]
+    }
+  ],
+  "cost_record": {
+    "actual_amount": null,
+    "estimated_amount": null,
+    "currency": null,
+    "billing_status": "NOT_CONFIRMED",
+    "pricing_basis": [
+      "output_seconds",
+      "output_resolution"
+    ],
+    "note": "Provider tool result and local manifest did not include usage/charge amounts. Pricing/charge not verified; do not treat these staging calls as free or as proof of a budget. No external paid authorization is granted."
+  },
+  "external_effects": {
+    "actual_provider_video_tasks": 2,
+    "successful_outputs": 2,
+    "public_publication_calls": 0,
+    "external_distribution": false,
+    "customer_data_sent": false,
+    "platform_publish_calls": 0,
+    "live_profile_modified": false,
+    "production_dispatch_performed": false,
+    "live_profile_switch_performed": false,
+    "founder_release_granted": false
+  },
+  "official_sources": [
+    {
+      "url": "https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference",
+      "accessed_on": "2026-12-30",
+      "use": "Supported modes/resolutions/duration, default statements and endpoint guidance."
+    },
+    {
+      "url": "https://help.aliyun.com/zh/model-studio/regions",
+      "accessed_on": "2026-12-30",
+      "use": "Region-to-endpoint mapping for cn-beijing."
+    }
+  ],
+  "limitations_and_risks": [
+    "RUNTIME_TEST_PASSED covers only model happywan via the installed staging plugin at 480P/5s for text-to-video and image-plus-text-to-video. 720P/1080P, longer clips, other modes, other models and production load remain untested.",
+    "The two calls used the legacy DashScope host configured by the installed plugin and returned happywan tasks successfully. The current official HappyWan API document says HappyWan requires a workspace-specific maas.aliyuncs.com domain and says dashscope.aliyuncs.com is unsupported. This is a documented compatibility risk; no claim of production compliance or long-term availability is made.",
+    "The configured DSH staging default is 480P and both requests were explicit 480P. The official API document lists 1080P as its own default when omitted.",
+    "Actual charged amount/currency is not available from the response; Billing status is NOT_CONFIRMED. The official pricing page content was not accessible in this session.",
+    "The opaque credential reference is not a verified platform user, billing account or legal entity. Account ownership/workspace identity and quotas were not inspected.",
+    "No platform publishing, customer content, public distribution, production dispatch, live profile switch or paid-action authorisation is evidenced by this record."
+  ],
+  "evidence_integrity": {
+    "raw_directory": "evidence/happywan-staging-20261230",
+    "raw_directory_gitignored": true,
+    "derived_technical_evidence": "evidence/happywan-staging-20261230/verification/technical-evidence.json",
+    "video_sha256": {
+      "t2v": "4603adf670def5363bfc1af29b504cbcd0dd66ba2f7257a87ac52deb5df68101",
+      "i2v": "d540f6af5b5bc4354f79df92256fc6d16769e0b1fb619cc638802385167ba6a6"
+    },
+    "source_file_hashes_sha256": {
+      "results/discovery.json": "3483678f5afccf057b3a6d3c8f8bb2353b490b8ba34a765e39b5231793ea2c34",
+      "results/preflight-summary.json": "8e84d389dba0a1fe91ea7d33cf4eff0ae8b3b242df6dd413211f3d86c7a8bc41",
+      "results/seed-summary.json": "0404064d0afbdfcff57181ff2bbc83b8b23ea58101045853d1f59fa32b0243ba",
+      "results/t2v-02.json": "e8218b28129230393f9af2a77723aaf293606000054723d3ff8489cf51d13353",
+      "results/t2v-02.context.json": "d832d2cdd7a134a99aaa4665aa28102c9b3994eb6a0742d6c8855fee42f487b8",
+      "results/t2v-02.run.json": "7a22266ac672edc3d33a2cad3c13bf0c6a4b30fee65b5f9bb18ba0e9e22e8b8e",
+      "results/i2v-01.json": "8a0c8d6ed8cef0c0a3115438119ba91b43288c569facb18ff320948d6b275b89",
+      "results/i2v-01.context.json": "360aad04478a94812e0ec3dfe78cd8406580aaf8236c633e7e25f4c4c2a4f9b9",
+      "results/i2v-01.run.json": "4d6802792b082a9068fed5535ffeede5ef713b6a077ccb59b0416085910e7db5",
+      "generated/.manifest.jsonl": "3f39f597e5e3af9c6caad8954792dd906b02c9894fa49468536d5dbfa0f3fd25",
+      "input/harmless-abstract-input.jpg": "45ab147ea37dff32510b5e7d3f962d7802141225ad2224c9472bbd4b3c2339eb"
+    }
+  },
+  "report_note": "This is a non-secret derived summary verified against local raw evidence. The release flags remain false in the repository contract independent of this record."
+}

@@ -13,6 +13,7 @@ import {
   readControlDocs,
   transitionPublishState,
   validateCapabilityGap,
+  validateHappyWanStagingVerification,
   validateKnowledgeSource,
   validateKnowledgeSourceRegistry,
 } from '../integrations/stage-control/control-plane.mjs';
@@ -129,13 +130,21 @@ function publishFixture() {
   return { platform, knowledge, account, baseline, variant, request, context };
 }
 
-test('actual committed model/capability state is honest and HappyWan cannot enter planning', () => {
+test('actual committed model state records bounded HappyWan staging verification and cannot enter planning', () => {
   const happywan = docs.models.models.find((m) => m.id === 'happywan');
   assert.ok(happywan);
   assert.equal(happywan.category, 'video');
   assert.equal(happywan.supports.function_calling, false);
   assert.equal(happywan.supports.structured_output, false);
-  assert.equal(happywan.configured_in_dsh_settings, false);
+  assert.equal(happywan.configured_in_dsh_settings, true);
+  assert.equal(happywan.runtime_verified, true);
+  assert.equal(happywan.verified_scope.tested_resolution, '480P');
+  assert.equal(happywan.verified_scope.wider_use_verified, false);
+  assert.equal(docs.models.role_assignments['primary-planner'], null);
+  assert.equal(docs.models.role_assignments['internal-test'], null);
+  const verification = validateHappyWanStagingVerification(docs.happywanVerification);
+  assert.equal(verification.accepted, true, verification.errors.join('; '));
+  assert.deepEqual(verification.modes, ['i2v', 't2v']);
   const planner = evaluateModelRoute('executive_planning', happywan, docs.capabilities);
   assert.equal(planner.code, MODEL_BLOCK_CODE);
   assert.equal(planner.compatible, false);
@@ -147,10 +156,16 @@ test('actual committed model/capability state is honest and HappyWan cannot ente
       assert.equal(planner.code, MODEL_BLOCK_CODE);
     }
   }
+  const video = evaluateModelRoute('short_video', happywan, docs.capabilities);
+  assert.equal(video.code, MODEL_BLOCK_CODE);
+  assert.equal(video.reason, 'CONTRACT_MATCH_ONLY_NOT_EXECUTED');
+  assert.equal(video.execution_ready, true);
 });
 
 test('model route requires both capability match and independent configured/runtime health', () => {
   const happywan = structuredClone(docs.models.models.find((m) => m.id === 'happywan'));
+  happywan.configured_in_dsh_settings = false;
+  happywan.runtime_verified = false;
   const prefix = evaluateModelRoute('short_video', happywan, docs.capabilities);
   assert.equal(prefix.compatible, true);
   assert.equal(prefix.execution_ready, false);
@@ -166,6 +181,31 @@ test('model route requires both capability match and independent configured/runt
   assert.equal(healthy.code, MODEL_BLOCK_CODE);
   assert.equal(healthy.reason, 'CONTRACT_MATCH_ONLY_NOT_EXECUTED');
   assert.equal(evaluateModelRoute('no_such_route', happywan, docs.capabilities).code, 'CAPABILITY_ROUTE_UNKNOWN');
+});
+
+test('HappyWan verification fails closed on missing modes, role misuse or invented cost', () => {
+  const valid = structuredClone(docs.happywanVerification);
+  assert.equal(validateHappyWanStagingVerification(valid).accepted, true);
+  const missingMode = structuredClone(valid);
+  missingMode.tests = missingMode.tests.filter((x) => x.mode !== 'i2v');
+  assert.ok(validateHappyWanStagingVerification(missingMode).errors.includes('MISSING_MODE_I2V'));
+  const wrongRole = structuredClone(valid);
+  wrongRole.model.assigned_roles = ['internal-test'];
+  assert.ok(validateHappyWanStagingVerification(wrongRole).errors.includes('HAPPYWAN_HAS_ASSIGNED_ROLE'));
+  const inventedCost = structuredClone(valid);
+  inventedCost.tests[0].cost.amount = 1;
+  assert.ok(validateHappyWanStagingVerification(inventedCost).errors.includes('t2v:COST_OVERCLAIM_OR_OMISSION'));
+  const wrongResolution = structuredClone(valid);
+  wrongResolution.tests[1].requested.resolution = '720P';
+  assert.ok(validateHappyWanStagingVerification(wrongResolution).errors.includes('i2v:REQUEST_NOT_480P_5S_HAPPYWAN'));
+  const external = structuredClone(valid);
+  external.external_effects.public_publication_calls = 1;
+  assert.ok(validateHappyWanStagingVerification(external).errors.includes('EXTERNAL_USE_OVERCLAIM'));
+  const tamperedDocs = structuredClone(docs);
+  tamperedDocs.happywanVerification.tests[0].result = 'FAIL';
+  const report = evaluateFinalRequirements(tamperedDocs);
+  assert.equal(report.configuration_valid, false);
+  assert.ok(report.invariant_errors.includes('happywan cannot claim configured/runtime-verified without an accepted staging verification record'));
 });
 
 test('missing capability/modality returns MODEL_CAPABILITY_BLOCKED, not silent downgrade', () => {
@@ -457,18 +497,22 @@ test('final requirements guard is internally valid but blocked on real evidence 
   assert.equal(report.release.live_profile_switch_allowed, false);
   assert.equal(report.release.founder_signature_verified, false);
   assert.equal(report.counts.happywan_registered, true);
+  assert.equal(report.counts.happywan_staging_runtime_verified, true);
+  assert.equal(report.counts.happywan_staging_modes_verified, 2);
   assert.equal(report.counts.knowledge_sources, 0);
   assert.equal(report.counts.platforms, 6);
   assert.equal(report.counts.platforms_staging_verified, 0);
   assert.equal(report.counts.active_skill_bindings, 0);
   for (const blocker of [
-    'HAPPYWAN_NOT_CONFIGURED_OR_RUNTIME_VERIFIED',
     'MODEL_ROLE_UNASSIGNED_PRIMARY-PLANNER',
+    'MODEL_ROLE_UNASSIGNED_INTERNAL-TEST',
     'NO_DSH_SKILL_BINDING_COLLECTED',
     'CONTENT_BLOCKED_KNOWLEDGE_MISSING',
     'PLATFORMS_NOT_VALIDATED_IN_STAGING_6',
     'PLATFORM_ACCOUNTS_NOT_VALIDATED_6',
   ]) assert.ok(report.blockers.includes(blocker), `missing blocker ${blocker}`);
+  assert.equal(report.blockers.includes('HAPPYWAN_NOT_CONFIGURED_OR_RUNTIME_VERIFIED'), false);
+  assert.equal(report.blockers.includes('HAPPYWAN_STAGING_VERIFICATION_INCOMPLETE'), false);
   assert.deepEqual(report.evidence_performed_by_this_check, []);
 });
 
