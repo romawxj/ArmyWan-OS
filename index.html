@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="ArmyWan 本地控制台：快速配置工作偏好、认识军团、查看模型/能力/MCP/依赖与交付物，并学会使用与升级 DSH。">
+  <title>ArmyWan 军团 · 本地控制台</title>
+  <link rel="icon" href="portal/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portal/portal.css">
+  <script src="portal/portal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div id="boot" class="boot" role="status" aria-live="polite">
+    <div class="boot-mark" aria-hidden="true">✦</div>
+    <p class="boot-kicker">ARMYWAN · LOCAL COMMAND DESK</p>
+    <h1>正在打开你的军团。</h1>
+    <p id="boot-message">读取本地登记表与交付状态…</p>
+    <button id="boot-retry" class="btn primary" type="button" hidden>重新读取</button>
+  </div>
+
+  <noscript>
+    <div class="noscript">这个本地控制台需要 JavaScript 才能读取状态和保存配置。请在浏览器中启用 JavaScript 后刷新。</div>
+  </noscript>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="回到总览">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M20 7.5 23.3 16.7 32.5 20 23.3 23.3 20 32.5 16.7 23.3 7.5 20 16.7 16.7Z" fill="currentColor"/>
+          <circle cx="20" cy="20" r="2.4" fill="var(--brass)"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-line"><strong>ARMYWAN</strong><span class="brand-divider">/</span><span id="workspace-name">军团控制台</span></span>
+        <span class="brand-sub">数字公司操作系统 · 本地入口</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <span id="top-status" class="status-pill status-loading"><span class="status-dot"></span>读取中</span>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="切换明暗主题" title="切换明暗主题">
+        <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" aria-label="控制台导航">
+      <div class="rail-head">
+        <span class="rail-kicker">FIELD GUIDE</span>
+        <span class="rail-title">从这里开始</span>
+      </div>
+      <nav class="rail-nav">
+        <a class="nav-link" href="#home" data-route="home"><span class="nav-num">01</span><span class="nav-copy"><strong>总览</strong><small>Hello, founder</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#config" data-route="config"><span class="nav-num">02</span><span class="nav-copy"><strong>快速配置</strong><small>Tune your brief</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#corps" data-route="corps"><span class="nav-num">03</span><span class="nav-copy"><strong>军团档案</strong><small>Roles &amp; rails</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#assets" data-route="assets"><span class="nav-num">04</span><span class="nav-copy"><strong>交付与目录</strong><small>What gets shipped</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#guide" data-route="guide"><span class="nav-num">05</span><span class="nav-copy"><strong>上手与升级</strong><small>Start &amp; level up</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+      </nav>
+      <div class="rail-note">
+        <span class="rail-note-mark" aria-hidden="true">✳</span>
+        <p><strong>本地优先，不替你点发布。</strong><br>页面只连接本机 <code>127.0.0.1</code>；不用账号，也不保存密钥。</p>
+      </div>
+      <div class="rail-foot">
+        <span id="repo-version">ArmyWan OS</span>
+        <span class="rail-foot-sep">·</span>
+        <a href="https://github.com/romawxj/ArmyWan-OS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <!-- 01 · 总览 -->
+      <section class="view" id="view-home" data-view="home" aria-labelledby="home-title" hidden>
+        <div class="hero">
+          <div class="hero-copy">
+            <p id="hero-hello" class="hero-hello">你好。</p>
+            <p class="eyebrow"><span class="eyebrow-line"></span>LOCAL COMMAND DESK · 你的本地军团</p>
+            <h1 id="home-title">把想法交出来，<br><span>让军团先做出成果。</span></h1>
+            <p class="lead">不用先配账号、API Key 或平台参数。写下一句话，管家把它变成可评审、可手工发布的本地工作单。</p>
+            <div class="hero-actions">
+              <button class="btn primary" id="hero-start" type="button">开始第一单 <span aria-hidden="true">↓</span></button>
+              <a class="btn ghost" href="#guide">先看 10 分钟上手</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 460 430" role="presentation">
+              <defs>
+                <linearGradient id="heroGlow" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="var(--hero-glow-a)"/>
+                  <stop offset="1" stop-color="var(--hero-glow-b)"/>
+                </linearGradient>
+              </defs>
+              <circle cx="238" cy="214" r="184" fill="url(#heroGlow)"/>
+              <circle cx="238" cy="214" r="164" class="orbit orbit-faint"/>
+              <circle cx="238" cy="214" r="123" class="orbit orbit-dash"/>
+              <circle cx="238" cy="214" r="80" class="orbit orbit-inner"/>
+              <path d="M58 257 C 139 86, 323 66, 411 214" class="orbit-arc"/>
+              <path d="M68 182 C 173 321, 342 317, 410 242" class="orbit-arc orbit-arc-2"/>
+              <g class="art-center">
+                <circle cx="238" cy="214" r="46" class="center-disc"/>
+                <path d="M238 184 247 205 268 214 247 223 238 244 229 223 208 214 229 205Z" class="center-star"/>
+                <circle cx="238" cy="214" r="4.5" class="center-dot"/>
+              </g>
+              <g class="art-node node-one">
+                <rect x="38" y="107" width="122" height="38" rx="19" class="node-bg"/>
+                <circle cx="58" cy="126" r="4" class="node-dot"/>
+                <text x="72" y="131" class="node-text">01 说清目标</text>
+              </g>
+              <g class="art-node node-two">
+                <rect x="291" y="68" width="142" height="38" rx="19" class="node-bg"/>
+                <circle cx="311" cy="87" r="4" class="node-dot"/>
+                <text x="325" y="92" class="node-text">02 管家先出稿</text>
+              </g>
+              <g class="art-node node-three">
+                <rect x="299" y="322" width="136" height="38" rx="19" class="node-bg"/>
+                <circle cx="319" cy="341" r="4" class="node-dot"/>
+                <text x="333" y="346" class="node-text">03 你点发布</text>
+              </g>
+              <text x="60" y="383" class="art-caption">HUMAN IN THE LOOP</text>
+              <text x="60" y="400" class="art-caption art-caption-light">最后的批准，永远由你来做。</text>
+              <circle cx="107" cy="282" r="5" class="art-spark"/>
+              <circle cx="360" cy="268" r="3.5" class="art-spark"/>
+              <circle cx="388" cy="160" r="3" class="art-spark"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pulse-grid" id="status-board" aria-label="实时状态">
+          <article class="pulse-card pulse-card-alert">
+            <div class="pulse-top"><span class="pulse-label">自动发布 / 生产派发</span><span class="pulse-signal signal-blocked"></span></div>
+            <p class="pulse-value" id="pulse-verdict">BLOCKED</p>
+            <p class="pulse-note">发布旗标未放行 | 真实外部动作 0</p>
+          </article>
+          <article class="pulse-card pulse-card-good">
+            <div class="pulse-top"><span class="pulse-label">你本人手工发布</span><span class="pulse-signal signal-good"></span></div>
+            <p class="pulse-value" id="pulse-manual">可用</p>
+            <p class="pulse-note">产出本地草稿 + 检查清单，最后一步由你完成</p>
+          </article>
+          <article class="pulse-card">
+            <div class="pulse-top"><span class="pulse-label">已确认知识源</span><span class="pulse-signal signal-warn"></span></div>
+            <p class="pulse-value"><span id="pulse-knowledge">0</span><small> 个</small></p>
+            <p class="pulse-note" id="pulse-knowledge-note">产品事实需由你确认，未确认的只当假设</p>
+          </article>
+          <article class="pulse-card">
+            <div class="pulse-top"><span class="pulse-label">平台账号已验证</span><span class="pulse-signal signal-neutral"></span></div>
+            <p class="pulse-value"><span id="pulse-platforms">0</span><small> / <span id="pulse-platforms-total">6</span></small></p>
+            <p class="pulse-note" id="pulse-platforms-note">还没采集账号资料，也不影响现在起草</p>
+          </article>
+        </div>
+
+        <section class="workbench panel" id="workbench" aria-labelledby="workbench-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span>YOUR FIRST BRIEF</p>
+              <h2 id="workbench-title">把这一轮想做的事，<em>用大白话写下来。</em></h2>
+            </div>
+            <span class="section-index">01 / START</span>
+          </div>
+          <div class="workbench-grid">
+            <div class="composer">
+              <div class="field-head">
+                <label for="brief-input">这轮想完成什么？</label>
+                <span class="char-count"><span id="brief-count">0</span> / 18,000</span>
+              </div>
+              <textarea id="brief-input" rows="7" maxlength="18000" placeholder="例如：我想把一款睡眠抱枕介绍给北美上班族，先给我 3 个内容方向和 1 条短视频脚本，我准备手工发布。" spellcheck="false"></textarea>
+              <div class="example-row" id="example-row">
+                <span class="example-label">没想好？点一个试试</span>
+                <button class="example-chip" type="button" data-example="把一款睡眠抱枕介绍给北美上班族。先给我 3 个内容方向和 1 条短视频脚本，我准备手工发布。">睡眠抱枕 · 北美上班族</button>
+                <button class="example-chip" type="button" data-example="我还没想好具体产品。我擅长把复杂的事情讲简单，想做个人品牌，先帮我找 3 个可以持续讲的方向。">个人品牌 · 先找方向</button>
+                <button class="example-chip" type="button" data-example="我有一门面向新手的烘焙课，想先做一轮图文内容。请帮我定选题，并写一篇能手工发布的小红书文案初稿。">烘焙课 · 第一轮图文</button>
+              </div>
+              <div class="pref-line">
+                <span class="pref-line-label">本次会带上</span>
+                <div id="active-pref-chips" class="chip-row"></div>
+                <a class="text-link" href="#config">调整偏好 →</a>
+              </div>
+              <div class="composer-actions">
+                <button id="create-order-btn" class="btn primary large" type="button">生成我的工作单 <span aria-hidden="true">→</span></button>
+                <p class="hint"><span aria-hidden="true">⌂</span> 仅写入本机 <code>work-orders/</code>；不发送到平台，不需要账号资料。</p>
+              </div>
+              <p id="order-error" class="form-status form-status-error" role="alert" hidden></p>
+            </div>
+            <aside class="composer-side">
+              <p class="mini-kicker">HOW IT WORKS</p>
+              <h3>你负责说清楚，<br>剩下先交给军团。</h3>
+              <ol class="steps-compact">
+                <li><span>01</span><div><strong>复述与补问</strong><p>管家先确认目标，把不知道的写成“待确认”，不装懂。</p></div></li>
+                <li><span>02</span><div><strong>先出能评审的稿</strong><p>方向、文案 / 脚本、素材清单与手工发布清单，一起交给你。</p></div></li>
+                <li><span>03</span><div><strong>你本人点最终发布</strong><p>自己登录、检查、上传、点发布。系统不代发，也不假称已发。</p></div></li>
+              </ol>
+              <div class="no-need-row">
+                <span class="no-need-title">现在都不用准备</span>
+                <span class="no-need-chip">平台账号</span>
+                <span class="no-need-chip">API Key</span>
+                <span class="no-need-chip">Cookie</span>
+              </div>
+            </aside>
+          </div>
+          <div id="order-result" class="order-result" hidden></div>
+        </section>
+
+        <section class="recent-section" aria-labelledby="recent-title">
+          <div class="section-head section-head-small">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span>ON THIS MACHINE</p>
+              <h2 id="recent-title">最近的工作单</h2>
+            </div>
+            <span class="section-note">只保存在本机 · Git 忽略</span>
+          </div>
+          <div id="recent-orders" class="recent-list"></div>
+        </section>
+      </section>
+
+      <!-- 02 · 快速配置 -->
+      <section class="view" id="view-config" data-view="config" aria-labelledby="config-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-line"></span>02 · TUNE YOUR BRIEF</p>
+          <h1 id="config-title">先告诉我，<span>你希望怎么被对待。</span></h1>
+          <p class="lead narrow">这些偏好只影响管家和你沟通、起草时的默认方式，会写回本机 <code>config/portal-settings.yaml</code>。它们不是授权，也不会改模型路由。</p>
+        </header>
+
+        <div class="config-layout">
+          <form id="preferences-form" class="panel form-panel" novalidate>
+            <div class="panel-head">
+              <div><p class="mini-kicker">COMMUNICATION</p><h2>沟通与工作偏好</h2></div>
+              <span id="pref-saved-time" class="meta-note">尚未保存过</span>
+            </div>
+            <div class="form-grid form-grid-two">
+              <label class="field">
+                <span class="field-label">管家怎么称呼你</span>
+                <input id="pref-address" name="address_as" type="text" maxlength="16" autocomplete="off" placeholder="老板">
+                <span class="field-help">1–16 个字符，只影响页面问候与工作单抬头。</span>
+              </label>
+              <label class="field">
+                <span class="field-label">给这个空间起个名</span>
+                <input id="pref-workspace" name="workspace_label" type="text" maxlength="24" autocomplete="off" placeholder="ArmyWan 军团">
+                <span class="field-help">显示在左上角，1–24 个字符。</span>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field-label">这一阶段，你最想先完成什么？</span>
+              <select id="pref-goal" name="default_goal"></select>
+              <span class="field-help" id="pref-goal-help">选择后，新的工作单会把它带给管家。</span>
+            </label>
+            <fieldset class="fieldset">
+              <legend class="field-label">优先考虑哪些平台？ <span class="optional">可多选，也可以不选</span></legend>
+              <div id="pref-platforms" class="check-grid check-grid-three"></div>
+              <span class="field-help">这里只是内容偏好，不会连接、登录或验证任何平台账号。</span>
+            </fieldset>
+            <fieldset class="fieldset">
+              <legend class="field-label">更希望先拿到什么形式的成果？ <span class="optional">可多选</span></legend>
+              <div id="pref-formats" class="check-grid check-grid-two"></div>
+              <span class="field-help">不选也没关系，管家会根据目标给建议。</span>
+            </fieldset>
+            <div class="form-grid form-grid-two">
+              <label class="field">
+                <span class="field-label">你想要的表达语气</span>
+                <select id="pref-tone" name="default_tone"></select>
+              </label>
+              <label class="field">
+                <span class="field-label">希望读者下一步做什么？ <span class="optional">选填</span></span>
+                <input id="pref-cta" name="cta_preference" type="text" maxlength="120" autocomplete="off" placeholder="如：先看内容，再到主页了解课程">
+                <span class="field-help">最多 120 个字符；不写就由管家建议。</span>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button id="save-preferences-btn" class="btn primary" type="submit">保存偏好</button>
+              <button id="reset-preferences-btn" class="btn ghost" type="button">恢复默认</button>
+              <span id="preferences-status" class="form-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <aside class="config-aside">
+            <div class="aside-card aside-card-accent">
+              <span class="mini-kicker">WHERE IT LIVES</span>
+              <h3>改的是你的“工作习惯”，不是安全边界。</h3>
+              <p>保存会覆盖 <code>config/portal-settings.yaml</code>；字段会校验范围、选项与类型，不认识的字段会被拒绝。</p>
+              <div class="code-line"><code>config/portal-settings.yaml</code><span>纳入 Git</span></div>
+            </div>
+            <div class="aside-card">
+              <h3><span class="marker marker-green"></span>在本页可以改</h3>
+              <ul class="check-list">
+                <li>称呼、空间名称、默认目标、内容偏好与语气</li>
+                <li>Worker 池的并发数与超时（本页下方）</li>
+              </ul>
+            </div>
+            <div class="aside-card">
+              <h3><span class="marker marker-amber"></span>请去 DSH 设置页改</h3>
+              <ul class="check-list check-list-muted">
+                <li>模型、Provider 路由与 API Key / 账号</li>
+                <li>MCP 服务器、插件、Skill 安装与 profile</li>
+                <li>平台账号授权与付费动作</li>
+              </ul>
+              <p class="aside-foot">这些页面不接收密钥，也不会写入 DSH 的 profile 或安全存储。</p>
+            </div>
+            <div class="aside-card aside-card-quiet">
+              <h3><span class="marker marker-red"></span>这里没有“放行”开关</h3>
+              <p>自动发布、付费动作、生产派发、迁移与 live profile 切换由策略硬门阻断。本页不会也不能把它们改成 <code>true</code>。</p>
+            </div>
+          </aside>
+        </div>
+
+        <form id="pools-form" class="panel pools-panel" novalidate>
+          <div class="panel-head">
+            <div>
+              <p class="mini-kicker">WORKER POOLS · RUNTIME</p>
+              <h2>Worker 池运行参数</h2>
+              <p class="panel-desc">控制运行时 TaskEngine 的并发上限与单次超时。熔断阈值、发布旗标、角色边界都不在这里改。</p>
+            </div>
+            <span id="pools-saved-time" class="meta-note">读取中</span>
+          </div>
+          <div class="pools-scroll">
+            <table class="pools-table">
+              <thead>
+                <tr><th scope="col">Worker 池</th><th scope="col">用途</th><th scope="col">并发上限</th><th scope="col">超时（毫秒）</th></tr>
+              </thead>
+              <tbody id="pools-body"></tbody>
+            </table>
+          </div>
+          <div class="pools-foot">
+            <div class="pools-note">
+              <span class="badge badge-neutral" id="pools-limit-badge">并发 1–16 · 超时 1000–600000 ms</span>
+              <p>写回 <code>policies/worker-pools.yaml</code> 后，由现有策略引擎重新校验；改动在下次创建运行时 / 启动任务时生效。</p>
+            </div>
+            <div class="pools-actions">
+              <span id="pools-status" class="form-status" role="status" aria-live="polite"></span>
+              <button id="save-pools-btn" class="btn primary" type="submit">保存运行参数</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- 03 · 军团档案 -->
+      <section class="view" id="view-corps" data-view="corps" aria-labelledby="corps-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-line"></span>03 · THE CORPS FILE</p>
+          <h1 id="corps-title">一支分工明确的数字军团，<span>和一套说“不”的规则。</span></h1>
+          <p class="lead narrow">先认识谁能做什么，再确认哪些门还关着。下面的状态来自仓库里的登记表与实时评估，不靠页面自说自话。</p>
+        </header>
+        <div id="corps-stats" class="stat-grid"></div>
+
+        <section class="stack-section" aria-labelledby="roles-heading">
+          <div class="section-head section-head-small">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>WHO DOES WHAT</p><h2 id="roles-heading">八个角色，各守一段接力</h2></div>
+            <span class="section-note">角色只在其授权范围内工作</span>
+          </div>
+          <div id="roles-grid" class="roles-grid"></div>
+        </section>
+
+        <section class="stack-section" aria-labelledby="caps-heading">
+          <div class="section-head section-head-small">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>CAPABILITY LEDGER</p><h2 id="caps-heading">能力登记：已复核的，和被阻断的</h2></div>
+            <span class="section-note">默认拒绝 · 失败关闭</span>
+          </div>
+          <div id="capabilities-list" class="table-card"></div>
+        </section>
+
+        <section class="stack-section" aria-labelledby="models-heading">
+          <div class="section-head section-head-small">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>MODELS &amp; ROUTING</p><h2 id="models-heading">模型是工具，不是通行证</h2></div>
+            <span class="section-note" id="models-meta"></span>
+          </div>
+          <div id="models-grid" class="models-grid"></div>
+          <div class="subblock">
+            <div class="subblock-head"><h3>本地适配器</h3><span class="section-note">按登记展示，不额外探活</span></div>
+            <div id="adapters-list" class="adapter-list"></div>
+          </div>
+          <p class="data-note" id="models-authority-note"></p>
+        </section>
+
+        <section class="stack-section" aria-labelledby="mcp-heading">
+          <div class="section-head section-head-small">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>MCP &amp; EXTENSIONS</p><h2 id="mcp-heading">MCP、插件与技能</h2></div>
+            <span class="section-note">门户只读登记，不调用连接器</span>
+          </div>
+          <div id="mcp-status" class="mcp-banner"></div>
+          <div class="mcp-grid">
+            <div class="panel mini-panel">
+              <div class="mini-panel-head"><h3>连接器与外部集成登记</h3><span class="badge badge-neutral">仓库登记</span></div>
+              <div id="integrations-list" class="integration-list"></div>
+            </div>
+            <div class="panel mini-panel">
+              <div class="mini-panel-head"><h3>隔离 profile 的插件观察</h3><span class="badge badge-warn">候选版本观察</span></div>
+              <p class="mini-panel-desc">这是隔离候选 profile 的配置加载结果，不代表当前 desktop profile 已升级或插件可生产使用。</p>
+              <div id="bundles-list" class="bundle-list"></div>
+            </div>
+          </div>
+          <div class="panel skills-panel">
+            <div class="mini-panel-head"><h3>受控技能</h3><span class="badge badge-neutral">登记状态</span></div>
+            <p class="mini-panel-desc">“已登记 / 隔离演练”不等于已上线。提案中的技能不当作可用能力展示。</p>
+            <div id="skills-grid" class="skills-grid"></div>
+          </div>
+        </section>
+
+        <section class="stack-section" aria-labelledby="deps-heading">
+          <div class="section-head section-head-small">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>RUNTIME &amp; DEPENDENCIES</p><h2 id="deps-heading">它靠什么跑起来</h2></div>
+            <span class="section-note" id="deps-meta"></span>
+          </div>
+          <div id="dependencies-grid" class="dependency-grid"></div>
+          <p class="data-note">页面本身只加载同源静态资源，没有外部脚本、字体或图片 CDN；离线也能打开。</p>
+        </section>
+      </section>
+
+      <!-- 04 · 交付与目录 -->
+      <section class="view" id="view-assets" data-view="assets" aria-labelledby="assets-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-line"></span>04 · WHAT GETS SHIPPED</p>
+          <h1 id="assets-title">成果落在哪里，<span>责任也就在哪里。</span></h1>
+          <p class="lead narrow">本仓是一份可复验的 staging 审计快照。下面展示真实的交付索引与本机目录，不把“记录已写”当成“业务已上线”。</p>
+        </header>
+        <div id="assets-verdict" class="verdict-banner"></div>
+        <div id="deliverables-summary" class="stat-grid"></div>
+        <div class="asset-grid">
+          <div id="latest-deliverable" class="panel latest-deliverable"></div>
+          <div class="panel mini-panel deliverable-links-panel">
+            <div class="mini-panel-head"><h3>直接去看</h3><span class="badge badge-neutral">在 GitHub 打开</span></div>
+            <div class="link-stack">
+              <a class="doc-link" href="https://github.com/romawxj/ArmyWan-OS/blob/main/docs/operator/start-here.md" target="_blank" rel="noopener noreferrer"><span><strong>老板开工指南</strong><small>不用配置，先把第一单做出来</small></span><span aria-hidden="true">↗</span></a>
+              <a class="doc-link" href="https://github.com/romawxj/ArmyWan-OS/blob/main/README.md" target="_blank" rel="noopener noreferrer"><span><strong>仓库总说明</strong><small>边界、验证命令与完整地图</small></span><span aria-hidden="true">↗</span></a>
+              <a class="doc-link" href="https://github.com/romawxj/ArmyWan-OS/blob/main/deliverables/RELEASE-MANIFEST.json" target="_blank" rel="noopener noreferrer"><span><strong>发布清单</strong><small>deliverables/RELEASE-MANIFEST.json</small></span><span aria-hidden="true">↗</span></a>
+              <a class="doc-link" href="https://github.com/romawxj/ArmyWan-OS/blob/main/deliverables/SHA256SUMS.txt" target="_blank" rel="noopener noreferrer"><span><strong>SHA-256 校验和</strong><small>deliverables/SHA256SUMS.txt</small></span><span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <details class="panel inventory-panel">
+          <summary><span><strong>本机交付目录清单</strong><small>查看每个报告、压缩包与子目录</small></span><span class="summary-plus" aria-hidden="true">＋</span></summary>
+          <div id="deliverables-inventory" class="inventory-list"></div>
+        </details>
+
+        <section class="stack-section" aria-labelledby="directory-heading">
+          <div class="section-head section-head-small">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>MAP OF THE HOUSE</p><h2 id="directory-heading">目录地图：每一格都有用途</h2></div>
+            <span class="section-note">只列关键目录，运行垃圾不入 Git</span>
+          </div>
+          <div id="directory-list" class="directory-grid"></div>
+        </section>
+
+        <section class="stack-section reading-section" aria-labelledby="reading-heading">
+          <div class="reading-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span>READ IN THIS ORDER</p>
+            <h2 id="reading-heading">第一次打开仓库，<br>建议先读这五份。</h2>
+            <p>不用从几百个文件开始。沿着“先会用 → 懂边界 → 再看证据”的顺序，半小时就能建立正确预期。</p>
+          </div>
+          <div id="reading-list" class="reading-list"></div>
+        </section>
+      </section>
+
+      <!-- 05 · 上手与升级 -->
+      <section class="view" id="view-guide" data-view="guide" aria-labelledby="guide-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-line"></span>05 · START &amp; LEVEL UP</p>
+          <h1 id="guide-title">第一次用军团？<span>照着这条路走就好。</span></h1>
+          <p class="lead narrow">先用起来，再逐步升级。你不需要先成为技术专家，也不需要在网页里输入任何密钥。</p>
+        </header>
+
+        <section class="guide-grid" aria-label="入门步骤">
+          <div class="guide-main">
+            <div class="panel guide-card">
+              <div class="panel-head"><div><p class="mini-kicker">QUICK START · 10 MIN</p><h2>从一句话开始，四步走</h2></div></div>
+              <ol class="big-steps">
+                <li>
+                  <span class="big-step-num">01</span>
+                  <div><h3>先定一个小目标，不用一次想清全部</h3><p>写下你想卖给谁、提供什么、希望对方下一步做什么。不知道的就写“不知道，你先建议”。</p></div>
+                </li>
+                <li>
+                  <span class="big-step-num">02</span>
+                  <div><h3>直接对管家说人话</h3><p>可以在本页<a class="inline-link" href="#home">“总览 → 开始第一单”</a>生成本地工作单，也可以把下面这段话直接发进对话。</p>
+                    <div class="copy-block">
+                      <pre id="starter-template">管家，开始接业务。我想先做【产品 / 服务】，客户是【某类人】，希望客户下一步【动作】。先给我 3 个方向、推荐方向和一份能手工发布的初稿；不知道的信息请标成待确认。</pre>
+                      <button type="button" class="btn ghost small" data-copy-target="starter-template">复制</button>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <span class="big-step-num">03</span>
+                  <div><h3>拿到可评审的内容，再慢慢改</h3><p>首版通常包含：3 个方向与推荐、一条脚本或一套图文、标题与素材清单、以及你照着就能发的手工发布检查清单。</p></div>
+                </li>
+                <li>
+                  <span class="big-step-num">04</span>
+                  <div><h3>你自己登录、检查并点最终发布</h3><p>把平台链接、评论或数据贴回来，管家再陪你迭代。没有发布也没关系，不需要硬凑“已发布”。</p></div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="panel guide-card" id="dsh-start">
+              <div class="panel-head"><div><p class="mini-kicker">DSH · FIRST RUN</p><h2>先打开工作台：DSH 四步就绪</h2></div></div>
+              <ol class="upgrade-steps">
+                <li><span>1</span><div><h3>打开 DeepSeek Harness</h3><p>桌面端用户直接打开已安装的 DeepSeek Harness。若你用官方 npm 预览方式，在终端运行 <code>npx @deepseek-ai/dsh web</code>（需先安装 Node.js），再打开命令打印出的本机地址。官方入口见下方“怎么升级”区块。</p></div></li>
+                <li><span>2</span><div><h3>在 DSH 里配置模型</h3><p>打开 <strong>设置 → 模型</strong>，填写 DeepSeek API Key 并保存，模型路由会立即可用。API Key 只放在 DSH 的安全存储里；不要发进对话、写进本页或提交到 Git。</p></div></li>
+                <li><span>3</span><div><h3>把军团目录加为工作区并选中</h3><p>在侧边栏点击“选择工作区”，添加本仓库的根目录（也就是 <code>index.html</code> 所在的文件夹）并选中它。选中工作区后，会话输入框才可以使用。</p></div></li>
+                <li><span>4</span><div><h3>新开一个会话，把第一单交给管家</h3><p>把下方“从一句话开始”的样例发给管家。需要本机工作单时，也可以回到本页<a class="inline-link" href="#home">“总览 → 开始第一单”</a>；生成的文件在 <code>work-orders/</code>（不进 Git），先读 <code>steward-work-order.md</code> 即可开工。</p></div></li>
+              </ol>
+              <p class="data-note">本页是军团控制台，不是模型或密钥设置页：API Key、Provider、MCP、插件与 Skill 仍归 DSH 的设置页或 profile 管理。本页只读写沟通偏好、Worker 池并发/超时和本地工作单。</p>
+            </div>
+
+            <div class="panel guide-card">
+              <div class="panel-head"><div><p class="mini-kicker">DSH · UPGRADE GUIDE</p><h2>怎么升级 DeepSeek Harness</h2></div><span class="badge badge-warn" id="dsh-rollout-badge">未放行</span></div>
+              <div id="dsh-version-card" class="version-card"></div>
+              <div id="dsh-adapters" class="adapter-versions"></div>
+              <ol class="upgrade-steps">
+                <li><span>1</span><div><h3>先备份，再动生产</h3><p>记录当前版本，并把旧 DSH profile 备份到受控位置。不要把 profile、Cookie、API Key 或 token 放进 Git、对话或本页面。</p></div></li>
+                <li><span>2</span><div><h3>读 release notes 与本仓兼容性登记</h3><p>确认官方支持渠道、Node 要求、旧插件是否兼容、哪些 bundle 会被跳过。当前仓库记录：稳定 <code>0.4.0</code> 未找到；<code>0.4.0-rc.2</code> 只是预发行候选。</p></div></li>
+                <li><span>3</span><div><h3>只在隔离的 DSH_HOME / profile 里试</h3><p>使用新的隔离 profile 安装候选，复跑仓库探针、测试与最终检查。不要改当前 desktop profile；在证据和签署齐全前，<code>rollout.dispatch_allowed</code> 必须保持 <code>false</code>。</p></div></li>
+                <li><span>4</span><div><h3>按你的安装渠道升级</h3><p><strong>桌面端：</strong>退出 DSH，到官网或官方文档获取新版桌面端，按官方步骤安装到原位置，并保留旧安装包以便回退。不要直接改安装目录里的 <code>app.asar</code>。<strong>npm 预览渠道：</strong>可运行 <code>npx @deepseek-ai/dsh@latest web</code> 体验最新版；要固定复现就写明确版本号。无论哪个渠道，都先备份旧 profile，不要把候选版本直接指向唯一的生产 profile。</p><div class="command-row"><code>npx @deepseek-ai/dsh web</code><code>npx @deepseek-ai/dsh@latest web</code></div></div></li>
+                <li><span>5</span><div><h3>升级后，重新验一遍再放行</h3><p>重新打开后，在本页顶部核对检测到的 DSH 版本与适配状态。再运行下面的仓库检查；它们验证 ArmyWan 的手工内容链和治理门，不会自动把新 DSH 放行到生产。若手工发布链不可用，先停下并用旧安装包与旧 profile 回退，不要继续扩大改动。</p>
+                  <div class="command-row"><code>npm test</code><code>npm run verify</code><code>node tools/check-final-requirements.mjs</code></div></div>
+                </li>
+              </ol>
+              <p class="data-note">升级、迁移、生产派发、付费动作与外部发布必须走原生审批。发布旗标由控制面与签署证据决定，不能通过手改 YAML 或本页面绕开。</p>
+              <p class="aside-foot">官方入口：<a class="inline-link" href="https://deepseek.com/harness/" target="_blank" rel="noopener noreferrer">DeepSeek Harness 官网（桌面端下载）</a> · <a class="inline-link" href="https://deepseek-harness.github.io/deepseek-harness/" target="_blank" rel="noopener noreferrer">官方文档</a> · <a class="inline-link" href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>。本页不会执行升级、迁移或切换 profile，也没有“一键升级”按钮。</p>
+            </div>
+          </div>
+
+          <aside class="guide-aside">
+            <div class="panel guide-side-card mode-card mode-manual">
+              <p class="mini-kicker">MODE A</p>
+              <h3>你本人手工发布 <span class="badge badge-good">现在可用</span></h3>
+              <ul class="check-list">
+                <li>不需要平台账号资料，也能产出草稿与交付包</li>
+                <li>管家不登录、不读取账号、不自动上传</li>
+                <li>你检查事实与平台规则，最后由你点发布</li>
+                <li>这仍是 staging 内部能力，不等于生产放行</li>
+              </ul>
+            </div>
+            <div class="panel guide-side-card mode-card mode-auto">
+              <p class="mini-kicker">MODE B</p>
+              <h3>系统自动发布 / 无人值守 <span class="badge badge-blocked">仍阻断</span></h3>
+              <ul id="guide-blockers" class="blocker-list"></ul>
+              <p class="aside-foot">阻断项必须保持显式；等功能验证、账号授权、知识补齐与创始人签署完成后，才可能另走放行流程。</p>
+            </div>
+            <div class="panel guide-side-card">
+              <p class="mini-kicker">SETTINGS MAP</p>
+              <h3>配置该去哪里改？</h3>
+              <dl class="settings-map">
+                <div><dt>称呼 / 目标 / 平台偏好 / 语气</dt><dd>本页 <a class="inline-link" href="#config">快速配置</a></dd></div>
+                <div><dt>Worker 并发与超时</dt><dd>本页 <a class="inline-link" href="#config">快速配置</a> 下方</dd></div>
+                <div><dt>模型 / API Key / Provider</dt><dd>DSH 设置页（安全存储）</dd></div>
+                <div><dt>MCP / 插件 / Skill</dt><dd>DSH 设置页或 profile</dd></div>
+                <div><dt>平台账号授权</dt><dd>平台官方登录／授权流程</dd></div>
+                <div><dt>密钥、Cookie、密码</dt><dd class="danger-text">永远不要发在对话或写进仓库</dd></div>
+              </dl>
+            </div>
+            <div class="panel guide-side-card faq-card">
+              <p class="mini-kicker">QUICK ANSWERS</p>
+              <h3>新手常问</h3>
+              <details><summary>我没有平台账号，现在能用吗？</summary><p>能。手工发布模式不要求账号信息，先产出本地草稿与清单即可。</p></details>
+              <details><summary>改偏好会不会把内容发出去？</summary><p>不会。偏好只写本机 YAML，并附在之后的新工作单里；没有任何发布动作。</p></details>
+              <details><summary>为什么自动发布仍是红的？</summary><p>因为真实知识、平台验证、账号授权与放行签署还不齐。这不是点一个开关就能解决的。</p></details>
+              <details><summary>怎么在命令行重新打开这个页面？</summary><p>在军团根目录运行 <code>npm start</code>，或双击 <code>start-armywan.cmd</code>。只监听本机，按 <code>Ctrl+C</code> 停止。</p></details>
+            </div>
+          </aside>
+        </section>
+
+        <section class="panel redlines" aria-labelledby="redlines-heading">
+          <div class="panel-head"><div><p class="mini-kicker">NON-NEGOTIABLES</p><h2 id="redlines-heading">四条底线，始终有效</h2></div></div>
+          <div class="redline-grid">
+            <article><span>01</span><h3>凭据零入仓</h3><p>仓库、工作单和页面都不保存 API Key、密码、Cookie、会话数据库或原始 profile。</p></article>
+            <article><span>02</span><h3>公开可见 ≠ 获准使用</h3><p>ArmyWan 是专有软件；公开仓库用于审计、复验与授权协作，不构成上线或商业授权。</p></article>
+            <article><span>03</span><h3>未确认的只叫假设</h3><p>不编造疗效、客户评价、销量或事实。缺少资料时，管家列清单，不装懂。</p></article>
+            <article><span>04</span><h3>外部动作走原生审批</h3><p>外发、付费、生产派发、迁移与 live 切换各有硬门；绿色测试不是放行签名。</p></article>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <span><strong>ArmyWan OS</strong> · staging 审计快照 · 本地入口</span>
+        <span id="footer-meta">只监听本机 · 无外部 CDN</span>
+      </footer>
+    </main>
+  </div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

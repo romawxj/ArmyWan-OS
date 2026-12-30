@@ -6,6 +6,7 @@
   "description": "ArmyWan governed delivery core - local staging",
   "engines": { "node": ">=24.5.0" },
   "scripts": {
+    "start": "node tools/portal.mjs",
     "verify": "node tools/verify.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:modular": "node --test tests/modular-runtime.test.mjs",

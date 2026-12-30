@@ -1,0 +1,14 @@
+# ArmyWan 本地控制台偏好的唯一可写来源。
+# 这里只保存沟通偏好，不保存账号、API Key、Cookie 或平台凭据。
+schema: armywan.portal-preferences.v1
+version: 1
+updated_at: null
+address_as: 老板
+workspace_label: ArmyWan 军团
+default_goal: content_acquisition
+preferred_platforms: []
+preferred_formats:
+  - short_video
+  - image_text
+default_tone: warm_practical
+cta_preference: ""

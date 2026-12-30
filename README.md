@@ -7,6 +7,8 @@
 
 > **想现在就开始做生意？可以先用“你本人手工发布”的模式。** 不需要先配账号、YAML 或 API Key，没有平台账号资料也能产出策划、文案、脚本和本地交付包；最后登录与点发布由你本人完成。直接看 **[老板开工指南](docs/operator/start-here.md)**，或用 `node tools/steward.mjs "你的业务需求"` 生成本地工作单。手工模式不会把系统自动发布/生产派发从 BLOCKED 改为放行。
 
+> **想先看看军团的家底和怎么开工？** 在仓库根目录运行 **`npm start`**（Windows PowerShell 若禁止运行 `npm.ps1`，用 `npm.cmd start`；也可以直接双击 `start-armywan.cmd`）即可打开根目录 [`index.html`](index.html) 的本地控制台：快速保存沟通偏好与 Worker 池设置、查看能力/模型/MCP/依赖与交付物、查看首次使用与 DSH 升级指引。本地控制台的用法、安全边界和排障见 [控制台指南](docs/operator/portal-guide.md)。
+
 ## 当前发布旗标
 
 | 旗标 | 值 |
@@ -89,6 +91,19 @@ node tools/check-final-requirements.mjs
 
 说明：在前述 staging 快照下，最后一条应输出 `configuration_valid=true ready=false verdict=BLOCKED` 并以 0 退出，表示控制面自洽且**仍未 ready**；加 `--require-ready` 才会把任何阻断升级为失败。`npm run verify` 只有全部硬门通过才退出 0，缺失或阻断项不得写成 PASS。内部演练可用 `npm run drill`、`npm run recovery` 单独运行。
 
+## 本地 HTML 控制台（staging）
+
+根目录 `index.html` 是零构建依赖的原生 HTML/CSS/JS 控制台，由 `npm start` 启动的本机服务（`tools/portal.mjs`、`apps/portal/`）提供。页面五块：总览与第一单、快速配置、军团、资产、上手与升级；既展示角色/能力/模型/MCP/依赖/交付物，也解释第一次使用 DSH 的步骤与按安装渠道升级的路径。页面不引用外部脚本、字体或图片，不保存 API Key、Cookie 或平台账号。
+
+只有三类写入会落到本机：`config/portal-settings.yaml` 的非敏感沟通偏好、`policies/worker-pools.yaml` 里现有池的并发/超时，以及 Git 忽略的 `work-orders/<编号>/` 手工工作单。写 API 强制 loopback `Host`、同源 `Origin`、CSRF 令牌、JSON Content-Type 与 64 KB 上限；默认发布/迁移/外部动作旗标保持不变。直接双击 `index.html` 会提示先启动本机服务，这是浏览器的本地文件安全限制，不是页面故障。
+
+```powershell
+npm.cmd start                     # http://127.0.0.1:4318/；其他 shell 用 npm start
+node --test tests/portal.test.mjs # 控制台聚焦测试
+```
+
+详细的打开方式、设置边界、DSH 首次使用/升级步骤与排障见 [`docs/operator/portal-guide.md`](docs/operator/portal-guide.md)。
+
 ## 模块化运行时与本地富媒体交付（staging）
 
 分支 `feat/modular-runtime-rich-delivery` 在保留旧目录和旧功能路径的前提下，新增 `apps/`、`packages/`、声明式登记表、SQLite 迁移与本地交付流水线。受控任务图支持并行依赖、局部重试、幂等副作用、暂停恢复、独立 worker 池、超时与熔断；正式交付格式为 `report.html + report.pdf + report.md + 原始媒体 + manifest.json + index.json`，HTML 仅使用已登记的本地相对资源。
@@ -108,6 +123,7 @@ GitHub 上的 [`verify`](.github/workflows/verify.yml) 工作流在 `windows-lat
 |---|---|
 | [`core/`](core/) | 最小授权内核：单事务 Ledger、Ed25519 一次性批准回执、审计哈希链 |
 | [`apps/`](apps/)、[`packages/`](packages/) | 模块化单体：组合根、短生命周期 worker、任务 DAG、策略、审计、内容流水线、交付与恢复 |
+| [`index.html`](index.html)、[`portal/`](portal/)、[`apps/portal/`](apps/portal/)、[`config/`](config/) | 本地 HTML 控制台、静态页面、本机服务与唯一可写的偏好来源（仅本机 loopback） |
 | [`capabilities/`](capabilities/)、[`policies/`](policies/)、[`roles/`](roles/)、[`schemas/`](schemas/)、[`migrations/`](migrations/) | 能力/角色/模型/策略登记表、JSON Schema、旧路径映射与 SQLite 迁移 |
 | [`governance/`](governance/) | 规则、审批矩阵、生命周期、13 类 Schema 与可复现锁 |
 | [`integrations/stage-control/`](integrations/stage-control/) | 模型路由、知识/发布门、能力缺口状态机与最终要求评估 |
