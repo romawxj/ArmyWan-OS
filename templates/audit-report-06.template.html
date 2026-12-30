@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="ArmyWan local audit pack builder">
+<title>ArmyWan 审计 06｜模块化运行时与富媒体交付</title>
+<style>
+:root {
+  --ink: #17251f; --muted: #5c6a62; --paper: #f7f4ec; --panel: #fffdf8; --line: #ddd8cb;
+  --forest: #173d32; --forest-2: #245e4a; --mint: #dcece5; --gold: #aa7a26; --gold-2: #fff3d7;
+  --red: #9e3f34; --red-2: #fbe7e2; --blue: #245a78; --blue-2: #e4f1f8; --shadow: 0 16px 50px rgba(25, 40, 33, .09);
+  --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --serif: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.65; }
+a { color: var(--forest-2); text-underline-offset: 3px; }
+button, input { font: inherit; }
+.hero { position: relative; overflow: hidden; color: #f7f3e8; padding: 54px 24px 44px; background:
+  radial-gradient(circle at 88% 20%, rgba(242, 220, 164, .24), transparent 25%),
+  radial-gradient(circle at 12% 105%, rgba(128, 197, 163, .2), transparent 36%),
+  linear-gradient(135deg, #102b24 0%, #173d32 55%, #234a3d 100%); }
+.hero::after { content: ""; position: absolute; right: 7%; top: 30px; width: 170px; height: 170px; border-radius: 50%; border: 1px solid rgba(255, 244, 207, .24); box-shadow: 0 0 0 24px rgba(255,244,207,.04), inset 56px -18px 0 0 rgba(255,244,207,.1); pointer-events: none; }
+.hero-in { max-width: 1180px; margin: auto; position: relative; z-index: 1; }
+.eyebrow { letter-spacing: .14em; text-transform: uppercase; font-size: 12px; font-weight: 700; color: #d1e4d9; }
+h1 { font-family: var(--serif); font-size: clamp(32px, 5vw, 58px); line-height: 1.14; margin: 16px 0 14px; max-width: 890px; font-weight: 600; letter-spacing: -.02em; }
+.hero p { max-width: 770px; margin: 0; color: #d8e4dc; font-size: 16px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); border-radius: 999px; padding: 6px 12px; color: #f5efd9; font-size: 12px; }
+.pill strong { color: #fff; }
+.pill.red { background: rgba(152, 52, 42, .36); border-color: rgba(255, 188, 170, .35); }
+.pill.gold { color: #ffe8af; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.layout { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 34px; align-items: start; padding-top: 34px; padding-bottom: 68px; }
+aside { position: sticky; top: 18px; }
+.search-box { background: var(--panel); border: 1px solid var(--line); padding: 13px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 6px 22px rgba(25,40,33,.04); }
+.search-box label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .08em; margin: 0 0 7px; text-transform: uppercase; }
+.search-box input { width: 100%; border: 1px solid #cfcbbf; background: #fbfaf5; border-radius: 9px; padding: 9px 10px; outline: none; color: var(--ink); }
+.search-box input:focus { border-color: var(--forest-2); box-shadow: 0 0 0 3px rgba(36,94,74,.13); }
+.search-note { color: var(--muted); font-size: 11px; margin-top: 8px; }
+.toc { padding: 13px 5px 13px 16px; border-left: 2px solid var(--line); }
+.toc-title { font-size: 11px; letter-spacing: .12em; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.toc a { display: block; color: #31473c; text-decoration: none; padding: 5px 0; font-size: 13px; border: 0; background: none; text-align: left; width: 100%; cursor: pointer; }
+.toc a:hover, .toc a:focus-visible { color: var(--gold); }
+.toc .sub { padding-left: 12px; font-size: 12px; color: var(--muted); }
+main { min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 3.5vw, 34px); margin: 0 0 22px; box-shadow: 0 7px 30px rgba(25,40,33,.035); }
+section { scroll-margin-top: 88px; }
+h2 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; font-size: clamp(25px, 3.2vw, 36px); line-height: 1.22; margin: 0 0 15px; }
+h3 { font-size: 17px; margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+.lead { font-size: 17px; color: #354b40; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.kicker { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 8px; }
+.grid { display: grid; gap: 14px; }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat { border: 1px solid var(--line); border-radius: 16px; padding: 16px; background: linear-gradient(160deg, #fffefb, #f5f1e6); min-width: 0; }
+.stat .v { font-family: var(--serif); color: var(--forest); font-size: clamp(24px, 3vw, 37px); font-weight: 600; line-height: 1.1; overflow-wrap: anywhere; }
+.stat .l { font-size: 12px; font-weight: 700; color: #3b5145; margin-top: 7px; }
+.stat .m { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+.callout { border-left: 4px solid var(--forest-2); background: var(--mint); border-radius: 0 14px 14px 0; padding: 14px 16px; margin: 16px 0; }
+.callout.red { border-left-color: var(--red); background: var(--red-2); }
+.callout.gold { border-left-color: var(--gold); background: var(--gold-2); }
+.callout strong { display: block; margin-bottom: 3px; }
+.code { background: #132920; color: #e4f0e8; border-radius: 14px; padding: 18px; overflow-x: auto; line-height: 1.58; font-family: var(--mono); font-size: 12.5px; border: 1px solid #24493b; }
+.code .c { color: #a7c9b6; }
+code { font-family: var(--mono); font-size: .9em; background: #eeeade; border-radius: 5px; padding: 1px 5px; overflow-wrap: anywhere; }
+.tag { display: inline-flex; padding: 3px 9px; border-radius: 999px; background: var(--mint); color: #21513d; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.tag.red { background: var(--red-2); color: #88362c; }
+.tag.gold { background: var(--gold-2); color: #805917; }
+.tag.blue { background: var(--blue-2); color: var(--blue); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 13px 0; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; }
+.table-wrap table { margin: 0; min-width: 610px; }
+th { text-align: left; background: #f0ede3; color: #354b40; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e7e2d6; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.media-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+figure { margin: 0; background: #f0ece0; border: 1px solid var(--line); border-radius: 15px; overflow: hidden; }
+figure img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+figcaption { padding: 10px 12px; background: var(--panel); font-size: 12px; color: var(--muted); line-height: 1.45; }
+figcaption strong { color: var(--ink); display: block; margin-bottom: 2px; }
+.wide { grid-column: 1 / -1; }
+.media-box { background: #f0ede3; border: 1px solid var(--line); border-radius: 15px; padding: 14px; margin: 13px 0; }
+.media-box video { display: block; width: 100%; max-height: 560px; border-radius: 10px; background: #07140e; }
+.media-box audio { width: 100%; margin-top: 5px; }
+.media-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 9px; font-size: 13px; }
+.transcript { margin-top: 12px; background: var(--panel); border-radius: 10px; padding: 13px 16px; font-size: 13px; border: 1px solid var(--line); }
+.transcript p { margin: 6px 0; }
+.transcript .t { font-family: var(--mono); color: var(--gold); font-size: 11px; margin-right: 7px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #c9c4b6; border-radius: 10px; background: var(--panel); color: var(--forest); padding: 8px 11px; text-decoration: none; font-size: 12px; font-weight: 650; cursor: pointer; }
+.btn:hover { border-color: var(--forest-2); background: #eff6f1; }
+.btn.primary { background: var(--forest); color: white; border-color: var(--forest); }
+.btn.primary:hover { background: var(--forest-2); }
+ol, ul { margin: 8px 0 13px; padding-left: 22px; }
+li { margin: 5px 0; }
+.checklist { list-style: none; padding-left: 0; }
+.checklist li { padding-left: 27px; position: relative; }
+.checklist li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--forest-2); font-weight: 800; }
+.checklist li.no::before { content: "×"; color: var(--red); }
+details { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 10px 0; background: #fbfaf4; }
+summary { cursor: pointer; font-weight: 650; font-size: 13px; color: #2d473a; }
+pre.json { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 11px; line-height: 1.5; max-height: 300px; overflow: auto; background: #f2eee2; border-radius: 9px; padding: 12px; margin: 10px 0 0; }
+.section-hidden { display: none !important; }
+.no-results { padding: 30px; text-align: center; color: var(--muted); display: none; }
+.no-results.on { display: block; }
+footer { text-align: center; color: var(--muted); font-size: 11px; padding: 0 24px 40px; }
+.lightbox { position: fixed; inset: 0; z-index: 99; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(7, 20, 15, .9); }
+.lightbox.on { display: flex; }
+.lightbox img { max-width: min(94vw, 1400px); max-height: 82vh; object-fit: contain; border-radius: 10px; box-shadow: 0 28px 80px rgba(0,0,0,.6); background: #fff; }
+.lightbox .cap { position: absolute; left: 18px; right: 18px; bottom: 18px; color: #e7efe9; text-align: center; font-size: 12px; }
+.lightbox .close { position: absolute; top: 14px; right: 18px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); background: rgba(10,25,19,.7); color: #fff; font-size: 24px; cursor: pointer; line-height: 1; }
+.to-top { display: block; margin: 16px 0 0; font-size: 12px; }
+.rule { height: 1px; background: var(--line); margin: 22px 0; }
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; gap: 18px; padding-top: 20px; }
+  aside { position: static; }
+  .toc { display: flex; flex-wrap: wrap; gap: 2px 14px; border-left: 0; border-top: 1px solid var(--line); padding: 11px 0 0; }
+  .toc-title { width: 100%; margin-bottom: 2px; }
+  .toc a { width: auto; padding: 4px 0; font-size: 12px; }
+  .toc .sub { display: none; }
+}
+@media (max-width: 680px) {
+  .hero { padding: 38px 20px 32px; }
+  .hero::after { width: 110px; height: 110px; right: -15px; top: 25px; opacity: .65; }
+  .wrap { padding: 0 14px; }
+  .card { border-radius: 17px; padding: 18px 15px; margin-bottom: 15px; }
+  .cols-4, .cols-3, .cols-2, .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats { gap: 10px; }
+  .stat { padding: 12px; }
+  .stat .v { font-size: 27px; }
+  .media-grid { grid-template-columns: 1fr; }
+  .wide { grid-column: auto; }
+}
+@media print {
+  @page { size: A4; margin: 13mm 12mm; }
+  body { background: white; font-size: 10.5pt; line-height: 1.5; }
+  .hero { padding: 18mm 12mm 13mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hero::after { display: none; }
+  h1 { font-size: 29pt; }
+  .wrap { max-width: none; padding: 0; }
+  .layout { display: block; padding: 0; }
+  aside, .no-print, .search-box, .toc, .to-top, .lightbox, .no-results { display: none !important; }
+  main { display: block; }
+  .card { box-shadow: none; border: 0; border-radius: 0; padding: 9mm 5mm 4mm; margin: 0; break-inside: auto; }
+  h2 { font-size: 19pt; }
+  h3 { font-size: 12pt; }
+  .stat .v { font-size: 23pt; }
+  .grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  figure, .media-box, .callout, table, .stat { break-inside: avoid; }
+  .media-box video, .media-box audio { display: none; }
+  a { color: inherit; text-decoration: none; }
+  .pill { border-color: #b7b7b7; color: #222; background: white; }
+  .pill strong { color: #111; }
+  .pill.red { border-color: #8f3a31; background: #fbe7e2; color: #822e25; }
+  .code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 8.5pt; }
+  .table-wrap { overflow: visible; }
+  .table-wrap table { min-width: 0; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="eyebrow">ArmyWan · Final Increment Audit · 2026-12-30</div>
+    <h1>模块化运行时、执行效率与富媒体交付</h1>
+    <p>一份可以直接打开、播放、比较、下载的老板审计包。工程证据为本地实测；放行结论仍为 <strong>BLOCKED_NO_GO</strong>。</p>
+    <div class="hero-meta">
+      <span class="pill">报告编号 <strong>FINAL-AUD-20261230-06</strong></span>
+      <span class="pill red">放行结论 <strong>BLOCKED_NO_GO</strong></span>
+      <span class="pill">分支 <strong>feat/modular-runtime-rich-delivery</strong></span>
+      <span class="pill gold">打包提交 <strong>__COMMIT__</strong></span>
+      <span class="pill">生成 <strong>__GENERATED_AT__</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside aria-label="报告导航与搜索">
+    <div class="search-box no-print">
+      <label for="q">目录搜索 / Search</label>
+      <input id="q" type="search" placeholder="例如：DAG、字幕、阻断、manifest…" autocomplete="off">
+      <div class="search-note" id="search-note" aria-live="polite">输入关键词筛选下方报告章节</div>
+    </div>
+    <nav class="toc" aria-label="章节目录">
+      <div class="toc-title">本报告</div>
+      <a href="#summary">01 执行摘要</a>
+      <a href="#architecture">02 模块化单体</a>
+      <a href="#runtime">03 受控 DAG 与效率</a>
+      <a href="#delivery">04 富媒体交付</a>
+      <a href="#gallery">05 媒体预览</a>
+      <a class="sub" href="#video">视频</a>
+      <a class="sub" href="#audio">音频与文字稿</a>
+      <a href="#evidence">06 测试与离线证据</a>
+      <a href="#decision">07 阻断与放行矩阵</a>
+      <a href="#downloads">08 下载与复验</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="no-results" id="no-results">没有匹配的章节。请清空搜索词或换一个关键词。</div>
+
+    <section class="card" id="summary" data-search>
+      <div class="kicker">01 · Executive summary</div>
+      <h2>从“线性演示脚本”到可恢复、可审计的本地交付</h2>
+      <p class="lead">本轮在隔离 staging 保留旧目录与旧功能路径，新增模块化单体运行时、SQLite 受控任务图、声明式登记表和离线富媒体交付流水线。全部代码、规则、状态、审计与二进制资产分开承载。</p>
+      <div class="grid cols-4 stats" aria-label="关键实测数字">
+        <div class="stat"><div class="v">13<span style="font-size:.48em">/13</span></div><div class="l">模块化正负例</div><div class="m">全量测试 65/65，0 failed</div></div>
+        <div class="stat"><div class="v">11<span style="font-size:.48em">/11</span></div><div class="l">verify 门禁</div><div class="m">含基线、旧路径、声明式登记表</div></div>
+        <div class="stat"><div class="v">41</div><div class="l">示例交付包文件</div><div class="m">6,603,174 字节 · manifest 通过</div></div>
+        <div class="stat"><div class="v">0</div><div class="l">远程请求 / 付费调用</div><div class="m">迁移副本在本机 Edge 离线打开验证</div></div>
+      </div>
+      <div class="callout red" style="margin-top:18px"><strong>这不是生产放行。</strong> 事实、平台与账号仍未核实。production、publish、paid、migration、live 五个旗标全为 false；最终要求检查器为 <code>configuration_valid=true ready=false verdict=BLOCKED</code>。</div>
+      <div class="grid cols-2">
+        <div><h3>本轮交付</h3><ul class="checklist"><li>模块化单体 + 短生命周期 worker</li><li>DAG 并行、局部重试、检查点恢复、超时/熔断、幂等</li><li>7 份 Schema 校验的声明式登记表</li><li>本地交付包、离线 HTML、PDF 与原始媒体</li></ul></div>
+        <div><h3>边界与未声称</h3><ul class="checklist"><li class="no">没有真实产品事实或第三方素材授权</li><li class="no">没有平台账号验证、上传或发布</li><li class="no">没有付费 master 或真实云盘同步</li><li class="no">没有改 live、迁移或生产派发</li></ul></div>
+      </div>
+      <p class="small muted">打包提交：__COMMIT__ · 核心运行时代码提交 <code>16cd1e6</code> · 基于 main <code>d9b6cd3</code> · 53 个文件，+4,923 / −7 行。工程绿灯不等于业务放行。</p>
+      <a class="to-top" href="#summary">返回本报告顶部 ↑</a>
+    </section>
+
+    <section class="card" id="architecture" data-search>
+      <div class="kicker">02 · Modular monolith</div>
+      <h2>一个运行时，清晰的内部边界，与可替换的适配器</h2>
+      <p>ArmyWan 仍处于架构收敛和单机 DSH 运行阶段，因此当前采用<strong>模块化单体</strong>，而不是过早拆成多个网络微服务。代码在进程内装配，未来可按明确接口与数据所有权拆分热点。</p>
+      <pre class="code" aria-label="模块化单体结构示意">apps/runtime      组合根：在进程内装配引擎、策略、知识与内容服务
+apps/worker       短生命周期 worker：完成节点后关闭 DB 并退出
+apps/steward      staging 案例编排（JSON 中声明式 content workflow）
+apps/cli/viewer   CLI 入口约定 / 本地交付查看器约定
+
+packages/domain  ─ task-engine ─ policy-engine ─ audit
+packages/knowledge ─ capability ─ model-router
+packages/content-pipeline ─ delivery ─ connectors ─ recovery
+                    │
+              SQLite 事务状态 + 审计链
+                    │
+     本地资产与交付包（唯一事实源） ──> 可选云盘 adapter（默认禁用）</pre>
+      <h3>代码、规则、状态、资产分开承载</h3>
+      <div class="table-wrap"><table><thead><tr><th>承载</th><th>负责</th><th>不负责</th></tr></thead><tbody>
+        <tr><td><strong>Git 仓库</strong></td><td>领域代码、适配器契约、登记表、迁移、Schema、测试、说明</td><td>秘密、账号、高并发运行状态、大媒体</td></tr>
+        <tr><td><strong>DSH Settings</strong></td><td>真实模型、账号、OAuth、MCP、秘密、运行时配置</td><td>业务事实或审批唯一来源</td></tr>
+        <tr><td><strong>SQLite</strong></td><td>case、节点、依赖、审批、调用、费用、资产、交付物、事件、恢复点</td><td>原始图片/视频/音频</td></tr>
+        <tr><td><strong>本地交付目录</strong></td><td>报告、媒体、manifest、回执、离线浏览</td><td>反向充当任务状态库</td></tr>
+        <tr><td><strong>云盘 adapter</strong></td><td>可选出站同步；失败独立回执，不改本地包</td><td>成为本地唯一事实源</td></tr>
+      </tbody></table></div>
+      <h3>旧路径不粗暴删除：保留式映射</h3>
+      <p>旧 <code>core/</code>、<code>governance/</code>、<code>workflows/</code>、<code>compatibility/</code>、<code>install/</code> 仍在原处。映射登记为 <strong>11 条</strong>：mapped 5、migrated 1、blocked 5、deprecated 0；残留门扫描 176 个候选、29 个源文件，违规 <strong>0</strong>。没有 review/removal commit 前不得移除旧路径。</p>
+      <div class="callout"><strong>分支保护：</strong>merge-baseline-current 在真实 Git worktree 比较 main 与共同祖先；负例证实基于落后 main 的旧分支被阻止，直到包含最新 main。</div>
+      <a class="to-top" href="#summary">返回本报告顶部 ↑</a>
+    </section>
+
+    <section class="card" id="runtime" data-search>
+      <div class="kicker">03 · Governed DAG &amp; execution efficiency</div>
+      <h2>并行跑独立分支，串行守住依赖与审批</h2>
+      <p>演示案例的 10 个节点全部成功。下图为实际依赖，不是概念示意：</p>
+      <pre class="code" aria-label="演示任务 DAG">research-brief
+   └─> copy-draft
+         ├─> poster-v1 ──> poster-v2
+         ├─> xhs-cover
+         ├─> ecommerce-poster
+         └─> audio-track ──────────────┐
+poster-v1 ────────────────────────────┼─> video-preview
+全部图文/音频/视频 ───────────────────┴─> review-gate ─> deliver-package</pre>
+      <div class="grid cols-3">
+        <div class="stat"><div class="v">74.65<span style="font-size:.42em"> s</span></div><div class="l">实测总墙钟</div><div class="m">含媒体、PDF 与离线检查</div></div>
+        <div class="stat"><div class="v">153.09<span style="font-size:.42em"> s</span></div><div class="l">节点耗时相加</div><div class="m">墙钟约为 0.49；相对串行总和约省 51%</div></div>
+        <div class="stat"><div class="v">7<span style="font-size:.42em"> / 9</span></div><div class="l">演示使用池 / 登记池</div><div class="m">image·video·audio 不占 text 池配额</div></div>
+      </div>
+      <p class="small muted">这是 2026-12-30 本机一次实测，不是普遍性能承诺。Node 根链跨度 66,062 ms；付费调用 0、模型费用 0。</p>
+      <h3>受控能力清单</h3>
+      <div class="table-wrap"><table><thead><tr><th>能力</th><th>实现与测试正负例</th></tr></thead><tbody>
+        <tr><td><strong>依赖与并行</strong></td><td>依赖满足才就绪；独立分支并发、join 等待所有前置；循环/缺依赖拒绝。</td></tr>
+        <tr><td><strong>局部重试与幂等</strong></td><td>失败只重跑目标节点；已记录副作用按幂等键回放，恰好一次；不重复付费/发布。</td></tr>
+        <tr><td><strong>检查点恢复</strong></td><td>暂停在安全边界；关闭并以新运行时实例重开同一 SQLite，只继续未完成节点。测试为进程式关闭/重开。</td></tr>
+        <tr><td><strong>超时与熔断</strong></td><td>池级并发槽与超时；卡死 worker 超时、失败池开熔断后停止吸走更多任务；阻塞/暂停释放资源。</td></tr>
+        <tr><td><strong>隔离与缓存</strong></td><td>产品/账号 scope、缓存与幂等键隔离；缓存键含输入哈希、prompt 版本、模型参数、知识快照与平台约束版本。</td></tr>
+        <tr><td><strong>状态保护</strong></td><td>SQLite 事务状态、事件哈希链、审计；损坏/篡改可检测、隔离并从带 SHA-256 的备份恢复。</td></tr>
+        <tr><td><strong>默认拒绝</strong></td><td>publish、paid.call、migration.apply、live.switch_profile、production.dispatch 均由独立策略/Action API 拒绝；五个 staging 旗标 false。</td></tr>
+      </tbody></table></div>
+      <p class="small">登记表（真实加载校验）：7 Schema · runtime policy · worker pools · roles · capabilities · model adapters · knowledge sources · legacy paths。已验证产品事实仍为 <strong>0</strong>；Schema 通过不会把假设升级成事实。</p>
+      <a class="to-top" href="#summary">返回本报告顶部 ↑</a>
+    </section>
+
+    <section class="card" id="delivery" data-search>
+      <div class="kicker">04 · Local rich-media delivery</div>
+      <h2>一份交付包，多种呈现形式，本地是唯一事实源</h2>
+      <p>示例包是原创合成的内部预检稿：它证明格式与流水线可用，<strong>不</strong>代表真实品牌、产品事实、疗效或用户验证。</p>
+      <div class="grid cols-2">
+        <div class="stat"><div class="v">HTML</div><div class="l">老板交互阅读入口</div><div class="m">离线文件、相对资源、图册/Lightbox、视频、音频、字幕、搜索、版本与回执</div></div>
+        <div class="stat"><div class="v">PDF + MD</div><div class="l">固定打印版 + 可审计源</div><div class="m">同一包内可下载；报告、manifest 和源内容一致性已检查</div></div>
+        <div class="stat"><div class="v">原始媒体</div><div class="l">PNG / JPG / MP4 / MP3 / WAV / SRT</div><div class="m">预览图、contact sheet、720p H.264+AAC 视频、合成旁白、字幕</div></div>
+        <div class="stat"><div class="v">Manifest</div><div class="l">机器清单与哈希</div><div class="m">角色、MIME、大小、SHA-256、版本、关系、权限；未登记/临时文件被拒</div></div>
+      </div>
+      <h3>版本、审核与发布回执</h3>
+      <div class="table-wrap"><table><thead><tr><th>项目</th><th>当前事实</th></tr></thead><tbody>
+        <tr><td>媒体版本与血缘</td><td><code>poster-v1</code> 与 <code>poster-v2</code> 同时保留；v2 记录父版本、替换关系、布局/排版/对比度变更原因与自己哈希。修改生成新版本，不覆盖旧文件。</td></tr>
+        <tr><td>审核状态</td><td>技术检查 passed；全部资产 <code>preview / pending_review</code>；<code>humanApproval=false</code>，不声称老板或品牌已审。</td></tr>
+        <tr><td>媒体完整性</td><td>4 张图片完整；视频 1280×720、H.264 + AAC 立体声、32.52 秒，完整解码退出码 0；MP3/WAV 完整解码；4 条字幕均在时长内。</td></tr>
+        <tr><td>发布回执</td><td><code>status=not_performed</code>、<code>receipts=[]</code>、<code>externalCalls=0</code>、<code>paidCalls=0</code>、<code>cloudSync=not_performed</code>；五旗标 false。</td></tr>
+        <tr><td>发布/付费/云盘</td><td>均未发生。云盘连接器只有契约与禁用桩；失败隔离只说明本地包不会因远端失败被改，不声称已真实同步。</td></tr>
+      </tbody></table></div>
+      <div class="callout"><strong>路径与资源安全：</strong> HTML 生成器拒绝路径穿越、外部未知脚本、未登记远程资源、内嵌文档和危险 URL。大型音视频不 base64 内嵌，采用相对路径、缩略图与按需查看。</div>
+      <h3>离线验证与 DSH 入口</h3>
+      <p>示例包副本迁移后，用 headless Edge 以本地文件 URL 打开，禁用主机解析与后台网络；远程请求 <strong>0</strong>，得到桌面 1440×1100 与移动 390×844 截图。DSH 提供本地文件预览，最终交付给出 HTML、PDF、Markdown 与目录入口；“已生成”不等于“已阅读”。</p>
+      <a class="to-top" href="#summary">返回本报告顶部 ↑</a>
+    </section>
+
+    <section class="card" id="gallery" data-search>
+      <div class="kicker">05 · Media preview</div>
+      <h2>关键媒体与核实截图</h2>
+      <p class="small muted">图片可点击放大；视频与音频直接使用本包相对路径，无外部网络依赖。移动端可上下滚动查看。</p>
+      <h3>示例业务预览</h3>
+      <div class="media-grid">
+        <figure class="wide"><img class="zoomable" src="02-业务预览/poster-02.png" alt="睡眠抱枕传播主海报 v2 预览" loading="lazy"><figcaption><strong>主海报 v2 · 当前推荐预览</strong>原创 HTML/CSS 图形模板本地栅格化 · preview/pending_review；不是已核实的真实产品素材。</figcaption></figure>
+        <figure><img class="zoomable" src="02-业务预览/poster-01.png" alt="睡眠抱枕传播主海报 v1 历史版本" loading="lazy"><figcaption><strong>主海报 v1 · 历史基线</strong>保留以供版本对比；v2 replaces v1，但 v1 文件未覆盖。</figcaption></figure>
+        <figure><img class="zoomable" src="02-业务预览/contact-sheet.jpg" alt="四张图像资产联系表" loading="lazy"><figcaption><strong>Contact sheet · 先看拼图再看原图</strong>低成本预览阶段用于比较构图；减少逐张打开与过早高成本生成。</figcaption></figure>
+        <figure><img class="zoomable" src="02-业务预览/xhs-cover-01.jpg" alt="社交封面预览" loading="lazy"><figcaption><strong>社媒封面 · 社媒适配预览</strong>同一创意基线的尺寸与版式变体；未验证具体平台规范。</figcaption></figure>
+        <figure><img class="zoomable" src="02-业务预览/ecommerce-01.jpg" alt="电商主图预览" loading="lazy"><figcaption><strong>电商主图 · 社媒与货架变体</strong>合成版式，preview/pending_review；无真实商品或疗效声明。</figcaption></figure>
+      </div>
+
+      <h3 id="video">视频在线播放 · 32.52 秒</h3>
+      <div class="media-box">
+        <div class="media-title"><span><strong>02-业务预览 / preview.mp4（源自示例包 03-视频资产）</strong></span><span class="tag">1280×720 · H.264 + AAC · 25 fps</span></div>
+        <video controls preload="metadata" poster="02-业务预览/preview.jpg" playsinline>
+          <source src="02-业务预览/preview.mp4" type="video/mp4">
+          <track kind="captions" srclang="zh" label="中文字幕" src="02-业务预览/subtitles.vtt">
+          当前浏览器不支持内嵌视频播放，请下载本包中的 preview.mp4。
+        </video>
+        <div class="links">
+          <a class="btn" href="02-业务预览/preview.mp4" download>下载视频 MP4</a>
+          <a class="btn" href="02-业务预览/subtitles.srt" download>下载字幕 SRT</a>
+          <a class="btn" href="02-业务预览/subtitles.vtt" download>下载字幕 VTT</a>
+          <a class="btn" href="02-业务预览/preview.jpg" target="_blank" rel="noopener">打开视频封面</a>
+        </div>
+        <p class="small muted" style="margin:0">4 条字幕时间码递增且全部早于视频时长；低规格预览未宣称付费 master。封面：</p>
+        <figure style="margin-top:10px;max-width:440px"><img class="zoomable" src="02-业务预览/preview.jpg" alt="视频封面" loading="lazy"><figcaption><strong>视频封面</strong>点击查看大图</figcaption></figure>
+      </div>
+
+      <h3 id="audio">音频在线播放与文字稿</h3>
+      <div class="media-box">
+        <div class="media-title"><span><strong>02-业务预览 / voiceover.mp3（源自示例包 04-音频资产）</strong></span><span class="tag gold">本地合成 · 非真人配音或授权曲库</span></div>
+        <audio controls preload="metadata">
+          <source src="02-业务预览/voiceover.mp3" type="audio/mpeg">
+          当前浏览器不支持内嵌音频播放，请下载本包中的 voiceover.mp3。
+        </audio>
+        <div class="links">
+          <a class="btn" href="02-业务预览/voiceover.mp3" download>下载旁白 MP3</a>
+          <a class="btn" href="02-业务预览/music.wav" download>下载原创氛围 WAV</a>
+        </div>
+        <div class="transcript" aria-label="旁白文字稿">
+          <p class="small muted" style="margin:0 0 7px"><strong>旁白文字稿</strong> · 四句中文合成旁白，时间码与音频共用时间线</p>
+          <p><span class="t">00:00.550 – 00:08.387</span>白天的声音终于轻了。把手机放远一点，让月光替你守一会儿夜。</p>
+          <p><span class="t">00:09.037 – 00:17.138</span>把脸埋进一片柔软的安静里。不必马上睡着，先让肩膀慢慢放下。</p>
+          <p><span class="t">00:17.788 – 00:23.286</span>抱枕接住的是疲惫，不是又一个必须完成的任务。</p>
+          <p><span class="t">00:23.936 – 00:31.258</span>今晚，给自己一个安静下来的理由。月光之下，慢慢呼吸。</p>
+        </div>
+        <div class="links"><a class="btn" href="02-业务预览/transcript.md">查看完整文字稿 Markdown</a></div>
+      </div>
+
+      <h3>离线打开与响应式证据</h3>
+      <div class="media-grid">
+        <figure><img class="zoomable" src="04-复验证据/offline-report-desktop.png" alt="示例富媒体报告桌面离线截图" loading="lazy"><figcaption><strong>桌面离线截图 · 1440×1100</strong>迁移副本经本地文件 URL 打开；远程请求 0。</figcaption></figure>
+        <figure><img class="zoomable" src="04-复验证据/offline-report-mobile.png" alt="示例富媒体报告移动离线截图" loading="lazy"><figcaption><strong>移动离线截图 · 390×844</strong>同一副本在窄屏视口的布局证据。</figcaption></figure>
+      </div>
+      <a class="to-top" href="#summary">返回本报告顶部 ↑</a>
+    </section>
+
+    <section class="card" id="evidence" data-search>
+      <div class="kicker">06 · Evidence &amp; verification</div>
+      <h2>测试证明“拒绝也会发生”，不止是快乐路径</h2>
+      <div class="table-wrap"><table><thead><tr><th>测试 / 门禁</th><th>断言的实际行为</th><th>结果</th></tr></thead><tbody>
+        <tr><td>Runtime doctor &amp; configs</td><td>Schema/迁移/登记表与 5 旗标全 false；不写任务状态</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>DAG 并行 / join / 循环</td><td>独立分支同时启动，join 等依赖，环被拒绝</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>局部重试 + 幂等回放</td><td>失败节点重跑，已记录副作用恰好执行一次</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>付费/发布拒绝</td><td>staging 全旗标 false 时动作被策略拒绝</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>暂停与检查点</td><td>close/open 新运行时实例后只继续未完成节点</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>超时与熔断</td><td>卡死 worker 超时；失败池熔断后不再接单</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>产品/账号隔离</td><td>scope、缓存和幂等键不能跨产品/账号共享</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>SQLite 备份恢复</td><td>损坏被检测/隔离并从校验备份恢复</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>HTML/路径安全负例</td><td>穿越、未知/远程资源、内嵌文档被拒绝</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>Manifest 完整性</td><td>缺失、未登记、篡改、绝对路径/敏感/临时文件被拒；改媒体哈希变化</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>真实 worktree 基线门</td><td>旧分支缺最新 main 被拒；包含后可过</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>旧路径与残留</td><td>回引旧家族或遗留临时文件被拒</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>交付包 + 离线证据</td><td>41 文件 manifest、媒体/哈希、桌面/移动截图一致</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>全量回归测试</td><td>65 passed / 0 failed / 0 skipped；约 11.7 秒</td><td><span class="tag">PASS</span></td></tr>
+        <tr><td>完整 verify</td><td>11 项检查全部 PASS，含最终要求控制面自洽</td><td><span class="tag">PASS</span></td></tr>
+      </tbody></table></div>
+      <h3>关键哈希与生成时间</h3>
+      <div class="table-wrap"><table><thead><tr><th>对象</th><th>值</th></tr></thead><tbody>
+        <tr><td>打包提交（工作树 HEAD）</td><td><code>__COMMIT__</code></td></tr>
+        <tr><td>示例包 manifest SHA-256</td><td><code>7ebe9d3a610a49816e90e174fc49ac7419a505672fc7424f0451a21a40294313</code></td></tr>
+        <tr><td>示例包 report.html SHA-256</td><td><code>6faa0dfd69e38ef7ef22e93bbb4ea16a0ecd53cb1540da795cbedfccd0a5ac64</code></td></tr>
+        <tr><td>示例包 report.pdf SHA-256</td><td><code>89140791e777b702488a1b87973301a411fe2334c0f3ff6dd5df974c07151d96</code></td></tr>
+        <tr><td>示例包审计事件</td><td>43 条；链头 <code>ba2c7f8c909a7c59bcca6fb7efb6f125cb79d87de801c7287563eb895283e686</code></td></tr>
+        <tr><td>审计包生成时间</td><td>__GENERATED_AT__（UTC+8）</td></tr>
+        <tr><td>本包完整性</td><td>以同目录 <code>manifest.json</code> 的逐文件 SHA-256 与大小为最终机器凭据。</td></tr>
+      </tbody></table></div>
+      <details><summary>查看示例包交付证据 JSON 摘要（本地文件副本）</summary><pre id="evidence-json" class="json"></pre></details>
+      <p class="small muted">示例包与审计包证据副本见本包 <code>04-复验证据/</code>；架构说明源文档见 <code>01-源文档/modular-runtime-and-rich-delivery.md</code>。原始大型媒体未加入 Git；Git 大文件门扫描源码候选集。</p>
+      <a class="to-top" href="#summary">返回本报告顶部 ↑</a>
+    </section>
+
+    <section class="card" id="decision" data-search>
+      <div class="kicker">07 · Decision &amp; blockers</div>
+      <h2>工程证据已交付，业务阻断原样保留</h2>
+      <div class="callout red"><strong>BLOCKED_NO_GO · 四个业务阻断仍存在</strong>工程工作不替代产品事实、账号、平台授权、付费或创始人签署。</div>
+      <div class="table-wrap"><table><thead><tr><th>阻断代码</th><th>实际含义</th></tr></thead><tbody>
+        <tr><td><code>CONTENT_BLOCKED_KNOWLEDGE_MISSING</code></td><td>真实产品/品牌/受众/证据未核实；本轮睡眠抱枕文案与美术是合成演示，不含疗效承诺、不是市场结论。</td></tr>
+        <tr><td><code>PLATFORMS_NOT_VALIDATED_IN_STAGING_6</code></td><td>六个平台没有 staging 适配验证。</td></tr>
+        <tr><td><code>PLATFORM_ACCOUNTS_NOT_VALIDATED_6</code></td><td>六个平台账号引用/权限未验证。</td></tr>
+        <tr><td><code>PLATFORM_ACCOUNTS_NOT_COLLECTED</code></td><td>账号采集未完成，仍等待老板操作卡。</td></tr>
+      </tbody></table></div>
+      <h3>放行矩阵 · 全部保持 false</h3>
+      <div class="table-wrap"><table><thead><tr><th>标志</th><th class="num">值</th><th>本轮是否触碰</th></tr></thead><tbody>
+        <tr><td><code>production_dispatch_allowed</code></td><td class="num"><span class="tag red">false</span></td><td>未生产派发</td></tr>
+        <tr><td><code>migration_ready</code></td><td class="num"><span class="tag red">false</span></td><td>未迁移生产</td></tr>
+        <tr><td><code>external_publish_allowed</code></td><td class="num"><span class="tag red">false</span></td><td>未外部发布</td></tr>
+        <tr><td><code>paid_action_allowed</code></td><td class="num"><span class="tag red">false</span></td><td>未付费调用</td></tr>
+        <tr><td><code>live_profile_switch_allowed</code></td><td class="num"><span class="tag red">false</span></td><td>未切 live</td></tr>
+        <tr><td><code>founder_signature_verified</code></td><td class="num"><span class="tag red">false</span></td><td>无创始人放行签名</td></tr>
+      </tbody></table></div>
+      <p>最终要求检查器实测：<code>configuration_valid=true</code>、<code>ready=false</code>、<code>verdict=BLOCKED</code>。没有新增真实模型、HappyWan、平台、付费、云盘或客户数据调用。</p>
+      <a class="to-top" href="#summary">返回本报告顶部 ↑</a>
+    </section>
+
+    <section class="card" id="downloads" data-search>
+      <div class="kicker">08 · Downloads &amp; reproduction</div>
+      <h2>下载、打开与复验</h2>
+      <h3>本审计包（相对路径，同包文件）</h3>
+      <div class="links">
+        <a class="btn primary" href="report.pdf" target="_blank" rel="noopener">打开固定版 PDF</a>
+        <a class="btn" href="report.md" download>Markdown 源</a>
+        <a class="btn" href="manifest.json" target="_blank" rel="noopener">Manifest JSON</a>
+        <a class="btn" href="index.json" target="_blank" rel="noopener">Index JSON</a>
+        <a class="btn" href="01-源文档/modular-runtime-and-rich-delivery.md" target="_blank" rel="noopener">架构运行说明</a>
+      </div>
+      <h3>证据与回执</h3>
+      <div class="links">
+        <a class="btn" href="04-复验证据/delivery-evidence.json" target="_blank" rel="noopener">交付/离线证据 JSON</a>
+        <a class="btn" href="04-复验证据/modular-runtime-verify.json" target="_blank" rel="noopener">verify 机器结果</a>
+        <a class="btn" href="04-复验证据/modular-runtime-doctor.json" target="_blank" rel="noopener">runtime doctor JSON</a>
+        <a class="btn" href="04-复验证据/demo-publish-status.json" target="_blank" rel="noopener">发布回执（未发布）</a>
+        <a class="btn" href="04-复验证据/modular-runtime-final-requirements.log" target="_blank" rel="noopener">最终要求日志</a>
+      </div>
+      <h3>完整示例业务交付包</h3>
+      <p>已完整内置：<a href="03-示例业务交付包/report.html"><strong>打开示例业务交付包 report.html</strong></a>（41 文件，~6.6 MB，位于本包 <code>03-示例业务交付包/</code>）。包含完整 <code>report.html</code>、<code>report.pdf</code>、<code>report.md</code>、所有原始图文/视频/字幕/音频、平台 metadata、审核记录、发布回执、复盘与 <code>manifest.json</code>。本审计包另在 <code>02-业务预览/</code> 复制关键媒体作直接预览；示例包保持为唯一完整业务交付源，未改变其文件与哈希。</p>
+      <p class="small muted">为满足“交付包不含本机路径”，本包对证据副本仅做最小脱敏（移除本地 repo 路径字段、改写本地文件 URL 说明），未改变测试计数、哈希或结论。</p>
+      <details><summary>复验命令（在 ArmyWan staging 仓库根目录）</summary><pre class="code">node --test tests/modular-runtime.test.mjs
+node --test tests/*.test.mjs
+node tools/verify.mjs
+node scripts/build-demo-delivery.mjs
+node scripts/build-final-audit-06.mjs</pre></details>
+      <p class="small muted">本审计包同样经过 manifest、资源白名单、文本安全、必要角色和 PDF 文件头检查；精确计数、字节与哈希见仓库 <code>evidence/audit06-pack-verification.json</code>。</p>
+      <div class="callout gold"><strong>离线使用：</strong>解压/复制整个审计包目录，再双击 <code>report.html</code>；不要只移动单个 HTML 文件，媒体、证据和 PDF 通过相对路径引用。音频/视频使用本机浏览器的原生播放器能力。</div>
+      <a class="to-top" href="#summary">返回本报告顶部 ↑</a>
+    </section>
+  </main>
+</div>
+
+<footer>ArmyWan staging · FINAL-AUD-20261230-06 · 所有资源为本包本地相对路径 · 工程证据不是生产放行。</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片大图查看">
+  <button class="close no-print" id="lightbox-close" aria-label="关闭大图">×</button>
+  <img id="lightbox-img" alt="">
+  <div class="cap" id="lightbox-cap"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var input = document.getElementById('q');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-search]'));
+  var noResults = document.getElementById('no-results');
+  var note = document.getElementById('search-note');
+  function applySearch() {
+    var q = (input.value || '').trim().toLowerCase();
+    var visible = 0;
+    sections.forEach(function (section) {
+      var hit = !q || section.textContent.toLowerCase().indexOf(q) !== -1;
+      section.classList.toggle('section-hidden', !hit);
+      if (hit) visible += 1;
+    });
+    noResults.classList.toggle('on', visible === 0);
+    note.textContent = q ? ('匹配 ' + visible + ' / ' + sections.length + ' 个章节') : '输入关键词筛选下方报告章节';
+  }
+  input.addEventListener('input', applySearch);
+  document.querySelectorAll('.toc a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      var target = document.querySelector(link.getAttribute('href'));
+      if (target && target.classList.contains('section-hidden')) { input.value = ''; applySearch(); }
+    });
+  });
+
+  var box = document.getElementById('lightbox');
+  var image = document.getElementById('lightbox-img');
+  var caption = document.getElementById('lightbox-cap');
+  var closeButton = document.getElementById('lightbox-close');
+  function openLightbox(source) {
+    image.src = source.currentSrc || source.src;
+    image.alt = source.alt || '';
+    var figure = source.closest('figure');
+    var cap = figure ? figure.querySelector('figcaption') : null;
+    caption.textContent = cap ? cap.textContent.trim() : (source.alt || '');
+    box.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    closeButton.focus();
+  }
+  function closeLightbox() {
+    box.classList.remove('on');
+    document.body.style.overflow = '';
+    image.removeAttribute('src');
+  }
+  document.querySelectorAll('img.zoomable').forEach(function (img) {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', function () { openLightbox(img); });
+    img.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox(img); }
+    });
+  });
+  closeButton.addEventListener('click', closeLightbox);
+  box.addEventListener('click', function (event) { if (event.target === box) closeLightbox(); });
+  document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && box.classList.contains('on')) closeLightbox(); });
+
+  var evidenceNode = document.getElementById('evidence-json');
+  if (evidenceNode) {
+    evidenceNode.textContent = '请打开同包 04-复验证据/delivery-evidence.json；或展开此节点查看关键字段。\\n' +
+      'version: 1.0.0-preview.1\\n' +
+      'manifest.file_count: 41\\n' +
+      'manifest.total_bytes: 6603174\\n' +
+      'manifest.manifest_sha256: 7ebe9d3a610a49816e90e174fc49ac7419a505672fc7424f0451a21a40294313\\n' +
+      'audit.events: 43\\n' +
+      'audit.head: ba2c7f8c909a7c59bcca6fb7efb6f125cb79d87de801c7287563eb895283e686\\n' +
+      'offline.ok: true\\n' +
+      'offline.remote_requests: 0\\n' +
+      'performance.total_wall_ms: 74654\\n' +
+      'performance.duration_sum_ms: 153086\\n' +
+      'assertions: all true\\n' +
+      'release_flags: production=false, publish=false, paid=false, migration=false, live=false';
+  }
+})();
+</script>
+</body>
+</html>
