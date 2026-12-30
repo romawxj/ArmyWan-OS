@@ -134,11 +134,13 @@
     const boot = $('boot');
     const message = $('boot-message');
     const retry = $('boot-retry');
+    const open = $('boot-open');
     if (window.location.protocol === 'file:') {
       boot.hidden = false;
       boot.classList.add('boot-error');
       retry.hidden = true;
-      message.textContent = '你正在直接双击打开静态 HTML。浏览器出于安全限制不允许它读写本机文件：请回到仓库根目录，双击 start-armywan.cmd，或在该目录运行 npm.cmd start，然后打开 http://127.0.0.1:4318/ 。本地服务启动后这里会显示完整内容。';
+      open.hidden = false;
+      message.textContent = '你打开的是静态 index.html 文件，不是正在运行的控制台地址。请保持 start-armywan.cmd 启动后的黑色窗口开着，然后点击下方“打开本地控制台”。如果服务还没启动，请回到仓库根目录双击 start-armywan.cmd（或运行 npm.cmd start）。';
       return;
     }
     if (!app.state) {

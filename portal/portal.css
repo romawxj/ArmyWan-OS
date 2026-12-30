@@ -191,6 +191,7 @@ pre {
 .boot h1 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.8rem, 4vw, 2.9rem); }
 .boot p { color: var(--muted); margin: 0 0 22px; max-width: 490px; }
 .boot-error .boot-mark { color: var(--danger); animation: none; }
+.boot-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .noscript { padding: 20px; background: var(--danger-soft); color: var(--danger); text-align: center; }
 
 /* Topbar */

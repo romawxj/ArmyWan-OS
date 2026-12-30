@@ -355,7 +355,10 @@ test('onboarding and upgrade entry points are linked from the page and operator 
   assert.match(html, /npx @deepseek-ai\/dsh web/);
   assert.match(html, /deepseek\.com\/harness/);
   assert.match(html, /deepseek-harness\.github\.io\/deepseek-harness/);
+  assert.match(html, /id="boot-open"[^>]+href="http:\/\/127\.0\.0\.1:4318\/"/);
   assert.doesNotMatch(html, /<script[^>]+src=["']https?:/i);
+  const script = fs.readFileSync(path.join(REPO_ROOT, 'portal/portal.js'), 'utf8');
+  assert.match(script, /window\.location\.protocol === 'file:'[\s\S]{0,900}open\.hidden = false/);
   assert.match(readme, /docs\/operator\/portal-guide\.md/);
   assert.match(readme, /npm start/);
   assert.match(guide, /npm start/);

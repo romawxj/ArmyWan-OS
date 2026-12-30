@@ -21,6 +21,17 @@ function openBrowser(url) {
   } catch { /* the URL is always printed; opening the browser is a convenience */ }
 }
 
+async function isArmyWanPortal(url) {
+  try {
+    const response = await fetch(new URL('api/state', url), { signal: AbortSignal.timeout(1500) });
+    if (!response.ok) return false;
+    const data = await response.json();
+    return data?.ok === true && data?.state?.schema === 'armywan.portal-state.v1';
+  } catch {
+    return false;
+  }
+}
+
 let values;
 try {
   ({ values } = parseArgs({
@@ -86,11 +97,21 @@ try {
   process.on('SIGTERM', stop);
 } catch (error) {
   if (error?.code === 'EADDRINUSE') {
-    process.stderr.write(`端口 ${port} 已被占用。请关闭占用它的程序，或运行：npm start -- --port 4319\n`);
+    const visibleHost = values.host.includes(':') ? `[${values.host}]` : values.host;
+    const existingUrl = `http://${visibleHost}:${port}/`;
+    if (await isArmyWanPortal(existingUrl)) {
+      const shouldOpen = !values['no-open'] && process.env.ARMYWAN_PORTAL_NO_OPEN !== '1';
+      process.stdout.write(`ArmyWan 本地控制台已经在运行：${existingUrl}\n无需重复启动；${shouldOpen ? '已为你打开现有控制台。' : '请直接在浏览器打开上面的地址。'}\n`);
+      if (shouldOpen) openBrowser(existingUrl);
+    } else {
+      process.stderr.write(`端口 ${port} 已被其他程序占用。请关闭占用它的程序，或换端口启动：npm.cmd start -- --port 4319\n（cmd 或其他 shell 可用 npm start -- --port 4319）\n`);
+      process.exitCode = 1;
+    }
   } else if (error?.message === 'PORTAL_LOOPBACK_ONLY') {
     process.stderr.write('为保护本地配置，控制台只允许绑定 127.0.0.1、localhost 或 ::1。\n');
+    process.exitCode = 1;
   } else {
     process.stderr.write(`控制台启动失败：${error?.message ?? error}\n`);
+    process.exitCode = 1;
   }
-  process.exitCode = 1;
 }
