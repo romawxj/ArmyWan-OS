@@ -16,3 +16,5 @@ var/
 *.sqlite*
 .worktrees/
 coverage/
+# Private business briefs and hand-made drafts stay on this computer.
+/work-orders/

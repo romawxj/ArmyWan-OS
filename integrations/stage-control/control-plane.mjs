@@ -569,6 +569,24 @@ export function evaluateFinalRequirements(docs = readControlDocs()) {
     live_profile_switch_allowed: false,
     founder_signature_verified: false,
   };
+  const operatorModes = {
+    manual_publish: {
+      status: 'AVAILABLE_FOR_OWNER_MANUAL_PUBLISH',
+      account_information_required: false,
+      system_publishes: false,
+      owner_does_final_publish: true,
+      production_release_not_implied: true,
+      description: '老板手工发布模式：没有平台账号资料也可以产出本地草稿和交付包，由老板本人登录并点击最终发布。',
+    },
+    automated_publish: {
+      status: 'BLOCKED',
+      reason: 'AUTOMATED_EXTERNAL_PUBLISH_NOT_RELEASED',
+      account_information_required: true,
+      system_publishes: true,
+      owner_does_final_publish: false,
+      blockers: blockers.filter((b) => b.startsWith('PLATFORM_') || b === 'CONTENT_BLOCKED_KNOWLEDGE_MISSING'),
+    },
+  };
   return {
     schema: 'armywan.final-requirements-report.v1',
     generated_at: new Date().toISOString(),
@@ -578,6 +596,7 @@ export function evaluateFinalRequirements(docs = readControlDocs()) {
     ready: blockers.length === 0 && invariantErrors.length === 0,
     verdict: blockers.length === 0 && invariantErrors.length === 0 ? 'EVIDENCE_REVIEW_READY_NOT_RELEASED' : 'BLOCKED',
     release,
+    operator_modes: operatorModes,
     invariant_errors: invariantErrors,
     blockers,
     counts: {

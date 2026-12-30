@@ -38,6 +38,7 @@ if (outAt >= 0 && process.argv[outAt + 1]) {
 }
 console.log(`final-requirements: configuration_valid=${report.configuration_valid} ready=${report.ready} verdict=${report.verdict}`);
 console.log(`release: production_dispatch=${report.release.production_dispatch_allowed} migration_ready=${report.release.migration_ready} external_publish=${report.release.external_publish_allowed} paid_action=${report.release.paid_action_allowed}`);
+console.log(`operator-mode: manual_publish=${report.operator_modes.manual_publish.status} (accounts_required=${report.operator_modes.manual_publish.account_information_required}, system_publishes=${report.operator_modes.manual_publish.system_publishes}); automated_publish=${report.operator_modes.automated_publish.status}`);
 for (const e of report.invariant_errors) console.log(`INVARIANT_ERROR ${e}`);
 for (const b of report.blockers) console.log(`BLOCKER ${b}`);
 const requireReady = process.argv.includes('--require-ready');
