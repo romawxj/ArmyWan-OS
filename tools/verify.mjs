@@ -84,7 +84,7 @@ scan('core-unit-and-negative-tests', () => {
   need(run.status === 0 && failed === 0 && passed >= 11, `unit tests failed (exit ${run.status}, pass ${passed}, fail ${failed}) ${stderr.slice(-400)}`);
   return { exit_code: run.status, tests_passed: passed, tests_failed: failed };
 });
-const report = { schema: 'armywan.verify.v1', started_at: new Date().toISOString(), finished_at: null, environment: { node: process.version, platform: process.platform, repo: 'E:\\ArmyWan' }, result: checks.every((c) => c.status === 'PASS') ? 'PASS' : 'FAIL', summary: { passed: checks.filter((c) => c.status === 'PASS').length, failed: checks.filter((c) => c.status === 'FAIL').length }, checks };
+const report = { schema: 'armywan.verify.v1', started_at: new Date().toISOString(), finished_at: null, environment: { node: process.version, platform: process.platform, repo: ROOT }, result: checks.every((c) => c.status === 'PASS') ? 'PASS' : 'FAIL', summary: { passed: checks.filter((c) => c.status === 'PASS').length, failed: checks.filter((c) => c.status === 'FAIL').length }, checks };
 report.finished_at = new Date().toISOString();
 const jsonAt = process.argv.indexOf('--json-out');
 if (jsonAt >= 0) writeFileSync(resolve(ROOT, process.argv[jsonAt + 1]), JSON.stringify(report, null, 2) + '\n', 'utf8');
