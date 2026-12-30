@@ -2,9 +2,9 @@
 (function () {
   'use strict';
 
-  const ROUTES = ['home', 'config', 'corps', 'assets', 'guide'];
+  const ROUTES = ['home', 'config', 'corps', 'dsh', 'assets', 'guide'];
   const ROUTE_TITLES = {
-    home: '总览', config: '快速配置', corps: '军团档案', assets: '交付与目录', guide: '上手与升级',
+    home: '总览', config: '快速配置', corps: '军团档案', dsh: '模型与工具', assets: '交付与目录', guide: '上手与升级',
   };
   const GITHUB = 'https://github.com/romawxj/ArmyWan-OS';
   const THEME_KEY = 'armywan-portal-theme';
@@ -668,7 +668,7 @@
       const status = adapter.status === 'available' ? '可用' : adapter.status === 'gated' ? '阻断' : (adapter.status || '未知');
       return `<span class="adapter-chip"><code>${esc(adapter.id)}</code><small>${esc(kind)} · ${esc(adapter.provider || '—')} · ${esc(cost)} · ${esc(status)}${adapter.production ? ' · 生产' : ' · 非生产'}</small></span>`;
     }).join('');
-    $('models-authority-note').textContent = `模型登记只是非密钥的契约与证据状态；模型选择、Provider 路由与凭据在 DSH 设置页管理。${models.authority?.repository_role || '仓库从不保存密钥值。'}`;
+    $('models-authority-note').textContent = `模型登记只是非密钥的契约与证据状态；实际模型选择、Provider 路由与凭据请到“模型与工具”页或 DSH 设置页管理。${models.authority?.repository_role || '仓库从不保存密钥值。'}`;
   }
 
   function statusBadge(status, map, fallbackClass = 'badge-neutral') {
@@ -682,14 +682,14 @@
     if (mcp.collection_status === 'NOT_COLLECTED' && connectors.length === 0) {
       $('mcp-status').innerHTML = `<div class="notice notice-warn">
         <div class="notice-mark" aria-hidden="true">?</div>
-        <div><strong>MCP 服务器清单：未采集，不等于 0 个</strong>
-        <p>仓库里没有已验证的 MCP 清单，所以这里不能告诉你“已连接几个”。真实配置与连接状态请到 DSH 设置页的 MCP servers 页面查看。</p>
-        <small>登记来源：${esc(mcp.source_of_truth || 'DSH Settings MCP servers page')} · 内部 staging 验证环没有调用任何 MCP 连接器 · 本页没有读取或修改 MCP 配置</small></div>
+        <div><strong>这里是 staging 登记：未采集，不等于本机没有 MCP</strong>
+        <p>此分区只展示仓库里的 staging 证据。当前 desktop profile 的 MCP 清单与启停操作，请到本控制台 <a class="inline-link" href="#dsh">模型与工具</a> 或 DSH 设置页查看。</p>
+        <small>登记来源：${esc(mcp.source_of_truth || 'DSH Settings MCP servers page')} · 内部 staging 验证环没有调用任何 MCP 连接器 · 本分区不读取或修改本机 MCP 配置</small></div>
       </div>`;
     } else if (connectors.length) {
-      $('mcp-status').innerHTML = `<div class="notice notice-good"><div class="notice-mark" aria-hidden="true">✓</div><div><strong>已登记 ${connectors.length} 个 MCP 连接器</strong><p>${esc(connectors.map((item) => item.reference || item.name || item.id || '未命名').join('、'))}</p><small>采集状态：${esc(mcp.collection_status || '未知')} · 仍需以 DSH 设置页实际连接状态为准</small></div></div>`;
+      $('mcp-status').innerHTML = `<div class="notice notice-good"><div class="notice-mark" aria-hidden="true">✓</div><div><strong>staging 已登记 ${connectors.length} 个 MCP 连接器</strong><p>${esc(connectors.map((item) => item.reference || item.name || item.id || '未命名').join('、'))}</p><small>采集状态：${esc(mcp.collection_status || '未知')} · 本机实际配置与连接状态请到“模型与工具”或 DSH 设置页查看</small></div></div>`;
     } else {
-      $('mcp-status').innerHTML = `<div class="notice notice-warn"><div class="notice-mark" aria-hidden="true">?</div><div><strong>MCP 清单状态：${esc(mcp.collection_status || '未知')}</strong><p>没有可展示的已验证 MCP 连接器。请以 DSH 设置页为准。</p></div></div>`;
+      $('mcp-status').innerHTML = `<div class="notice notice-warn"><div class="notice-mark" aria-hidden="true">?</div><div><strong>staging MCP 清单状态：${esc(mcp.collection_status || '未知')}</strong><p>这里没有可展示的 staging MCP 登记。本机实际配置请以“模型与工具”页或 DSH 设置页为准。</p></div></div>`;
     }
 
     const integrationTypes = { local_runtime: '本地运行时', git_remote: 'Git 远端', host_runtime: 'DSH 宿主', mcp: 'MCP', paid_api: '付费 API' };

@@ -8,6 +8,7 @@ import {
   PortalSettingsError, readPreferences, updatePreferences, updateWorkerPools, composeBrief,
 } from './settings.mjs';
 import { createManualWorkOrder, ManualIntakeError } from '../../packages/manual-delivery/index.mjs';
+import { createDshSettings, DshSettingsError } from './dsh-settings.mjs';
 
 const PORTAL_DIR = fileURLToPath(new URL('../../portal/', import.meta.url));
 const ROOT_DIR = path.resolve(PORTAL_DIR, '..');
@@ -20,6 +21,8 @@ const STATIC_FILES = new Map([
   ['/portal/portal.css', { file: 'portal.css', type: 'text/css; charset=utf-8' }],
   ['/portal/portal.js', { file: 'portal.js', type: 'text/javascript; charset=utf-8' }],
   ['/portal/favicon.svg', { file: 'favicon.svg', type: 'image/svg+xml' }],
+  ['/portal/dsh.css', { file: 'dsh.css', type: 'text/css; charset=utf-8' }],
+  ['/portal/dsh.js', { file: 'dsh.js', type: 'text/javascript; charset=utf-8' }],
 ]);
 
 const SECURITY_HEADERS = Object.freeze({
@@ -148,9 +151,11 @@ function publicOrder(order) {
 }
 
 /**
- * Local-only control portal. State reads are read-only; the three JSON write
- * endpoints can only edit portal preferences, worker-pool concurrency/timeout,
- * and create a manual work order under the gitignored work-orders directory.
+ * Local-only control portal. State reads are read-only. JSON writes are limited
+ * to portal preferences, worker-pool concurrency/timeout, manual work orders,
+ * and the same-origin DSH settings surface (profile/MCP/credential references,
+ * secret values only written to the local credentials store, and local archive
+ * installs). Remote login, publishing and migrations remain out of scope.
  */
 export function createPortalServer({
   root = REPO_ROOT,
@@ -161,6 +166,8 @@ export function createPortalServer({
   detectGit = true,
   runtime = null,
   repository = null,
+  dshHome = undefined,
+  dshArchiveRoot = path.join(root, 'corps-archive'),
   now = () => new Date(),
 } = {}) {
   if (!['127.0.0.1', '::1', 'localhost'].includes(host)) {
@@ -170,6 +177,7 @@ export function createPortalServer({
   const csrfToken = randomBytes(32).toString('hex');
   const runtimeInfo = runtime ?? detectDshRuntime(root, { detectCli: detectRuntime });
   const repositoryInfo = repository ?? detectRepository(root, { detectGit });
+  const dshSettings = createDshSettings({ dshHome, archiveRoot: dshArchiveRoot, now });
 
   const stateNow = () => collectPortalState({
     root, workOrdersDir, runtime: runtimeInfo, repository: repositoryInfo, now: now(),
@@ -230,6 +238,87 @@ export function createPortalServer({
           sendJson(res, 201, { ok: true, order: publicOrder(order) });
           return;
         }
+        if (pathname === '/api/dsh/state') {
+          if (method !== 'GET') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 GET。' } }, { Allow: 'GET' }); return; }
+          sendJson(res, 200, { ok: true, state: dshSettings.getState() });
+          return;
+        }
+        if (pathname.startsWith('/api/dsh/')) {
+          let parts;
+          try { parts = pathname.slice('/api/dsh/'.length).split('/').map((part) => decodeURIComponent(part)); } catch {
+            throw new PortalHttpError(400, 'INVALID_PATH', '路径编码不正确。');
+          }
+          const respondDsh = (result, status = 200) => sendJson(res, status, { ok: true, result, state: dshSettings.getState() });
+          if (parts[0] === 'credentials' && parts.length === 2) {
+            if (method === 'PUT') {
+              const body = requirePlainObject(await readJsonBody(req));
+              respondDsh(dshSettings.setCredential(parts[1], body));
+              return;
+            }
+            if (method === 'DELETE') {
+              respondDsh(dshSettings.deleteCredential(parts[1]));
+              return;
+            }
+            sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 PUT 或 DELETE。' } }, { Allow: 'PUT, DELETE' });
+            return;
+          }
+          if (parts[0] === 'default-model' && parts.length === 1) {
+            if (method !== 'PUT') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 PUT。' } }, { Allow: 'PUT' }); return; }
+            respondDsh(dshSettings.saveDefaultModel(requirePlainObject(await readJsonBody(req))));
+            return;
+          }
+          if (parts[0] === 'providers' && parts.length === 1) {
+            if (method !== 'POST') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 POST。' } }, { Allow: 'POST' }); return; }
+            const body = requirePlainObject(await readJsonBody(req));
+            respondDsh(dshSettings.saveProvider(body.id, body), 201);
+            return;
+          }
+          if (parts[0] === 'providers' && parts.length === 2) {
+            if (method === 'PUT') {
+              respondDsh(dshSettings.saveProvider(parts[1], requirePlainObject(await readJsonBody(req))));
+              return;
+            }
+            if (method === 'DELETE') {
+              respondDsh(dshSettings.deleteProvider(parts[1]));
+              return;
+            }
+            sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 PUT 或 DELETE。' } }, { Allow: 'PUT, DELETE' });
+            return;
+          }
+          if (parts[0] === 'mcp' && parts.length === 1) {
+            if (method !== 'POST') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 POST。' } }, { Allow: 'POST' }); return; }
+            respondDsh(dshSettings.saveMcp(requirePlainObject(await readJsonBody(req))), 201);
+            return;
+          }
+          if (parts[0] === 'mcp' && parts.length === 2) {
+            if (method === 'PUT') {
+              respondDsh(dshSettings.saveMcp(requirePlainObject(await readJsonBody(req)), parts[1]));
+              return;
+            }
+            if (method === 'DELETE') {
+              respondDsh(dshSettings.deleteMcp(parts[1]));
+              return;
+            }
+            sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 PUT 或 DELETE。' } }, { Allow: 'PUT, DELETE' });
+            return;
+          }
+          if (parts[0] === 'mcp' && parts.length === 3 && parts[2] === 'enabled') {
+            if (method !== 'PATCH') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 PATCH。' } }, { Allow: 'PATCH' }); return; }
+            respondDsh(dshSettings.setMcpEnabled(parts[1], requirePlainObject(await readJsonBody(req))));
+            return;
+          }
+          if (parts[0] === 'skills' && parts.length === 3 && parts[2] === 'install') {
+            if (method !== 'POST') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 POST。' } }, { Allow: 'POST' }); return; }
+            respondDsh(dshSettings.installSkill(parts[1]));
+            return;
+          }
+          if (parts[0] === 'plugins' && parts.length === 3 && parts[2] === 'install') {
+            if (method !== 'POST') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 POST。' } }, { Allow: 'POST' }); return; }
+            respondDsh(dshSettings.installPlugin(parts[1]));
+            return;
+          }
+          throw new PortalHttpError(404, 'NOT_FOUND', '没有这个 DSH 本地接口。');
+        }
         throw new PortalHttpError(404, 'NOT_FOUND', '没有这个本地接口。');
       }
 
@@ -262,6 +351,10 @@ export function createPortalServer({
         sendJson(res, status, { ok: false, error: { code: error.code, message: error.message } });
         return;
       }
+      if (error instanceof DshSettingsError) {
+        sendJson(res, error.status ?? 400, { ok: false, error: { code: error.code, message: error.message } });
+        return;
+      }
       process.stderr.write(`[armywan-portal] ${error?.stack ?? error}\n`);
       sendJson(res, 500, { ok: false, error: { code: 'INTERNAL_ERROR', message: '本地服务发生未预期错误，请查看启动终端。' } });
     }
@@ -270,6 +363,7 @@ export function createPortalServer({
   return {
     server, host, port, root, workOrdersDir, csrfToken,
     runtime: runtimeInfo, repository: repositoryInfo,
+    dshSettings,
   };
 }
 

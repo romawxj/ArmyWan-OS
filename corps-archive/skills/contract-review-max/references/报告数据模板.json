@@ -1,0 +1,29 @@
+{
+  "contract_name": "×××合同",
+  "parties": "甲方：×××；乙方：×××",
+  "contract_type": "×××",
+  "reviewer": "×",
+  "review_date": "2026年8月27日",
+  "basis": "国家法律法规、单位制度规范（知识库）、行业惯例",
+  "verdict": "通过 / 修改后通过 / 不通过",
+  "conclusion": "（总体结论说明，一段话概括定级依据）",
+  "issues": [
+    {
+      "no": 1,
+      "dimension": "合法性与合规性",
+      "location": "第×条第×款",
+      "problem": "（问题描述）",
+      "nature": "必须修改",
+      "suggestion": "（具体修改建议）"
+    },
+    {
+      "no": 2,
+      "dimension": "金额数据准确性",
+      "location": "第×条第×款",
+      "problem": "（问题描述）",
+      "nature": "建议修改",
+      "suggestion": "（具体修改建议）"
+    }
+  ],
+  "risks": "（其他风险提示与说明，无则填写'无'）"
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Blender MCP",
+    "description": "通过上游 blender-mcp 服务器将 DeepSeek Harness 连接到 Blender Lab 官方 MCP 插件（127.0.0.1:9876）。新增 mcp__blender__* 工具，可在当前 Blender 场景中执行 Python、检查 .blend 文件和物体、检索内置的 Blender API 与手册文档、截图、导航界面和渲染。需要 Blender 5.1+ 并启用 Blender Lab 的 MCP 插件、其 TCP 服务器正在 9876 端口运行，且 PATH 中可用 blender-mcp 命令。Blender 关闭或插件服务器停止时工具调用会失败。可在插件补丁中修改 BLENDER_MCP_HOST 或 BLENDER_MCP_PORT 以连接其他地址。关闭此插件即可移除连接。"
+  }
+}

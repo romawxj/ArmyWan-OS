@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="ArmyWan 本地控制台：快速配置工作偏好、认识军团、查看模型/能力/MCP/依赖与交付物，并学会使用与升级 DSH。">
+  <meta name="description" content="ArmyWan 本地控制台：查看与配置本机 DSH 模型、MCP、Skill 与插件，浏览军团 Git 归档，快速配置工作偏好并查看交付物与升级步骤。">
   <title>ArmyWan 军团 · 本地控制台</title>
   <link rel="icon" href="portal/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="portal/portal.css">
+  <link rel="stylesheet" href="portal/dsh.css">
   <script src="portal/portal.js" defer></script>
+  <script src="portal/dsh.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -60,12 +62,13 @@
         <a class="nav-link" href="#home" data-route="home"><span class="nav-num">01</span><span class="nav-copy"><strong>总览</strong><small>Hello, founder</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
         <a class="nav-link" href="#config" data-route="config"><span class="nav-num">02</span><span class="nav-copy"><strong>快速配置</strong><small>Tune your brief</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
         <a class="nav-link" href="#corps" data-route="corps"><span class="nav-num">03</span><span class="nav-copy"><strong>军团档案</strong><small>Roles &amp; rails</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-        <a class="nav-link" href="#assets" data-route="assets"><span class="nav-num">04</span><span class="nav-copy"><strong>交付与目录</strong><small>What gets shipped</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-        <a class="nav-link" href="#guide" data-route="guide"><span class="nav-num">05</span><span class="nav-copy"><strong>上手与升级</strong><small>Start &amp; level up</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#dsh" data-route="dsh"><span class="nav-num">04</span><span class="nav-copy"><strong>模型与工具</strong><small>Models &amp; tools</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#assets" data-route="assets"><span class="nav-num">05</span><span class="nav-copy"><strong>交付与目录</strong><small>What gets shipped</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#guide" data-route="guide"><span class="nav-num">06</span><span class="nav-copy"><strong>上手与升级</strong><small>Start &amp; level up</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
       </nav>
       <div class="rail-note">
         <span class="rail-note-mark" aria-hidden="true">✳</span>
-        <p><strong>本地优先，不替你点发布。</strong><br>页面只连接本机 <code>127.0.0.1</code>；不用账号，也不保存密钥。</p>
+        <p><strong>本地优先，不替你点发布。</strong><br>页面只连接本机 <code>127.0.0.1</code>；不用账号。API Key 只在“模型与工具”提交时写入本机 DSH 凭据库，不保存到仓库或浏览器。</p>
       </div>
       <div class="rail-foot">
         <span id="repo-version">ArmyWan OS</span>
@@ -291,13 +294,13 @@
               </ul>
             </div>
             <div class="aside-card">
-              <h3><span class="marker marker-amber"></span>请去 DSH 设置页改</h3>
+              <h3><span class="marker marker-amber"></span>模型与工具已接入本控制台</h3>
               <ul class="check-list check-list-muted">
-                <li>模型、Provider 路由与 API Key / 账号</li>
-                <li>MCP 服务器、插件、Skill 安装与 profile</li>
-                <li>平台账号授权与付费动作</li>
+                <li><a class="inline-link" href="#dsh">模型与工具</a>：模型、Provider 路由与 API Key 凭据引用</li>
+                <li><a class="inline-link" href="#dsh">模型与工具</a>：MCP 服务器、插件、Skill 安装与本机 profile</li>
+                <li>平台账号授权与付费动作仍在平台官方流程处理</li>
               </ul>
-              <p class="aside-foot">这些页面不接收密钥，也不会写入 DSH 的 profile 或安全存储。</p>
+              <p class="aside-foot">“快速配置”本页只改工作偏好与 Worker 池，不接收密钥，也不改 DSH profile。需要配置模型或工具时，请到“模型与工具”页。</p>
             </div>
             <div class="aside-card aside-card-quiet">
               <h3><span class="marker marker-red"></span>这里没有“放行”开关</h3>
@@ -377,7 +380,7 @@
         <section class="stack-section" aria-labelledby="mcp-heading">
           <div class="section-head section-head-small">
             <div><p class="eyebrow"><span class="eyebrow-line"></span>MCP &amp; EXTENSIONS</p><h2 id="mcp-heading">MCP、插件与技能</h2></div>
-            <span class="section-note">门户只读登记，不调用连接器</span>
+            <span class="section-note">staging 登记 · 实时配置见“模型与工具”</span>
           </div>
           <div id="mcp-status" class="mcp-banner"></div>
           <div class="mcp-grid">
@@ -408,10 +411,185 @@
         </section>
       </section>
 
-      <!-- 04 · 交付与目录 -->
+      <!-- 04 · 模型与工具 -->
+      <section class="view" id="view-dsh" data-view="dsh" aria-labelledby="dsh-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-line"></span>04 · MODELS &amp; TOOLS</p>
+          <h1 id="dsh-title">模型、MCP 与技能，<span>在这里看清，也能配置。</span></h1>
+          <p class="lead narrow">本页直接读取这台电脑上的 DSH desktop profile，并把需要修改的项目写回 DSH 的 profile 与本地凭据库。API Key 原文不会回到网页、写进仓库或本页脚本；平台登录、账号授权、付费动作仍由平台官方流程处理。</p>
+          <div class="dsh-head-actions"><button id="dsh-refresh" class="btn ghost" type="button">刷新 DSH 状态</button><a class="btn ghost" href="#guide">查看配置与升级步骤</a></div>
+        </header>
+
+        <div id="dsh-app">
+          <div id="dsh-app-error" class="dsh-callout dsh-callout-danger" hidden></div>
+          <div id="dsh-loading" class="dsh-loading">正在读取本机 DSH profile、凭据引用与工具目录…</div>
+          <div id="dsh-warning" class="dsh-callout dsh-callout-warn" hidden></div>
+          <div id="dsh-summary" class="dsh-summary" aria-label="DSH 当前配置摘要"></div>
+
+          <div class="dsh-callout">
+            <div class="dsh-callout-mark" aria-hidden="true">i</div>
+            <div>
+              <strong>这里的“已配置”是读到了本机配置，不等于已经联网验证或生产可用。</strong>
+              <p>Provider、默认模型、MCP 开关、Skill 与插件安装会写入 <code>%USERPROFILE%\.dsh\profiles\desktop</code> 或 <code>%USERPROFILE%\.dsh\skills</code>。每次改 YAML 前，旧文件会复制到 profile 下的 <code>.armywan-backups</code>；MCP 工具清单、插件与 Skill 的加载可能需要重启 DSH 或新开会话。内置 MCP 只能启停，不能在这里改命令；归档插件安装后不会自动启用或登录。</p>
+            </div>
+          </div>
+
+          <section class="dsh-block" aria-labelledby="dsh-accounts-title">
+            <div class="dsh-block-head">
+              <div><p class="dsh-kicker">ACCOUNTS &amp; SECRET REFERENCES</p><h2 id="dsh-accounts-title">账号与凭据引用</h2><p class="dsh-sub">账号记录只读；API Key 引用可在这里更新。输入框不会回填已有密钥，提交只发往本机控制台。</p></div>
+            </div>
+            <div class="dsh-two-col">
+              <div class="panel dsh-card">
+                <h3>本机账号记录</h3>
+                <p class="dsh-card-desc">只展示 profile 中登记的账号条目；不读取 Cookie、不触发登录，也不在这里授权或付费。</p>
+                <div id="dsh-accounts" class="dsh-account-grid"></div>
+                <p class="dsh-card-desc dsh-card-desc-end">平台账号授权：<a class="inline-link" href="#guide">见上手步骤</a>，请在对应平台官方页面完成。</p>
+              </div>
+              <div>
+                <div class="panel dsh-card"><h3>API Key 凭据引用</h3><p class="dsh-card-desc">仅显示引用名和脱敏预览。已有密钥不回填到浏览器；请按需更新或删除。</p><div id="dsh-credentials"></div></div>
+                <form id="dsh-credential-form" class="panel dsh-form dsh-form-panel" autocomplete="off" novalidate>
+                  <h3 class="dsh-form-title">写入 / 更新本机凭据</h3>
+                  <label>凭据引用名
+                    <input id="dsh-cred-name" type="text" maxlength="128" spellcheck="false" placeholder="例如 DEEPSEEK_API_KEY" list="dsh-cred-names" autocomplete="off">
+                    <datalist id="dsh-cred-names"></datalist>
+                  </label>
+                  <label>API Key / secret
+                    <input id="dsh-cred-value" type="password" maxlength="4096" spellcheck="false" placeholder="粘贴新值；不会回显已保存内容" autocomplete="new-password">
+                  </label>
+                  <p class="dsh-form-help">输入只保留在本次页面内存，提交后立即清空；服务端仅返回脱敏预览，并写入 <code>%USERPROFILE%\.dsh\.credentials.yaml</code>。不要把密钥发到对话或提交到 Git。</p>
+                  <p id="dsh-credential-error" class="dsh-form-error" hidden></p>
+                  <div class="dsh-actions"><button class="btn primary" type="submit">保存到本机 DSH 凭据库</button></div>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <section class="dsh-block" aria-labelledby="dsh-providers-title">
+            <div class="dsh-block-head">
+              <div><p class="dsh-kicker">MODEL ROUTING</p><h2 id="dsh-providers-title">Provider 路由与默认模型</h2><p class="dsh-sub">这里显示的是当前 profile 的真实 patch 条目，而不是军团档案里的 staging 模型登记。base URL、API 协议和模型列表一起构成路由。</p></div>
+              <button class="btn primary small" type="button" data-dsh-action="provider-new">新增 Provider</button>
+            </div>
+            <div id="dsh-providers" class="dsh-stack"></div>
+
+            <form id="dsh-provider-form" class="panel dsh-form dsh-form-panel dsh-panel-gap" autocomplete="off" novalidate hidden>
+              <h3 id="dsh-provider-form-title" class="dsh-form-title">新增 Provider 路由</h3>
+              <div class="dsh-form-grid">
+                <label>Provider ID
+                  <input id="dsh-provider-id" type="text" maxlength="48" spellcheck="false" placeholder="例如 deepseek-main" autocomplete="off">
+                  <span class="dsh-form-help">小写字母开头，只含小写字母、数字、连字符；已保存的 ID 不可改。</span>
+                </label>
+                <label>API 协议
+                  <select id="dsh-provider-api">
+                    <option value="">请选择协议</option>
+                  </select>
+                  <span class="dsh-form-help">必须按供应商文档明确选择，不会猜测现有空值。</span>
+                </label>
+                <label class="dsh-field-wide">Base URL
+                  <input id="dsh-provider-base" type="url" maxlength="2048" spellcheck="false" placeholder="https://api.example.com/v1" autocomplete="off">
+                </label>
+                <label>API Key 引用名 <span class="dsh-form-help dsh-inline-help">（可留空）</span>
+                  <input id="dsh-provider-key-env" type="text" maxlength="128" spellcheck="false" placeholder="DEEPSEEK_API_KEY" list="dsh-cred-names" autocomplete="off">
+                </label>
+                <label>模型 ID（每行一个）
+                  <textarea id="dsh-provider-models" rows="4" spellcheck="false" placeholder="deepseek-chat&#10;deepseek-reasoner"></textarea>
+                  <span class="dsh-form-help">新增模型按 ID 保存；已有同名模型会保留原元数据。</span>
+                </label>
+              </div>
+              <p id="dsh-provider-error" class="dsh-form-error" hidden></p>
+              <div class="dsh-actions"><button class="btn primary" type="submit">保存 Provider</button><button class="btn ghost" type="button" data-dsh-action="provider-cancel">取消</button></div>
+            </form>
+
+            <form id="dsh-default-form" class="panel dsh-form dsh-form-panel dsh-panel-gap" novalidate>
+              <h3 class="dsh-form-title"><span>默认模型</span><span id="dsh-default-current" class="badge badge-neutral">读取中</span></h3>
+              <div class="dsh-form-grid">
+                <label>Provider
+                  <select id="dsh-default-provider"></select>
+                </label>
+                <label>模型
+                  <select id="dsh-default-model"></select>
+                </label>
+              </div>
+              <p id="dsh-default-error" class="dsh-form-error" hidden></p>
+              <div class="dsh-actions"><button class="btn primary" type="submit">保存默认模型</button><span class="dsh-form-help">保存会写入 DSH 的 profile patch，并在 DSH 中生效。</span></div>
+            </form>
+          </section>
+
+          <section class="dsh-block" aria-labelledby="dsh-mcp-title">
+            <div class="dsh-block-head">
+              <div><p class="dsh-kicker">MODEL CONTEXT PROTOCOL</p><h2 id="dsh-mcp-title">MCP 服务器</h2><p class="dsh-sub">列出 profile patch 与插件加载的 MCP 条目。这里只改配置与启用状态，不代你启动工具，也不读取工具列表来假装已连接。</p></div>
+              <button class="btn primary small" type="button" data-dsh-action="mcp-add">新增自定义 MCP</button>
+            </div>
+            <div id="dsh-mcp-list" class="dsh-stack"></div>
+
+            <form id="dsh-mcp-form" class="panel dsh-form dsh-form-panel dsh-panel-gap" autocomplete="off" novalidate hidden>
+              <h3 id="dsh-mcp-form-title" class="dsh-form-title">新增自定义 MCP</h3>
+              <div class="dsh-form-grid">
+                <label>服务器名称
+                  <input id="dsh-mcp-server-name" type="text" maxlength="32" spellcheck="false" placeholder="例如 filesystem" autocomplete="off">
+                  <span class="dsh-form-help">1–32 位字母、数字、下划线或连字符。</span>
+                </label>
+                <label>传输方式
+                  <select id="dsh-mcp-transport"><option value="stdio">stdio — 本机命令</option><option value="streamable-http">streamable-http — 远端地址</option></select>
+                </label>
+                <label data-mcp-only="stdio">启动命令
+                  <input id="dsh-mcp-command" type="text" maxlength="1024" spellcheck="false" placeholder="例如 npx" autocomplete="off">
+                </label>
+                <label data-mcp-only="stdio" class="dsh-field-wide">启动参数（每行一个）
+                  <textarea id="dsh-mcp-args" rows="4" spellcheck="false" placeholder="-y&#10;@modelcontextprotocol/server-filesystem&#10;C:\Projects"></textarea>
+                </label>
+                <label data-mcp-only="stdio">工作目录 <span class="dsh-form-help dsh-inline-help">（可留空）</span>
+                  <input id="dsh-mcp-cwd" type="text" maxlength="2048" spellcheck="false" placeholder="可选的本机绝对路径" autocomplete="off">
+                </label>
+                <label data-mcp-only="stdio">环境变量（每行 KEY=VALUE；编辑时留空则保留旧值）
+                  <textarea id="dsh-mcp-env" rows="3" spellcheck="false" placeholder="API_TOKEN=..."></textarea>
+                </label>
+                <label data-mcp-only="streamable-http" class="dsh-field-wide">MCP URL
+                  <input id="dsh-mcp-url" type="url" maxlength="2048" spellcheck="false" placeholder="https://mcp.example.com/mcp" autocomplete="off">
+                </label>
+              </div>
+              <p class="dsh-form-help">环境变量值只写入本机 DSH profile；页面只显示变量名，不回显值。内置或插件提供的 MCP 只能启停，不能在这里覆盖命令或 URL。</p>
+              <p id="dsh-mcp-error" class="dsh-form-error" hidden></p>
+              <div class="dsh-actions"><button class="btn primary" type="submit">保存 MCP 配置</button><button class="btn ghost" type="button" data-dsh-action="mcp-cancel">取消</button></div>
+            </form>
+          </section>
+
+          <section class="dsh-block" aria-labelledby="dsh-skills-title">
+            <div class="dsh-block-head">
+              <div><p class="dsh-kicker">SKILL LIBRARY · 完整清单</p><h2 id="dsh-skills-title">Skill：本机可用、Git 归档与本机外部</h2><p class="dsh-sub" id="dsh-skill-note">正在读取 Skill 目录…</p></div>
+              <span id="dsh-skill-count" class="badge badge-neutral">读取中</span>
+            </div>
+            <div class="dsh-filterbar">
+              <div id="dsh-skill-filters" class="dsh-tabs" aria-label="Skill 筛选"></div>
+              <input id="dsh-skill-search" class="dsh-search" type="search" placeholder="搜索 Skill 名称、说明或来源…" aria-label="搜索 Skill">
+            </div>
+            <div id="dsh-skills" class="dsh-skill-grid"><div class="dsh-empty">正在读取 Skill 清单…</div></div>
+          </section>
+
+          <section class="dsh-block" aria-labelledby="dsh-plugins-title">
+            <div class="dsh-block-head">
+              <div><p class="dsh-kicker">PROFILE PLUGINS · 插件档案</p><h2 id="dsh-plugins-title">插件：本机已装与 Git 归档</h2><p class="dsh-sub" id="dsh-plugin-note">正在读取插件登记…</p></div>
+              <span id="dsh-plugin-count" class="badge badge-neutral">读取中</span>
+            </div>
+            <div class="dsh-filterbar">
+              <div id="dsh-plugin-filters" class="dsh-tabs" aria-label="插件筛选"></div>
+              <input id="dsh-plugin-search" class="dsh-search" type="search" placeholder="搜索插件名称、包名或说明…" aria-label="搜索插件">
+            </div>
+            <div id="dsh-plugins" class="dsh-stack"><div class="dsh-empty">正在读取插件清单…</div></div>
+          </section>
+
+          <section class="dsh-block" aria-labelledby="dsh-profile-title">
+            <div class="dsh-block-head">
+              <div><p class="dsh-kicker">PROFILE &amp; PERSISTENCE</p><h2 id="dsh-profile-title">这些配置在本机哪里</h2><p class="dsh-sub">只读展示路径。YAML 修改会先备份再原子替换；Git 归档是可分发快照，不是运行中的 profile，也不替代官方凭据安全存储。</p></div>
+            </div>
+            <div id="dsh-profile" class="panel dsh-card"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 05 · 交付与目录 -->
       <section class="view" id="view-assets" data-view="assets" aria-labelledby="assets-title" hidden>
         <header class="page-head">
-          <p class="eyebrow"><span class="eyebrow-line"></span>04 · WHAT GETS SHIPPED</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span>05 · WHAT GETS SHIPPED</p>
           <h1 id="assets-title">成果落在哪里，<span>责任也就在哪里。</span></h1>
           <p class="lead narrow">本仓是一份可复验的 staging 审计快照。下面展示真实的交付索引与本机目录，不把“记录已写”当成“业务已上线”。</p>
         </header>
@@ -452,12 +630,12 @@
         </section>
       </section>
 
-      <!-- 05 · 上手与升级 -->
+      <!-- 06 · 上手与升级 -->
       <section class="view" id="view-guide" data-view="guide" aria-labelledby="guide-title" hidden>
         <header class="page-head">
-          <p class="eyebrow"><span class="eyebrow-line"></span>05 · START &amp; LEVEL UP</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span>06 · START &amp; LEVEL UP</p>
           <h1 id="guide-title">第一次用军团？<span>照着这条路走就好。</span></h1>
-          <p class="lead narrow">先用起来，再逐步升级。你不需要先成为技术专家，也不需要在网页里输入任何密钥。</p>
+          <p class="lead narrow">先用起来，再逐步升级。你不需要先成为技术专家；只有你明确在“模型与工具”页保存新凭据时，才需要输入密钥。</p>
         </header>
 
         <section class="guide-grid" aria-label="入门步骤">
@@ -493,11 +671,11 @@
               <div class="panel-head"><div><p class="mini-kicker">DSH · FIRST RUN</p><h2>先打开工作台：DSH 四步就绪</h2></div></div>
               <ol class="upgrade-steps">
                 <li><span>1</span><div><h3>打开 DeepSeek Harness</h3><p>桌面端用户直接打开已安装的 DeepSeek Harness。若你用官方 npm 预览方式，在终端运行 <code>npx @deepseek-ai/dsh web</code>（需先安装 Node.js），再打开命令打印出的本机地址。官方入口见下方“怎么升级”区块。</p></div></li>
-                <li><span>2</span><div><h3>在 DSH 里配置模型</h3><p>打开 <strong>设置 → 模型</strong>，填写 DeepSeek API Key 并保存，模型路由会立即可用。API Key 只放在 DSH 的安全存储里；不要发进对话、写进本页或提交到 Git。</p></div></li>
+                <li><span>2</span><div><h3>配置模型与 API Key</h3><p>可以在本控制台<a class="inline-link" href="#dsh">模型与工具</a>页查看当前 Provider 路由；未配置时在那里新增路由并把 API Key 写入本机 DSH 凭据库，也可以打开 <strong>DSH 设置 → 模型</strong>操作。密钥不要发进对话、写进配置或提交到 Git。</p></div></li>
                 <li><span>3</span><div><h3>把军团目录加为工作区并选中</h3><p>在侧边栏点击“选择工作区”，添加本仓库的根目录（也就是 <code>index.html</code> 所在的文件夹）并选中它。选中工作区后，会话输入框才可以使用。</p></div></li>
                 <li><span>4</span><div><h3>新开一个会话，把第一单交给管家</h3><p>把下方“从一句话开始”的样例发给管家。需要本机工作单时，也可以回到本页<a class="inline-link" href="#home">“总览 → 开始第一单”</a>；生成的文件在 <code>work-orders/</code>（不进 Git），先读 <code>steward-work-order.md</code> 即可开工。</p></div></li>
               </ol>
-              <p class="data-note">本页是军团控制台，不是模型或密钥设置页：API Key、Provider、MCP、插件与 Skill 仍归 DSH 的设置页或 profile 管理。本页只读写沟通偏好、Worker 池并发/超时和本地工作单。</p>
+              <p class="data-note">本控制台的<a class="inline-link" href="#dsh">模型与工具</a>页可把 API Key 写入本机 DSH 凭据库，并配置 Provider、MCP、Skill 与插件；本页只负责沟通偏好、Worker 池并发/超时和本地工作单。平台登录、账号授权与付费动作仍走官方流程。</p>
             </div>
 
             <div class="panel guide-card">
@@ -541,8 +719,8 @@
               <dl class="settings-map">
                 <div><dt>称呼 / 目标 / 平台偏好 / 语气</dt><dd>本页 <a class="inline-link" href="#config">快速配置</a></dd></div>
                 <div><dt>Worker 并发与超时</dt><dd>本页 <a class="inline-link" href="#config">快速配置</a> 下方</dd></div>
-                <div><dt>模型 / API Key / Provider</dt><dd>DSH 设置页（安全存储）</dd></div>
-                <div><dt>MCP / 插件 / Skill</dt><dd>DSH 设置页或 profile</dd></div>
+                <div><dt>模型 / API Key / Provider</dt><dd><a class="inline-link" href="#dsh">模型与工具</a> · 或 DSH 设置页</dd></div>
+                <div><dt>MCP / 插件 / Skill</dt><dd><a class="inline-link" href="#dsh">模型与工具</a> · 或 DSH 设置页</dd></div>
                 <div><dt>平台账号授权</dt><dd>平台官方登录／授权流程</dd></div>
                 <div><dt>密钥、Cookie、密码</dt><dd class="danger-text">永远不要发在对话或写进仓库</dd></div>
               </dl>
@@ -561,7 +739,7 @@
         <section class="panel redlines" aria-labelledby="redlines-heading">
           <div class="panel-head"><div><p class="mini-kicker">NON-NEGOTIABLES</p><h2 id="redlines-heading">四条底线，始终有效</h2></div></div>
           <div class="redline-grid">
-            <article><span>01</span><h3>凭据零入仓</h3><p>仓库、工作单和页面都不保存 API Key、密码、Cookie、会话数据库或原始 profile。</p></article>
+            <article><span>01</span><h3>凭据零入仓</h3><p>仓库、工作单和页面脚本都不保存 API Key、密码、Cookie、会话数据库或原始 profile；本机 DSH 页面的新凭据只写入 DSH 自己的凭据库。</p></article>
             <article><span>02</span><h3>公开可见 ≠ 获准使用</h3><p>ArmyWan 是专有软件；公开仓库用于审计、复验与授权协作，不构成上线或商业授权。</p></article>
             <article><span>03</span><h3>未确认的只叫假设</h3><p>不编造疗效、客户评价、销量或事实。缺少资料时，管家列清单，不装懂。</p></article>
             <article><span>04</span><h3>外部动作走原生审批</h3><p>外发、付费、生产派发、迁移与 live 切换各有硬门；绿色测试不是放行签名。</p></article>

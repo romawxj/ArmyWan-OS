@@ -1,0 +1,458 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import YAML from 'yaml';
+import { createPortalServer } from '../apps/portal/index.mjs';
+
+const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
+const NOW = new Date('2026-12-30T14:00:00.000Z');
+const INITIAL_SECRET = 'sk-existing-secret-1234567890';
+const SECOND_SECRET = 'sk-other-secret-0987654321';
+const NEW_SECRET = 'sk-new-fixture-secret-very-private-4567';
+const PROTECTED_MCP_NAME = '@deepseek-ai/dsh-mcp-client';
+
+function initialPatch() {
+  return YAML.stringify([
+    {
+      id: 'llm-pi-ai', name: '@deepseek-ai/dsh-llm-pi-ai',
+      config: { providers: {
+        existing: {
+          baseURL: 'https://existing.example.test/v1', api: 'openai-completions', apiKeyEnv: 'EXISTING_API_KEY',
+          models: [{ id: 'existing-model', name: 'Existing Model', contextWindow: 12345, maxTokens: 678 }],
+        },
+      } },
+    },
+    { id: 'unrelated-row', name: '@example/keep-me', config: { keep: true, note: '必须保留' } },
+    { id: 'protected-mcp', name: PROTECTED_MCP_NAME, config: { serverName: 'builtin', transport: 'stdio', command: 'node' } },
+  ]);
+}
+
+function writeArchive(dir, rel, text) {
+  const file = path.join(dir, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text, 'utf8');
+  return file;
+}
+
+function makeFixture() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'armywan-dsh-settings-'));
+  const dshHome = path.join(tmp, 'home');
+  const profileDir = path.join(dshHome, 'profiles', 'desktop');
+  const archiveRoot = path.join(tmp, 'archive');
+  const workOrdersDir = path.join(tmp, 'work-orders');
+  fs.mkdirSync(profileDir, { recursive: true });
+  fs.mkdirSync(archiveRoot, { recursive: true });
+  fs.mkdirSync(workOrdersDir, { recursive: true });
+  const packagePath = path.join(profileDir, 'package.json');
+  const patchPath = path.join(profileDir, 'cordis.patch.yml');
+  const credentialsPath = path.join(dshHome, '.credentials.yaml');
+  fs.writeFileSync(packagePath, `${JSON.stringify({ name: 'armywan-dsh-fixture', private: true, dependencies: {}, dsh: { profile: { bundles: [] } } }, null, 2)}\n`);
+  fs.writeFileSync(patchPath, initialPatch());
+  fs.writeFileSync(credentialsPath, YAML.stringify({
+    version: 1,
+    records: { oauth_fixture: { payload: { kind: 'oauth', note: 'read-only metadata' } } },
+    refs: { EXISTING_API_KEY: INITIAL_SECRET, OTHER_KEY: SECOND_SECRET },
+  }));
+
+  writeArchive(archiveRoot, 'skills/fixture-skill/SKILL.md', '---\nname: Fixture Skill\ndescription: Fixture skill used by tests.\n---\n\n# Fixture Skill\n');
+  writeArchive(archiveRoot, 'skills/fixture-skill/references/guide.md', 'fixture guide\n');
+  writeArchive(archiveRoot, 'plugins/fixture-plugin/package.json', `${JSON.stringify({ name: 'fixture-dsh-plugin', version: '1.2.3', description: 'Fixture plugin used by tests.' }, null, 2)}\n`);
+  writeArchive(archiveRoot, 'plugins/fixture-plugin/cordis.patch.yml', '[]\n');
+  writeArchive(archiveRoot, 'plugins/fixture-plugin/lib/index.js', 'export const fixture = true;\n');
+  fs.writeFileSync(path.join(archiveRoot, 'catalog.json'), JSON.stringify({
+    skills: [{
+      id: 'fixture-skill', name: 'Fixture Skill', description: 'Fixture skill used by tests.', source: 'fixture', source_url: 'https://example.test/fixture-skill', archive_dir: 'corps-archive/skills/fixture-skill',
+    }],
+    plugins: [{
+      id: 'fixture-plugin', package_name: 'fixture-dsh-plugin', name: 'Fixture Plugin', title: 'Fixture DSH Plugin', version: '1.2.3', description: 'Fixture plugin used by tests.', archive_dir: 'corps-archive/plugins/fixture-plugin', has_cordis_patch: true,
+    }],
+  }, null, 2));
+  return { tmp, dshHome, profileDir, archiveRoot, workOrdersDir, packagePath, patchPath, credentialsPath };
+}
+
+function request(port, method, route, { headers = {}, body } = {}) {
+  return new Promise((resolve, reject) => {
+    const payload = body === undefined ? null : Buffer.from(typeof body === 'string' ? body : JSON.stringify(body));
+    const req = http.request({
+      host: '127.0.0.1', port, method, path: route,
+      headers: { ...(payload ? { 'Content-Length': payload.length } : {}), ...headers },
+    }, (res) => {
+      const chunks = [];
+      res.on('data', (chunk) => chunks.push(chunk));
+      res.on('end', () => {
+        const text = Buffer.concat(chunks).toString('utf8');
+        resolve({ status: res.statusCode, headers: res.headers, text, json: () => JSON.parse(text) });
+      });
+    });
+    req.on('error', reject);
+    if (payload) req.write(payload);
+    req.end();
+  });
+}
+
+async function openPortal(fixture) {
+  const portal = createPortalServer({
+    root: REPO_ROOT, workOrdersDir: fixture.workOrdersDir, detectRuntime: false, detectGit: false,
+    dshHome: fixture.dshHome, dshArchiveRoot: fixture.archiveRoot, now: () => NOW,
+  });
+  await new Promise((resolve, reject) => {
+    portal.server.once('error', reject);
+    portal.server.listen(0, '127.0.0.1', resolve);
+  });
+  const port = portal.server.address().port;
+  const stateResponse = await request(port, 'GET', '/api/state');
+  assert.equal(stateResponse.status, 200);
+  const csrf = stateResponse.json().csrfToken;
+  const origin = `http://127.0.0.1:${port}`;
+  const headers = { Origin: origin, 'X-Armywan-CSRF': csrf, 'Content-Type': 'application/json' };
+  return {
+    port, origin, csrf,
+    write: (method, route, body) => request(port, method, route, { headers, body }),
+    getState: async () => {
+      const response = await request(port, 'GET', '/api/dsh/state');
+      assert.equal(response.status, 200);
+      return response.json().state;
+    },
+    close: () => new Promise((resolve) => { portal.server.close(resolve); portal.server.closeAllConnections?.(); }),
+  };
+}
+
+test('DSH settings API manages credentials and provider routes without exposing secret values', async () => {
+  const fixture = makeFixture();
+  const portal = await openPortal(fixture);
+  try {
+    const stateResponse = await request(portal.port, 'GET', '/api/dsh/state');
+    assert.equal(stateResponse.status, 200);
+    const initial = stateResponse.json();
+    assert.equal(initial.state.profile.name, 'armywan-dsh-fixture');
+    assert.equal(initial.state.providers.length, 1);
+    assert.equal(initial.state.providers[0].id, 'existing');
+    assert.equal(initial.state.providers[0].models[0].contextWindow, 12345);
+    assert.equal(initial.state.defaultModel.provider, '');
+    assert.ok(initial.state.mcp.some((entry) => entry.id === 'protected-mcp' && entry.editable === false));
+    assert.ok(initial.state.accountRecords.some((record) => record.name === 'oauth_fixture' && record.kind === 'oauth'));
+    assert.ok(initial.state.credentials.some((entry) => entry.name === 'EXISTING_API_KEY' && entry.preview === 'sk-e…7890'));
+    assert.equal(stateResponse.text.includes(INITIAL_SECRET), false);
+    assert.equal(stateResponse.text.includes(SECOND_SECRET), false);
+
+    const before = fs.readFileSync(fixture.credentialsPath, 'utf8');
+    const unsigned = await request(portal.port, 'PUT', '/api/dsh/credentials/NEW_API_KEY', {
+      headers: { Origin: portal.origin, 'Content-Type': 'application/json' }, body: { value: NEW_SECRET },
+    });
+    assert.equal(unsigned.status, 403);
+    assert.equal(unsigned.json().error.code, 'CSRF_TOKEN_REJECTED');
+    assert.equal(fs.readFileSync(fixture.credentialsPath, 'utf8'), before);
+
+    const saved = await portal.write('PUT', '/api/dsh/credentials/NEW_API_KEY', { value: `  ${NEW_SECRET}  ` });
+    assert.equal(saved.status, 200);
+    const savedJson = saved.json();
+    assert.equal(savedJson.ok, true);
+    assert.equal(savedJson.result.preview, 'sk-n…4567');
+    assert.equal(saved.text.includes(NEW_SECRET), false);
+    assert.ok(savedJson.state.credentials.some((entry) => entry.name === 'NEW_API_KEY'));
+    const stored = YAML.parse(fs.readFileSync(fixture.credentialsPath, 'utf8'));
+    assert.equal(stored.refs.NEW_API_KEY, NEW_SECRET);
+    assert.equal(stored.refs.EXISTING_API_KEY, INITIAL_SECRET);
+    assert.equal(stored.refs.OTHER_KEY, SECOND_SECRET);
+    assert.ok(stored.records.oauth_fixture, 'existing account records must remain intact');
+
+    for (const [name, payload, code] of [
+      ['bad-name', { value: 'too-obvious' }, 'DSH_CREDENTIAL_NAME'],
+      ['NEW_API_KEY', { value: '   ' }, 'DSH_CREDENTIAL_VALUE'],
+      ['NEW_API_KEY', { value: 'line-one\nline-two' }, 'DSH_CREDENTIAL_VALUE'],
+      ['NEW_API_KEY', { value: 123 }, 'DSH_CREDENTIAL_VALUE'],
+    ]) {
+      const response = await portal.write('PUT', `/api/dsh/credentials/${name}`, payload);
+      assert.equal(response.status, 400, code);
+      assert.equal(response.json().error.code, code);
+    }
+    assert.equal(YAML.parse(fs.readFileSync(fixture.credentialsPath, 'utf8')).refs.NEW_API_KEY, NEW_SECRET);
+
+    const removed = await portal.write('DELETE', '/api/dsh/credentials/NEW_API_KEY');
+    assert.equal(removed.status, 200);
+    assert.equal(removed.json().result.deleted, true);
+    assert.equal(removed.json().state.credentials.some((entry) => entry.name === 'NEW_API_KEY'), false);
+    const deletedAgain = await portal.write('DELETE', '/api/dsh/credentials/NEW_API_KEY');
+    assert.equal(deletedAgain.status, 200);
+    assert.equal(deletedAgain.json().result.deleted, false);
+    assert.deepEqual(YAML.parse(fs.readFileSync(fixture.credentialsPath, 'utf8')).records, { oauth_fixture: { payload: { kind: 'oauth', note: 'read-only metadata' } } });
+    assert.equal(YAML.parse(fs.readFileSync(fixture.credentialsPath, 'utf8')).refs.OTHER_KEY, SECOND_SECRET);
+
+    const created = await portal.write('POST', '/api/dsh/providers', {
+      id: 'army-test', api: 'openai-completions', baseURL: 'https://gateway.example.test/v1///', apiKeyEnv: 'NEW_API_KEY',
+      models: ['gpt-test', { id: 'gpt-test' }, 'gpt-mini'],
+    });
+    assert.equal(created.status, 201);
+    assert.equal(created.text.includes(NEW_SECRET), false);
+    assert.equal(created.json().result.created, true);
+    let state = created.json().state;
+    let army = state.providers.find((entry) => entry.id === 'army-test');
+    assert.equal(army.baseURL, 'https://gateway.example.test/v1');
+    assert.equal(army.apiKeyEnv, 'NEW_API_KEY');
+    assert.deepEqual(army.models.map((model) => model.id), ['gpt-test', 'gpt-mini']);
+    assert.deepEqual(army.models[0], { id: 'gpt-test', name: '', contextWindow: null, maxTokens: null });
+    let patch = YAML.parse(fs.readFileSync(fixture.patchPath, 'utf8'));
+    assert.ok(patch.some((row) => row.id === 'unrelated-row' && row.config.keep === true));
+    assert.deepEqual(patch.find((row) => row.id === 'llm-pi-ai').config.providers.existing.models[0], {
+      id: 'existing-model', name: 'Existing Model', contextWindow: 12345, maxTokens: 678,
+    });
+    assert.ok(fs.readdirSync(path.join(fixture.profileDir, '.armywan-backups')).some((name) => /^providers-.*\.yml$/.test(name)));
+
+    const edited = await portal.write('PUT', '/api/dsh/providers/existing', {
+      api: 'openai-responses', baseURL: 'https://api.existing.test/v1/', apiKeyEnv: '', models: ['existing-model', 'second-model'],
+    });
+    assert.equal(edited.status, 200);
+    assert.equal(edited.json().result.created, false);
+    state = edited.json().state;
+    const existing = state.providers.find((entry) => entry.id === 'existing');
+    assert.equal(existing.api, 'openai-responses');
+    assert.equal(existing.baseURL, 'https://api.existing.test/v1');
+    assert.equal(existing.apiKeyEnv, '');
+    assert.deepEqual(existing.models, [
+      { id: 'existing-model', name: 'Existing Model', contextWindow: 12345, maxTokens: 678 },
+      { id: 'second-model', name: '', contextWindow: null, maxTokens: null },
+    ]);
+    patch = YAML.parse(fs.readFileSync(fixture.patchPath, 'utf8'));
+    const existingNode = patch.find((row) => row.id === 'llm-pi-ai').config.providers.existing;
+    assert.equal(Object.hasOwn(existingNode, 'apiKeyEnv'), false);
+    assert.equal(existingNode.models[0].contextWindow, 12345);
+    assert.equal(patch.find((row) => row.id === 'unrelated-row').config.note, '必须保留');
+
+    for (const [body, code] of [
+      [{ id: 'Bad_ID', api: 'openai-completions', baseURL: 'https://x.test', models: ['m'] }, 'DSH_PROVIDER_ID'],
+      [{ id: 'bad-api', api: 'not-a-protocol', baseURL: 'https://x.test', models: ['m'] }, 'DSH_PROVIDER_API'],
+      [{ id: 'bad-url', api: 'openai-completions', baseURL: 'ftp://x.test', models: ['m'] }, 'DSH_PROVIDER_URL'],
+      [{ id: 'bad-url', api: 'openai-completions', baseURL: 'https://user:pass@x.test', models: ['m'] }, 'DSH_PROVIDER_URL'],
+      [{ id: 'bad-models', api: 'openai-completions', baseURL: 'https://x.test', models: [] }, 'DSH_PROVIDER_MODELS'],
+      [{ id: 'bad-models', api: 'openai-completions', baseURL: 'https://x.test', models: ['has space'] }, 'DSH_PROVIDER_MODELS'],
+      [{ id: 'bad-env', api: 'openai-completions', baseURL: 'https://x.test', apiKeyEnv: 'lowercase', models: ['m'] }, 'DSH_PROVIDER_KEY_ENV'],
+    ]) {
+      const response = await portal.write('POST', '/api/dsh/providers', body);
+      assert.equal(response.status, 400, code);
+      assert.equal(response.json().error.code, code);
+    }
+
+    const selected = await portal.write('PUT', '/api/dsh/default-model', { provider: 'army-test', model: 'gpt-mini' });
+    assert.equal(selected.status, 200);
+    assert.deepEqual(selected.json().state.defaultModel, { provider: 'army-test', model: 'gpt-mini' });
+    const currentDefault = await portal.write('PUT', '/api/dsh/default-model', { provider: 'army-test', model: 'not-a-model' });
+    assert.equal(currentDefault.status, 400);
+    assert.equal(currentDefault.json().error.code, 'DSH_DEFAULT_MODEL_NOT_FOUND');
+    const unknownProvider = await portal.write('PUT', '/api/dsh/default-model', { provider: 'missing', model: 'gpt-mini' });
+    assert.equal(unknownProvider.status, 400);
+    assert.equal(unknownProvider.json().error.code, 'DSH_DEFAULT_PROVIDER');
+    const inUse = await portal.write('DELETE', '/api/dsh/providers/army-test');
+    assert.equal(inUse.status, 409);
+    assert.equal(inUse.json().error.code, 'DSH_PROVIDER_IN_USE');
+    assert.ok((await portal.getState()).providers.some((entry) => entry.id === 'army-test'));
+
+    const retargeted = await portal.write('PUT', '/api/dsh/default-model', { provider: 'existing', model: 'second-model' });
+    assert.equal(retargeted.status, 200);
+    assert.deepEqual(retargeted.json().state.defaultModel, { provider: 'existing', model: 'second-model' });
+    const removedProvider = await portal.write('DELETE', '/api/dsh/providers/army-test');
+    assert.equal(removedProvider.status, 200);
+    state = removedProvider.json().state;
+    assert.equal(state.providers.some((entry) => entry.id === 'army-test'), false);
+    assert.equal(state.providers.some((entry) => entry.id === 'existing'), true);
+    const removedAgain = await portal.write('DELETE', '/api/dsh/providers/army-test');
+    assert.equal(removedAgain.status, 404);
+    assert.equal(removedAgain.json().error.code, 'DSH_PROVIDER_NOT_FOUND');
+    assert.ok(fs.readdirSync(path.join(fixture.profileDir, '.armywan-backups')).some((name) => /^default-model-.*\.yml$/.test(name)));
+  } finally {
+    await portal.close();
+    fs.rmSync(fixture.tmp, { recursive: true, force: true });
+  }
+});
+
+test('DSH settings API adds, edits, toggles and removes custom MCP entries while protecting built-ins', async () => {
+  const fixture = makeFixture();
+  const portal = await openPortal(fixture);
+  try {
+    const envSecret = 'fixture-mcp-env-secret-value';
+    const created = await portal.write('POST', '/api/dsh/mcp', {
+      serverName: 'fixture_stdio', transport: 'stdio', command: 'node', args: ['server.js', '--flag'], cwd: 'E:\\fixture\\work',
+      envPairs: `FIXTURE_TOKEN=${envSecret}\nDEBUG_FLAG=1`,
+    });
+    assert.equal(created.status, 201);
+    assert.equal(created.text.includes(envSecret), false);
+    assert.equal(created.json().result.id, 'custom-mcp-fixture-stdio');
+    const id = created.json().result.id;
+    let state = created.json().state;
+    let entry = state.mcp.find((item) => item.id === id);
+    assert.equal(entry.isCustom, true);
+    assert.equal(entry.editable, true);
+    assert.equal(entry.enabled, true);
+    assert.equal(entry.transport, 'stdio');
+    assert.equal(entry.serverName, 'fixture_stdio');
+    assert.equal(entry.command, 'node');
+    assert.deepEqual(entry.args, ['server.js', '--flag']);
+    assert.equal(entry.cwd, 'E:\\fixture\\work');
+    assert.deepEqual(entry.envKeys.slice().sort(), ['DEBUG_FLAG', 'FIXTURE_TOKEN']);
+    let patch = YAML.parse(fs.readFileSync(fixture.patchPath, 'utf8'));
+    let row = patch.find((item) => item.id === id);
+    assert.equal(row.name, PROTECTED_MCP_NAME);
+    assert.equal(row.config.env.FIXTURE_TOKEN, envSecret);
+    assert.equal(row.config.failOnStartupError, false);
+    assert.deepEqual(row.config.reconnect, { enabled: true });
+
+    const duplicate = await portal.write('POST', '/api/dsh/mcp', { serverName: 'fixture_stdio', transport: 'stdio', command: 'node' });
+    assert.equal(duplicate.status, 409);
+    assert.equal(duplicate.json().error.code, 'DSH_MCP_NAME_CONFLICT');
+    for (const [payload, code] of [
+      [{ serverName: 'bad name', transport: 'stdio', command: 'node' }, 'DSH_MCP_NAME'],
+      [{ serverName: 'bad_transport', transport: 'sse', command: 'node' }, 'DSH_MCP_TRANSPORT'],
+      [{ serverName: 'no_command', transport: 'stdio', command: '   ' }, 'DSH_MCP_COMMAND'],
+      [{ serverName: 'bad_args', transport: 'stdio', command: 'node', args: ['ok', 'two\nlines'] }, 'DSH_MCP_ARGS'],
+      [{ serverName: 'bad_env', transport: 'stdio', command: 'node', envPairs: ['NOT_AN_ASSIGNMENT'] }, 'DSH_MCP_ENV'],
+      [{ serverName: 'bad_env_name', transport: 'stdio', command: 'node', envPairs: ['1BAD=x'] }, 'DSH_MCP_ENV'],
+      [{ serverName: 'bad_url', transport: 'streamable-http', url: 'ftp://example.test' }, 'DSH_MCP_URL'],
+      [{ serverName: 'bad_url', transport: 'streamable-http', url: 'https://user:pass@example.test' }, 'DSH_MCP_URL'],
+    ]) {
+      const response = await portal.write('POST', '/api/dsh/mcp', payload);
+      assert.equal(response.status, 400, code);
+      assert.equal(response.json().error.code, code);
+    }
+
+    const edited = await portal.write('PUT', `/api/dsh/mcp/${id}`, {
+      serverName: 'fixture_stdio', transport: 'stdio', command: 'node-v2', args: 'server-v2.js\n--port\n9001', cwd: '', envPairs: '',
+    });
+    assert.equal(edited.status, 200);
+    state = edited.json().state;
+    entry = state.mcp.find((item) => item.id === id);
+    assert.equal(entry.command, 'node-v2');
+    assert.deepEqual(entry.args, ['server-v2.js', '--port', '9001']);
+    assert.equal(entry.cwd, '');
+    assert.deepEqual(entry.envKeys.slice().sort(), ['DEBUG_FLAG', 'FIXTURE_TOKEN'], 'empty envPairs keeps existing env when editing');
+    assert.equal(edited.text.includes(envSecret), false);
+
+    const newEnvSecret = 'fixture-mcp-new-secret-value';
+    const editedEnv = await portal.write('PUT', `/api/dsh/mcp/${id}`, {
+      serverName: 'fixture_stdio', transport: 'stdio', command: 'node-v2', args: ['server-v2.js'], envPairs: [`FIXTURE_TOKEN=${newEnvSecret}`, 'NEW_MODE=on'],
+    });
+    assert.equal(editedEnv.status, 200);
+    assert.equal(editedEnv.text.includes(newEnvSecret), false);
+    entry = editedEnv.json().state.mcp.find((item) => item.id === id);
+    assert.deepEqual(entry.envKeys.slice().sort(), ['FIXTURE_TOKEN', 'NEW_MODE']);
+    patch = YAML.parse(fs.readFileSync(fixture.patchPath, 'utf8'));
+    row = patch.find((item) => item.id === id);
+    assert.deepEqual(row.config.env, { FIXTURE_TOKEN: newEnvSecret, NEW_MODE: 'on' });
+
+    const disabled = await portal.write('PATCH', `/api/dsh/mcp/${id}/enabled`, { enabled: false });
+    assert.equal(disabled.status, 200);
+    assert.equal(disabled.json().state.mcp.find((item) => item.id === id).enabled, false);
+    const enabled = await portal.write('PATCH', `/api/dsh/mcp/${id}/enabled`, { enabled: true });
+    assert.equal(enabled.status, 200);
+    assert.equal(enabled.json().state.mcp.find((item) => item.id === id).enabled, true);
+
+    const httpMcp = await portal.write('POST', '/api/dsh/mcp', { serverName: 'fixture_remote', transport: 'streamable-http', url: 'https://mcp.example.test/endpoint?x=1' });
+    assert.equal(httpMcp.status, 201);
+    const httpEntry = httpMcp.json().state.mcp.find((item) => item.id === httpMcp.json().result.id);
+    assert.equal(httpEntry.transport, 'streamable-http');
+    assert.equal(httpEntry.url, 'https://mcp.example.test/endpoint?x=1');
+    assert.equal(httpEntry.enabled, true);
+
+    const protectedToggle = await portal.write('PATCH', '/api/dsh/mcp/protected-mcp/enabled', { enabled: false });
+    assert.equal(protectedToggle.status, 200);
+    assert.equal(protectedToggle.json().state.mcp.find((item) => item.id === 'protected-mcp').enabled, false);
+    const protectedDelete = await portal.write('DELETE', '/api/dsh/mcp/protected-mcp');
+    assert.equal(protectedDelete.status, 403);
+    assert.equal(protectedDelete.json().error.code, 'DSH_MCP_PROTECTED');
+    const protectedEdit = await portal.write('PUT', '/api/dsh/mcp/protected-mcp', { serverName: 'renamed', transport: 'stdio', command: 'node' });
+    assert.equal(protectedEdit.status, 403);
+    assert.equal(protectedEdit.json().error.code, 'DSH_MCP_PROTECTED');
+    const unknown = await portal.write('PUT', '/api/dsh/mcp/custom-mcp-missing', { serverName: 'missing', transport: 'stdio', command: 'node' });
+    assert.equal(unknown.status, 404);
+    assert.equal(unknown.json().error.code, 'DSH_MCP_NOT_FOUND');
+
+    const removed = await portal.write('DELETE', `/api/dsh/mcp/${id}`);
+    assert.equal(removed.status, 200);
+    state = removed.json().state;
+    assert.equal(state.mcp.some((item) => item.id === id), false);
+    assert.equal(state.mcp.some((item) => item.id === 'protected-mcp'), true);
+    assert.equal((await portal.write('DELETE', `/api/dsh/mcp/${id}`)).status, 404);
+  } finally {
+    await portal.close();
+    fs.rmSync(fixture.tmp, { recursive: true, force: true });
+  }
+});
+
+test('DSH settings API installs local Skill and plugin archives without overwriting differences', async () => {
+  const fixture = makeFixture();
+  const portal = await openPortal(fixture);
+  try {
+    let state = await portal.getState();
+    let skill = state.skills.find((entry) => entry.key === 'archive:fixture-skill');
+    assert.ok(skill);
+    assert.equal(skill.installable, true);
+    assert.equal(skill.status, 'not-installed');
+    let plugin = state.plugins.archived.find((entry) => entry.id === 'fixture-plugin');
+    assert.ok(plugin);
+    assert.equal(plugin.installable, true);
+    assert.equal(plugin.status, 'missing');
+
+    const installedSkill = await portal.write('POST', '/api/dsh/skills/fixture-skill/install');
+    assert.equal(installedSkill.status, 200);
+    assert.equal(installedSkill.json().result.changed, true);
+    assert.match(installedSkill.json().result.target, /fixture-skill\/SKILL\.md$/);
+    skill = installedSkill.json().state.skills.find((entry) => entry.key === 'archive:fixture-skill');
+    assert.equal(skill.status, 'installed');
+    assert.equal(skill.installable, false);
+    const installedSkillFile = path.join(fixture.dshHome, 'skills', 'fixture-skill', 'SKILL.md');
+    assert.equal(fs.readFileSync(installedSkillFile, 'utf8'), '---\nname: Fixture Skill\ndescription: Fixture skill used by tests.\n---\n\n# Fixture Skill\n');
+    assert.equal(fs.readFileSync(path.join(fixture.dshHome, 'skills', 'fixture-skill', 'references', 'guide.md'), 'utf8'), 'fixture guide\n');
+    const repeatedSkill = await portal.write('POST', '/api/dsh/skills/fixture-skill/install');
+    assert.equal(repeatedSkill.status, 200);
+    assert.equal(repeatedSkill.json().result.changed, false);
+    fs.appendFileSync(installedSkillFile, '\nlocal edit\n');
+    assert.equal((await portal.getState()).skills.find((entry) => entry.key === 'archive:fixture-skill').status, 'modified');
+    const conflict = await portal.write('POST', '/api/dsh/skills/fixture-skill/install');
+    assert.equal(conflict.status, 409);
+    assert.equal(conflict.json().error.code, 'DSH_SKILL_CONFLICT');
+    assert.match(fs.readFileSync(installedSkillFile, 'utf8'), /local edit/);
+    const missingSkill = await portal.write('POST', '/api/dsh/skills/no-such-skill/install');
+    assert.equal(missingSkill.status, 404);
+    assert.equal(missingSkill.json().error.code, 'DSH_SKILL_NOT_FOUND');
+
+    const originalPackage = fs.readFileSync(fixture.packagePath, 'utf8');
+    const installedPlugin = await portal.write('POST', '/api/dsh/plugins/fixture-plugin/install');
+    assert.equal(installedPlugin.status, 200);
+    assert.equal(installedPlugin.json().result.changed, true);
+    assert.equal(installedPlugin.json().result.restartRequired, true);
+    state = installedPlugin.json().state;
+    plugin = state.plugins.archived.find((entry) => entry.id === 'fixture-plugin');
+    assert.equal(plugin.installed, true);
+    assert.equal(plugin.enabled, true);
+    assert.equal(plugin.installable, false);
+    assert.equal(plugin.status, 'same');
+    assert.ok(state.plugins.installed.some((entry) => entry.name === 'fixture-dsh-plugin' && entry.kind === '第三方' && entry.enabled && entry.version === '1.2.3'));
+    const profilePackage = JSON.parse(fs.readFileSync(fixture.packagePath, 'utf8'));
+    assert.equal(profilePackage.dependencies['fixture-dsh-plugin'], '1.2.3');
+    assert.ok(profilePackage.dsh.profile.bundles.includes('fixture-dsh-plugin'));
+    assert.ok(fs.existsSync(path.join(fixture.profileDir, 'node_modules', 'fixture-dsh-plugin', 'lib', 'index.js')));
+    const backups = fs.readdirSync(path.join(fixture.profileDir, '.armywan-backups')).filter((name) => name.startsWith('package-'));
+    assert.equal(backups.length, 1);
+    assert.equal(fs.readFileSync(path.join(fixture.profileDir, '.armywan-backups', backups[0]), 'utf8'), originalPackage);
+
+    const repeatedPlugin = await portal.write('POST', '/api/dsh/plugins/fixture-plugin/install');
+    assert.equal(repeatedPlugin.status, 200);
+    assert.equal(repeatedPlugin.json().result.changed, false);
+    assert.equal(fs.readdirSync(path.join(fixture.profileDir, '.armywan-backups')).filter((name) => name.startsWith('package-')).length, 1);
+    fs.appendFileSync(path.join(fixture.profileDir, 'node_modules', 'fixture-dsh-plugin', 'lib', 'index.js'), '\n// local edit\n');
+    plugin = (await portal.getState()).plugins.archived.find((entry) => entry.id === 'fixture-plugin');
+    assert.equal(plugin.status, 'modified');
+    assert.equal(plugin.installable, false);
+    const invalidId = await portal.write('POST', '/api/dsh/plugins/..%2Fescape/install');
+    assert.equal(invalidId.status, 400);
+    assert.equal(invalidId.json().error.code, 'DSH_PLUGIN_ID');
+    const missingPlugin = await portal.write('POST', '/api/dsh/plugins/no-such-plugin/install');
+    assert.equal(missingPlugin.status, 404);
+    assert.equal(missingPlugin.json().error.code, 'DSH_PLUGIN_NOT_FOUND');
+  } finally {
+    await portal.close();
+    fs.rmSync(fixture.tmp, { recursive: true, force: true });
+  }
+});

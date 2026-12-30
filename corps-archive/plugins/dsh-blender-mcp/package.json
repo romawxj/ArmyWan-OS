@@ -1,0 +1,31 @@
+{
+  "name": "dsh-blender-mcp",
+  "version": "1.0.0",
+  "description": "DeepSeek Harness bundle that connects to the official Blender Lab MCP server for a running Blender instance on port 9876.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qqlll2prime/dsh-blender-mcp.git"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

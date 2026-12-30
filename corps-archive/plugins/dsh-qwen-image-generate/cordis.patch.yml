@@ -1,0 +1,67 @@
+- insert:
+    - id: dsh-qwen-image-generate
+      name: "@dsh-gis/dsh-qwen-image-generate"
+      config:
+        # Credential reference resolved through the DSH credential store (falling
+        # back to the launch environment, the project's .env, and the harness-home
+        # .env). A reference name, never the key itself.
+        #
+        # ArmyWan operates this plugin on Bailian pay-as-you-go (founder decision
+        # 2026-12-26), so the reference is QWEN_HAPPYWAN_API_KEY — the name the
+        # ArmyWan key-entry dialog writes — and NOT the Token Plan key. The two
+        # catalogues are billed separately and their keys are not interchangeable:
+        # an sk-sp- Token Plan key is refused by the pay-as-you-go endpoint.
+        apiKeyEnv: QWEN_HAPPYWAN_API_KEY
+        #
+        # {WorkspaceId} must be replaced with the Bailian business-space id.
+        # HappyWan is served ONLY on the workspace-specific domain
+        # ({WorkspaceId}.{region}.maas.aliyuncs.com); the shared
+        # dashscope.aliyuncs.com domain does not serve this family at all.
+        # Until the id is filled in, every call fails at DNS/404 — which is the
+        # intended fail-closed behaviour rather than a silent wrong-account call.
+        baseUrl: https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation
+        defaultModel: wan2.7-image-pro
+        defaultSize: 1024*1024
+        # Default budget for one synchronous image call: no task id to resume, so
+        # this budget is what protects a paid result. About 15 s of it is reserved
+        # for downloading finished images after the generation phase gives up.
+        # The declared host deadline is derived from this value and the accepted
+        # timeout_ms range, so raising it does not get the call cut short.
+        timeoutMs: 110000
+        # Asynchronous video-synthesis endpoint. The task-query URL
+        # (@ .../tasks/{task_id}) is derived from this path, so keep the whole
+        # /services/aigc/video-generation/video-synthesis suffix.
+        videoBaseUrl: https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis
+        # HappyWan is ArmyWan's video family (founder decision 2026-12-26):
+        # 480P by default, raised later on request. 480P is a real HappyWan
+        # tier, unlike the Wan 2.7 t2v catalogue.
+        defaultVideoModel: happywan
+        defaultVideoResolution: 480P
+        defaultVideoRatio: "16:9"
+        defaultVideoDuration: 5
+        videoTimeoutMs: 180000
+        videoPollIntervalMs: 5000
+        # Default poll window. Only a default: wait_seconds may go higher, and the
+        # declared host deadline covers that maximum with submission and download,
+        # so a long wait is not severed mid-poll with the task id lost.
+        videoWaitMs: 90000
+        # Download caps: a runaway response is refused instead of exhausting
+        # memory. Raise these only when a model legitimately returns bigger files.
+        maxImageBytes: 67108864
+        maxVideoBytes: 536870912
+        # Reference-image caps. maxInputBytes bounds the raw file read from
+        # image_paths; maxInputDataUrlChars bounds the encoded data URL the
+        # service receives (measured: ~86k characters are accepted, 110k+ are
+        # rejected with a 400). Refusing locally costs nothing; a rejection
+        # after the fact costs a billed round trip.
+        maxInputBytes: 8388608
+        maxInputDataUrlChars: 100000
+        # Rewrite non-ASCII characters in a name_prefix to "_" so downstream
+        # tools (OpenCV's Windows build, for one) can open the saved file.
+        asciiStems: false
+        # Optional size allow-list. Empty means no local check; when set, a
+        # requested size outside the list is rejected before any request.
+        allowedSizes: []
+        # Operational fallback for the output directory, used only when the
+        # session directory is unavailable. Leave empty for the session directory.
+        outputDir: ""

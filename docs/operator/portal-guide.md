@@ -1,6 +1,6 @@
-# ArmyWan 本地控制台：打开、上手与 DSH 升级
+# ArmyWan 本地控制台：DSH 设置、军团档案、打开与升级
 
-仓库根目录的 `index.html` 是 ArmyWan 的本地 HTML 入口。它把“先做什么、去哪配置、军团有什么、交付物在哪、怎么用 DSH、怎么升级”放在同一页，并把可改的少量设置真正写回本机文件。它是 **staging 的本地控制台**，不是生产放行面板，也不保存 API Key、Cookie 或平台账号。
+仓库根目录的 `index.html` 是 ArmyWan 的本地 HTML 入口。它把“先做什么、去哪配置、军团有什么、交付物在哪、怎么用 DSH、怎么升级”放在同一页，并可把可改的设置真正写回本机。它是 **staging 的本地控制台**，不是生产放行面板。新增的 **DSH 设置** 页是 DSH 配置与军团档案的真实本地入口；平台 OAuth 登录、账号授权、付款/充值以及自动发布仍不在这里办理。
 
 ## 1. 打开控制台
 
@@ -19,9 +19,9 @@ npm.cmd start -- --no-open            # 只启动，不自动打开浏览器
 npm.cmd start -- --no-runtime-detect  # 离线检查界面，不调用本机 dsh --version
 ```
 
-建议不要从 `index.html` 文件本身进入：浏览器以 `file://` 打开它时不能直接读写本机文件，因此只会显示启动提示。请点击页面上的“打开本地控制台”，或直接在地址栏输入 `http://127.0.0.1:4318/`；同时确认运行 `start-armywan.cmd` 的黑色终端窗口仍然开着（关掉它，服务就停止了）。通过本机 HTTP 地址打开后，页面才能读取仓库登记并保存设置。
+建议不要从 `index.html` 文件本身进入：浏览器以 `file://` 打开它时不能直接读写本机文件，因此只会显示启动提示。请点击页面上的“打开本地控制台”，或直接在地址栏输入 `http://127.0.0.1:4318/`；同时确认运行 `start-armywan.cmd` 的黑色终端窗口仍然开着（关掉它，服务就停止了）。通过本机 HTTP 地址打开后，页面才能读取 DSH/仓库登记并保存设置。
 
-服务只绑定 loopback 本机地址（`127.0.0.1`、`localhost` 或 `::1`），不为公网或局域网提供服务；没有登录系统，不要用端口转发或反向代理把它暴露出去。
+服务只绑定 loopback 本机地址（`127.0.0.1`、`localhost` 或 `::1`），不为公网或局域网提供服务；没有登录系统，不要用端口转发或反向代理把它暴露出去。地址栏中的 `#dsh` 可直达 DSH 设置页。
 
 ## 2. 页面能做什么
 
@@ -31,34 +31,65 @@ npm.cmd start -- --no-runtime-detect  # 离线检查界面，不调用本机 dsh
 | 快速配置 | 修改称呼、空间名称、默认目标、优先平台、产出形式、语气和期望的下一步；修改 Worker 池并发与超时；处理前会要求保存或放弃未保存改动 |
 | 军团 | 角色、能力及阻断状态、工作流、Worker 池、模型/路由、Skill、MCP/集成、插件 bundle 观测、DSH 适配与隔离候选观察 |
 | 资产 | 最终审计报告与交付物、目录地图、阅读顺序、发布硬门；明确区分已复核能力和未验证项 |
-| 上手与升级 | DSH 首次使用四步、从一句话开始的开工流程、DSH 升级步骤、官方入口、前后台能力边界、设置应该去哪里改、新手问答 |
+| DSH 设置与军团档案 | 读取当前 desktop profile 的模型、Provider 路由、脱敏凭据列表、账号记录名、MCP、插件与 Skill；在页面内新增/编辑/删除本地配置；浏览全部 Skill/插件并一键安装归档项 |
+| 上手与升级 | DSH 首次使用四步、从一句话开始的开工流程、DSH 升级步骤、官方入口、前后台能力边界、新手问答 |
 
-页面读取的是仓库里的登记表、`docs/` 文档清单、`deliverables/` 报告、当前 Git 版本与本机 DSH 版本。缺失的 MCP 或账号资料会显示“未采集/未验证”，不会伪装成 0 或已授权。整体发布结论与阻断项来自 stage-control 最终检查器，保持 fail-closed。
+其余页面读取仓库里的登记表、`docs/` 文档清单、`deliverables/` 报告、当前 Git 版本与本机 DSH 版本。缺失的 MCP 或账号资料会显示“未采集/未验证”，不会伪装成 0 或已授权。整体发布结论与阻断项来自 stage-control 最终检查器，保持 fail-closed。
+
+DSH 页不直接把 `~/.dsh/.credentials.yaml` 原样发给浏览器：它只展示凭据名、脱敏指纹和账号记录名/类型。页面里看到的 MCP 是 profile 中可解析的配置（本机已有内置/插件提供的桥接，也可新增自定义的 stdio 或 streamable-http 服务）；是否启动、工具是否成功连接仍要看 DSH 自身，本页不做 MCP 进程探活。
 
 ## 3. 哪些设置会真正保存
 
-只有三类本机写入，全部由 `PUT`/`POST` JSON 接口完成：
+### 3.1 ArmyWan 的三类原有写入
 
 1. **沟通偏好** → `config/portal-settings.yaml`（schema `armywan.portal-preferences.v1`）。只允许白名单字段；写入经过 trim、长度、枚举、重复项、控制字符校验，并拒绝修改 `schema`、`version`、`updated_at` 等页面管理字段。更新时用临时文件加原子重命名。
 2. **Worker 池** → `policies/worker-pools.yaml` 中现有池的 `concurrency`（1–16）和 `timeout_ms`（1000–600000）。不能增删池或修改熔断器等其它字段；不合法请求不会落盘。
 3. **工作单** → 只写入被 Git 忽略的 `work-orders/<编号>/`。`POST /api/work-orders` 只接收 `brief`，把已保存的沟通偏好作为“仅作沟通参考”附在后面，再调用现有手工交付模块生成 `original-request.txt`、`steward-work-order.md`、`manual-publish-checklist.md` 与 `intake.json`。它不登录平台、不上传、不自动发布，也不把偏好当作平台授权。
 
-API Key、模型路由、Provider、MCP、插件、Skill、账号授权和 DSH profile **不在本页管理**。这些仍在 DSH 设置页/安全存储或其 profile 中处理；永远不要把密码、验证码、Cookie、API Key 写进本页、对话或仓库。
+### 3.2 DSH 配置写入（仅本机服务，显式提交才落盘）
 
-## 4. 第一次使用 DSH
+只读接口 `GET /api/dsh/state` 从 `DSH_HOME`（未设置时为 `~/.dsh`）下的 `desktop` profile 汇总状态，不回传原始密钥、Cookie 或账号令牌。以下写操作都需要同源 CSRF 令牌、JSON Content-Type 和校验后的字段：
+
+- **API Key 引用** → DSH 自己使用的 `.credentials.yaml` 顶层 `refs`。可以新增/替换或删除引用名；凭据值经本机 loopback 表单 POST 写入，不进入 ArmyWan 仓库、`config/`、静态文件或 `GET /api/dsh/state`，保存成功后输入框立即清空。状态只显示掩盖后的指纹，例如 `sk-a…wxyz`。修改前会再次核对文件是否被 DSH 并发改写；并发冲突返回 409，不覆盖外部改动。凭据文件写入是原子替换、尽力设为仅当前用户可读写；本页不自动备份也不导出密钥。新 Key 何时被 DSH 当前进程加载取决于 DSH；如引用未生效，重启 DSH 后再试。
+- **Provider 路由** → profile 的 `cordis.patch.yml` 中 `llm-pi-ai` 行。支持 `openai-completions`、`openai-responses`、`anthropic-messages`、`google-generative-ai` 四种协议，校验 Base URL、模型 ID、可选的 `apiKeyEnv` 引用名，保留未知字段和既有模型元数据。已有路由若没有显式协议，页面会标注“待确认”，保存前必须由你明确选择，不会猜。不能删除当前默认路由（409）。写回前保存 `providers-*.yml` 自动备份（同类保留最近 10 份）。
+- **默认模型** → 同文件 `agent-default-model` 行；只能选择已存在 Provider 的已登记模型。写回前保存 `patch` 自动备份。模型路由和 MCP/Provider 改动通常需要在 DSH 重新加载后生效。
+- **MCP 服务器** → 页面读取 profile bundle 提供和用户 overlay 的配置；内置/插件提供的服务器只可开关（写入 disabled overlay）或恢复，不能在此改命令。自定义 MCP 可新增/编辑/删除，使用 `custom-mcp-*` 行；状态只返回环境变量的**键名**，不回显值。编辑时环境变量输入留空会保留旧值，填写则替换。写入前备份 `cordis.patch.yml`。这属于改 DSH profile 配置，不是在 ArmyWan 里另造一套 MCP 管理器。
+- **插件** → `~/.dsh/skills` 与 profile `package.json`/`node_modules` 的包登记状态会被列出；归档插件仅在本机未登记且无残留时一键安装到 profile 的 `node_modules`，并按归档中是否存在 `cordis.patch.yml` 决定是否追加 bundle。安装前自动备份 `package.json`；不覆盖 live 版本，不卸载/禁用插件（仍去 DSH 官方插件页）。安装结果是“已安装到文件”，需重启 DSH 后加载；归档外的 npm 依赖不由本页代为联网安装。
+- **Skill** → 列出 DSH 技能、Agents/Codex 外部只读技能与 Git 归档；一键安装只把 `corps-archive/skills/<id>` 复制到 `~/.dsh/skills/<id>`。若目标已存在且内容一致则幂等成功；若已存在但内容不同返回 409，**不覆盖本机改动**。新技能通常在新会话或重启 DSH 后出现。
+
+所有 DSH 写操作的结果均返回“重新读取后的安全状态”，仍不包含原始密钥。自动备份位于 profile 下的 `.armywan-backups/`，页面会显示其绝对路径；需要回退时请先退出相关修改并人工核对备份内容后替换，不要把含有本机路径的备份提交到 Git。
+
+**不会在本页做的事**：平台 OAuth/账号登录授权、密码/验证码输入、订阅/充值/付费、外部发布、自动切换 live profile 或修改发布/迁移/付费旗标。DSH 账号页与平台官方流程仍是这些动作的唯一入口；页面也不会读取浏览器 Cookie、系统密钥链或运行中的 DSH 会话数据库。
+
+## 4. 军团档案与一键安装
+
+`corps-archive/` 是随 Git 备份的军团本地档案，不依赖 `E:` 原目录或网络下载。索引 `corps-archive/catalog.json` 记录 59 个 Skill 与 3 个本地插件（约 5.9 MB、370 个文件）；README 说明来源、许可与安全边界。第三方 Skill 的来源与链接按原元数据保留，不假称全部为军团原创。
+
+- 59 个 Skill 快照包含 `SKILL.md`、脚本、参考资料和图片；页面可按全部/本地/归档/插件附带/外部只读筛选并搜索，来源、状态与文件数都列出。
+- 本地插件为 `dsh-blender-mcp`、`dsh-digital-corps`、`dsh-qwen-image-generate`；源码、测试、许可证和 package.json 一并入仓。页面同时列出 profile 全部插件（内置/第三方/Git 归档），不会把“已安装”与“归档可装”混为一谈。
+- 归档不含 `.git`、`node_modules`、`.env`、Cookie、账号或真实密钥；构建与使用不会启动外部网络下载或把本机原始目录写进清单。源文件中遗留的本机旧根路径已统一脱敏为 `<CORPS_HOME>` 占位符，复用依赖该路径的旧插件脚本前设置 `DSH_CORPS_HOME`。临时导入清单 `.archive-import.json` 由 `.gitignore` 忽略。
+
+重建索引与独立复验（不会写 DSH profile）：
+
+```powershell
+node tools/build-corps-catalog.mjs
+node --test tests/dsh-settings-portal.test.mjs
+```
+
+## 5. 第一次使用 DSH
 
 1. **启动。** 桌面端直接打开已安装的 DeepSeek Harness。使用官方 npm 预览渠道时，在已安装 Node.js 的终端运行 `npx @deepseek-ai/dsh web`，再打开命令打印出的本机地址。
-2. **配置模型。** 打开 DSH 的 **设置 → 模型**，填写 DeepSeek API Key 并保存；模型路由会立即可用，不需要重启。密钥只保留在 DSH 的安全存储中。
+2. **配置模型。** 打开 DSH 的 **设置 → 模型**，填写 DeepSeek API Key 并保存；也可以在本控制台 **DSH 设置** 页保存凭据并设置默认模型。密钥只保留在 DSH 的安全存储中，不要写进仓库或对话。
 3. **选择工作区。** 在侧边栏点击“选择工作区”，添加本仓库的根目录并选中它。选中工作区前，会话输入框不可用；DSH 进程的启动目录只是默认文件系统位置，不等同于已经选中工作区。
 4. **开始第一单。** 新开一个会话，把“总览”或“上手与升级”里的开工样例发给管家。需要先留本地记录时，在页面“开始第一单”生成工作单，或运行 `node tools/steward.mjs "你的业务需求"`；然后打开 `work-orders/<编号>/steward-work-order.md`，由你本人检查事实并在自己的平台账号里完成最终发布。
 
 更详细的手工开工流程见 [`start-here.md`](start-here.md)。
 
-## 5. 升级 DeepSeek Harness
+## 6. 升级 DeepSeek Harness
 
 页面顶部会显示本机检测到的 DSH 版本和仓库登记的适配状态。**检测到版本不等于已放行**：当前记录里的隔离候选 `0.4.0-rc.2` 仍有 6 个 bundle 跳过、3 个 patch 项缺失，`migration_ready=false`；这些事实来自 `compatibility/dsh.yaml` 与升级证据，不应被页面或手改 YAML 改成通过。
 
-### 5.1 通用顺序
+### 6.1 通用顺序
 
 1. **记版本、先备份。** 记下页面顶部检测到的版本；退出 DSH 后，把旧 profile 与工作区数据备份到受控的本机位置，并准备旧安装包用于回退。备份不要进 Git，也不要发到对话里。
 2. **读官方的发行/迁移说明与本仓兼容性登记。** 确认你所在渠道的更新时间、Node 要求、旧插件与 profile 的兼容性。破坏性变更在开发者预览阶段会出现；不要只因为版本号更大就直接替换。
@@ -72,9 +103,9 @@ API Key、模型路由、Provider、MCP、插件、Skill、账号授权和 DSH p
    node tools/check-final-requirements.mjs
    ```
 
-   这些命令验证 ArmyWan 的策略、登记、手工内容链、运行时与本机控制台，不会自动证明新 DSH 的所有工具都已验证，也不会把 `production_dispatch_allowed`、`live_profile_switch_allowed` 等发布旗标改为 `true`。若升级后手工发布链不可用，先停下并用旧安装包与旧 profile 回退。
+   这些命令验证 ArmyWan 的策略、登记、手工内容链、运行时与本机控制台，不会自动证明新 DSH 的所有工具都已验证，也不会把 `production_dispatch_allowed`、`live_profile_switch_allowed` 等发布旗标改为 `true`。若升级后手工发布链或本页的 DSH 配置接口不可用，先停下并用旧安装包与旧 profile 回退；不要强行写不兼容版本的 profile。
 
-### 5.2 两条渠道
+### 6.2 两条渠道
 
 - **桌面端**：从 [DeepSeek Harness 官网](https://deepseek.com/harness/) 或 [官方文档](https://deepseek-harness.github.io/deepseek-harness/) 获取当前桌面端发布说明与安装包；退出正在运行的 DSH 后，按官方步骤安装新版到原位置，保留旧安装包。桌面端 profile 名称由应用保留，普通 npm CLI 不应管理它。
 - **npm / npx 预览渠道**：官方 README 的启动方式是 `npx @deepseek-ai/dsh web`；需要明确使用最新版时可运行 `npx @deepseek-ai/dsh@latest web`。要复现某次验证，请固定 `@版本号`，不要把 `latest` 的结果当成已验证版本。升级后先用隔离 profile 验证，再另行决定是否切换。
@@ -83,20 +114,24 @@ API Key、模型路由、Provider、MCP、插件、Skill、账号授权和 DSH p
 
 本页不提供也不执行“一键升级”、live profile 切换或迁移。外部动作、付费、生产派发、迁移与 live 切换仍走原生审批与硬门。
 
-## 6. 本机服务安全边界
+## 7. 本机服务安全边界
 
 - 静态资源只从固定白名单提供：根 `index.html` 和 `portal/` 下的 CSS、JS、SVG；没有目录遍历，没有外部 CDN、字体或脚本，断网也能渲染。
 - 响应带 CSP（`default-src 'self'`、`script-src 'self'`、`frame-ancestors 'none'` 等）、`X-Content-Type-Options: nosniff`、`X-Frame-Options: DENY`、`Referrer-Policy: no-referrer` 与 `Cache-Control: no-store`。
-- 写 API 必须同时满足：请求 `Host` 为本机 loopback；`Origin` 与当前服务同源；存在 `Sec-Fetch-Site` 时只能是 `same-origin`/`none`；携带 `GET /api/state` 发放的随机 CSRF 会话令牌；`Content-Type: application/json`；请求体不超过 64 KB。跨站页面不能借浏览器改配置或生成工作单。
-- 写接口只接受固定 JSON 字段与校验后的值；工作单错误只返回公开元数据与相对目录标签，不暴露绝对路径或原始异常。
-- 页面不读取本机 profile、浏览器 Cookie、系统凭据或平台账号登记；`config/portal-settings.yaml` 与 `work-orders/` 都只是普通本机文件，其中不应放入任何密钥或真实客户隐私。
+- 所有写 API 必须同时满足：请求 `Host` 为本机 loopback；`Origin` 与当前服务同源；存在 `Sec-Fetch-Site` 时只能是 `same-origin`/`none`；携带 `GET /api/state` 发放的随机 CSRF 会话令牌；`Content-Type: application/json`；请求体不超过 64 KB。跨站页面不能借浏览器改配置或生成工作单。
+- 写接口只接受固定 JSON 字段与校验后的值；工作单错误只返回公开元数据与相对目录标签，不暴露绝对路径或原始异常。DSH 错误只返回本页错误码和校验后的中文提示，不把密钥值写入错误或日志。
+- **DSH 页是受控的本机配置客户端**：后端读取 `~/.dsh` 下配置，`GET /api/dsh/state` 只返回脱敏指纹、账号记录名/类型和配置字段；原始 API Key/自定义 MCP 环境变量值不会在读取状态中返回。页面不直接读取浏览器 Cookie、系统密钥链或运行进程数据库。请仍把本机控制台当作敏感管理面，不要把端口暴露给不可信网络或共用不可信账户。
+- 明文密钥只在用户提交凭据表单时经 loopback HTTP 送往本机服务，并存进 DSH 自己的 `.credentials.yaml`（及自定义 MCP 的 profile 配置，若用户填写）；不落进 ArmyWan 的 `config/portal-settings.yaml`、工作单、日志或 Git。不要把 API Key、密码、验证码、Cookie 或真实客户隐私写进仓库、手工偏好、Agent 对话或问题单。
 
-## 7. 排障与复验
+## 8. 排障与复验
 
 - **页面只有“请启动本机服务”提示**：这是 `file://` 或服务未运行；回根目录运行 `npm start`，或双击 `start-armywan.cmd`，再打开终端显示的 `http://127.0.0.1:.../`。
 - **端口已被占用**：用 `npm start -- --port 4319`，不要杀未知进程。
 - **保存提示冲突或未保存**：页面会保留未保存标记；先保存或放弃，再切换设置页。本机偏好写入只有一份来源 `config/portal-settings.yaml`。
+- **DSH 页显示无法读取/错误**：确认本机 `~/.dsh` 下有 `desktop` profile 且 `cordis.patch.yml` 顶层是列表；本页不会修复或重写异常形状的 YAML。若只改过运行中 DSH 设置，先点“重新读取”；并发修改时刷新重试，不会强行覆盖。
+- **保存凭据后路由仍用旧 Key / 引用缺失**：确认 Provider 的 `apiKeyEnv` 名称与凭据名一致，并重启 DSH；页面会标出引用是否存在。API Key 指纹不等于已经验证该供应商可调用。
+- **插件/Skill 已安装但当前会话没有出现**：插件需要重启 DSH；Skill 需要新会话或重启，然后检查分类与文件状态。不要为了强制出现而覆盖本机已有内容。
 - **刷新后版本没变**：先确认 DSH 真的退出并切换了二进制/应用，再刷新本页；页面每次 `GET /api/state` 会重新检测，不缓存旧状态。
-- **自动测试**：`node --test tests/portal.test.mjs` 覆盖设置校验、偏好与 Worker 池写回、工作单、本机服务的安全头/来源/CSRF/请求大小和只读状态接口；`npm test` 会连同既有治理与运行时测试一起跑。
+- **自动测试**：`node --test tests/portal.test.mjs tests/dsh-settings-portal.test.mjs` 覆盖设置校验、偏好与 Worker 池写回、工作单、本机服务安全头/来源/CSRF/请求大小、只读状态接口，以及 DSH 配置的隔离 fixture 读写/脱敏/备份/不覆盖与归档安装；`npm test` 会连同既有治理与运行时测试一起跑。真实浏览器的隔离端到端脚本在 Git 忽略的 `var/`，不会修改 live profile。
 
-相关代码：`apps/portal/index.mjs`（本机 HTTP 服务与 API）、`apps/portal/settings.mjs`（设置与工作单合并）、`apps/portal/state.mjs`（只读状态聚合）、`portal/portal.js`（原生交互）、`portal/portal.css`（样式）、`tools/portal.mjs`（启动器）与 `start-armywan.cmd`（Windows 双击入口）。
+相关代码：`apps/portal/index.mjs`（本机 HTTP 服务与 API）、`apps/portal/settings.mjs`（偏好与工作单合并）、`apps/portal/state.mjs`（只读状态聚合）、`apps/portal/dsh-settings.mjs`（DSH 状态/配置/归档安装）、`portal/portal.js` 与 `portal/dsh.js`、`portal/portal.css` 与 `portal/dsh.css`、`tools/portal.mjs`（启动器）、`tools/build-corps-catalog.mjs`（归档索引）、`tests/dsh-settings-portal.test.mjs`、`start-armywan.cmd`（Windows 双击入口）。

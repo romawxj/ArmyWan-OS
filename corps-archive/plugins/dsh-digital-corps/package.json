@@ -1,0 +1,43 @@
+{
+  "name": "@local/dsh-digital-corps",
+  "version": "1.3.0",
+  "private": true,
+  "description": "数字军团：管家与各岗位 agent preset、corps_* 派单工具、每单 Git 工作树和持久运行状态。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./dispatch": "./dispatch.js",
+    "./presets": "./presets.js",
+    "./report": "./report.js"
+  },
+  "files": [
+    "index.js",
+    "dispatch.js",
+    "acceptance-gate.js",
+    "check-knowledge-entry.mjs",
+    "knowledge.js",
+    "runtime.js",
+    "worktree.js",
+    "cloud.js",
+    "publisher.js",
+    "report.js",
+    "repair.js",
+    "scripts/preset-template-sync.cjs",
+    "scripts/build_overview.cjs",
+    "scripts/overview_curation.json",
+    "presets.js",
+    "state-integrity.js",
+    "deliverable-check.js",
+    "weekly-log.js",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "marked": "18.4.2"
+  }
+}

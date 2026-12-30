@@ -7,7 +7,7 @@
 
 > **想现在就开始做生意？可以先用“你本人手工发布”的模式。** 不需要先配账号、YAML 或 API Key，没有平台账号资料也能产出策划、文案、脚本和本地交付包；最后登录与点发布由你本人完成。直接看 **[老板开工指南](docs/operator/start-here.md)**，或用 `node tools/steward.mjs "你的业务需求"` 生成本地工作单。手工模式不会把系统自动发布/生产派发从 BLOCKED 改为放行。
 
-> **想先看看军团的家底和怎么开工？** 在仓库根目录运行 **`npm start`**（Windows PowerShell 若禁止运行 `npm.ps1`，用 `npm.cmd start`；也可以直接双击 `start-armywan.cmd`）即可打开根目录 [`index.html`](index.html) 的本地控制台：快速保存沟通偏好与 Worker 池设置、查看能力/模型/MCP/依赖与交付物、查看首次使用与 DSH 升级指引。本地控制台的用法、安全边界和排障见 [控制台指南](docs/operator/portal-guide.md)。
+> **想先看看军团的家底和怎么开工？** 在仓库根目录运行 **`npm start`**（Windows PowerShell 若禁止运行 `npm.ps1`，用 `npm.cmd start`；也可以直接双击 `start-armywan.cmd`）即可打开根目录 [`index.html`](index.html) 的本地控制台：查看或配置 DSH 模型/Provider/API Key 引用/MCP/插件/Skill，浏览 59 个 Skill 与 3 个本地插件的 Git 备份并一键安装，快速保存沟通偏好与 Worker 池设置，查看能力/交付物与 DSH 升级指引。本地控制台的用法、安全边界和排障见 [控制台指南](docs/operator/portal-guide.md)。
 
 ## 当前发布旗标
 
@@ -61,7 +61,7 @@ DSH 把模型、能力与执行权限分开管理：
 
 截至 2026-12-30 的独立 staging 快照：
 
-- `npm.cmd test`：**68/68 passed**（含模块化 DAG、恢复、交付、路径安全正负例与手工发布工作单）
+- `npm.cmd test`：**77/77 passed**（含模块化 DAG、恢复、交付、路径安全正负例、手工发布工作单、DSH HTML 设置页与归档安装）
 - `npm run verify`：**PASS 11/11**（新增分支基线、旧路径残留、声明式登记表与模块化运行时）
 - 全新干净克隆复测：以本快照实际的 `main` 提交和其 GitHub Actions `verify` 结果为准；历史 `01cdec5` 的 50/50 记录不替代本次复测
 - 最终要求检查器：`configuration_valid=true`、`ready=false`、`verdict=BLOCKED`（放行结论仍为 `BLOCKED_NO_GO`）
@@ -93,13 +93,17 @@ node tools/check-final-requirements.mjs
 
 ## 本地 HTML 控制台（staging）
 
-根目录 `index.html` 是零构建依赖的原生 HTML/CSS/JS 控制台，由 `npm start` 启动的本机服务（`tools/portal.mjs`、`apps/portal/`）提供。页面五块：总览与第一单、快速配置、军团、资产、上手与升级；既展示角色/能力/模型/MCP/依赖/交付物，也解释第一次使用 DSH 的步骤与按安装渠道升级的路径。页面不引用外部脚本、字体或图片，不保存 API Key、Cookie 或平台账号。
+根目录 `index.html` 是零构建依赖的原生 HTML/CSS/JS 控制台，由 `npm start` 启动的本机服务（`tools/portal.mjs`、`apps/portal/`）提供。页面六块：总览与第一单、快速配置、军团、资产、**DSH 设置与军团档案**、上手与升级。页面不引用外部脚本、字体或图片；默认发布/迁移/外部动作旗标保持不变。
 
-只有三类写入会落到本机：`config/portal-settings.yaml` 的非敏感沟通偏好、`policies/worker-pools.yaml` 里现有池的并发/超时，以及 Git 忽略的 `work-orders/<编号>/` 手工工作单。写 API 强制 loopback `Host`、同源 `Origin`、CSRF 令牌、JSON Content-Type 与 64 KB 上限；默认发布/迁移/外部动作旗标保持不变。直接双击 `index.html` 会提示先启动本机服务，这是浏览器的本地文件安全限制，不是页面故障。
+**DSH 设置页是真实的本地配置入口。** 它从当前 DSH home 的 `desktop` profile 读取状态，并只展示脱敏凭据指纹、账号记录名与类型、Provider 路由（含默认模型）、MCP 服务器（含开关）、已安装/归档插件以及全部 Skill/来源。可在页面里：保存/删除 API Key 引用（表单提交后写入 DSH 的 `.credentials.yaml`，明文不回显、不进 `GET /api/dsh/state`、不入 Git）；新增/编辑/删除 Provider 路由并选择默认模型；新增/编辑/删除自定义 MCP 与开关已有 MCP；一键安装归档 Skill 与可安装的本地插件。路由、模型、MCP 与插件的配置文件修改前会在 profile 下自动备份；凭据写入是原子替换，不自动备份且不导出。模型/路由/MCP 和插件改动何时被运行中的 DSH 加载由 DSH 自身决定，插件安装结果会提示需要重启；本页不冒充 DSH 官方设置页以外的账号或付费授权入口——**平台 OAuth、账号授权、付款/充值不在这里办，也不会自动改发布、迁移或付费旗标**。
+
+归档位于 [`corps-archive/`](corps-archive/README.md)：59 个 Skill、3 个本地开发插件，共 370 个文件，索引为 `catalog.json`。Skill 可一键复制到 `~/.dsh/skills/<id>`（已存在且不同不覆盖）；归档插件仅在 DSH profile 未登记且无残留时安装，并保留 `package.json` 备份。归档只含源码/文档，不含账号、Cookie 或凭据。
+
+除 DSH 配置外，另外三类本地写入是：`config/portal-settings.yaml` 的非敏感沟通偏好、`policies/worker-pools.yaml` 里现有池的并发/超时，以及 Git 忽略的 `work-orders/<编号>/` 手工工作单。所有写 API 强制 loopback `Host`、同源 `Origin`、CSRF 令牌、JSON Content-Type 与 64 KB 上限。凭据表单经过本机 loopback 页面提交到本机服务，而不会写进 ArmyWan 仓库；请不要用端口转发或反向代理暴露控制台。直接双击 `index.html` 会提示先启动本机服务，这是浏览器的本地文件安全限制，不是页面故障。
 
 ```powershell
 npm.cmd start                     # http://127.0.0.1:4318/；其他 shell 用 npm start
-node --test tests/portal.test.mjs # 控制台聚焦测试
+node --test tests/portal.test.mjs tests/dsh-settings-portal.test.mjs # 控制台与 DSH 设置页聚焦测试
 ```
 
 详细的打开方式、设置边界、DSH 首次使用/升级步骤与排障见 [`docs/operator/portal-guide.md`](docs/operator/portal-guide.md)。

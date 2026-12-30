@@ -1,0 +1,31 @@
+{
+  "title": "文邦二手车 · 在库车源车龄与资金占用分析",
+  "sheets": [
+    {
+      "name": "在库分析",
+      "columns": [
+        { "key": "vin", "header": "车架号后6位", "type": "text" },
+        { "key": "model", "header": "车型", "type": "text" },
+        { "key": "date", "header": "入库日期", "type": "text" },
+        { "key": "days", "header": "在库天数", "type": "int" },
+        { "key": "cost", "header": "收车成本(元)", "type": "int" },
+        { "key": "occupy", "header": "资金占用费(元)", "type": "int", "formula": "=ROUND({col.cost}{r}*0.0004*{col.days}{r},0)" },
+        { "key": "price", "header": "挂牌价(元)", "type": "int" },
+        { "key": "suggest", "header": "建议调价(元)", "type": "int", "formula": "=IF({col.days}{r}>60,ROUND({col.price}{r}*0.96,0),{col.price}{r})" },
+        { "key": "risk", "header": "滞销状态", "type": "text" }
+      ],
+      "rows": [
+        { "vin": "A8F231", "model": "坦克300 2021款 越野版", "date": "2026-07-12", "days": 92, "cost": 142000, "price": 172800, "risk": "严重滞销" },
+        { "vin": "C2D907", "model": "坦克300 2021款 城市版", "date": "2026-08-03", "days": 70, "cost": 138000, "price": 168000, "risk": "滞销预警" },
+        { "vin": "E5B118", "model": "宝马325Li 2021款", "date": "2026-09-01", "days": 41, "cost": 196000, "price": 228000, "risk": "正常" },
+        { "vin": "F7A663", "model": "奥迪A4L 2021款", "date": "2026-09-18", "days": 24, "cost": 182000, "price": 216000, "risk": "正常" },
+        { "vin": "G9C402", "model": "本田CR-V 2021款", "date": "2026-10-02", "days": 10, "cost": 126000, "price": 152800, "risk": "正常" }
+      ],
+      "summary": [
+        { "label": "合计 / 平均", "col": "cost" },
+        { "col": "occupy" },
+        { "col": "price" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "文邦二手车 · 2026年10月销售月报",
+  "sheets": [
+    {
+      "name": "销售业绩",
+      "columns": [
+        { "key": "name", "header": "销售顾问", "type": "text" },
+        { "key": "visits", "header": "带看量", "type": "int" },
+        { "key": "deals", "header": "成交台数", "type": "int" },
+        { "key": "amount", "header": "成交额(元)", "type": "int" },
+        { "key": "avg_price", "header": "单车均价(元)", "type": "int", "formula": "=IF({col.deals}{r}=0,0,ROUND({col.amount}{r}/{col.deals}{r},0))" },
+        { "key": "profit", "header": "毛利额(元)", "type": "int" },
+        { "key": "margin", "header": "毛利率", "type": "percent", "formula": "=IF({col.amount}{r}=0,0,{col.profit}{r}/{col.amount}{r})" },
+        { "key": "conv", "header": "成交转化率", "type": "percent", "formula": "=IF({col.visits}{r}=0,0,{col.deals}{r}/{col.visits}{r})" }
+      ],
+      "rows": [
+        { "name": "明西汉", "visits": 96, "deals": 11, "amount": 1876000, "profit": 71200 },
+        { "name": "张伟", "visits": 88, "deals": 9, "amount": 1523000, "profit": 54600 },
+        { "name": "王芳", "visits": 76, "deals": 7, "amount": 1186000, "profit": 41300 },
+        { "name": "李娜", "visits": 92, "deals": 8, "amount": 1368000, "profit": 48900 },
+        { "name": "刘洋", "visits": 64, "deals": 5, "amount": 826000, "profit": 27400 },
+        { "name": "陈静", "visits": 71, "deals": 6, "amount": 954000, "profit": 33900 }
+      ],
+      "summary": [
+        { "label": "合计 / 平均", "col": "visits" },
+        { "col": "deals" },
+        { "col": "amount" },
+        { "col": "profit" },
+        { "col": "margin" },
+        { "col": "conv" }
+      ]
+    }
+  ]
+}
