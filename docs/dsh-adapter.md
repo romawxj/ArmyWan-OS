@@ -115,10 +115,32 @@ The script generates its own fresh fixtures/profile under ignored `var/dsh-model
 
 This is **not** real LLM inference, not model-quality evidence, not a production action, and not proof for other built-in tools or providers. It closes only a controlled candidate rc.2 path through real headless DSH model→guard→built-in `write`→model feedback.
 
+### Candidate rc.2 isolated profile config-load probe (partial, NOT migration-ready)
+
+`tools/dsh-profile-migration-probe.mjs` tests the next gap without touching the live profile: it copies the verified baseline `backups/BASELINE-20261229-01/profile-desktop` into ignored `var/dsh-profile-migration-20261230/home/profiles/desktop-isolated`, changes only the copy's profile name so the desktop-managed name is not used, and asks the installed prerelease rc.2 CLI for `--dump-config` under its supported bundled Node `v24.22.3` with an isolated `DSH_HOME`.
+
+Observed on 2026-12-30 (Asia/Shanghai): **status `PARTIAL_CONFIG_LOAD_WITH_SKIPPED_INCOMPATIBLE_BUNDLES`, `migration_ready: false`**. Process exit code was 0, stderr was 3,785 bytes / 9 lines, and stdout was 2,218,906 bytes / 18,134 lines. Exit code 0 is not a migration pass because DSH reported:
+
+| Skipped bundle | Reported reason |
+|---|---|
+| `@deepseek-ai/dsh-desktop-host` | cannot resolve from the dsh installation or isolated profile |
+| `@dsh-gis/dsh-qwen-image-generate` | requires `engines.dsh ^0.3.0-rc.1` |
+| `@crosery/dsh-viewer` | requires `>=0.1.0-0 <0.4.0-0` |
+| `@deepseek-ai/dsh-wecom` | requires rc.5 companion packages |
+| `@deepseek-ai/dsh-client-ui-sidechat` | requires rc.5 companion packages |
+| `dsh-blender-mcp` | requires `engines.dsh ^0.3.0-rc.2` |
+
+Also, `cordis.patch.yml` entries `deep-view`, `dot` and `dot-attribution` had no loaded entry to patch. No exact-version exemption was requested or granted. The source, copy-before and copy-after tree digests were identical (`085c313f8f8683668fdbbb4b720aca4d92b91e395591bf932925e935e64ac061`, 16,646 files / 398,805,281 bytes), so `--dump-config` did not mutate the disposable copy.
+
+Evidence is in `evidence/dsh-profile-migration-20261230/` (`summary.json`, the 9-line stderr, redacted stdout, README and SHA-256 manifest). The script also produces `candidate-dump-config.out` in ignored `var/`; that raw output is local-only because it echoes a workstation user path, so the archived stdout/stderr apply a path redaction and the summary records both raw and redacted hashes. Reproduction: `node tools/dsh-profile-migration-probe.mjs` from the repo root (requires the existing backup and ignored rc.2 candidate).
+
+This proves only that an isolated CLI config load is partial and therefore **blocks** cutover. It is not an Electron desktop-host run, not a real-model or tool-loop test, not a live profile switch/hot-rollback test, not a successful plugin migration, and not acceptance of stable 0.4.0. No plugin was exempted or upgraded, the live profile and desktop app were not touched, and `dispatch_allowed` stays `false`.
+
 ## Limits that keep rollout blocked
 
 - The 0.3.0-rc.5 raw probes used manually submitted `tool-call` blocks. The candidate rc.2 model loop is deterministic protocol mock, not real LLM reasoning. Actual built-in `read` and `write` bodies and the post-dispatch write's filesystem side effect were verified; `edit`/`apply_patch`/`pwsh`, subagent, MCP, network, paid or production actions were not executed through the model loop (their raw built-in bodies were also not tested, except the guard evaluator names).
 - The guard binds one actor/case per DSH process by config. There is no dynamic multi-session identity mapping, per-call approval issuance, or proof for tool calls dispatched outside the guarded registry.
 - The tool registry guard is an in-process runtime control, not an OS filesystem ACL or a substitute for sandbox confinement. Host/OS fallback behavior is untested.
 - Stable `0.4.0` is still unavailable from npm (`BLOCKED_TARGET_NOT_FOUND`, E404). The observed installed package self-reports `0.3.0-rc.5`, not the user-declared 0.3.5; prerelease `0.4.0-rc.2` was tested separately only as a disposable candidate.
+- The isolated rc.2 profile config-load probe returned partial (six bundles skipped, three patch entries missing). It provides migration-blocking evidence only; no migrated profile has been validated in the desktop host and no switch/rollback was executed.
 - No live profile migration, rollback-on-running-desktop test, client acceptance, real account/paid/MCP action, or founder signature was performed. `dispatch_allowed` remains false.

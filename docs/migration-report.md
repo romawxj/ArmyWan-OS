@@ -1,6 +1,6 @@
 # 迁移、基线备份与旧→新映射
 
-记录日期：2026-12-29（Asia/Shanghai）。目标仓 `E:\ArmyWan` 为独立 staging，不是旧仓原地修改。
+记录日期：2026-12-29（Asia/Shanghai），2026-12-30 增量更新。目标仓 `E:\ArmyWan` 为独立 staging，不是旧仓原地修改。
 
 ## 1. 先备份（已完成）
 
@@ -24,14 +24,14 @@
 | 规则/任务模板缺机器校验；证据格式不统一 | `governance/schemas/` 13 类 Schema；YAML 源生成 `registry.lock.json`，防手改漂移 |
 | 10 类“能力”容易被当成已安装 | `skills/skills-registry.yaml`：只有 4 项是 staging 内实现，其余 6 项明确 `proposed_only` |
 | 外部集成边界含旧内部渠道/账号 | `integrations/integrations-registry.yaml`：仅本地 ledger，`not_published`、`not_called`、`no permission` 明示 |
-| 声明 DSH 0.3.5 / 目标 0.4.0，但本机观测 0.3.0-rc.5 | `compatibility/dsh.yaml`：0.4.0 BLOCKED_TARGET_NOT_FOUND；0.4.0-rc.2 因 Node 24.5.0 不满足 `^24.22.3` 未安装 |
+| 声明 DSH 0.3.5 / 目标 0.4.0，但本机观测 0.3.0-rc.5 | `compatibility/dsh.yaml`：稳定 0.4.0 仍 BLOCKED_TARGET_NOT_FOUND；rc.2 只装在 ignored 候选目录并用 bundled Node v24.22.3 隔离探针；系统 Node v24.5.0 安装仍报 EBADENGINE，不可当作受支持运行时 |
 | 几套文档都称“唯一真相”，没有可执行权威顺序 | `GOVERNANCE.md` 定义创始人当前明示 > 活动规则/审批矩阵 > 已签名回执 > 台账/证据；本报告不新增权威规则来源 |
 
 ## 3. 新核心到底做了什么
 
 `Ledger.createCase` 是草稿；`beginExploration` 后才能记录至少 8 个机会、3–5 个方向；必须显式 `converge` 后 founder 才能用回执锁方向；再签名锁基线；最后同事务消费 G1、G2、PXF、DC-12、founder dispatch 五张回执才写入 dispatch。重复回执、批准动作/主体/范围不对、过期、自批、缺一张回执都会在提交前被拒绝，失败回滚不留下半派发。审计为 SQLite 触发器禁止改删 + 哈希链。核心只用公钥验签，私钥只在调用端（演练为内存临时密钥）。
 
-**边界**：这证明新内核本身的控制和反例，不是 DSH 运行时已受其约束。当前没有生产 adapter，不能把 `verify PASS` 解读为所有工具调用都会被拦。
+**边界**：这证明新内核本身的控制和反例。此后新增的隔离 DSH ToolGuard 原型在 0.3.0-rc.5 与候选 rc.2 的部分探针中阻断并记录调用，但它仍是单进程 `(caseId, actor)` 配置、进程内 guard；缺真实模型/多工具覆盖、live profile 切换和 OS ACL，不能把 `verify PASS` 或隔离探针解读为所有生产工具调用都会受控。
 
 ## 4. 旧规则冲突的处理
 
@@ -39,9 +39,9 @@
 
 ## 5. 待接续迁移（未完成，不能写 PASS）
 
-1. **获取真实目标**：需要 DSH 0.4.0 实际包与适配契约；若使用 0.4.0-rc.2，先经创始人批准升级 Node 并记录兼容性测试，不把预发行版当稳定版。
-2. **写 adapter**：DSH 插件/插件包中只保留入口适配，把每次候选方向、评审、发布/付费前拦截委派到 Ledger；真实工具权限由运行时 allowlist + OS ACL 双重约束，不靠提示词。
-3. **隔离 profile staging 实测**：复制备份到 ignored `app/profile-staging`，注入 adapter 并在独立 DSH 进程测试正常流/负向流/断线/升级回滚，再经创始人批准 native profile 切换。当前无此 adapter 和 runtime 实测记录。
-4. **GitHub**：模板已写，真实分支保护/CODEOWNERS team/ruleset/审批/secret scanning 必须在 founder 提供新仓和授权后由原生 GitHub 配置并截图/API 取证；不触碰旧生产仓。
+1. **获取真实目标版本**：稳定 DSH 0.4.0 包仍 E404。rc.2 已在 ignored 目录使用其要求的 bundled Node v24.22.3 完成部分隔离 raw/mock 探针；是否接受 prerelease 仍须创始人决定，不把 rc.2 写成稳定 0.4.0 或已支持系统 Node v24.5.0。
+2. **补完 adapter 并验证真实工具面**：现有隔离原型只绑定单进程固定 `(caseId, actor)`，并只覆盖内置 `read`/`write` 等受控路径；还需真实模型工具循环、其余受保护工具、并发/取消、subagent/MCP 等边界和 OS ACL 防护。不得用提示词或单个只读 flag 冒充系统隔离。
+3. **先让隔离 profile 可装载再谈切换**：2026-12-30 的 rc.2 `--dump-config` 探针仅部分装载（6 个 bundle 跳过、3 个 patch 条目缺失，`migration_ready=false`）。应先处理不兼容/不可解析插件与缺失条目，不能伪造豁免；之后再在 disposable `DSH_HOME` 注入 adapter 测试正常流、负向流、断线、升级/回滚，最终经创始人签批后才切换 live profile。至今未做 live 切换、桌面 host 验收或运行中热回滚。
+4. **GitHub 新 staging 治理**：模板已写；是否启用新远端、保护、审核和 Secret scanning 仍需 founder 提供明确目标与控制权授权。旧生产远端只读观察，不冒充已改或已启用新保护；相关证据只记作待授权项。
 
 回滚点：旧 profile、旧仓和 8.29 GiB 备份原地保留。新仓可整目录删除，不影响旧系统。由于 native profile 从未被改，今天不需要执行 native 回滚，只需不切换。

@@ -6,7 +6,7 @@
 |---|---|---|
 | 新独立 staging 核心与证据 | **PASS（内部受控范围）** | verify 7/7、18/18 正负向测试、5 回执派发演练、SQLite 审计链、损坏拒绝/恢复/回滚 |
 | 旧仓到新仓保留与整理 | **PARTIAL** | 全量只读备份、权威登记簿/规则映射已有；旧 profile 与旧仓零切换、零改动；旧产线仍用旧规则 |
-| DSH 业务适配 / 实际业务受新内核约束 | **BLOCKED / UNVERIFIED** | 稳定 0.4.0 包 E404；真实运行 0.3.0-rc.5，隔离实测了 `next` 候选 0.4.0-rc.2 的 guard、raw 调用和确定性 mock 模型→built-in `write` 循环；仍无真实 LLM 推理、live profile 热切换或生产放行 |
+| DSH 业务适配 / 实际业务受新内核约束 | **BLOCKED / UNVERIFIED** | 稳定 0.4.0 包 E404；真实运行 0.3.0-rc.5，隔离实测了 `next` 候选 0.4.0-rc.2 的 guard、raw 调用和确定性 mock 模型→built-in `write` 循环；rc.2 在备份 profile 副本上的 `--dump-config` 仅部分装载（6 bundle 跳过、3 patch 缺失）；仍无真实 LLM 推理、live profile 切换或生产放行 |
 | GitHub 新仓治理实际启用 | **NOT_EXECUTED** | 仅生成 `.github` 模板/CI 文件；未创建/推送新远端；旧远端未动；分支保护/owner/Secret scanning 不能冒充已开启 |
 | 真实客户、资金、外部发布 | **NOT_EXECUTED** | 无外部调用、无付款、无客户数据、无发布；内部演练不产生商业成功声明 |
 
@@ -42,7 +42,7 @@ npm.cmd run recovery
 | 编号 | 缺口 | 影响 | 解锁需要 |
 |---|---|---|---|
 | G-01 | 稳定 DSH 0.4.0 仍不可安装（E404）；`next` 候选 rc.2 已在隔离目录用兼容的 bundled Node v24.22.3 实测通过 raw 探针，但系统安装器 Node v24.5.0 不满足 rc.2 的 `^24.22.3 || >=26.13.1`（npm 安装警告 `EBADENGINE`） | 没有稳定目标版本的验收依据，不能把 rc.2 候选结果写成 0.4.0 已验收 | 提供稳定 0.4.0 包，或在 founder 明确接受 prerelease 的条件下固定 rc.2 并升级受支持 Node 后再做 live 隔离迁移演练 |
-| G-02 | DSH adapter 已在 0.3.0-rc.5 与候选 0.4.0-rc.2 隔离通过 raw guard/execute 探针（含真实内置 read/write）；候选另通过确定性协议 mock 驱动真实 DSH headless 模型→`write` 循环（含拒绝/成功反馈），但仍缺真实模型推理、其余模型工具权限与 live profile 切换/回滚验证 | 现有模型循环只覆盖隔离 rc.2 + 官方确定性 mock + built-in `write`；其他模型/工具/live profile 仍不能宣称验收 | 用真实授权模型生成受控测试动作、扩展权限覆盖，并做可回滚的 live profile 隔离迁移演练 |
+| G-02 | DSH adapter 已在 0.3.0-rc.5 与候选 0.4.0-rc.2 隔离通过 raw guard/execute 探针（含真实内置 read/write）；候选另通过确定性协议 mock 驱动真实 DSH headless 模型→`write` 循环（含拒绝/成功反馈）；候选 rc.2 对备份 profile 副本的 `--dump-config` 只部分成功（6 个不兼容/不可解析 bundle 被跳过、3 个 patch 条目缺失，`migration_ready=false`）。仍缺真实模型推理、其余模型工具权限、可用且经实测的隔离 profile 迁移与 live 切换/回滚验证 | 现有模型循环只覆盖隔离 rc.2 + 官方确定性 mock + built-in `write`；profile 配置装载本身发生降级；其他模型/工具/live profile 仍不能宣称验收 | 用真实授权模型生成受控测试动作、扩展权限覆盖；先处理不兼容插件/缺失 patch（不得伪造豁免），形成可回滚的隔离 profile 迁移演练 |
 | G-03 | 新 GitHub 远端未创建，保护未实际配置 | 当前仅本地 git；工作流/CODEOWNERS 模板尚未运行或无强制力 | founder 提供授权/新仓；启用保护、必需检查、审批、Dependabot、secret scanning、code/actions 权限并留证据 |
 | G-04 | 真实账号/最小权限审计、真实支付/MCP接口未接通 | 无法声明实际第三方效果 | 单独批准后按 connector 真实状态实测，失败如实记录 |
 | G-05 | 本次补丁没有单独产生独立创始人签名放行卡 | 本报告只是工程评估，不是 founder 商业签字 | 创始人阅读本报告后签发 `production.dispatch` 等回执；在此之前保持 `dispatch_allowed=false` |
@@ -80,3 +80,10 @@ npm.cmd run recovery
 - **实际链路**：`tools/dsh-model-loop-probe.mjs` 用官方 MIT `@deepseek-ai/dsh-llm-mock-server@0.4.0-rc.2` 经本地 HTTP 驱动三个独立的真实候选 `0.4.0-rc.2` headless 进程（bundled Node v24.22.3、独立 `DSH_HOME` 和 work 目录）。每个进程的 main model request 收到一个真实 `write` tool_use，随后请求带 tool_result 回到模型。后台 title 请求可能与 main 并发，因此 `integrations/dsh-mock-llm/title-aware.mjs` 按请求 system 前缀把它路由到独立官方 mock 实例，避免位置脚本误耗；原始请求/字节不改。**这是确定性协议 mock，不是实 LLM 推理或生产动作。**
 - **实测矩阵**：三个真实候选进程均 exit 0、stderr 空、每进程 3 次 HTTP = main 2 + title 1；均有 1 个 `tool/call write`、1 个 `tool/result`，最终 reason `completed`。`pre` 与 `closed`：`tool/result` 是 `isError:true` / `error_code=ARMYWAN_DISPATCH_REQUIRED`，下一 main 请求的 `tool_result.is_error=true` 且内容含该码，目标文件不存在。`post`：`tool/result.isError=false`、`meta.operation=create`，下一 main 请求 `tool_result.is_error=false` 且含 `Created file`，目标文件恰好 1 个、内容精确为 `armywan-model-loop-write\n`。证据：ignored `evidence/dsh-model-loop-20261230/`（`summary.json`、每阶段原始 stdout/stderr/mock-requests/session transcript、post target；README.txt 与 19 文件 sha256.json），checks 全部 true。
 - **测试与边界**：新增 `tests/dsh-mock-routing.test.mjs` 2 项测 title-first/main-first 不串脚本；`npm test` 18/18 PASS，`npm run verify` 7/7 PASS。未证明真实 LLM 推理、0.3.0-rc.5 或稳定 0.4.0 模型端到端、其他 built-in 工具（edit/apply_patch/pwsh）、subagent/MCP/network/付费、多会话身份、OS ACL、live profile 切换/运行中热回滚、GitHub staging 发布、创始人签名。`dispatch_allowed` 仍为 false，G-01/G-02 仍保留但 G-02 范围进一步缩小到“候选隔离 mock 模型→write 已验证，缺实模型/其余工具/live 迁移”。
+
+## 2026-12-30 增量六：rc.2 对备份 profile 副本的隔离配置加载只部分成功（迁移阻断证据）
+
+- **实际做法**：`tools/dsh-profile-migration-probe.mjs` 把已完成哈希校验的 `backups/BASELINE-20261229-01/profile-desktop` 复制到 ignored `var/dsh-profile-migration-20261230/home/profiles/desktop-isolated`，用隔离安装的候选 `@deepseek-ai/dsh@0.4.0-rc.2` 与 bundled Node `v24.22.3`、独立 `DSH_HOME` 执行 `--dump-config`。未启动 Electron 桌面、未改 live profile、未申请插件版本豁免。
+- **实际结果**：DSH 进程退出码 0、无超时，但状态是 **`PARTIAL_CONFIG_LOAD_WITH_SKIPPED_INCOMPATIBLE_BUNDLES`、`migration_ready=false`**。跳过 6 个 bundle：`@deepseek-ai/dsh-desktop-host`（无法解析）、`@dsh-gis/dsh-qwen-image-generate`（要求 `^0.3.0-rc.1`）、`@crosery/dsh-viewer`（`<0.4.0-0`）、`@deepseek-ai/dsh-wecom` 与 `@deepseek-ai/dsh-client-ui-sidechat`（要求 rc.5 配套包）、`dsh-blender-mcp`（要求 `^0.3.0-rc.2`）。另有 `cordis.patch.yml` 的 `deep-view`、`dot`、`dot-attribution` 三个条目未找到加载点。16,646 文件 / 398,805,281 字节的源、副本运行前、副本运行后整树 SHA-256 都是 `085c313f8f8683668fdbbb4b720aca4d92b91e395591bf932925e935e64ac061`，配置转储没有改副本文本树。
+- **证据**：ignored `evidence/dsh-profile-migration-20261230/` 含 `summary.json`、脱敏的 stdout/stderr 原始转储、README、`sha256.json`。原始输出含本机用户路径，只留在 ignored `var/`，归档副本脱敏并将两种哈希分别记在 `artifacts` 与 `archived_artifacts`。
+- **边界/影响**：这是隔离 CLI 配置加载的**部分失败/降级**观察，不是可用迁移，也不等于桌面 host 或模型/工具端到端验证；不证明任何 profile 切换、回滚或稳定 0.4.0。它把迁移阻断具体定位到不兼容/不可解析的插件和缺失 patch 条目，进一步要求不可用“只改版本号/强行豁免”冒充兼容。`dispatch_allowed` 继续为 false，G-01/G-02 保留。

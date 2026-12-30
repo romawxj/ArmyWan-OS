@@ -32,6 +32,7 @@ npm run drill
 | DSH runtime guard 原型 | **0.3.0-rc.5 隔离进程真实 `ctx.tools.execute` 已实测内置 `read`/`write` 工具体及写文件副作用：写仅派发后成功，派发前/关闭后拒绝**；无模型请求、未验证 edit/apply_patch/pwsh 等其他工具、未迁移 profile | `docs/dsh-adapter.md`, `integrations/dsh-adapter/` |
 | DSH 0.4.0-rc.2 候选兼容 | **已安装到 ignored 候选目录；guard/executor/真实内置 read/write 共 12 个隔离进程全部 exit 0、stderr 空**；与 0.3 探针结论一致。是 `next` 预发行包，不是稳定 0.4.0；无 live profile 切换、未放行 | `docs/dsh-adapter.md`, `tools/dsh-candidate-probe.mjs` |
 | DSH 模型→工具循环（rc.2 隔离，确定性协议 mock） | **候选真实 headless DSH 经 main model request 发出 `write` tool_use；真实 DSH 把 guard 拒绝或成功结果反馈入下一模型请求**。pre/closed 拒绝且无文件；post 仅 1 次调用并写出精确内容。官方 mock 驱动，不是实 LLM 推理，不证明其他工具或生产放行 | `tools/dsh-model-loop-probe.mjs`, `integrations/dsh-mock-llm/`, `docs/dsh-adapter.md` |
+| DSH rc.2 隔离 profile 配置加载演练 | **PARTIAL / NO-GO**：备份副本 16,646 个文件、整树摘要未变；候选 `--dump-config` 退出 0，但跳过 6 个不兼容/不可解析 bundle，另有 3 个 patch 条目缺失。配置装载降级，不是可用迁移，更非 live 切换或桌面 host 验收 | `tools/dsh-profile-migration-probe.mjs`, `docs/dsh-adapter.md` |
 | DSH 稳定 0.4.0 与 live profile 热迁移 | **未实装/未执行**；稳定 `0.4.0` npm 仍 E404；`dispatch_allowed=false` | `compatibility/dsh.yaml` |
 | 真实客户/付费/外部发布/GitHub 生产授权 | **未使用** | 状态见 `OPERATIONS.md` |
 
@@ -70,6 +71,15 @@ node tools/dsh-model-loop-probe.mjs
 ```
 
 它用同一 ArmyWan guard 和 built-in `write`，在 pre/post/closed 各跑一个真实候选 DSH 进程及确定性协议 mock。该证据只证明隔离模型循环路径，不改变稳定 0.4.0 未验收、live profile 未迁移、`dispatch_allowed=false`。
+
+隔离的 rc.2 profile 迁移兼容探针（只在 ignored `var/dsh-profile-migration-20261230/` 中操作备份副本，不改 live profile）：
+
+```powershell
+$env:DSH_CANDIDATE_NODE = 'D:\deepseek harness\DeepSeek Harness.exe'
+node tools/dsh-profile-migration-probe.mjs
+```
+
+它报告 `PARTIAL_CONFIG_LOAD_WITH_SKIPPED_INCOMPATIBLE_BUNDLES`、`migration_ready=false`：6 个 bundle 被跳过、3 个 patch 条目缺失。该结果是迁移阻断证据，不是成功切换证明。
 
 ## 边界
 
