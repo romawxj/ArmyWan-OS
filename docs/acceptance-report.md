@@ -4,9 +4,9 @@
 
 | 范围 | 结论 | 理由 |
 |---|---|---|
-| 新独立 staging 核心与证据 | **PASS（内部受控范围）** | verify 7/7、11/11 正负向测试、5 回执派发演练、SQLite 审计链、损坏拒绝/恢复/回滚 |
+| 新独立 staging 核心与证据 | **PASS（内部受控范围）** | verify 7/7、18/18 正负向测试、5 回执派发演练、SQLite 审计链、损坏拒绝/恢复/回滚 |
 | 旧仓到新仓保留与整理 | **PARTIAL** | 全量只读备份、权威登记簿/规则映射已有；旧 profile 与旧仓零切换、零改动；旧产线仍用旧规则 |
-| DSH 业务适配 / 实际业务受新内核约束 | **BLOCKED / UNVERIFIED** | 稳定 0.4.0 包 E404；真实运行 0.3.0-rc.5，且仅隔离实测了 `next` 候选 0.4.0-rc.2；仅有 guard 与 raw 调用证据（含真实内置 read/write body），没有模型端到端、live profile 热切换或生产放行 |
+| DSH 业务适配 / 实际业务受新内核约束 | **BLOCKED / UNVERIFIED** | 稳定 0.4.0 包 E404；真实运行 0.3.0-rc.5，隔离实测了 `next` 候选 0.4.0-rc.2 的 guard、raw 调用和确定性 mock 模型→built-in `write` 循环；仍无真实 LLM 推理、live profile 热切换或生产放行 |
 | GitHub 新仓治理实际启用 | **NOT_EXECUTED** | 仅生成 `.github` 模板/CI 文件；未创建/推送新远端；旧远端未动；分支保护/owner/Secret scanning 不能冒充已开启 |
 | 真实客户、资金、外部发布 | **NOT_EXECUTED** | 无外部调用、无付款、无客户数据、无发布；内部演练不产生商业成功声明 |
 
@@ -14,7 +14,7 @@
 
 ## 可复验证据（本机 `evidence/final-audit/FINAL-AUD-20261229-01/`）
 
-1. **`16-final-verify.json`**：`npm.cmd run verify` 退出 0，7 passed / 0 failed。检查含必需布局、登记簿锁重算、13 Schema Ajv 编译、fail-closed 兼容性、隐私/秘密扫描、源文件大文件阈值、11 个核心测试。
+1. **`16-final-verify.json`**：`npm.cmd run verify` 退出 0，7 passed / 0 failed。检查含必需布局、登记簿锁重算、13 Schema Ajv 编译、fail-closed 兼容性、隐私/秘密扫描、源文件大文件阈值、18 个测试（16 项核心/适配器 + 2 项 mock 路由测试）。
 2. **`14-business-drill/result.json`**：kind=`internal_drill_only`，phase=`closed`，实耗 5 gates、audit 13 事件、sqlite integrity=`ok`、回执汇总 used 1/count 7；明示 `real_customer_data=false`、`paid_call_executed=false`、`external_publication=false`。
 3. **`15-recovery-drill/report.json`**：scope=`isolated_file_restore_only`；破坏活动 SQLite 后被拒绝（`corruption.detected=true`）；从带 SHA-256 的备份恢复后 audit 2 事件/完整性正常；加到备份后的临时 case 后回滚到 1 case。live_profile_touched=false。
 4. 基线：`backups/BASELINE-20261229-01/` 在后台复制完成后清点 **45,187 文件、8,668.06 MiB**（另有 356.79 MiB 旧仓全引用 bundle）；`evidence/.../01-backup-*.json` 是完成后的 SHA-256 复验，旧仓 20,499 / runtime 8,036 / updater 5 全一致；profile 16,645 一致、仅活动日志 `.dsh-market/log.ndjson` 持续写入而未保证时点一致。`upgrade-reports/UPG-20261229-01/` 含迁移前机器/账号引用及原始日志。原始 profile 或机器路径属于本地敏感证据，不收入 zip 外发。
@@ -42,7 +42,7 @@ npm.cmd run recovery
 | 编号 | 缺口 | 影响 | 解锁需要 |
 |---|---|---|---|
 | G-01 | 稳定 DSH 0.4.0 仍不可安装（E404）；`next` 候选 rc.2 已在隔离目录用兼容的 bundled Node v24.22.3 实测通过 raw 探针，但系统安装器 Node v24.5.0 不满足 rc.2 的 `^24.22.3 || >=26.13.1`（npm 安装警告 `EBADENGINE`） | 没有稳定目标版本的验收依据，不能把 rc.2 候选结果写成 0.4.0 已验收 | 提供稳定 0.4.0 包，或在 founder 明确接受 prerelease 的条件下固定 rc.2 并升级受支持 Node 后再做 live 隔离迁移演练 |
-| G-02 | DSH adapter 已在 0.3.0-rc.5 与候选 0.4.0-rc.2 隔离通过 raw guard/execute 探针（含真实内置 read/write），但仍缺模型工具循环、其余内置工具与 live profile 切换/回滚验证 | 现有证据覆盖隔离进程中探针构造的 raw 调用，不能证明模型实际驱动或 live profile 全经过有效内核 | 完成真实模型工具循环测试、其余工具权限覆盖与可回滚的 live profile 迁移演练 |
+| G-02 | DSH adapter 已在 0.3.0-rc.5 与候选 0.4.0-rc.2 隔离通过 raw guard/execute 探针（含真实内置 read/write）；候选另通过确定性协议 mock 驱动真实 DSH headless 模型→`write` 循环（含拒绝/成功反馈），但仍缺真实模型推理、其余模型工具权限与 live profile 切换/回滚验证 | 现有模型循环只覆盖隔离 rc.2 + 官方确定性 mock + built-in `write`；其他模型/工具/live profile 仍不能宣称验收 | 用真实授权模型生成受控测试动作、扩展权限覆盖，并做可回滚的 live profile 隔离迁移演练 |
 | G-03 | 新 GitHub 远端未创建，保护未实际配置 | 当前仅本地 git；工作流/CODEOWNERS 模板尚未运行或无强制力 | founder 提供授权/新仓；启用保护、必需检查、审批、Dependabot、secret scanning、code/actions 权限并留证据 |
 | G-04 | 真实账号/最小权限审计、真实支付/MCP接口未接通 | 无法声明实际第三方效果 | 单独批准后按 connector 真实状态实测，失败如实记录 |
 | G-05 | 本次补丁没有单独产生独立创始人签名放行卡 | 本报告只是工程评估，不是 founder 商业签字 | 创始人阅读本报告后签发 `production.dispatch` 等回执；在此之前保持 `dispatch_allowed=false` |
@@ -73,4 +73,10 @@ npm.cmd run recovery
 
 - **已实测范围**：稳定 `0.4.0` 检查仍 E404；`next` 候选 `0.4.0-rc.2` 只安装于 ignored `var/dsh-0.4.0-rc.2-candidate/`。`tools/dsh-adapter-runtime-probe.mjs` 用 `ARMYWAN_DSH_PROBE_SUBDIR` 在 ignored `var/dsh-0.4.0-rc.2-runtime/` 全新生成数据，候选 CLI 在独立 `DSH_HOME` 的 `sdk-minimal` 派生 profile 上运行。`tools/dsh-candidate-probe.mjs` 实测 **12 个独立真实 CLI 进程全部 exit 0、stderr 为空、`root_ready:true`**：三阶段 guard、三阶段自定义无害 executor、各三阶段真实内置 `read` 和 `write`。结果与 0.3 一致：guard 对 `write`/`apply_patch`/`pwsh` 派发前/关闭后拒绝、派发后允许，`read` 始终允许；原始 `ctx.tools.execute` 的测试工具 body 仅派发后执行一次；真实内置 `read` 各阶段返回控制行，真实 `write` 仅派发后执行一次 `operation:create` 并写出精确内容，派发前/关闭后无目标文件。证据摘要 `evidence/dsh-adapter-20261229/candidate-0.4.0-rc.2-summary.json`，含 33 项清单及原始输出。
 - **引擎与安装边界**：系统 npm 11.5.1/Node v24.5.0 使用 `--ignore-scripts --no-package-lock` 安装时列 `EBADENGINE`，因为 rc.2 要求 Node `^24.22.3 || >=26.13.1`；测试显式改用 bundled Electron Node **v24.22.3**（`ELECTRON_RUN_AS_NODE=1`），不是系统 Node。该安装只用于隔离探针，不代表系统 Node 已升级或兼容。
-- **没有证明/没有改变放行**：rc.2 是 prerelease，不是稳定 0.4.0，也不是 0.3.5 实装；没有模型/LLM 工具循环，没有 live profile 迁移或回滚，没有启用新 GitHub 远端，没有创始人签名。`compatibility/dsh.yaml` 的 `dispatch_allowed` 仍为 false；G-01/G-02 保留，只新增候选隔离兼容证据。
+- **没有证明/没有改变放行**：rc.2 是 prerelease，不是稳定 0.4.0，也不是 0.3.5 实装；截至增量四尚未验证模型/LLM 工具循环（增量五补测确定性 mock 路径，但仍非实 LLM），没有 live profile 迁移或回滚，没有启用新 GitHub 远端，没有创始人签名。`compatibility/dsh.yaml` 的 `dispatch_allowed` 仍为 false；G-01/G-02 保留，只新增候选隔离兼容证据。
+
+## 2026-12-30 增量五：候选 rc.2 确定性 mock 驱动真实 DSH 模型→工具循环（缩小 G-02，不改变放行结论）
+
+- **实际链路**：`tools/dsh-model-loop-probe.mjs` 用官方 MIT `@deepseek-ai/dsh-llm-mock-server@0.4.0-rc.2` 经本地 HTTP 驱动三个独立的真实候选 `0.4.0-rc.2` headless 进程（bundled Node v24.22.3、独立 `DSH_HOME` 和 work 目录）。每个进程的 main model request 收到一个真实 `write` tool_use，随后请求带 tool_result 回到模型。后台 title 请求可能与 main 并发，因此 `integrations/dsh-mock-llm/title-aware.mjs` 按请求 system 前缀把它路由到独立官方 mock 实例，避免位置脚本误耗；原始请求/字节不改。**这是确定性协议 mock，不是实 LLM 推理或生产动作。**
+- **实测矩阵**：三个真实候选进程均 exit 0、stderr 空、每进程 3 次 HTTP = main 2 + title 1；均有 1 个 `tool/call write`、1 个 `tool/result`，最终 reason `completed`。`pre` 与 `closed`：`tool/result` 是 `isError:true` / `error_code=ARMYWAN_DISPATCH_REQUIRED`，下一 main 请求的 `tool_result.is_error=true` 且内容含该码，目标文件不存在。`post`：`tool/result.isError=false`、`meta.operation=create`，下一 main 请求 `tool_result.is_error=false` 且含 `Created file`，目标文件恰好 1 个、内容精确为 `armywan-model-loop-write\n`。证据：ignored `evidence/dsh-model-loop-20261230/`（`summary.json`、每阶段原始 stdout/stderr/mock-requests/session transcript、post target；README.txt 与 19 文件 sha256.json），checks 全部 true。
+- **测试与边界**：新增 `tests/dsh-mock-routing.test.mjs` 2 项测 title-first/main-first 不串脚本；`npm test` 18/18 PASS，`npm run verify` 7/7 PASS。未证明真实 LLM 推理、0.3.0-rc.5 或稳定 0.4.0 模型端到端、其他 built-in 工具（edit/apply_patch/pwsh）、subagent/MCP/network/付费、多会话身份、OS ACL、live profile 切换/运行中热回滚、GitHub staging 发布、创始人签名。`dispatch_allowed` 仍为 false，G-01/G-02 仍保留但 G-02 范围进一步缩小到“候选隔离 mock 模型→write 已验证，缺实模型/其余工具/live 迁移”。

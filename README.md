@@ -30,7 +30,8 @@ npm run drill
 | 隐私/大文件门、负向测试、fail-closed 检查 | 通过 | `npm run verify` |
 | 旧事实源全量迁移到新结构 | 仅梳理与隔离备份；未切换 | `docs/migration-report.md` |
 | DSH runtime guard 原型 | **0.3.0-rc.5 隔离进程真实 `ctx.tools.execute` 已实测内置 `read`/`write` 工具体及写文件副作用：写仅派发后成功，派发前/关闭后拒绝**；无模型请求、未验证 edit/apply_patch/pwsh 等其他工具、未迁移 profile | `docs/dsh-adapter.md`, `integrations/dsh-adapter/` |
-| DSH 0.4.0-rc.2 候选兼容 | **已安装到 ignored 候选目录；guard/executor/真实内置 read/write 共 12 个隔离进程全部 exit 0、stderr 空**；与 0.3 探针结论一致。是 `next` 预发行包，不是稳定 0.4.0；无模型循环、无 live profile 切换、未放行 | `docs/dsh-adapter.md`, `tools/dsh-candidate-probe.mjs` |
+| DSH 0.4.0-rc.2 候选兼容 | **已安装到 ignored 候选目录；guard/executor/真实内置 read/write 共 12 个隔离进程全部 exit 0、stderr 空**；与 0.3 探针结论一致。是 `next` 预发行包，不是稳定 0.4.0；无 live profile 切换、未放行 | `docs/dsh-adapter.md`, `tools/dsh-candidate-probe.mjs` |
+| DSH 模型→工具循环（rc.2 隔离，确定性协议 mock） | **候选真实 headless DSH 经 main model request 发出 `write` tool_use；真实 DSH 把 guard 拒绝或成功结果反馈入下一模型请求**。pre/closed 拒绝且无文件；post 仅 1 次调用并写出精确内容。官方 mock 驱动，不是实 LLM 推理，不证明其他工具或生产放行 | `tools/dsh-model-loop-probe.mjs`, `integrations/dsh-mock-llm/`, `docs/dsh-adapter.md` |
 | DSH 稳定 0.4.0 与 live profile 热迁移 | **未实装/未执行**；稳定 `0.4.0` npm 仍 E404；`dispatch_allowed=false` | `compatibility/dsh.yaml` |
 | 真实客户/付费/外部发布/GitHub 生产授权 | **未使用** | 状态见 `OPERATIONS.md` |
 
@@ -60,6 +61,15 @@ node tools/dsh-candidate-probe.mjs
 ```
 
 它只运行原始工具调用探针，不启动模型，也不把 rc.2 通过写成稳定 0.4.0 已验收。
+
+隔离的候选模型循环探针（仅在 ignored 目录运行；使用官方 MIT `@deepseek-ai/dsh-llm-mock-server@0.4.0-rc.2`，不是真实 LLM）：
+
+```powershell
+$env:DSH_CANDIDATE_NODE = 'D:\deepseek harness\DeepSeek Harness.exe'
+node tools/dsh-model-loop-probe.mjs
+```
+
+它用同一 ArmyWan guard 和 built-in `write`，在 pre/post/closed 各跑一个真实候选 DSH 进程及确定性协议 mock。该证据只证明隔离模型循环路径，不改变稳定 0.4.0 未验收、live profile 未迁移、`dispatch_allowed=false`。
 
 ## 边界
 

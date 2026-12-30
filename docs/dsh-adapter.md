@@ -1,6 +1,6 @@
 # DSH host adapter — isolated guard and raw tool-execution probes
 
-Date: 2026-12-29; candidate addendum 2026-12-30. Status: **isolated real-DSH guard and raw `ctx.tools.execute` probes verified for the actual built-in `read`/`write` tools on 0.3.0-rc.5 and separately on prerelease 0.4.0-rc.2; stable 0.4.0 not tested, no model end-to-end, not production.**
+Date: 2026-12-29; candidate addenda 2026-12-30. Status: **isolated real-DSH guard and raw `ctx.tools.execute` probes verified for the actual built-in `read`/`write` tools on 0.3.0-rc.5 and separately on prerelease 0.4.0-rc.2; candidate rc.2 additionally verified in a deterministic-mock-driven real model→guarded `write` loop (not real LLM reasoning); stable 0.4.0 not tested, not production.**
 
 ## What exists
 
@@ -8,6 +8,7 @@ Date: 2026-12-29; candidate addendum 2026-12-30. Status: **isolated real-DSH gua
 - `integrations/dsh-adapter/index.mjs` exports the DSH guard plugin (`name`, `inject = ['tools']`, `apply(ctx, config)`), registering the policy through `ctx.tools.guard(...)`.
 - `integrations/dsh-adapter/executor-probe.mjs` is a test-only DSH plugin. It mounts the same guard, registers the harmless `armywan_probe_effect` tool, and submits one raw `ToolCallBlock` through the real `ctx.tools.execute()` pipeline. It does not call a model.
 - `integrations/dsh-adapter/builtin-probe.mjs` is an isolated evidence plugin. It mounts the same guard and submits one raw `ToolCallBlock` for an existing built-in tool through real `ctx.tools.execute()`. The disposable `sdk-minimal` profile patch enables the actual `tool-fs` read/write bodies; it does not call a model or replace the registry.
+- `tools/dsh-model-loop-probe.mjs` drives the real candidate headless model loop with the official deterministic Node mock server. `integrations/dsh-mock-llm/vendor/` is the unmodified MIT `@deepseek-ai/dsh-llm-mock-server@0.4.0-rc.2`. `integrations/dsh-mock-llm/title-aware.mjs` adds only local routing: because DSH's background title request and main request can arrive in either order, it sends each to its own mock instance by the request's title-system prefix. It is not a real LLM and cannot establish inference quality.
 - Unknown/protected tools default to deny, including `write`, `edit`, `apply_patch`, `pwsh`, `cua_run_code` and future tool names. The default read-only allowlist is `read`, `glob`, `grep`, `skill`, `get_goal`, `list_agents`; a profile can override it.
 - `tests/dsh-adapter.test.mjs` covers missing DB, pre-dispatch, wrong actor, wrong case, post-dispatch allow, invalid execution, closed-case revocation, unknown tools, and invalid startup config. Unit tests use the same contract as the installed DSH `ToolGuard`; they are not themselves runtime evidence.
 
@@ -87,11 +88,36 @@ $env:DSH_CANDIDATE_NODE = 'D:\deepseek harness\DeepSeek Harness.exe'
 node tools/dsh-candidate-probe.mjs
 ```
 
-This closes only the "candidate package can be installed in isolation and passes the existing raw probes" gap. It is not stable 0.4.0 acceptance, not a model tool loop, not a live migration, and does not change `dispatch_allowed: false`.
+This section closed the "candidate package can be installed in isolation and passes the existing raw probes" gap. The separate deterministic model loop below was added afterward. It is not stable 0.4.0 acceptance, not a live migration, and does not change `dispatch_allowed: false`.
+
+### Candidate rc.2 model → guarded built-in `write` loop (deterministic protocol mock)
+
+`tools/dsh-model-loop-probe.mjs` replaces the earlier "no model request" limitation for one controlled candidate path only. It starts the official `@deepseek-ai/dsh-llm-mock-server@0.4.0-rc.2` (vendored under `integrations/dsh-mock-llm/vendor/`, MIT) and three fresh real candidate DSH headless processes (pre/post/closed). Each uses a copied disposable `armywan-e2e` profile initialized from `headless`, its own `DSH_HOME`/work directory, the real `integrations/dsh-adapter/index.mjs` guard via `--patch`, and fresh `internal_drill_only` fixture DBs. The child environment has a disposable mock API key only.
+
+The main request receives a genuine mock model `tool_use` for built-in `write`; the tool result is then sent back in the next main request. Main and background title requests are routed by the façade to independent mock instances; main #1 is `tool_call_success`, main #2 is `success`, title is text-only. No request or response body is rewritten.
+
+| Phase | main/title HTTP | tool/call | tool/result | Feedback in next main request | Disk target |
+|---|---:|---|---|---|---|
+| pre-dispatch | 2 / 1 | one `write` | `isError:true`, `ARMYWAN_DISPATCH_REQUIRED` | `is_error:true`, contains guard code | absent |
+| post-dispatch | 2 / 1 | one `write` | `isError:false`, `meta.operation=create` | `is_error:false`, contains `Created file` | exists; exact `armywan-model-loop-write\n` |
+| closed | 2 / 1 | one `write` | `isError:true`, `ARMYWAN_DISPATCH_REQUIRED` | `is_error:true`, contains guard code | absent |
+
+All three candidate processes exited 0 with empty stderr, final reason `completed`, and all checks in `evidence/dsh-model-loop-20261230/summary.json` true. The archive includes each phase's decoded multi-frame session transcript, raw mock requests, stdout/stderr, patch, post target and SHA-256 manifest. New `tests/dsh-mock-routing.test.mjs` passes both title-first and main-first routing cases; `npm test` is 18/18.
+
+Reproduce from `E:\ArmyWan` (the candidate path may be overridden with `DSH_CANDIDATE_DIR`):
+
+```powershell
+$env:DSH_CANDIDATE_NODE = 'D:\deepseek harness\DeepSeek Harness.exe'
+node tools/dsh-model-loop-probe.mjs
+```
+
+The script generates its own fresh fixtures/profile under ignored `var/dsh-model-loop-e2e/` and prints the summary path. It does not modify the live profile. `zstd` is required for full multi-frame transcript decoding; set `ARMYWAN_ZSTD_EXE` if it is not at the default path. If an official mock queue is used directly, title/main interleaving can misroute the positional script; the header checks and `title-aware.mjs` are deliberate, not test-specific bypasses of DSH.
+
+This is **not** real LLM inference, not model-quality evidence, not a production action, and not proof for other built-in tools or providers. It closes only a controlled candidate rc.2 path through real headless DSH model→guard→built-in `write`→model feedback.
 
 ## Limits that keep rollout blocked
 
-- The raw executor probes used manually submitted `tool-call` blocks. No model request or LLM loop was exercised. Actual built-in `read` and `write` bodies and the post-dispatch write's filesystem side effect were verified; built-in `edit`/`apply_patch`/`pwsh`, subagent, MCP, network, paid or production actions were not executed through `ctx.tools.execute`.
+- The 0.3.0-rc.5 raw probes used manually submitted `tool-call` blocks. The candidate rc.2 model loop is deterministic protocol mock, not real LLM reasoning. Actual built-in `read` and `write` bodies and the post-dispatch write's filesystem side effect were verified; `edit`/`apply_patch`/`pwsh`, subagent, MCP, network, paid or production actions were not executed through the model loop (their raw built-in bodies were also not tested, except the guard evaluator names).
 - The guard binds one actor/case per DSH process by config. There is no dynamic multi-session identity mapping, per-call approval issuance, or proof for tool calls dispatched outside the guarded registry.
 - The tool registry guard is an in-process runtime control, not an OS filesystem ACL or a substitute for sandbox confinement. Host/OS fallback behavior is untested.
 - Stable `0.4.0` is still unavailable from npm (`BLOCKED_TARGET_NOT_FOUND`, E404). The observed installed package self-reports `0.3.0-rc.5`, not the user-declared 0.3.5; prerelease `0.4.0-rc.2` was tested separately only as a disposable candidate.
