@@ -22,6 +22,16 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          # verify compares HEAD against main; a one-commit PR checkout has no main ref.
+          fetch-depth: 0
+      - name: Ensure the main baseline ref is available
+        shell: pwsh
+        run: |
+          git rev-parse --verify --quiet origin/main
+          if ($LASTEXITCODE -ne 0) { throw 'origin/main is unavailable' }
+          git rev-parse --verify --quiet main
+          if ($LASTEXITCODE -ne 0) { git branch main origin/main }
+          if ($LASTEXITCODE -ne 0) { throw 'could not create the local main baseline ref' }
       - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.4.0
         with:
           node-version: "24.5.0"

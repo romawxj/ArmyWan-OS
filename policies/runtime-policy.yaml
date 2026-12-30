@@ -1,0 +1,39 @@
+schema: armywan.runtime-policy.v1
+version: 1
+flags:
+  production_dispatch_allowed: false
+  external_publish_allowed: false
+  paid_action_allowed: false
+  migration_ready: false
+  live_profile_switch_allowed: false
+# Only local, reversible work is schedulable. publish/production/paid/migrate/
+# switch_profile remain in the vocabulary so the policy engine denies them by name.
+allowed_node_types:
+  - research
+  - draft
+  - review
+  - generate
+  - deliver
+approvals:
+  # The policy engine does not self-approve these actions. A node may declare
+  # approval_required and receives a persistent pending approval in the task DB.
+  explicit_only: true
+  founder_actions:
+    - external.publish
+    - production.dispatch
+    - paid.call
+    - migration.apply
+    - live.switch_profile
+budgets:
+  default_case_micros: 0
+  max_nodes_per_case: 100
+retention_days:
+  state: 90
+  audit_evidence: 365
+data_classes:
+  - public
+  - internal
+  - confidential
+  - restricted
+notes:
+  - Opening any release flag requires the existing release gates; this file grants none.

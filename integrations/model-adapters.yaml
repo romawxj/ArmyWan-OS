@@ -1,0 +1,41 @@
+schema: armywan.model-adapters.v1
+version: 1
+registry_version: 1
+# Contracts only. No endpoint, credential, price, or live model is asserted.
+adapters:
+  - id: local-deterministic-text
+    kind: text
+    provider: in-process
+    status: available
+    cost_policy: free
+    production: false
+    external: false
+    capabilities: [research.local, draft.local, review.local]
+    description: 确定性的本地文本整理适配器，用于离线演示与测试，不宣称 LLM 能力。
+  - id: local-procedural-voice
+    kind: audio
+    provider: windows-sapi
+    status: available
+    cost_policy: free
+    production: false
+    external: false
+    capabilities: [generate.preview]
+    description: 本机离线合成语音，用于可听性验证；输出为明示的演示旁白。
+  - id: local-ffmpeg-preview
+    kind: video
+    provider: ffmpeg
+    status: available
+    cost_policy: free
+    production: false
+    external: false
+    capabilities: [generate.preview]
+    description: 仅用本地图片与合成音轨生成低规格预览视频。
+  - id: happywan-staging-video
+    kind: video
+    provider: happywan
+    status: gated
+    cost_policy: paid
+    production: false
+    external: true
+    capabilities: [generate.preview, media.generate.master]
+    description: 仅登记的历史能力契约，本轮不调用；需要付费与正式质量门。

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/runtime-policy.schema.json",
+  "title": "ArmyWan runtime policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "flags", "allowed_node_types", "approvals", "budgets"],
+  "properties": {
+    "schema": {"const": "armywan.runtime-policy.v1"},
+    "version": {"const": 1},
+    "flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["production_dispatch_allowed", "external_publish_allowed", "paid_action_allowed", "migration_ready", "live_profile_switch_allowed"],
+      "properties": {
+        "production_dispatch_allowed": {"type": "boolean"},
+        "external_publish_allowed": {"type": "boolean"},
+        "paid_action_allowed": {"type": "boolean"},
+        "migration_ready": {"type": "boolean"},
+        "live_profile_switch_allowed": {"type": "boolean"}
+      }
+    },
+    "allowed_node_types": {"type": "array", "uniqueItems": true, "items": {"enum": ["research", "draft", "review", "generate", "deliver"]}},
+    "approvals": {"type": "object", "required": ["explicit_only", "founder_actions"], "properties": {"explicit_only": {"const": true}, "founder_actions": {"type": "array", "items": {"type": "string"}}}},
+    "budgets": {"type": "object", "required": ["default_case_micros", "max_nodes_per_case"], "properties": {"default_case_micros": {"type": "integer", "minimum": 0}, "max_nodes_per_case": {"type": "integer", "minimum": 1}}},
+    "retention_days": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 1}},
+    "data_classes": {"type": "array", "items": {"enum": ["public", "internal", "confidential", "restricted"]}},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

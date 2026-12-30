@@ -1,0 +1,30 @@
+schema: armywan.knowledge-registry.v1
+version: 1
+registry_version: 1
+snapshot_label: staging-local-directives-v1
+# This registry proves provenance and freshness handling.  It intentionally
+# contains NO verified product, audience, efficacy, market, or brand sources.
+# Those remain absent and continue to block publishable content.
+sources:
+  - id: knowledge:armywan-architecture-directive
+    title: ArmyWan 模块化单体与富媒体交付补充要求
+    version: 1
+    kind: internal-directive
+    class: internal
+    status: verified
+    citation: 本轮创始人书面指示（2026-12-30）；作为架构要求使用，不作为市场事实。
+    collected_at: "2026-12-30T00:00:00.000Z"
+    reviewed_at: "2026-12-30T00:00:00.000Z"
+    fresh_until: "2027-12-31T23:59:59.000Z"
+    applies_to: [architecture]
+  - id: knowledge:staging-release-policy
+    title: Staging 放行旗标与本地预览边界
+    version: 1
+    kind: policy
+    class: internal
+    status: verified
+    citation: policies/runtime-policy.yaml（五枚放行旗标均为 false）
+    collected_at: "2026-12-30T00:00:00.000Z"
+    reviewed_at: "2026-12-30T00:00:00.000Z"
+    fresh_until: "2027-06-30T23:59:59.000Z"
+    applies_to: [architecture, delivery-safety]
