@@ -5,6 +5,8 @@
 > **最新放行结论：`BLOCKED_NO_GO`。**
 > 本仓公开的是可复验的 staging 审计快照，不是已经上线或获准承接真实业务的操作系统。公开可见不等于生产授权。
 
+> **想现在就开始做生意？可以先用“你本人手工发布”的模式。** 不需要先配账号、YAML 或 API Key，没有平台账号资料也能产出策划、文案、脚本和本地交付包；最后登录与点发布由你本人完成。直接看 **[老板开工指南](docs/operator/start-here.md)**，或用 `node tools/steward.mjs "你的业务需求"` 生成本地工作单。手工模式不会把系统自动发布/生产派发从 BLOCKED 改为放行。
+
 ## 当前发布旗标
 
 | 旗标 | 值 |
@@ -57,7 +59,7 @@ DSH 把模型、能力与执行权限分开管理：
 
 截至 2026-12-30 的独立 staging 快照：
 
-- `npm test`：**65/65 passed**（含模块化 DAG、恢复、交付与路径安全正负例）
+- `npm.cmd test`：**68/68 passed**（含模块化 DAG、恢复、交付、路径安全正负例与手工发布工作单）
 - `npm run verify`：**PASS 11/11**（新增分支基线、旧路径残留、声明式登记表与模块化运行时）
 - 全新干净克隆复测：以本快照实际的 `main` 提交和其 GitHub Actions `verify` 结果为准；历史 `01cdec5` 的 50/50 记录不替代本次复测
 - 最终要求检查器：`configuration_valid=true`、`ready=false`、`verdict=BLOCKED`（放行结论仍为 `BLOCKED_NO_GO`）

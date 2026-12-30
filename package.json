@@ -13,6 +13,7 @@
     "drill": "node tools/business-drill.mjs",
     "recovery": "node tools/recovery-drill.mjs",
     "deliver": "node scripts/build-demo-delivery.mjs",
+    "steward": "node tools/steward.mjs",
     "check:baseline": "node scripts/check-merge-baseline.mjs",
     "check:legacy": "node scripts/check-legacy-paths.mjs"
   },
