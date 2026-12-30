@@ -1,0 +1,15 @@
+schema: armywan.dsh-settings-skill-registry.v1
+registry_version: 1
+generated_at: "2026-12-30T11:45:00+08:00"
+status: catalogued_not_installed_by_this_addition
+authority: "DSH Settings/DSH skill loader exposes active skills. This file records non-secret inventory and lifecycle state."
+active_bindings: []
+candidate_assets:
+  - {id: SK-GOV-RECEIPT, kind: armywan_module, status: implemented_in_staging, path: core/approvals.mjs}
+  - {id: SK-GOV-AUDIT, kind: armywan_module, status: implemented_in_staging, path: core/ledger.mjs}
+  - {id: SK-PLAN-DISCOVERY, kind: armywan_module, status: implemented_in_staging, path: governance/lifecycle/lifecycle.yaml}
+  - {id: SK-SMART-HARDWARE-VIDEO-ROUTING, kind: proposed_skill, status: proposed_only, installed: false}
+  - {id: SK-APP-UI-AUTHENTICITY, kind: proposed_skill, status: proposed_only, installed: false}
+  - {id: SK-SCREEN-COMPOSITING, kind: proposed_skill, status: proposed_only, installed: false}
+unknown_or_unverified_skill_must_not_be_described_as_active: true
+installation_lifecycle_ref: docs/capability/skill-mcp-plugin-lifecycle.md

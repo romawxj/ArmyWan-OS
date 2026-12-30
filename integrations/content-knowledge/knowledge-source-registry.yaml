@@ -1,0 +1,18 @@
+schema: armywan.content-knowledge-registry.v1
+registry_version: 1
+generated_at: "2026-12-30T11:45:00+08:00"
+collection_status: NOT_COLLECTED
+authority: "Founder-owned product and brand knowledge is an input, not something the model may invent."
+no_source_means: [NOT_FACT_VERIFIED, CONTENT_BLOCKED_KNOWLEDGE_MISSING]
+source_categories:
+  product: "hardware, software, mini program, app, features, specifications, price and roadmap"
+  brand: "positioning, values, tone, visual identity, forbidden phrasing and trademark rules"
+  audience: "people, scenes, pains, desires, purchase barriers and language preferences"
+  evidence: "scientific, academic, medical and regulatory sources with citation and update time"
+  business_goal: "awareness, acquisition, conversion, repeat purchase, brand trust or internal education"
+  asset: "logo, product shots, licensed material, music, fonts, video and copyright status"
+  platform_rule: "account permissions, content limitations, dimensions, duration, frequency, review and advertising constraints"
+required_source_fields: [id, category, title, source, version, owner, valid_from, valid_to, credibility, content_hash, licence_or_authorization, truth_status]
+allowed_truth_statuses: [VERIFIED, OWNER_APPROVED, EXPIRED, UNVERIFIED, REVOKED]
+health_and_therapy_rule: "A statement about sleep, health, therapy, body or psychology may not be published as a certain medical claim without reviewed evidence and a matching evidence source reference."
+sources: []

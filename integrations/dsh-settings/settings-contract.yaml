@@ -1,10 +1,45 @@
-schema: armywan.dsh-settings-contract.v1
+schema: armywan.dsh-settings-contract.v2
 contract_id: armywan-dsh-settings-contract
-version: 1
+version: 2
+contract_version: 2
 status: active_staging_only
 scope: "Read-only description of DSH settings that ArmyWan may inspect. This file is not a credential, an exporter, or a production approval."
 expected_profile: desktop-isolated
 expected_dsh: 0.4.0-rc.2
+observed_dsh: 0.4.0-rc.2
+verified_production_target: null
+compatibility_note: "0.4.0-rc.2 is an isolated candidate, not the stable 0.4.0 target. No version is approved for production by this contract."
+
+runtime_state:
+  production_dispatch_allowed: false
+  migration_ready: false
+  external_publish_allowed: false
+  paid_action_allowed: false
+  live_profile_switch_allowed: false
+  evaluated_at: "2026-12-30"
+
+environment_roles:
+  - id: legacy-production
+    purpose: "frozen old DSH, old ArmyWan and old profile for rollback and history"
+    write_policy: read_only_after_freeze
+    accepts_new_business: false
+    actual_state: NOT_FROZEN_BY_THIS_CHANGE
+  - id: staging
+    purpose: "isolated candidate DSH, ArmyWan staging, harmless tests and internal exercises"
+    write_policy: controlled_write
+    accepts_new_business: false
+    actual_state: ACTIVE_ISOLATED
+  - id: production
+    purpose: "single environment allowed to accept real business only after founder-signed release"
+    write_policy: founder_release_only
+    accepts_new_business: false
+    actual_state: NOT_ENABLED
+  - id: archive
+    purpose: "Git bundles, encrypted profile backups, audit evidence, deliverables and migration reports"
+    write_policy: controlled_append_only
+    actual_state: PRESENT
+required_task_identity_fields: [environment_id, case_id, actor_id, commit_sha, profile_id, settings_fingerprint]
+single_active_environment_per_case: true
 
 source_of_truth:
   settings_page: "DSH Settings is the only authority for the active provider, model, account, MCP and bundle selections."
@@ -24,6 +59,32 @@ repository_boundary:
     - "Copied DSH internal database or browser local storage"
   export_rule: "A sanitized export may state that a secret is present as a boolean and must assert secret_value_exported: false. The fingerprint script rejects secret-like fields and values before hashing."
 
+configuration_sources:
+  provider_and_model_selection: "DSH Settings page"
+  account_and_oauth_authorization: "DSH Settings page and interactive user authorization only"
+  secrets: "DSH secure store only; never copied, parsed, exported or hashed by ArmyWan"
+  mcp_bundle_plugin_skill: "DSH Settings pages and controlled bundle management; Git records only non-secret contracts, references and derived status"
+  raw_internal_database_editing: forbidden
+  secret_ref_format: "opaque_reference_only"
+  secret_material_in_git: forbidden
+
+account_policy:
+  allowed_statuses: [PRESENT_AND_VALID, PRESENT_BUT_EXPIRED, MISSING, REAUTH_REQUIRED, SCOPE_CHANGED, NOT_TESTED, DISABLED_BY_POLICY]
+  unknown_is_never_valid: true
+  secrets_or_oauth_tokens_preapproved: false
+  recovery_requires_settings_page_or_interactive_reauth: true
+  founder_must_be_told: [required_provider, required_account_role, required_scopes, whether_paid, whether_external_content_is_sent, reauthorization_steps]
+
+model_policy:
+  model_and_capability_registries_are_separate: true
+  route_by: [business_goal, content_form, platform_spec, budget, brand_risk, deadline, modality_and_tool_capability]
+  must_not_route_only_because_configured: true
+  required_model_categories: [text_reasoning, image, video, speech_audio, embedding_retrieval]
+  models_without_tool_call_cannot_enter_planner_tool_loop: true
+  silent_degradation_forbidden: true
+  unavailable_code: MODEL_CAPABILITY_BLOCKED
+  every_media_call_records: [model_id, input_asset_manifest, prompt_version, resolution, duration, estimated_and_actual_cost, account_ref, approval_ref, output_hash]
+
 required_roles:
   primary-planner:
     purpose: "Governed planning, review and decomposition; no side effect without a valid ArmyWan receipt."
@@ -42,6 +103,30 @@ permissions:
   dispatch_required_tools: [write, edit, apply_patch, pwsh, subagent, mcp, network]
   staging_policy: "Only read_only_tools are pre-approved. Every dispatch_required_tools capability needs an ArmyWan-approved, single-use dispatch record. A DSH settings-page health result never grants that dispatch."
   production_policy: "production_dispatch_allowed remains false until the separately required founder-signed release exists."
+
+content_policy:
+  knowledge_sources_required: true
+  required_source_categories: [product, brand, audience, evidence, business_goal, asset, platform_rule]
+  each_source_records: [source, version, owner, valid_from, valid_to, credibility, content_hash, licence_or_authorization]
+  unverified_health_or_therapy_claim_must_not_be_committed_as_fact: true
+  required_baseline_fields: [content_baseline_id, business_goal, audience, knowledge_source_ids, factual_review, brand_review, copyright_review, platform_review]
+  platform_variant_must_bind_to_one_baseline: true
+  derived_variant_records: [platform_variant_id, platform, dimensions, duration, title, caption, cover, tags, cta, asset_manifest_hash]
+  pre_publish_deduplication: [content_fingerprint, idempotency_key]
+
+publication_policy:
+  conservative_order: [official_api_or_cli, approved_mcp_or_connector, controlled_browser_with_human_takeover]
+  browser_must_not_bypass: [captcha, anti_bot_risk_control, platform_review, permission_application, login_approval]
+  statuses: [DRAFT_CREATED, READY_FOR_REVIEW, APPROVED_FOR_PUBLISH, SUBMITTED, PROCESSING, PUBLISHED, PLATFORM_REJECTED, FAILED_RETRYABLE, FAILED_TERMINAL, RECALLED_OR_DELETED]
+  generate_may_be_automatic: true
+  draft_may_be_automatic: true
+  external_publish_requires_explicit_or_scoped_prior_authorization: true
+  paid_action_requires_matching_approval: true
+  deletion_or_high_impact_action_requires_matching_approval: true
+  default_unknown_platform_state: BLOCKED
+  real_publication_is_not_enabled_by_this_repository: true
+  rollback_means: [stop_future_dispatch, revoke_pending_jobs, request_platform_takedown_when_supported, record_exposed_scope, preserve_receipts, notify_founder]
+  local_file_deletion_is_not_external_rollback: true
 
 real_llm_test_requirements:
   account_class: internal_test_account
@@ -70,3 +155,25 @@ release_conditions:
     - root_verify
   production_dispatch_allowed_default: false
   production_dispatch_requires: "Separate founder-signed production release. This contract and healthcheck never set production_dispatch_allowed to true."
+  formal_release_card:
+    signer: founder
+    production_dispatch_allowed_default: false
+    external_publish_allowed_default: false
+    paid_action_allowed_default: false
+    external_publish_still_requires_platform_and_account_authorization: true
+    paid_action_still_requires_amount_and_business_rule_authorization: true
+    required_reports: [migration, compatibility, profile_restore, real_llm_loop, model_and_happywan_capability, account_and_mcp, platform_capability_and_constraints, desktop_host, github_protection, rollback, internal_business_drills, founder_signed_release_card]
+
+recovery_policy:
+  secret_backup_must_be_encrypted_or_rebuilt_from_settings_page: true
+  secret_values_are_never_restored_from_git: true
+  restoration_means_function_and_evidence_reestablished_not_file_count_only: true
+  must_recheck: [armywan_verify, unit_tests, configuration_fingerprint, real_capability_healthcheck, internal_drills]
+  rollback_must_not_double_consume_receipts: true
+  live_profile_modified_by_this_contract: false
+
+acceptance_policy:
+  technical_requirements: [supported_or_founder_approved_dsh_runtime, all_bundles_and_patches_resolved, effective_settings_fingerprint_generated, real_llm_staging_guard_loop, media_model_harmless_capability_and_cost_test, isolated_desktop_host, new_directory_restore, live_profile_rollback, protected_new_github_repo, three_consecutive_internal_business_drills, one_non_public_platform_staging_test]
+  business_requirements: [proactive_cross_department_planning, traceable_knowledge_sources, complete_baseline_variant_manifest_and_reviews, founder_usable_deliverables, hr_capability_gaps_and_validated_updates, truthful_model_capability_escalation]
+  pass_requires: [real_staging_evidence, founder_signature, no_unresolved_required_blockers]
+  green_tests_alone_are_never_release_approval: true

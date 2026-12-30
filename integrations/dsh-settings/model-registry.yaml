@@ -1,0 +1,56 @@
+schema: armywan.model-registry.v1
+registry_version: 1
+generated_at: "2026-12-30T11:45:00+08:00"
+status: contract_only_no_live_provider_verified
+authority:
+  configured_models: "DSH Settings pages only"
+  secret_values: "DSH secure store only"
+  repository_role: "Non-secret model/capability contracts and evidence state; never a credential store."
+  provider_or_model_configured: false
+role_assignments:
+  primary-planner: null
+  internal-test: null
+categories:
+  - {id: text_reasoning, purpose: "planning, collaboration, review, code and governed tool loops"}
+  - {id: image, purpose: "brand images, product images, covers and posters"}
+  - {id: video, purpose: "video generation, extension and editing"}
+  - {id: speech_audio, purpose: "TTS, ASR, music and sound effects"}
+  - {id: embedding_retrieval, purpose: "embeddings and knowledge retrieval"}
+models:
+  - id: happywan
+    official_name: HappyWan
+    category: video
+    provider: alibaba-cloud-model-studio
+    model_ref: null
+    status: NOT_CONFIGURED
+    configured_in_dsh_settings: false
+    runtime_verified: false
+    intended_use: "controlled reference-video generation or editing; never planning or tool calling"
+    supports:
+      video_generation: true
+      text_to_video: true
+      image_to_video: true
+      first_last_frame: true
+      reference_input: true
+      video_extension: true
+      video_edit: true
+      function_calling: false
+      structured_output: false
+      web_search: false
+      batch: false
+      fine_tuning: false
+    claimed_limits:
+      output_media: video
+      resolutions: [480P, 720P, 1080P]
+      max_duration_seconds: 45
+      pricing_basis: [output_seconds, output_resolution]
+      region_rate_limits: "must be checked in the account's Model Studio console"
+    claims_review:
+      status: OWNER_PROVIDED_PENDING_STAGING_RECHECK
+      evidence_kind: "owner-supplied capability statement, not a provider account test"
+      official_sources:
+        - https://docs.modelstudio.console.alibabacloud.com/en/model-studio/happywan
+        - https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference
+    required_before_use: [DSH Settings configuration, account validity, harmless staging call, cost record, output asset manifest]
+    missing_or_unverified_result: MODEL_CAPABILITY_BLOCKED
+    notes: "No happywan account, quota, cost, credential or actual call has been verified by this registry."

@@ -1,0 +1,51 @@
+schema: armywan.content-publish-policy.v1
+policy_version: 1
+generated_at: "2026-12-30T11:45:00+08:00"
+status: contract_only_staging_denied
+default_decision: BLOCKED
+states: [DRAFT_CREATED, READY_FOR_REVIEW, APPROVED_FOR_PUBLISH, SUBMITTED, PROCESSING, PUBLISHED, PLATFORM_REJECTED, FAILED_RETRYABLE, FAILED_TERMINAL, RECALLED_OR_DELETED]
+transitions:
+  DRAFT_CREATED: [READY_FOR_REVIEW, FAILED_TERMINAL]
+  READY_FOR_REVIEW: [APPROVED_FOR_PUBLISH, DRAFT_CREATED, FAILED_TERMINAL]
+  APPROVED_FOR_PUBLISH: [SUBMITTED, FAILED_TERMINAL, DRAFT_CREATED]
+  SUBMITTED: [PROCESSING, FAILED_RETRYABLE, FAILED_TERMINAL, PLATFORM_REJECTED, PUBLISHED]
+  PROCESSING: [PUBLISHED, PLATFORM_REJECTED, FAILED_RETRYABLE, FAILED_TERMINAL]
+  PUBLISHED: [RECALLED_OR_DELETED]
+  PLATFORM_REJECTED: [RECALLED_OR_DELETED]
+  FAILED_RETRYABLE: [SUBMITTED, FAILED_TERMINAL, RECALLED_OR_DELETED]
+  FAILED_TERMINAL: [RECALLED_OR_DELETED]
+  RECALLED_OR_DELETED: []
+channel_order: [official_api_or_cli, approved_mcp_or_connector, controlled_browser_with_human_takeover]
+channel_rules:
+  official_api_or_cli: {network: allowed_only_with_platform_and_account_authorization, still_requires_publish_approval: true}
+  approved_mcp_or_connector: {must_use_read_only_or_exact_scope_verified_connector: true, untrusted_install_allowed: false}
+  controlled_browser: {allowed_only_when_higher_channels_unavailable_or_unapproved: true, manual_takeover_required_for: [login, captcha, second_factor, final_public_submission, paid_action, deletion, account_security], forbidden_to_bypass: [captcha, risk_control, platform_review, permission_application]}
+actions:
+  generate_asset: {may_be_automatic_in_staging: true, paid_action_needs_approval: true, real_provider_needs_settings_configuration: true}
+  create_draft: {may_be_automatic_after_scope_and_account_check: true, requires_valid_platform_and_account: true}
+  external_publish: {explicit_approval_required: true, production_requires_founder_signed_release: true, scoped_prior_authorization_allowed: true}
+  paid_call: {exact_amount_or_bounded_budget_approval_required: true}
+  deletion_or_high_impact: {exact_scope_approval_required: true}
+prior_authorization:
+  allowed_only_for_known_low_risk_repeated_tasks: true
+  must_record: [approval_id, scope, accounts, platforms, content_baseline_ids, starts_at, expires_at, rate_limit, amount_cap_if_any, revocation_condition]
+  unknown_or_out_of_scope: BLOCKED
+pre_publish_required:
+  - content_baseline_and_variant_bound
+  - factual_review_passed
+  - brand_review_passed
+  - copyright_review_passed
+  - platform_constraints_validated_in_staging
+  - account_and_scope_validated_in_staging
+  - explicit_or_valid_scoped_approval
+  - content_fingerprint_and_idempotency_key
+  - cost_external_public_and_notification_risk_declared
+receipt_fields: [platform_task_id, published_at, account_ref, final_url_or_media_id, state, review_result, error_code, response_or_screenshot_evidence, content_version, asset_hashes]
+retry:
+  max_attempts_must_be_bounded: true
+  must_reuse_same_idempotency_key: true
+  never_resubmit_after_unknown_without_reconciliation: true
+  manual_takeover_conditions: [captcha, login_or_reauth, ambiguous_prior_submission, platform_review_hold, publish_limit, unexpected_paid_requirement]
+rollback:
+  semantics: [stop_future_dispatch, revoke_pending_jobs, request_delete_hide_unlist_when_platform_supports, record_exposure_scope, preserve_platform_receipts, notify_founder]
+  local_file_deletion_is_not_rollback: true

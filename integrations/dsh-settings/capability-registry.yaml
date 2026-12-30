@@ -1,0 +1,53 @@
+schema: armywan.capability-registry.v1
+registry_version: 1
+generated_at: "2026-12-30T11:45:00+08:00"
+status: contract_only_no_live_capability_claim
+match_policy:
+  default: deny
+  all_required_boolean_flags_must_be_true: true
+  model_category_must_be_allowed: true
+  confirmed_status_alone_is_not_execution_permission: true
+  missing_or_unverified_result: MODEL_CAPABILITY_BLOCKED
+required_capability_sets:
+  text_tool_planning:
+    allowed_categories: [text_reasoning]
+    required_flags: {text: true, tool_call: true, structured_output: true}
+  text_review:
+    allowed_categories: [text_reasoning]
+    required_flags: {text: true, structured_output: true}
+  image_generation:
+    allowed_categories: [image]
+    required_flags: {image_generation: true}
+  video_generation:
+    allowed_categories: [video]
+    required_flags: {video_generation: true}
+  video_editing:
+    allowed_categories: [video]
+    required_flags: {video_edit: true}
+  speech_generation:
+    allowed_categories: [speech_audio]
+    required_flags: {speech_generation: true}
+  speech_recognition:
+    allowed_categories: [speech_audio]
+    required_flags: {speech_recognition: true}
+  knowledge_retrieval:
+    allowed_categories: [embedding_retrieval]
+    required_flags: {embedding: true}
+routes:
+  - {id: executive_planning, capability_set: text_tool_planning, roles: [primary-planner]}
+  - {id: department_review, capability_set: text_tool_planning, roles: [primary-planner]}
+  - {id: code_change, capability_set: text_tool_planning, roles: [primary-planner]}
+  - {id: product_image, capability_set: image_generation, roles: []}
+  - {id: cover_or_poster, capability_set: image_generation, roles: []}
+  - {id: short_video, capability_set: video_generation, roles: []}
+  - {id: video_extension_or_edit, capability_set: video_editing, roles: []}
+  - {id: voiceover, capability_set: speech_generation, roles: []}
+  - {id: subtitle_transcription, capability_set: speech_recognition, roles: []}
+  - {id: knowledge_lookup, capability_set: knowledge_retrieval, roles: []}
+explicit_non_routes:
+  - {route: executive_planning, forbidden_category: video, reason: "HappyWan lacks function calling and structured output"}
+  - {route: department_review, forbidden_category: video, reason: "video generation cannot replace text/tool reasoning"}
+proactive_escalation:
+  required_fields: [business_goal, current_model_limit, verified_failure_evidence, required_model_category_and_capabilities, recommended_provider_and_model, estimated_cost_and_permissions, new_credentials_or_account_needed, staging_validation_plan, alternative_without_new_model]
+  silent_downgrade_to_weaker_model_allowed: false
+  treat_unverified_health_content_as_fact_allowed: false

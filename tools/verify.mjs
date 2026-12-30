@@ -5,6 +5,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { ROOT, parseYamlFile, lockMatches } from './generate-registries.mjs';
 import { sha256Hex } from '../core/canonical.mjs';
+import { evaluateFinalRequirements } from '../integrations/stage-control/control-plane.mjs';
 
 const checks = [];
 const scan = (id, fn) => { try { const detail = fn(); checks.push({ id, status: 'PASS', ...(detail ?? {}) }); } catch (e) { checks.push({ id, status: 'FAIL', error: e.message }); } };
@@ -83,6 +84,15 @@ scan('core-unit-and-negative-tests', () => {
   for (const m of stdout.matchAll(/fail (\d+)/g)) failed += Number(m[1]);
   need(run.status === 0 && failed === 0 && passed >= 11, `unit tests failed (exit ${run.status}, pass ${passed}, fail ${failed}) ${stderr.slice(-400)}`);
   return { exit_code: run.status, tests_passed: passed, tests_failed: failed };
+});
+scan('final-requirements-control-plane', () => {
+  const report = evaluateFinalRequirements();
+  need(report.configuration_valid, `final requirements contract invalid: ${report.invariant_errors.join('; ')}`);
+  for (const key of ['production_dispatch_allowed', 'migration_ready', 'external_publish_allowed', 'paid_action_allowed', 'live_profile_switch_allowed']) {
+    need(report.release[key] === false, `release flag ${key} must remain false in staging verification`);
+  }
+  need(report.evidence_performed_by_this_check.length === 0, 'pure requirements check must not claim to perform evidence');
+  return { verdict: report.verdict, ready: report.ready, unresolved_blockers: report.blockers.length, counts: report.counts };
 });
 const report = { schema: 'armywan.verify.v1', started_at: new Date().toISOString(), finished_at: null, environment: { node: process.version, platform: process.platform, repo: ROOT }, result: checks.every((c) => c.status === 'PASS') ? 'PASS' : 'FAIL', summary: { passed: checks.filter((c) => c.status === 'PASS').length, failed: checks.filter((c) => c.status === 'FAIL').length }, checks };
 report.finished_at = new Date().toISOString();

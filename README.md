@@ -34,10 +34,11 @@ npm run drill
 | DSH 模型→工具循环（rc.2 隔离，确定性协议 mock） | **候选真实 headless DSH 经 main model request 发出 `write` tool_use；真实 DSH 把 guard 拒绝或成功结果反馈入下一模型请求**。pre/closed 拒绝且无文件；post 仅 1 次调用并写出精确内容。官方 mock 驱动，不是实 LLM 推理，不证明其他工具或生产放行 | `tools/dsh-model-loop-probe.mjs`, `integrations/dsh-mock-llm/`, `docs/dsh-adapter.md` |
 | DSH rc.2 隔离 profile 配置加载演练（初始基线） | **PARTIAL / NO-GO**：备份副本 16,646 个文件、整树摘要未变；候选 `--dump-config` 退出 0，但跳过 6 个不兼容/不可解析 bundle，另有 3 个 patch 条目缺失。配置装载降级，不是可用迁移，更非 live 切换或桌面 host 验收 | `tools/dsh-profile-migration-probe.mjs`, `docs/dsh-adapter.md` |
 | DSH rc.2 隔离 profile 升级与清理（2026-12-30 增量） | **配置层部分改善、仍为 NO-GO**：仅在 ignored 副本中用 `pnpm@11.28.5 --ignore-scripts` 将 qwen→1.8.0、wecom/sidechat→0.4.0-rc.2、blender 从 registry 重装 1.0.0；移除 3 条已证实 disabled 的市场残留 patch。重跑 `--dump-config` exit 0，跳过 bundle 从 6 降到 **2**（viewer、desktop-host）、缺失 patch 从 3 降到 **0**。4 个 bundle 仅配置组合被接受，**未做 runtime/UI/账户/MCP/真实 LLM 测试**，不得写成 LOADED_AND_VERIFIED | `evidence/dsh-settings-20261230/isolated-upgrade-summary.json`, `integrations/dsh-settings/bundle-policy.yaml` |
-| DSH 设置页→安全存储→脱敏指纹→就绪门 | **契约与健康门已实装；真实 DSH 0.4 Settings 页面尚未采集**：SSO 等真实设置必须成为唯一权威，ArmyWan 只接收脱敏引用与指纹；当前 11 门 **3 PASS / 8 BLOCKED**（其中 4 个 BLOCKED 为 MISSING 证据），`migration_ready=false`、`production_dispatch_allowed=false`。`root_verify` 已接入该仓真实 7/7 报告并通过；真实 LLM 安全循环、真实账户、MCP、桌面 host、回滚到可运行 rc.2 状态仍未验收 | `integrations/dsh-settings/`, `docs/dsh-adapter.md` |
+| DSH 设置页→安全存储→脱敏指纹→就绪门 | **契约与健康门已实装；真实 DSH 0.4 Settings 页面尚未采集**：SSO 等真实设置必须成为唯一权威，ArmyWan 只接收脱敏引用与指纹；当前 11 门 **3 PASS / 8 BLOCKED**（其中 4 个 BLOCKED 为 MISSING 证据），`migration_ready=false`、`production_dispatch_allowed=false`。`root_verify` 已接入该仓真实 8/8 报告并通过（40 项测试）；真实 LLM 安全循环、真实账户、MCP、桌面 host、回滚到可运行 rc.2 状态仍未验收 | `integrations/dsh-settings/`, `docs/dsh-adapter.md` |
 | DSH 预升级快照回滚演练 | **字节恢复 PASS、端到端回滚未完成**：对 ignored 一次性副本模拟部分升级损坏（改坏 qwen manifest、删 patch 文件），从 pre-upgrade 快照恢复后整树 SHA-256 与原快照一致；rc.2 对该恢复态仍报 6 skip + 3 missing，旧桌面 runtime 重新打开未测、live 回滚未做 | `tools/dsh-profile-rollback-drill.mjs`, `evidence/dsh-settings-20261230/rollback-drill.json` |
 | DSH 稳定 0.4.0 与 live profile 热迁移 | **未实装/未执行**；稳定 `0.4.0` npm 仍 E404；`dispatch_allowed=false` | `compatibility/dsh.yaml` |
 | 真实客户/付费/外部发布/GitHub 生产授权 | **未使用** | 状态见 `OPERATIONS.md` |
+| 最终总要求的四环境/模型能力/内容知识/平台约束控制面（2026-12-30-01） | **契约已实装、纯控制面自洽、真实验收仍 BLOCKED**：设置契约 v2；HappyWan 仅登记为未配置、无工具调用的候选视频模型，任一文本规划路由 `MODEL_CAPABILITY_BLOCKED`；七类知识源为空、六平台均未 staging 验证、六账号均 `NOT_TESTED`、无生效 Skill 绑定；发布门、幂等键、指纹、状态机、能力缺口与恢复契约有 16 项新增负向/边界测试；无真实外部调用 | `tools/check-final-requirements.mjs`, `integrations/stage-control/control-plane.mjs`, `deliverables/FINAL-AUD-20261230-01.md` |
 
 ## 仓库地图
 
@@ -47,6 +48,8 @@ npm run drill
 - `workflows/`、`skills/`、`integrations/`、`compatibility/`：流程、能力目录、集成边界、兼容性实测。
 - `tools/verify.mjs`：唯一验收入口；`tools/business-drill.mjs`：内部演练；`tools/recovery-drill.mjs`：备份/损坏检测/恢复/回滚演练。
 - `docs/`：迁移报告、验收报告、旧规则到新规则的映射、待创始人完成的外部动作、DSH guard 隔离探针说明。
+- `integrations/content-knowledge/`、`integrations/content-platforms/`、`docs/content/`：知识源、六平台约束声明、账号引用与审核/发布/撤回契约（待真实 staging 复核）。
+- `integrations/stage-control/`、`docs/capability/`、`docs/migration/`：模型能力路由、发布纯门、能力缺口状态机、旧资产处置与恢复回滚契约。
 
 ## 安全与审批的硬规则
 

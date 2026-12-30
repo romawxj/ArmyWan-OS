@@ -1,0 +1,109 @@
+schema: armywan.platform-constraints.v1
+registry_version: 1
+generated_at: "2026-12-30T11:45:00+08:00"
+claim_status: OWNER_PROVIDED_OFFICIAL_SOURCE_CLAIMS_PENDING_STAGING_RECHECK
+verification_rule: "No platform below is enabled. A platform becomes usable for one scoped task only after a live staging check records source version, account/scope validity, constraints and the exact allowed operation."
+default_unknown_platform_state: BLOCKED
+platforms:
+  - id: wechat_official_account
+    name: WeChat Official Account
+    staging_verified: false
+    status: STAGING_NOT_AUTHORIZED
+    preferred_channel: official_wechat_server_api
+    permitted_channels: [official_wechat_server_api, controlled_browser_with_human_takeover]
+    official_sources:
+      - https://developers.weixin.qq.com/doc/subscription/api/public/api_freepublish_submit.html
+      - https://developers.weixin.qq.com/doc/subscription/api/
+    source_claims:
+      - "freepublish/submit accepts an existing saved article draft for publication, but submission success is not final publication success."
+      - "The service must consume final publish job events and track original-content review and platform review."
+      - "The source states an authenticated/verified subject requirement and possible API access revocation for ineligible account types; actual account eligibility must be checked."
+    required_variant_fields: [title, body, digest, cover_asset_manifest, media_type]
+    operational_requirements:
+      - track_article_draft_id
+      - track_publish_job_id
+      - consume_platform_publish_event
+      - record_original_review_and_platform_review_result
+    supported_media_types: [rich_text_article, image, text]
+    constraints_pending_staging: [account_subject_verification, access_token_or_authorizer_permission, content_review_rules, rate_limits]
+  - id: xiaohongshu
+    name: Xiaohongshu / RED
+    staging_verified: false
+    status: STAGING_NOT_AUTHORIZED
+    preferred_channel: official_approved_open_platform_api
+    permitted_channels: [official_approved_open_platform_api, controlled_browser_with_human_takeover]
+    official_sources:
+      - https://openaccount.xiaohongshu.com/docs/api-reference
+      - https://openaccount.xiaohongshu.com/docs/quick-start
+    source_claims:
+      - "The public API reference shows OAuth, authorization scopes, code exchange, access/refresh tokens, token state and web or QR device authorization."
+      - "An authorization API does not by itself prove that automatic note publishing is available; a publishing endpoint must be verified in the approved app scope."
+      - "A device_code is server-side sensitive material and must never be put in a browser, QR code, log or repository."
+    required_variant_fields: [media_type, assets, title, caption, tags]
+    constraints_pending_staging: [approved_application_capabilities, publish_endpoint_scope, refresh_token_lifetime, media_specs, rate_limits, browser_final_confirmation_point]
+  - id: douyin
+    name: Douyin
+    staging_verified: false
+    status: STAGING_NOT_AUTHORIZED
+    preferred_channel: douyin_open_api
+    permitted_channels: [douyin_open_api, controlled_browser_with_human_takeover]
+    official_sources:
+      - https://open.douyin.com/platform/resource/docs/ability/content-management/douyin-publish-solution
+      - https://developer.open-douyin.com/docs-page
+    source_claims:
+      - "The official publishing solution supports third-party video or image publishing and can query review, deletion and interaction states when the application is approved."
+      - "The default reviewed capability is video publishing and management; topics, mentions and optional POI/mini-program capabilities require the corresponding permission."
+      - "Owner-provided limits include video under 4 GB and 15 minutes, images under 100 MB, and risk to brand logos or watermarks; recheck exact current rules in staging."
+    required_variant_fields: [media_type, assets, title_or_caption, tags]
+    constraints_pending_staging: [application_review_status, approved_publish_capability, optional_capability_scopes, accepted_aspect_ratios, minimum_resolution, media_size_and_duration_rules, rate_limits, public_privacy_and_notification_setting]
+  - id: youtube
+    name: YouTube
+    staging_verified: false
+    status: STAGING_NOT_AUTHORIZED
+    preferred_channel: youtube_data_api_v3
+    permitted_channels: [youtube_data_api_v3, controlled_browser_with_human_takeover]
+    official_sources:
+      - https://developers.google.com/youtube/data/reference/rest/v3/videos/insert
+      - https://developers.google.com/youtube/data/reference/rest
+    source_claims:
+      - "videos.insert uploads a video with metadata and supports explicit privacy settings; a resumable media upload URI is involved."
+      - "OAuth grant with upload permission, channel/content-owner relationship, MIME type, file size and upload quota must be verified."
+      - "The default privacy value may be public; ArmyWan must explicitly choose private or unlisted for staging and public only after approval."
+    required_variant_fields: [media_type, asset, title, description, tags, privacy_status, self_declared_made_for_kids, notify_subscribers]
+    constraints_pending_staging: [oauth_channel_grant, daily_upload_quota, video_mime_and_size, allowed_metadata_lengths, audience_and_publication_settings, notification_choice, rate_limits]
+  - id: tiktok
+    name: TikTok
+    staging_verified: false
+    status: STAGING_NOT_AUTHORIZED
+    preferred_channel: tiktok_content_posting_api
+    permitted_channels: [tiktok_content_posting_api, controlled_browser_with_human_takeover]
+    official_sources:
+      - https://developers.tiktok.com/docs/en/content-posting-api-overview
+      - https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
+      - https://developers.tiktok.com/doc/scopes-overview
+    source_claims:
+      - "Content Posting API distinguishes Direct Post (video.publish) from uploading a draft (video.upload)."
+      - "Direct Post requires the app to be audited and approved and to show creator privacy/interaction settings; before approval direct posts may be restricted to private viewing."
+      - "Scopes, creator authorization, media URL domain ownership and per-day posting/draft limits must be checked for the actual app and account."
+    required_variant_fields: [media_type, asset, caption, privacy_level, interaction_settings, disclosure_flags]
+    constraints_pending_staging: [app_audit_and_approval_state, direct_post_switch, approved_scopes, verified_media_domain, daily_publish_and_draft_limits, supported_media_specs, available_privacy_levels, creator_review_points]
+  - id: instagram
+    name: Instagram
+    staging_verified: false
+    status: STAGING_NOT_AUTHORIZED
+    preferred_channel: instagram_content_publishing_api
+    permitted_channels: [instagram_content_publishing_api, controlled_browser_with_human_takeover]
+    official_sources:
+      - https://developers.facebook.com/documentation/instagram-platform/content-publishing
+      - https://developers.facebook.com/products/instagram/apis/
+    source_claims:
+      - "Official content publishing supports single images, videos, Reels and carousels for professional accounts through a media container then media_publish."
+      - "Media must be reachable at a public URL when the API fetches it; the account type and publishing permission must be validated."
+      - "The official page lists publishing rate limits and media/format/carousel constraints; Page Publishing Authorization and container status may gate the flow."
+    required_variant_fields: [media_type, asset, caption, container_type]
+    constraints_pending_staging: [professional_account_check, approved_app_permission, page_publishing_authorization, public_fetchable_media_requirement, container_processing_status, per_24h_rate_limit, image_video_carousel_specs]
+integration_assertions:
+  staging_verified_entries: 0
+  real_platform_calls_made: 0
+  real_publications_made: 0
+  no_credential_or_token_in_registry: true

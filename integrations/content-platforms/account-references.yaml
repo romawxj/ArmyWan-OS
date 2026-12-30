@@ -1,0 +1,58 @@
+schema: armywan.content-platform-account-references.v1
+registry_version: 1
+generated_at: "2026-12-30T11:45:00+08:00"
+collection_status: NOT_COLLECTED
+credential_boundary: "Only DSH Settings and secure store or an interactive platform authorization may create or restore credentials. Every secret_ref is an opaque reference, never a value."
+accounts:
+  - platform: wechat_official_account
+    account_ref: null
+    status: NOT_TESTED
+    secret_ref: null
+    account_type_verified: false
+    required_account_capability: "a verified subject with the platform publishing API permission; account type must be checked in staging"
+    required_scopes: [official_publishing_api_access]
+    authorization_validated_at: null
+  - platform: xiaohongshu
+    account_ref: null
+    status: NOT_TESTED
+    secret_ref: null
+    account_type_verified: false
+    required_account_capability: "an approved official application and only the capabilities present in the granted scopes"
+    required_scopes: [official_oauth_authorized_scope_set_pending_review]
+    authorization_validated_at: null
+  - platform: douyin
+    account_ref: null
+    status: NOT_TESTED
+    secret_ref: null
+    account_type_verified: false
+    required_account_capability: "approved application with content publishing capability, including extra scopes for optional features"
+    required_scopes: [content_publish_capability_pending_console_verification]
+    authorization_validated_at: null
+  - platform: youtube
+    account_ref: null
+    status: NOT_TESTED
+    secret_ref: null
+    account_type_verified: false
+    required_account_capability: "OAuth-granted channel permission and available upload quota"
+    required_scopes: ["https://www.googleapis.com/auth/youtube.upload"]
+    authorization_validated_at: null
+  - platform: tiktok
+    account_ref: null
+    status: NOT_TESTED
+    secret_ref: null
+    account_type_verified: false
+    required_account_capability: "Content Posting API access, required scopes and per-app direct-post approval where applicable"
+    required_scopes: [video.publish, video.upload]
+    authorization_validated_at: null
+  - platform: instagram
+    account_ref: null
+    status: NOT_TESTED
+    secret_ref: null
+    account_type_verified: false
+    required_account_capability: "professional account, approved Meta application and applicable publishing permissions or authorizations"
+    required_scopes: [instagram_content_publish]
+    authorization_validated_at: null
+reauthorization_guidance:
+  required_for: [MISSING, PRESENT_BUT_EXPIRED, REAUTH_REQUIRED, SCOPE_CHANGED, NOT_TESTED]
+  owner_contact_fields: [platform, account_role, required_scopes, whether_paid, whether_content_will_be_sent_out, safe_authorization_steps]
+  do_not_collect: [passwords, api_keys, oauth_tokens, cookies, device_codes_in_browser_or_git, screenshots_with_credentials]
