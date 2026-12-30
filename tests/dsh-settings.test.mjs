@@ -105,9 +105,10 @@ test('dsh-settings: committed status is fail-closed and does not confuse placeho
   assert.equal(health.production_dispatch_allowed, false);
   assert.equal(health.overall_status, 'BLOCKED');
   assert.ok(health.failed_gates.includes('effective_settings'));
-  // Real staging model-loop evidence is now committed, but the remaining gates stay closed.
-  assert.ok(health.passed_gates.includes('real_llm_loop'));
-  assert.ok(!health.failed_gates.includes('real_llm_loop'));
+  // Raw staging evidence is intentionally ignored by Git. This checkout-level
+  // regression assertion must therefore not depend on whether that evidence
+  // directory exists; the synthetic complete-evidence test below covers the
+  // positive gate and the real workspace healthcheck evaluates the raw files.
   assert.ok(health.failed_gates.includes('desktop_host'));
 });
 
@@ -130,8 +131,6 @@ test('dsh-settings: isolated config acceptance is not promoted to a loaded bundl
   assert.equal(health.production_dispatch_allowed, false);
   assert.ok(health.failed_gates.includes('required_bundles'));
   assert.ok(!health.failed_gates.includes('required_patches'));
-  assert.ok(health.passed_gates.includes('real_llm_loop'));
-  assert.ok(!health.failed_gates.includes('real_llm_loop'));
   assert.ok(health.failed_gates.includes('desktop_host'));
   assert.ok(health.failed_gates.includes('rollback'));
 });
