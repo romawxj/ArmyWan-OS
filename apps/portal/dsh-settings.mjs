@@ -1188,6 +1188,151 @@ export function createDshSettings(options = {}) {
     return { id, packageName, installed: true, changed: true, backup, restartRequired: true };
   }
 
+  /* ---------------- profile snapshot (Git archive of local runtime state) ---------------- */
+  // 把本机 profile 的“非密钥配置”导出进仓库 corps-archive/profile-snapshot/：
+  // cordis.patch.yml、package.json、pnpm-workspace.yaml、cordis.yml 与 .credentials.yaml 的
+  // 引用名单。凭据值、账号授权记录、会话、日志、缓存、node_modules 一律不进 Git。
+  const SNAPSHOT_DIR_NAME = 'profile-snapshot';
+  const SNAPSHOT_FILES = ['cordis.patch.yml', 'package.json', 'pnpm-workspace.yaml', 'cordis.yml'];
+  const SNAPSHOT_SKIP_SEGMENTS = new Set(['node_modules', '.git', '.armywan-backups', 'backups']);
+
+  function snapshotRoot() {
+    return path.join(archiveRoot, SNAPSHOT_DIR_NAME);
+  }
+
+  // 快照目录是 archiveRoot（默认仓库内 corps-archive/），但测试夹具会把它指到系统临时目录；
+  // 守卫只要求目标落在快照根内，防止名称越界写盘。
+  function withinSnapshot(candidate) {
+    const relative = path.relative(snapshotRoot(), candidate);
+    return !!relative && !relative.startsWith('..') && !path.isAbsolute(relative);
+  }
+
+  function snapshotSecretFindings(text) {
+    const findings = [];
+    const patterns = [
+      ['sk-sp-', /sk-sp-[A-Za-z0-9_-]{8,}/g],
+      ['sk-32hex', /\bsk-[0-9a-f]{32}\b/g],
+      ['anthropic-key', /\bsk-ant-[A-Za-z0-9_-]{10,}\b/g],
+      ['bearer-token', /\bBearer\s+[A-Za-z0-9._~+/-]{20,}=*/gi],
+      ['jwt', /\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/g],
+      ['pem-private-key', /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g],
+      // 只匹配“用户名:密码@”形态；不能匹配 https://host/path，否则合法端点会被误判。
+      ['url-basic-auth', /\b[a-z][a-z0-9+.-]*:\/\/[^\s/@]+:[^\s@]+@[a-z0-9.-]+\//gi],
+    ];
+    for (const [label, pattern] of patterns) {
+      const hits = [...text.matchAll(pattern)];
+      if (hits.length) findings.push(`${label}×${hits.length}`);
+    }
+    return findings;
+  }
+
+  // Git 归档不能记录本机用户名路径。用可识别的占位符替换 Windows 用户目录
+  // （盘符:/Users/<用户名> 的 Windows 用户目录），其余路径段保留供人工改用。
+  function sanitizeSnapshotText(text) {
+    return text
+      .replace(/[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s"'`]+/gi, '<USER_HOME>')
+      // 开发期根目录同样不进入 Git；保留其他路径段，恢复前需替换为真实仓库位置。
+      .replace(/[A-Za-z]:[\\/]+数字军团[\\/]+ArmyWan/gi, '<CORPS_HOME>');
+  }
+
+  function credentialRefNames() {
+    try {
+      const document = parseYamlDoc(fs.readFileSync(credentialsPath, 'utf8'), '凭据库');
+      const refs = document.toJS()?.refs;
+      return refs && typeof refs === 'object' && !Array.isArray(refs) ? Object.keys(refs).sort() : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function buildSnapshotBundle() {
+    const files = [];
+    const missing = [];
+    for (const name of SNAPSHOT_FILES) {
+      const absolute = path.join(profileDir, name);
+      if (!fs.existsSync(absolute)) { missing.push(name); continue; }
+      const text = sanitizeSnapshotText(fs.readFileSync(absolute, 'utf8'));
+      const findings = snapshotSecretFindings(text);
+      if (findings.length) {
+        throw new DshSettingsError(409, 'SNAPSHOT_SECRET_SUSPECTED', `profile 的 ${name} 里疑似出现密钥形态的值（${findings.join('、')}）。快照不会写入这类内容；请先改用凭据引用再导出。`);
+      }
+      files.push({ name, text });
+    }
+    const refNames = credentialRefNames();
+    files.push({
+      name: 'credentials.refs.txt',
+      text: `# 本机 .credentials.yaml 的引用名单（只有名字，没有任何值）。\n# 值必须留在本机凭据库，恢复时由创始人重新录入。\n${refNames.join('\n')}\n`,
+    });
+    return { files, missing, refCount: refNames.length };
+  }
+
+  function snapshotDiffState() {
+    const root = snapshotRoot();
+    if (!fs.existsSync(root)) return { exists: false, changed: [], unchanged: [], added: [], removed: [], lastSnapshotAt: null };
+    const bundle = buildSnapshotBundle();
+    const disk = new Map();
+    const walk = (dir, rel = '') => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+        if (SNAPSHOT_SKIP_SEGMENTS.has(entry.name)) continue;
+        const nextRel = rel ? `${rel}/${entry.name}` : entry.name;
+        const absolute = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(absolute, nextRel);
+        else if (entry.isFile()) disk.set(nextRel, fileHash(absolute));
+      }
+    };
+    walk(root);
+    const live = new Map(bundle.files.map((file) => [file.name, crypto.createHash('sha256').update(file.text, 'utf8').digest('hex')]));
+    const changed = [];
+    const unchanged = [];
+    const added = [];
+    for (const [name, hash] of live) {
+      if (!disk.has(name)) added.push(name);
+      else if (disk.get(name) !== hash) changed.push(name);
+      else unchanged.push(name);
+    }
+    // MANIFEST.md 由 saveProfileSnapshot 写入，本身不参与“与本机配置”的差异计算；单独统计为 removed 会误导。
+    const removed = [...disk.keys()].filter((name) => !live.has(name) && name !== 'MANIFEST.md');
+    let lastSnapshotAt = null;
+    try { lastSnapshotAt = fs.statSync(path.join(root, 'MANIFEST.md')).mtime.toISOString(); } catch {}
+    return { exists: true, changed, unchanged, added, removed, lastSnapshotAt, fileCount: live.size };
+  }
+
+  function saveProfileSnapshot() {
+    const bundle = buildSnapshotBundle();
+    const before = snapshotDiffState();
+    if (!bundle.files.length) throw new DshSettingsError(409, 'SNAPSHOT_EMPTY', 'profile 目录里没有任何可导出的配置文件。');
+    const root = snapshotRoot();
+    fs.mkdirSync(root, { recursive: true });
+    const written = [];
+    for (const file of bundle.files) {
+      const target = path.join(root, file.name);
+      if (!withinSnapshot(target)) throw new DshSettingsError(409, 'SNAPSHOT_PATH_OUTSIDE_REPO', '快照目标越出归档目录，已停止。');
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, file.text, 'utf8');
+      written.push(file.name);
+    }
+    const manifest = [
+      '# Profile 快照清单',
+      '',
+      `- 来源：本机 DSH profile \`profiles/desktop\`（个人目录路径已替换为 \`<USER_HOME>\`）`,
+      `- 导出时间：${now().toISOString()}`,
+      `- 文件：${written.join('、')}`,
+      `- 凭据引用：${bundle.refCount} 个（仅名称，无值）`,
+      ...(bundle.missing.length ? [`- 本机缺失未导出：${bundle.missing.join('、')}`] : []),
+      '',
+      '本快照只包含 profile 的非密钥配置，供换机或重装后对照恢复。它不含 API Key 值、账号授权记录、会话、日志、缓存和 node_modules；个人目录路径已替换为 `<USER_HOME>`。第三方 npm 依赖需按 package.json 重新安装，含 `<CORPS_HOME>` 或 `<USER_HOME>` 占位的 patch 仍需人工物化。',
+      '',
+    ].join('\n');
+    fs.writeFileSync(path.join(root, 'MANIFEST.md'), manifest, 'utf8');
+    return {
+      written,
+      missing: bundle.missing,
+      refCount: bundle.refCount,
+      previousChanged: before.changed.length + before.added.length + before.removed.length,
+      gitHint: '用 git add corps-archive/profile-snapshot && git commit 提交；门户不会自动改写 Git 历史。',
+    };
+  }
+
   /* ---------------- aggregate state ---------------- */
   function getState() {
     const warnings = [];
@@ -1218,6 +1363,8 @@ export function createDshSettings(options = {}) {
     const skills = profile ? listSkills(profile, warnings) : [];
     const plugins = profile && patch ? listPlugins(profile, patch.text) : { installed: [], archived: [] };
     const accountRecords = credentials.records.map((entry) => ({ name: entry.name, kind: entry.kind }));
+    let snapshot = null;
+    try { snapshot = snapshotDiffState(); } catch (error) { warnings.push(`profile 快照比对失败：${error.message}`); }
     const consumersOf = (name) => [
       ...providers.filter((provider) => provider.apiKeyEnv === name).map((provider) => ({ kind: 'provider', id: provider.id })),
       ...mcp.entries.filter((entry) => {
@@ -1258,6 +1405,7 @@ export function createDshSettings(options = {}) {
       mcp: mcp.entries,
       skills,
       plugins,
+      snapshot,
       warnings,
     };
   }
@@ -1272,5 +1420,6 @@ export function createDshSettings(options = {}) {
     dshHome, profileDir, archiveRoot, credentialsPath, patchPath, packagePath, skillsRoot,
     getState, setCredential, deleteCredential, saveProvider, deleteProvider, saveDefaultModel,
     saveMcp, deleteMcp, setMcpEnabled, installSkill, installPlugin, matchesArchive,
+    saveProfileSnapshot, snapshotDiffState,
   };
 }

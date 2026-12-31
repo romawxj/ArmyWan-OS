@@ -9,8 +9,10 @@
   <link rel="icon" href="portal/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="portal/portal.css">
   <link rel="stylesheet" href="portal/dsh.css">
+  <link rel="stylesheet" href="portal/deliverables.css">
   <script src="portal/portal.js" defer></script>
   <script src="portal/dsh.js" defer></script>
+  <script src="portal/deliverables.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -63,8 +65,9 @@
         <a class="nav-link" href="#config" data-route="config"><span class="nav-num">02</span><span class="nav-copy"><strong>快速配置</strong><small>Tune your brief</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
         <a class="nav-link" href="#corps" data-route="corps"><span class="nav-num">03</span><span class="nav-copy"><strong>军团档案</strong><small>Roles &amp; rails</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
         <a class="nav-link" href="#dsh" data-route="dsh"><span class="nav-num">04</span><span class="nav-copy"><strong>模型与工具</strong><small>Models &amp; tools</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-        <a class="nav-link" href="#assets" data-route="assets"><span class="nav-num">05</span><span class="nav-copy"><strong>交付与目录</strong><small>What gets shipped</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-        <a class="nav-link" href="#guide" data-route="guide"><span class="nav-num">06</span><span class="nav-copy"><strong>上手与升级</strong><small>Start &amp; level up</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#deliverables" data-route="deliverables"><span class="nav-num">05</span><span class="nav-copy"><strong>交付物总览</strong><small>Employee outputs</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#assets" data-route="assets"><span class="nav-num">06</span><span class="nav-copy"><strong>交付与目录</strong><small>What gets shipped</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#guide" data-route="guide"><span class="nav-num">07</span><span class="nav-copy"><strong>上手与升级</strong><small>Start &amp; level up</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
       </nav>
       <div class="rail-note">
         <span class="rail-note-mark" aria-hidden="true">✳</span>
@@ -659,10 +662,36 @@
         </div>
       </section>
 
-      <!-- 05 · 交付与目录 -->
+      <!-- 05 · 交付物总览 -->
+      <section class="view" id="view-deliverables" data-view="deliverables" aria-labelledby="deliverables-live-title" hidden>
+        <header class="page-head">
+          <p class="eyebrow"><span class="eyebrow-line"></span>05 · EMPLOYEE DELIVERABLES</p>
+          <h1 id="deliverables-live-title">每个员工的成果，<span>验收前就能看见。</span></h1>
+          <p class="lead narrow">直连军团组织仓库与进行中的工作树：按任务列出负责人、台账状态、主目录成品和验收前草稿。未通过验收的文件明确标为草稿，不与正式交付混在一起。</p>
+        </header>
+        <div id="dlv-status" class="dlv-status panel" role="status"><span class="dlv-dot" aria-hidden="true"></span><span>读取组织仓库与工作树…</span></div>
+        <div id="dlv-summary" class="dlv-summary"></div>
+        <div class="dlv-toolbar panel">
+          <div id="dlv-tabs" class="dlv-tabs" role="group" aria-label="按状态筛选交付物"></div>
+          <label class="dlv-search"><span class="sr-only">搜索交付物</span><input id="dlv-query" type="search" placeholder="搜索编号、负责人、任务或文件名…"></label>
+          <button id="dlv-refresh" class="btn ghost small" type="button">刷新</button>
+        </div>
+        <div id="dlv-list" class="dlv-list" aria-live="polite"></div>
+        <div id="dlv-preview" class="dlv-preview" hidden role="dialog" aria-modal="true" aria-labelledby="dlv-preview-title">
+          <div class="dlv-preview-card panel">
+            <div class="dlv-preview-head">
+              <div><p class="dsh-kicker">READ-ONLY ARTIFACT PREVIEW</p><h2 id="dlv-preview-title">交付物预览</h2><small id="dlv-preview-meta"></small></div>
+              <button id="dlv-preview-close" class="btn ghost small" type="button" aria-label="关闭预览">关闭 ✕</button>
+            </div>
+            <pre id="dlv-preview-text"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · 交付与目录 -->
       <section class="view" id="view-assets" data-view="assets" aria-labelledby="assets-title" hidden>
         <header class="page-head">
-          <p class="eyebrow"><span class="eyebrow-line"></span>05 · WHAT GETS SHIPPED</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span>06 · WHAT GETS SHIPPED</p>
           <h1 id="assets-title">成果落在哪里，<span>责任也就在哪里。</span></h1>
           <p class="lead narrow">本仓是一份可复验的 staging 审计快照。下面展示真实的交付索引与本机目录，不把“记录已写”当成“业务已上线”。</p>
         </header>
@@ -703,10 +732,10 @@
         </section>
       </section>
 
-      <!-- 06 · 上手与升级 -->
+      <!-- 07 · 上手与升级 -->
       <section class="view" id="view-guide" data-view="guide" aria-labelledby="guide-title" hidden>
         <header class="page-head">
-          <p class="eyebrow"><span class="eyebrow-line"></span>06 · START &amp; LEVEL UP</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span>07 · START &amp; LEVEL UP</p>
           <h1 id="guide-title">第一次用军团？<span>照着这条路走就好。</span></h1>
           <p class="lead narrow">先用起来，再逐步升级。你不需要先成为技术专家；只有你明确在“模型与工具”页保存新凭据时，才需要输入密钥。</p>
         </header>

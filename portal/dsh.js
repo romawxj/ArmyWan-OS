@@ -698,11 +698,23 @@
       : '<div class="dsh-empty">Git 归档没有本地插件快照。</div>';
 
     const upstreamThird = thirdParty.filter((plugin) => !archiveByPackage.has(plugin.name)).length;
+    const snapshot = s.snapshot || null;
+    const snapshotChanged = snapshot?.exists ? (snapshot.changed.length + snapshot.added.length + snapshot.removed.length) : 0;
+    let snapshotHtml;
+    if (!snapshot || !snapshot.exists) {
+      snapshotHtml = `<p><strong>本机 profile 配置尚未导出到 Git</strong>：cordis.patch.yml、package.json 等目前只在这台电脑上。点“导出 profile 配置快照”会写入仓库 <code>corps-archive/profile-snapshot/</code>（不含任何密钥值），之后用 git 提交即完成备份。</p>`;
+    } else if (snapshotChanged > 0) {
+      snapshotHtml = `<p><strong>profile 配置与上次快照有 ${snapshotChanged} 处差异</strong>（${[...snapshot.changed, ...snapshot.added].slice(0, 4).map((name) => `<code>${esc(name)}</code>`).join('、')}${snapshotChanged > 4 ? ' 等' : ''}${snapshot.removed.length ? ` · 归档多余 ${snapshot.removed.length} 个` : ''}）。建议重新导出并提交，避免换机时丢配置。</p>`;
+    } else {
+      snapshotHtml = `<p><strong>profile 配置已同步进 Git</strong>：${snapshot.unchanged.length} 个文件与本机一致${snapshot.lastSnapshotAt ? `（上次导出 ${esc(snapshot.lastSnapshotAt.slice(0, 16).replace('T', ' '))}）` : ''}。</p>`;
+    }
     $('corps-live-coverage').innerHTML = `
       <strong>归档边界，别把清单当成全部已备份</strong>
       <p>Git 里是 ${archiveSkills.length} 个 Skill 快照和 ${archivedPlugins.length} 个本地开发插件源码快照（${aligned} 个与当前 live 一致、${modified} 个不同）。这些快照可能比本机已装版本新，页面只比较并标注差异，不会用旧 live 覆盖归档。当前本机可用 Skill ${availableSkills.length} 个：DSH 安装包内置/运行时 ${builtinSkills} 个、插件附带 ${bundledSkills} 个、Agents 等本机目录 ${externalSkills - codexSkills} 个；另有 ${codexSkills} 个 Codex 目录技能仅作本机外部只读展示，不计入 DSH 运行时可用数。这些技能随安装包或本机目录提供，不在这份归档里。另有 ${upstreamThird} 个第三方 npm 插件和 ${builtin} 个 DSH 内置包只登记在 profile，需要靠原安装来源恢复。</p>
       <p>含 &lt;CORPS_HOME&gt; 占位路径的归档插件不会显示“一键安装”，服务端也会拒绝直接复制；生成的 patch 和模块常量需要先换成真实开发根目录。该根目录下被插件引用的 org 知识库、提示词和运行数据也不在这份归档里。</p>
-      <p>本页 ${s.mcp.length} 条 MCP 定义均已列在上方；其中内置 / 插件提供的定义随插件加载，profile 覆盖与自定义 MCP 及密钥值只留在本机，不复制到 Git。写入凭据、登录授权和插件运行数据也不会进入归档。</p>`;
+      <p>本页 ${s.mcp.length} 条 MCP 定义均已列在上方；其中内置 / 插件提供的定义随插件加载，profile 覆盖与自定义 MCP 及密钥值只留在本机，不复制到 Git。写入凭据、登录授权和插件运行数据也不会进入归档。</p>
+      ${snapshotHtml}
+      <p><button class="btn primary small" type="button" data-dsh-action="snapshot-export">导出 profile 配置快照</button> <span class="dsh-form-help">导出内容只有非密钥配置文件与凭据引用名单；写完后仍需 git commit。</span></p>`;
   }
 
   /* ---------- mutations ---------- */
@@ -879,6 +891,23 @@
         const data = await api('POST', `/api/dsh/plugins/${encodeURIComponent(id)}/install`);
         toast(data.result?.restartRequired ? `插件 ${id} 已从 Git 归档安装到 profile；重启 DSH 后加载。` : `插件 ${id} 已安装或已存在。`);
       } catch (error) { toast(error.message, { bad: true }); if (S.data) renderAll(); }
+      return;
+    }
+    if (action === 'snapshot-export') {
+      button.disabled = true;
+      const original = button.textContent;
+      button.textContent = '导出中…';
+      try {
+        const data = await api('POST', '/api/dsh/profile-snapshot');
+        const result = data.result || {};
+        toast(`profile 配置快照已写入 corps-archive/profile-snapshot/（${(result.written || []).length} 个文件，凭据仅名单 ${result.refCount ?? 0} 条）。记得 git commit。`);
+      } catch (error) {
+        toast(error.message, { bad: true });
+      } finally {
+        button.disabled = false;
+        button.textContent = original;
+        await ensureLoaded(true);
+      }
       return;
     }
   }

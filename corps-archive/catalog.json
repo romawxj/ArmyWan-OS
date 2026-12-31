@@ -1,13 +1,17 @@
 {
   "schema": "armywan.corps-archive.v1",
-  "generated_at": "2026-12-30T15:00:11.432Z",
+  "generated_at": "2026-12-31T07:36:36.312Z",
   "archive_root": "corps-archive",
   "summary": {
     "skills": 59,
     "plugins": 3,
     "files": 370,
     "unique_files": 370,
-    "bytes": 5856676
+    "bytes": 5856676,
+    "profileSnapshot": {
+      "files": 6,
+      "bytes": 1170353
+    }
   },
   "skills": [
     {

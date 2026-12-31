@@ -2,9 +2,10 @@
 (function () {
   'use strict';
 
-  const ROUTES = ['home', 'config', 'corps', 'dsh', 'assets', 'guide'];
+  const ROUTES = ['home', 'config', 'corps', 'dsh', 'deliverables', 'assets', 'guide'];
   const ROUTE_TITLES = {
-    home: '总览', config: '快速配置', corps: '军团档案', dsh: '模型与工具', assets: '交付与目录', guide: '上手与升级',
+    home: '总览', config: '快速配置', corps: '军团档案', dsh: '模型与工具',
+    deliverables: '交付物总览', assets: '交付与目录', guide: '上手与升级',
   };
   const GITHUB = 'https://github.com/romawxj/ArmyWan-OS';
   const THEME_KEY = 'armywan-portal-theme';

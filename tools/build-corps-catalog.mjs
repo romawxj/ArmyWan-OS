@@ -92,6 +92,10 @@ const skills = fs.readdirSync(path.join(ARCHIVE, 'skills'), { withFileTypes: tru
   .filter((entry) => entry.isDirectory()).map((entry) => path.join(ARCHIVE, 'skills', entry.name)).sort().map(skillEntry);
 const plugins = fs.readdirSync(path.join(ARCHIVE, 'plugins'), { withFileTypes: true })
   .filter((entry) => entry.isDirectory()).map((entry) => path.join(ARCHIVE, 'plugins', entry.name)).sort().map(pluginEntry);
+// profile-snapshot/ 是门户「导出本机 profile 配置」写入的目录（cordis.patch.yml、package.json 等）。
+// 这里只把它登记进 catalog 的摘要，不重建其内容——快照文件由门户按当前本机 profile 导出。
+const snapshotDir = path.join(ARCHIVE, 'profile-snapshot');
+const snapshotFiles = fs.existsSync(snapshotDir) ? tree(snapshotDir) : [];
 const allFiles = [...skills, ...plugins].flatMap((item) => item.files);
 const catalog = {
   schema: 'armywan.corps-archive.v1',
@@ -103,9 +107,10 @@ const catalog = {
     files: allFiles.length,
     unique_files: new Set(allFiles.map((file) => file.sha256)).size,
     bytes: allFiles.reduce((sum, file) => sum + file.bytes, 0),
+    profileSnapshot: { files: snapshotFiles.length, bytes: snapshotFiles.reduce((sum, file) => sum + file.bytes, 0) },
   },
   skills: skills.map(({ files, ...item }) => item),
   plugins: plugins.map(({ files, ...item }) => item),
 };
 fs.writeFileSync(path.join(ARCHIVE, 'catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`);
-console.log(`catalog: ${skills.length} skills, ${plugins.length} plugins, ${allFiles.length} files, ${catalog.summary.bytes} bytes`);
+console.log(`catalog: ${skills.length} skills, ${plugins.length} plugins, ${allFiles.length} files, ${catalog.summary.bytes} bytes, profile-snapshot ${snapshotFiles.length} files`);

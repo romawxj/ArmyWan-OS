@@ -1,0 +1,77 @@
+/* Live employee deliverables: same paper/jade variables as the local command desk. */
+.dlv-status { display: flex; align-items: center; gap: 10px; padding: 12px 16px; margin-bottom: 16px; font-size: .8rem; color: var(--ink-soft); line-height: 1.6; }
+.dlv-status.is-warn { border-color: color-mix(in srgb, var(--warn) 36%, var(--line)); background: color-mix(in srgb, var(--warn-soft) 42%, var(--surface)); color: var(--ink); }
+.dlv-status.is-error { border-color: color-mix(in srgb, var(--danger) 36%, var(--line)); background: color-mix(in srgb, var(--danger-soft) 42%, var(--surface)); color: var(--danger); }
+.dlv-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent); }
+.dlv-status.is-warn .dlv-dot { background: var(--warn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--warn) 15%, transparent); }
+.dlv-status.is-error .dlv-dot { background: var(--danger); }
+.dlv-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.dlv-stat { padding: 17px 18px; border: 1px solid var(--line); border-radius: var(--radius-small); background: var(--surface); box-shadow: var(--shadow-soft); }
+.dlv-stat .num { display: block; font-family: var(--font-display); font-size: 2rem; line-height: 1; color: var(--ink); }
+.dlv-stat .num small { margin-left: 3px; color: var(--muted); font-family: inherit; font-size: .65rem; font-weight: 400; }
+.dlv-stat .lbl { display: block; margin-top: 7px; font-size: .78rem; font-weight: 700; color: var(--ink-soft); }
+.dlv-stat .sub { display: block; margin-top: 3px; font-size: .69rem; color: var(--muted); line-height: 1.5; }
+.dlv-stat.is-urgent { border-color: color-mix(in srgb, var(--warn) 34%, var(--line)); }
+.dlv-stat.is-urgent .num { color: var(--warn); }
+.dlv-stat.is-done .num { color: var(--good); }
+.dlv-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 16px; }
+.dlv-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.dlv-tab { padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-soft); font: inherit; font-size: .74rem; font-weight: 600; cursor: pointer; }
+.dlv-tab:hover { border-color: var(--accent); color: var(--accent); }
+.dlv-tab[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #f9f5e9; }
+[data-theme="dark"] .dlv-tab[aria-pressed="true"] { color: #082018; }
+.dlv-search { flex: 1 1 230px; min-width: 180px; }
+.dlv-search input { box-sizing: border-box; width: 100%; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: .8rem; }
+.dlv-search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+.dlv-list { display: grid; gap: 14px; }
+.dlv-card { padding: 0; overflow: hidden; }
+.dlv-card.is-rework { border-color: color-mix(in srgb, var(--danger) 45%, var(--line)); }
+.dlv-card.is-draft { border-color: color-mix(in srgb, var(--warn) 38%, var(--line)); }
+.dlv-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 19px 21px 13px; }
+.dlv-card-head h3 { margin: 4px 0 0; font-family: var(--font-display); font-size: 1.12rem; line-height: 1.45; color: var(--ink); font-weight: 600; }
+.dlv-case-id { margin: 0; font-family: var(--font-mono); font-size: .71rem; color: var(--muted); overflow-wrap: anywhere; }
+.dlv-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex: none; }
+.dlv-badge { display: inline-flex; align-items: center; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--ink-soft); font-size: .68rem; font-weight: 700; white-space: nowrap; }
+.dlv-badge.good { color: var(--good); border-color: color-mix(in srgb, var(--good) 35%, var(--line)); background: color-mix(in srgb, var(--good) 9%, var(--surface)); }
+.dlv-badge.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, var(--line)); background: color-mix(in srgb, var(--warn) 9%, var(--surface)); }
+.dlv-badge.bad { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 35%, var(--line)); background: color-mix(in srgb, var(--danger) 8%, var(--surface)); }
+.dlv-request { margin: 0 21px 12px; color: var(--ink-soft); font-size: .83rem; line-height: 1.75; overflow-wrap: anywhere; }
+.dlv-meta { display: flex; flex-wrap: wrap; gap: 7px 16px; margin: 0 21px 14px; font-size: .74rem; color: var(--muted); }
+.dlv-meta strong { color: var(--ink-soft); font-weight: 600; margin-right: 4px; }
+.dlv-meta code, .dlv-source code { font-family: var(--font-mono); font-size: .7rem; overflow-wrap: anywhere; }
+.dlv-sources { display: grid; gap: 6px; margin: 0 21px 14px; }
+.dlv-source { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); font-size: .72rem; line-height: 1.6; }
+.dlv-source .scope { flex: none; padding: 1px 6px; border-radius: 5px; font-size: .65rem; font-weight: 700; background: var(--surface); color: var(--ink-soft); }
+.dlv-source.worktree .scope { color: var(--warn); }
+.dlv-source .src-main { min-width: 0; flex: 1; }
+.dlv-source .src-main code { display: block; }
+.dlv-source .src-main small { display: block; color: var(--muted); font-size: .67rem; }
+.dlv-files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 21px 19px; }
+.dlv-more-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; padding: 0 21px 19px; }
+.dlv-more-row small { color: var(--muted); font-size: .67rem; line-height: 1.5; }
+.dlv-file { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.dlv-file-main { min-width: 0; flex: 1; }
+.dlv-file-name { display: block; color: var(--ink); font-size: .78rem; font-weight: 600; overflow-wrap: anywhere; line-height: 1.5; }
+.dlv-file-info { display: block; margin-top: 2px; color: var(--muted); font-size: .66rem; }
+.dlv-file-actions { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; flex: none; }
+.dlv-mini { padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 7px; background: var(--surface-2); color: var(--ink-soft); font: inherit; font-size: .66rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.dlv-mini:hover { border-color: var(--accent); color: var(--accent); }
+.dlv-empty { padding: 36px 22px; text-align: center; color: var(--muted); font-size: .83rem; }
+.dlv-warning { margin: 0 21px 14px; color: var(--danger); font-size: .73rem; line-height: 1.6; }
+.dlv-preview { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: color-mix(in srgb, #071512 64%, transparent); }
+.dlv-preview[hidden] { display: none; }
+.dlv-preview-card { display: flex; flex-direction: column; width: min(1040px, 96vw); height: min(82vh, 760px); max-height: 82vh; padding: 0; overflow: hidden; }
+.dlv-preview-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 16px 19px 12px; border-bottom: 1px solid var(--line); }
+.dlv-preview-head h2 { margin: 3px 0 2px; font-family: var(--font-display); font-size: 1.08rem; overflow-wrap: anywhere; }
+.dlv-preview-head small { display: block; color: var(--muted); font-size: .7rem; overflow-wrap: anywhere; }
+.dlv-preview pre { flex: 1; min-height: 0; margin: 0; padding: 17px 19px; overflow: auto; background: var(--surface-2); color: var(--ink); font-family: var(--font-mono); font-size: .75rem; line-height: 1.72; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .dlv-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dlv-files { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .dlv-card-head { flex-direction: column; gap: 8px; }
+  .dlv-badges { justify-content: flex-start; }
+  .dlv-preview { padding: 8px; }
+  .dlv-preview-card { width: 100%; height: 88vh; max-height: 88vh; }
+}

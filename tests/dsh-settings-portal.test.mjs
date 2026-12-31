@@ -644,6 +644,8 @@ test('portal exposes live corps inventory and keeps historical staging MCP conte
   assert.match(dshJs, /skill\.origin === 'builtin'/);
   assert.match(dshJs, /skill\.installed && skill\.origin !== 'codex'/);
   assert.match(dshJs, /DSH 安装包内置\/运行时/);
+  assert.match(dshJs, /data-dsh-action="snapshot-export"/);
+  assert.match(dshJs, /api\('POST', '\/api\/dsh\/profile-snapshot'\)/);
   assert.match(dshCss, /\.corps-inv-row/);
 });
 
@@ -749,6 +751,56 @@ test('DSH settings state reports builtin skills without counting them as install
     assert.ok(builtin.some((skill) => skill.id === 'computer-use' && skill.source.includes('dsh-cua')));
     assert.equal(state.skills.some((skill) => skill.id === 'dsh-doc'), false, 'missing packaged file is warned, not fabricated');
     assert.ok(state.warnings.some((warning) => warning.includes('dsh-doc/SKILL.md')));
+  } finally {
+    await portal.close();
+    fs.rmSync(fixture.tmp, { recursive: true, force: true });
+  }
+});
+
+test('profile snapshot exports non-secret config to Git archive and refuses suspected secret values', async () => {
+  const fixture = makeFixture();
+  const portal = await openPortal(fixture);
+  try {
+    let state = await portal.getState();
+    assert.equal(state.snapshot.exists, false, 'fresh repo has no profile snapshot yet');
+
+    const syntheticOldRoot = 'E:/' + '\u6570\u5b57\u519b\u56e2' + '/ArmyWan/org/knowledge/test.md';
+    fs.appendFileSync(fixture.patchPath, "\n# local tooling lives under C:\\Users\\Alice\\AppData\\Local\\Tools\n# knowledge " + syntheticOldRoot + "\n");
+    const exported = await portal.write('POST', '/api/dsh/profile-snapshot');
+    assert.equal(exported.status, 200);
+    const result = exported.json().result;
+    assert.deepEqual(result.written.sort(), ['cordis.patch.yml', 'credentials.refs.txt', 'package.json']);
+    assert.equal(result.refCount, 2);
+    const snapshotDir = path.join(fixture.archiveRoot, 'profile-snapshot');
+    const manifestText = fs.readFileSync(path.join(snapshotDir, 'MANIFEST.md'), 'utf8');
+    const snapshotPatch = fs.readFileSync(path.join(snapshotDir, 'cordis.patch.yml'), 'utf8');
+    assert.match(manifestText, /不含任何密钥值|非密钥/);
+    assert.ok(!/C:[\\/]+Users[\\/]+Alice/i.test(manifestText), 'manifest must not persist a local username path');
+    assert.ok(snapshotPatch.includes('<USER_HOME>'), 'personal home path should be replaced with a placeholder');
+    assert.ok(!/C:[\\/]+Users[\\/]+Alice/i.test(snapshotPatch), 'snapshot config must not persist a local username path');
+    assert.ok(snapshotPatch.includes('<CORPS_HOME>/org/knowledge/test.md'), 'old development root should be replaced with a placeholder');
+    assert.equal(snapshotPatch.toLowerCase().includes(syntheticOldRoot.toLowerCase()), false, 'snapshot config must not persist the old development root');
+    const refsText = fs.readFileSync(path.join(snapshotDir, 'credentials.refs.txt'), 'utf8');
+    assert.ok(refsText.includes('EXISTING_API_KEY') && refsText.includes('OTHER_KEY'));
+    assert.equal(refsText.includes(INITIAL_SECRET), false, 'secret value must never reach the snapshot');
+    assert.equal(JSON.stringify(result).includes(INITIAL_SECRET), false);
+
+    state = exported.json().state;
+    assert.equal(state.snapshot.exists, true);
+    assert.equal(state.snapshot.changed.length + state.snapshot.added.length, 0, 'right after export everything matches');
+
+    // Local drift shows up as changed until the next export.
+    fs.appendFileSync(fixture.patchPath, '\n# local drift\n');
+    state = await portal.getState();
+    assert.deepEqual(state.snapshot.changed, ['cordis.patch.yml']);
+
+    // A credential-shaped value inside patch must block the export, not leak into Git.
+    fs.writeFileSync(fixture.patchPath, `${initialPatch()}# sk-ant-abcdefghijklmnop1234567890\n`);
+    const blocked = await portal.write('POST', '/api/dsh/profile-snapshot');
+    assert.equal(blocked.status, 409);
+    assert.equal(blocked.json().error.code, 'SNAPSHOT_SECRET_SUSPECTED');
+    assert.match(blocked.json().error.message, /疑似出现密钥形态/);
+    assert.equal(fs.readFileSync(path.join(snapshotDir, 'cordis.patch.yml'), 'utf8').includes('sk-ant-'), false, 'blocked export leaves old snapshot untouched');
   } finally {
     await portal.close();
     fs.rmSync(fixture.tmp, { recursive: true, force: true });

@@ -9,6 +9,7 @@ import {
 } from './settings.mjs';
 import { createManualWorkOrder, ManualIntakeError } from '../../packages/manual-delivery/index.mjs';
 import { createDshSettings, DshSettingsError } from './dsh-settings.mjs';
+import { createDeliverables, DeliverablesError } from './deliverables.mjs';
 
 const PORTAL_DIR = fileURLToPath(new URL('../../portal/', import.meta.url));
 const ROOT_DIR = path.resolve(PORTAL_DIR, '..');
@@ -23,6 +24,8 @@ const STATIC_FILES = new Map([
   ['/portal/favicon.svg', { file: 'favicon.svg', type: 'image/svg+xml' }],
   ['/portal/dsh.css', { file: 'dsh.css', type: 'text/css; charset=utf-8' }],
   ['/portal/dsh.js', { file: 'dsh.js', type: 'text/javascript; charset=utf-8' }],
+  ['/portal/deliverables.css', { file: 'deliverables.css', type: 'text/css; charset=utf-8' }],
+  ['/portal/deliverables.js', { file: 'deliverables.js', type: 'text/javascript; charset=utf-8' }],
 ]);
 
 const SECURITY_HEADERS = Object.freeze({
@@ -169,6 +172,9 @@ export function createPortalServer({
   dshHome = undefined,
   dshArchiveRoot = path.join(root, 'corps-archive'),
   dshInstallDir = undefined,
+  deliverablesReader = undefined,
+  orgRoot = undefined,
+  worktreesRoot = undefined,
   now = () => new Date(),
 } = {}) {
   if (!['127.0.0.1', '::1', 'localhost'].includes(host)) {
@@ -179,6 +185,7 @@ export function createPortalServer({
   const runtimeInfo = runtime ?? detectDshRuntime(root, { detectCli: detectRuntime });
   const repositoryInfo = repository ?? detectRepository(root, { detectGit });
   const dshSettings = createDshSettings({ dshHome, archiveRoot: dshArchiveRoot, dshInstallDir, now });
+  const liveDeliverables = deliverablesReader ?? createDeliverables({ root, orgRoot, worktreesRoot, now });
 
   const stateNow = () => collectPortalState({
     root, workOrdersDir, runtime: runtimeInfo, repository: repositoryInfo, now: now(),
@@ -237,6 +244,16 @@ export function createPortalServer({
           const composed = composeBrief(body.brief, preferences);
           const order = createManualWorkOrder({ brief: composed, root: workOrdersDir, createdAt: now() });
           sendJson(res, 201, { ok: true, order: publicOrder(order) });
+          return;
+        }
+        if (pathname === '/api/deliverables') {
+          if (method !== 'GET') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 GET。' } }, { Allow: 'GET' }); return; }
+          sendJson(res, 200, { ok: true, state: liveDeliverables.getState() });
+          return;
+        }
+        if (pathname === '/api/deliverables/file') {
+          if (method !== 'GET') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 GET。' } }, { Allow: 'GET' }); return; }
+          sendJson(res, 200, { ok: true, result: liveDeliverables.readPreview(url.searchParams.get('token')) });
           return;
         }
         if (pathname === '/api/dsh/state') {
@@ -318,6 +335,11 @@ export function createPortalServer({
             respondDsh(dshSettings.installPlugin(parts[1]));
             return;
           }
+          if (parts[0] === 'profile-snapshot' && parts.length === 1) {
+            if (method !== 'POST') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 POST。' } }, { Allow: 'POST' }); return; }
+            respondDsh(dshSettings.saveProfileSnapshot());
+            return;
+          }
           throw new PortalHttpError(404, 'NOT_FOUND', '没有这个 DSH 本地接口。');
         }
         throw new PortalHttpError(404, 'NOT_FOUND', '没有这个本地接口。');
@@ -356,6 +378,10 @@ export function createPortalServer({
         sendJson(res, error.status ?? 400, { ok: false, error: { code: error.code, message: error.message } });
         return;
       }
+      if (error instanceof DeliverablesError) {
+        sendJson(res, error.status ?? 400, { ok: false, error: { code: error.code, message: error.message } });
+        return;
+      }
       process.stderr.write(`[armywan-portal] ${error?.stack ?? error}\n`);
       sendJson(res, 500, { ok: false, error: { code: 'INTERNAL_ERROR', message: '本地服务发生未预期错误，请查看启动终端。' } });
     }
@@ -364,7 +390,7 @@ export function createPortalServer({
   return {
     server, host, port, root, workOrdersDir, csrfToken,
     runtime: runtimeInfo, repository: repositoryInfo,
-    dshSettings,
+    dshSettings, deliverables: liveDeliverables,
   };
 }
 
