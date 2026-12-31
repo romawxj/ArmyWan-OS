@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { createPortalServer } from '../apps/portal/index.mjs';
+import { discoverDshBuiltinSkills } from '../apps/portal/dsh-builtin-skills.mjs';
 
 const REPO_ROOT = fileURLToPath(new URL('../', import.meta.url));
 const NOW = new Date('2026-12-30T14:00:00.000Z');
@@ -98,6 +99,7 @@ async function openPortal(fixture) {
   const portal = createPortalServer({
     root: REPO_ROOT, workOrdersDir: fixture.workOrdersDir, detectRuntime: false, detectGit: false,
     dshHome: fixture.dshHome, dshArchiveRoot: fixture.archiveRoot, now: () => NOW,
+    dshInstallDir: Object.hasOwn(fixture, 'dshInstallDir') ? fixture.dshInstallDir : null,
   });
   await new Promise((resolve, reject) => {
     portal.server.once('error', reject);
@@ -524,6 +526,100 @@ test('DSH settings reads DSH grant records, maps credential consumers, and allow
   }
 });
 
+test('DSH settings inventories profile-insert presets and the complete media model catalog', async () => {
+  const fixture = makeFixture();
+  const portal = await openPortal(fixture);
+  try {
+    writeArchive(fixture.profileDir, 'node_modules/@dsh-gis/dsh-qwen-image-generate/package.json', JSON.stringify({
+      name: '@dsh-gis/dsh-qwen-image-generate', version: '9.9.9-fixture', description: 'Fixture media catalog.',
+    }));
+    writeArchive(fixture.profileDir, 'node_modules/@dsh-gis/dsh-qwen-image-generate/src/config.js', [
+      "export const KNOWN_MODELS = ['fixture-img-a', 'fixture-img-b'];",
+      "export const KNOWN_VIDEO_MODELS = ['happywan', 'happywan-prime', 'other-video'];",
+      "export const VIDEO_RESOLUTIONS = ['480P', '720P'];",
+      "export const VIDEO_MODEL_RESOLUTIONS = { happywan: ['480P'], 'happywan-prime': ['480P', '720P', '4K'] };",
+      "export const VIDEO_MODEL_DURATION_RANGE = { happywan: [2, 45], 'happywan-prime': [2, 25] };",
+      "export const DEFAULT_MODEL = 'fixture-img-a';",
+      "export const DEFAULT_VIDEO_MODEL = 'happywan';",
+      "export const DEFAULT_VIDEO_RESOLUTION = '480P';",
+      "export const DEFAULT_VIDEO_RATIO = '9:16';",
+      "export const DEFAULT_VIDEO_DURATION = 7;",
+      "export const DEFAULT_API_KEY_ENV = 'FALLBACK_QWEN_KEY';",
+      "export const DEFAULT_SIZE = '1024*1024';",
+      "export const DEFAULT_BASE_URL = 'https://image.fallback.test/v1';",
+      "export const DEFAULT_VIDEO_BASE_URL = 'https://video.fallback.test/v1';",
+    ].join('\n'));
+    const patch = YAML.parse(fs.readFileSync(fixture.patchPath, 'utf8'));
+    patch.push({
+      insert: [
+        {
+          id: 'preset-role-z', name: '@deepseek-ai/dsh-agent-preset',
+          config: { id: 'role-z', name: '第二岗位', description: '第二说明', order: 20, plugins: [{ config: { prefix: 'PRESET-PRIVATE-PROMPT' } }] },
+        },
+        {
+          id: 'preset-role-a', name: '@deepseek-ai/dsh-agent-preset',
+          config: { id: 'role-a', name: '第一岗位', description: '第一说明', order: 3 },
+        },
+        {
+          id: 'preset-role-off', name: '@deepseek-ai/dsh-agent-preset', disabled: true,
+          config: { id: 'role-off', name: '停用岗位', description: '停用说明', order: 1 },
+        },
+        {
+          id: 'dsh-qwen-image-generate', name: '@dsh-gis/dsh-qwen-image-generate',
+          config: {
+            apiKeyEnv: 'FIXTURE_QWEN_KEY', defaultModel: 'fixture-img-a', defaultVideoModel: 'happywan',
+            baseUrl: 'https://image.fixture.test/v1', videoBaseUrl: 'https://dashscope.aliyuncs.com/video',
+          },
+        },
+      ],
+    });
+    fs.writeFileSync(fixture.patchPath, YAML.stringify(patch));
+    let state = await portal.getState();
+    assert.deepEqual(state.presets.map((preset) => preset.id), ['preset-role-off', 'preset-role-a', 'preset-role-z']);
+    assert.equal(state.presets.find((preset) => preset.id === 'preset-role-a').name, '第一岗位');
+    assert.equal(state.presets.find((preset) => preset.id === 'preset-role-off').enabled, false);
+    assert.equal(JSON.stringify(state).includes('PRESET-PRIVATE-PROMPT'), false, 'preset prompts must not enter the inventory response');
+
+    assert.equal(state.media.plugins.length, 1);
+    const media = state.media.plugins[0];
+    assert.equal(media.id, 'dsh-qwen-image-generate');
+    assert.equal(media.version, '9.9.9-fixture');
+    assert.equal(media.installed, true);
+    assert.equal(media.enabled, true);
+    assert.equal(media.catalogSource, 'installed-source');
+    assert.equal(media.apiKeyEnv, 'FIXTURE_QWEN_KEY');
+    assert.equal(media.credentialStatus, 'reference-missing');
+    assert.equal(media.defaultImageModel, 'fixture-img-a');
+    assert.equal(media.defaultVideoModel, 'happywan');
+    assert.equal(media.imageSize, '1024*1024');
+    assert.deepEqual(media.videoDefaults, { resolution: '480P', ratio: '9:16', duration: 7 });
+    assert.deepEqual(media.counts, { image: 2, video: 3, total: 5 });
+    assert.deepEqual(state.media.models.filter((model) => model.category === 'image').map((model) => model.id), ['fixture-img-a', 'fixture-img-b']);
+    const videoModels = state.media.models.filter((model) => model.category === 'video');
+    assert.deepEqual(videoModels.map((model) => model.id), ['happywan', 'happywan-prime', 'other-video']);
+    assert.equal(videoModels.find((model) => model.id === 'happywan').default, true);
+    assert.equal(videoModels.find((model) => model.id === 'happywan').endpointStatus, 'current-endpoint');
+    assert.deepEqual(videoModels.find((model) => model.id === 'happywan-prime').resolutions, ['480P', '720P', '4K']);
+    assert.deepEqual(videoModels.find((model) => model.id === 'happywan-prime').durationRange, [2, 25]);
+    assert.equal(videoModels.find((model) => model.id === 'other-video').endpointStatus, 'needs-other-endpoint');
+    assert.ok(state.media.warnings.some((warning) => warning.includes('FIXTURE_QWEN_KEY')));
+    assert.ok(state.media.warnings.some((warning) => warning.includes('1 个视频模型')));
+    assert.ok(state.warnings.some((warning) => warning.includes('FIXTURE_QWEN_KEY')));
+    assert.equal(state.media.models.some((model) => model.category === 'image' && model.id === 'qwen-image-3.0-pro'), false, 'installed plugin catalog overrides the fallback list');
+
+    const updated = await portal.write('PUT', '/api/dsh/credentials/FIXTURE_QWEN_KEY', { value: SECOND_SECRET });
+    assert.equal(updated.status, 200);
+    state = updated.json().state;
+    assert.equal(state.media.plugins[0].credentialStatus, 'configured');
+    assert.ok(state.credentials.find((entry) => entry.name === 'FIXTURE_QWEN_KEY').usedBy.some((entry) => entry.kind === 'media' && entry.id === 'dsh-qwen-image-generate'));
+    assert.equal(state.media.warnings.some((warning) => warning.includes('FIXTURE_QWEN_KEY')), false);
+    assert.equal(updated.text.includes(SECOND_SECRET), false);
+  } finally {
+    await portal.close();
+    fs.rmSync(fixture.tmp, { recursive: true, force: true });
+  }
+});
+
 test('portal exposes live corps inventory and keeps historical staging MCP content collapsed', () => {
   const root = REPO_ROOT.replaceAll('\\', '/');
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -532,14 +628,22 @@ test('portal exposes live corps inventory and keeps historical staging MCP conte
   const corpsSection = html.slice(html.indexOf('id="corps-live"'), html.indexOf('id="mcp-heading"'));
   for (const id of [
     'corps-live-summary', 'corps-live-mcp', 'corps-live-skills-live', 'corps-live-skills-archive',
-    'corps-live-plugins-installed', 'corps-live-plugins-archive', 'corps-live-coverage',
+    'corps-live-models', 'corps-live-presets', 'corps-live-plugins-installed', 'corps-live-plugins-archive', 'corps-live-coverage',
   ]) assert.match(corpsSection, new RegExp(`id="${id}"`), `${id} must be in the live corps section`);
+  assert.match(html, /id="dsh-media"/);
+  assert.match(corpsSection, /图像与视频生成/);
   assert.match(html, /<details class="corps-legacy">[\s\S]*?id="mcp-status"[\s\S]*?<\/details>/);
   assert.match(html, /历史 staging 登记（仅供审计）/);
   assert.match(dshJs, /function renderCorpsLive\(/);
+  assert.match(dshJs, /function renderMedia\(/);
+  assert.match(dshJs, /function renderCorpsModels\(/);
+  assert.match(dshJs, /function renderCorpsPresets\(/);
   assert.match(dshJs, /if \(\['#dsh', '#corps'\]\.includes\(window\.location\.hash\)\) ensureLoaded\(\);/);
   assert.match(dshJs, /\(skill\) => skill\.origin === 'bundled'/);
   assert.match(dshJs, /Git 归档一致/);
+  assert.match(dshJs, /skill\.origin === 'builtin'/);
+  assert.match(dshJs, /skill\.installed && skill\.origin !== 'codex'/);
+  assert.match(dshJs, /DSH 安装包内置\/运行时/);
   assert.match(dshCss, /\.corps-inv-row/);
 });
 
@@ -566,6 +670,85 @@ test('DSH settings marks placeholder-bearing archived plugins as non-installable
     assert.deepEqual(pkg.dsh.profile.bundles, []);
     state = await portal.getState();
     assert.equal(state.plugins.archived.find((plugin) => plugin.id === 'fixture-plugin').requiresMaterialization, true);
+  } finally {
+    await portal.close();
+    fs.rmSync(fixture.tmp, { recursive: true, force: true });
+  }
+});
+
+test('builtin skills include packaged skills and statically registered dshmarket skill', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'armywan-builtin-skills-'));
+  try {
+    const installDir = path.join(tmp, 'app', 'node_modules', '@deepseek-ai', 'dsh');
+    writeArchive(installDir, 'package.json', '{}\n');
+    const packaged = [
+      ['@deepseek-ai/dsh-agent-preset', 'skills/dsh-doc/SKILL.md', '---\nname: dsh-doc\ndescription: Read DSH docs.\n---\n'],
+      ['@deepseek-ai/dsh-agent-preset', 'skills/dsh-upgrade-plugin/SKILL.md', '---\nname: dsh-upgrade-plugin\ndescription: Fix plugins.\n---\n'],
+      ['@deepseek-ai/dsh-skill-office', 'assets/office/SKILL.md', '---\nname: office\ndescription: Office files.\n---\n'],
+      ['@deepseek-ai/dsh-sandbox-windows-acl', 'assets/diagnose-windows-sandbox-acl/SKILL.md', '---\nname: diagnose-windows-sandbox-acl\ndescription: Diagnose ACL.\n---\n'],
+      ['@deepseek-ai/dsh-cua', 'assets/computer-use.md', '**Mandatory prerequisite:** read this.\n'],
+    ];
+    for (const [packageName, rel, text] of packaged) writeArchive(path.join(tmp, 'app', 'node_modules'), `${packageName}/${rel}`, text);
+    const nodeModulesDir = path.join(tmp, 'profile', 'node_modules');
+    writeArchive(nodeModulesDir, 'dshmarket/lib/action-cards.js', [
+      'export const MARKET_ACTION_CARD_SKILL_CANDIDATE = {',
+      "  name: 'dsh-market-install-card',",
+      "  description: 'Offer an install card.',",
+      '};',
+      'export function registerMarketActionCards(actionCards, deps) {',
+      '  if (!deps.skillProvider) return;',
+      '  registerMarketActionCardSkill(actionCards, deps.skills);',
+      '}',
+    ].join('\n'));
+    const profilePackage = { dsh: { profile: { bundles: ['dshmarket'] } } };
+
+    let result = discoverDshBuiltinSkills({ installDir, profilePackage, nodeModulesDir });
+    assert.equal(result.entries.length, 6);
+    assert.equal(result.warnings.length, 0);
+    assert.ok(result.entries.some((entry) => entry.fallbackName === 'dsh-doc'));
+    assert.ok(result.entries.some((entry) => entry.fallbackName === 'computer-use'));
+    const market = result.entries.find((entry) => entry.sourceKind === 'runtime-market');
+    assert.equal(market.id, 'dsh-market-install-card');
+    assert.equal(market.description, 'Offer an install card.');
+
+    result = discoverDshBuiltinSkills({ installDir, profilePackage: { dsh: { profile: { bundles: [] } } }, nodeModulesDir });
+    assert.equal(result.entries.length, 5, 'disabled marketplace plugin must not register a skill');
+    assert.equal(result.entries.some((entry) => entry.sourceKind === 'runtime-market'), false);
+    assert.deepEqual(discoverDshBuiltinSkills({ installDir: null }), { entries: [], warnings: [] });
+
+    const asarPath = path.join(tmp, 'app.asar');
+    const skillText = Buffer.from('---\nname: dsh-doc\ndescription: Packaged asar skill.\n---\n');
+    const header = { files: { dsh: { files: { node_modules: { files: { '@deepseek-ai': { files: { 'dsh-agent-preset': { files: { skills: { files: { 'dsh-doc': { files: { 'SKILL.md': { size: skillText.length, offset: '0' } } } } } } } } } } } } } } };
+    const headerJson = Buffer.from(JSON.stringify(header));
+    const prefix = Buffer.alloc(16);
+    prefix.writeUInt32LE(headerJson.length + 8, 4);
+    prefix.writeUInt32LE(headerJson.length, 12);
+    fs.writeFileSync(asarPath, Buffer.concat([prefix, headerJson, skillText]));
+    const fromAsar = discoverDshBuiltinSkills({ installDir: `${asarPath}/dsh/node_modules/@deepseek-ai/dsh` });
+    assert.ok(fromAsar.entries.some((entry) => entry.fallbackName === 'dsh-doc'));
+    assert.equal(fromAsar.entries.length, 1);
+    assert.ok(fromAsar.warnings.every((warning) => warning.includes('未提供')));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('DSH settings state reports builtin skills without counting them as installable archive items', async () => {
+  const fixture = makeFixture();
+  const installDir = path.join(fixture.tmp, 'app', 'node_modules', '@deepseek-ai', 'dsh');
+  writeArchive(installDir, 'package.json', '{}\n');
+  writeArchive(path.join(fixture.tmp, 'app', 'node_modules'), '@deepseek-ai/dsh-cua/assets/computer-use.md', '**Mandatory prerequisite:**\n');
+  writeArchive(path.join(fixture.tmp, 'app', 'node_modules'), '@deepseek-ai/dsh-skill-office/assets/office/SKILL.md', '---\nname: office\ndescription: Office files.\n---\n');
+  fixture.dshInstallDir = installDir;
+  const portal = await openPortal(fixture);
+  try {
+    const state = await portal.getState();
+    const builtin = state.skills.filter((skill) => skill.origin === 'builtin');
+    assert.equal(builtin.length, 2);
+    assert.ok(builtin.every((skill) => skill.installed && !skill.installable && skill.status === 'builtin'));
+    assert.ok(builtin.some((skill) => skill.id === 'computer-use' && skill.source.includes('dsh-cua')));
+    assert.equal(state.skills.some((skill) => skill.id === 'dsh-doc'), false, 'missing packaged file is warned, not fabricated');
+    assert.ok(state.warnings.some((warning) => warning.includes('dsh-doc/SKILL.md')));
   } finally {
     await portal.close();
     fs.rmSync(fixture.tmp, { recursive: true, force: true });

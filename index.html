@@ -379,20 +379,32 @@
 
         <section class="stack-section" id="corps-live" aria-labelledby="corps-live-heading">
           <div class="section-head section-head-small">
-            <div><p class="eyebrow"><span class="eyebrow-line"></span>LIVE CORPS INVENTORY</p><h2 id="corps-live-heading">本机实装：MCP、Skill 与插件</h2></div>
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>LIVE CORPS INVENTORY</p><h2 id="corps-live-heading">本机实装：模型、军团编制、MCP、Skill 与插件</h2></div>
             <button class="btn ghost small" type="button" data-dsh-action="refresh">刷新本机档案</button>
           </div>
           <div class="dsh-callout">
             <div class="dsh-callout-mark" aria-hidden="true">i</div>
             <div>
               <strong>这一段直接读取这台电脑的 DSH desktop profile；上方旧登记表和下方 staging 快照不再充当本机清单。</strong>
-              <p>MCP、已登记插件、插件附带的 Skill、本机外部 Skill 以及 Git 归档里的待安装快照全部拆开列出。可在这里直接安装归档项；增删改 Provider、凭据、MCP 请到 <a class="inline-link" href="#dsh">模型与工具</a>。</p>
+              <p>文本模型、图像与视频生成模型（包括 HappyWan 全系列）、全部军团编制预设、MCP、插件、插件附带的 Skill、本机外部 Skill 以及 Git 归档里的待安装快照全部拆开列出。可在这里直接安装归档项；增删改 Provider、凭据、MCP 请到 <a class="inline-link" href="#dsh">模型与工具</a>。</p>
             </div>
           </div>
           <div id="corps-live-error" class="dsh-callout dsh-callout-danger" hidden></div>
           <div id="corps-live-loading" class="dsh-loading">正在读取本机 DSH profile 的军团资产档案…</div>
           <div id="corps-live-body" hidden>
             <div id="corps-live-summary" class="dsh-summary" aria-label="本机军团资产摘要"></div>
+
+            <div class="subblock">
+              <div class="subblock-head"><h3>模型目录：文本、图像与视频生成</h3><span class="section-note" id="corps-live-models-count"></span></div>
+              <p class="data-note">文本模型来自 profile 的 Provider 配置；媒体模型来自已安装的媒体插件源码目录（不是只写默认模型，也不是把 HappyWan 藏在附件里）。模型条目是声明目录，不表示已经联网生成成功。</p>
+              <div id="corps-live-models" class="dsh-stack"></div>
+            </div>
+
+            <div class="subblock">
+              <div class="subblock-head"><h3>军团编制预设</h3><span class="section-note" id="corps-live-presets-count"></span></div>
+              <p class="data-note">读取 profile patch 中 @deepseek-ai/dsh-agent-preset 的岗位名称与说明；只展示编制索引，不展示或改写内部提示词。</p>
+              <div id="corps-live-presets"></div>
+            </div>
 
             <div class="subblock">
               <div class="subblock-head"><h3>MCP 服务器</h3><span class="section-note" id="corps-live-mcp-count"></span></div>
@@ -565,6 +577,14 @@
               <p id="dsh-default-error" class="dsh-form-error" hidden></p>
               <div class="dsh-actions"><button class="btn primary" type="submit">保存默认模型</button><span class="dsh-form-help">保存会写入 DSH 的 profile patch，并在 DSH 中生效。</span></div>
             </form>
+          </section>
+
+          <section class="dsh-block" aria-labelledby="dsh-media-title">
+            <div class="dsh-block-head">
+              <div><p class="dsh-kicker">GENERATIVE MEDIA CATALOG · 全量声明</p><h2 id="dsh-media-title">图像 / 视频生成模型</h2><p class="dsh-sub" id="dsh-media-note">正在读取媒体插件目录…</p></div>
+              <span id="dsh-media-count" class="badge badge-neutral">读取中</span>
+            </div>
+            <div id="dsh-media" class="dsh-stack"><div class="dsh-empty">正在读取图像与视频模型目录…</div></div>
           </section>
 
           <section class="dsh-block" aria-labelledby="dsh-mcp-title">

@@ -168,6 +168,7 @@ export function createPortalServer({
   repository = null,
   dshHome = undefined,
   dshArchiveRoot = path.join(root, 'corps-archive'),
+  dshInstallDir = undefined,
   now = () => new Date(),
 } = {}) {
   if (!['127.0.0.1', '::1', 'localhost'].includes(host)) {
@@ -177,7 +178,7 @@ export function createPortalServer({
   const csrfToken = randomBytes(32).toString('hex');
   const runtimeInfo = runtime ?? detectDshRuntime(root, { detectCli: detectRuntime });
   const repositoryInfo = repository ?? detectRepository(root, { detectGit });
-  const dshSettings = createDshSettings({ dshHome, archiveRoot: dshArchiveRoot, now });
+  const dshSettings = createDshSettings({ dshHome, archiveRoot: dshArchiveRoot, dshInstallDir, now });
 
   const stateNow = () => collectPortalState({
     root, workOrdersDir, runtime: runtimeInfo, repository: repositoryInfo, now: now(),

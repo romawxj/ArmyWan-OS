@@ -55,7 +55,9 @@ DSH 页不直接把 `~/.dsh/.credentials.yaml` 原样发给浏览器：它只展
 - **默认模型** → 同文件 `agent-default-model` 行；只能选择已存在 Provider 的已登记模型。写回前保存 `patch` 自动备份。模型路由和 MCP/Provider 改动通常需要在 DSH 重新加载后生效。
 - **MCP 服务器** → 页面读取 profile bundle 提供和用户 overlay 的配置；内置/插件提供的服务器只可开关（写入 disabled overlay）或恢复，不能在此改命令。自定义 MCP 可新增/编辑/删除，使用 `custom-mcp-*` 行；状态只返回环境变量的**键名**，不回显值。编辑时环境变量输入留空会保留旧值，填写则替换。写入前备份 `cordis.patch.yml`。这属于改 DSH profile 配置，不是在 ArmyWan 里另造一套 MCP 管理器。
 - **插件** → `~/.dsh/skills` 与 profile `package.json`/`node_modules` 的包登记状态会被列出；归档插件仅在本机未登记、无残留且归档文件不含 `<CORPS_HOME>` 占位符时一键安装到 profile 的 `node_modules`，并按归档中是否存在 `cordis.patch.yml` 决定是否追加 bundle。含占位符的快照在页面会标为不可一键安装，直接调用安装 API 也会返回 409 并保持 profile 不变。安装前自动备份 `package.json`；不覆盖 live 版本，不卸载/禁用插件（仍去 DSH 官方插件页）。安装结果是“已安装到文件”，需重启 DSH 后加载；归档外的 npm 依赖不由本页代为联网安装。
-- **Skill** → 列出 DSH 技能、Agents/Codex 外部只读技能与 Git 归档；一键安装只把 `corps-archive/skills/<id>` 复制到 `~/.dsh/skills/<id>`。若目标已存在且内容一致则幂等成功；若已存在但内容不同返回 409，**不覆盖本机改动**。新技能通常在新会话或重启 DSH 后出现。
+- **Skill** → 列出 DSH 安装包内置、已启用插件的运行时静态登记（如 `dshmarket` 注册的安装卡片）、插件附带、本机 `~/.dsh/skills`、Agents/Codex 外部目录与 Git 归档。内置/运行时项只读，不改写成可安装归档项；归档安装只把 `corps-archive/skills/<id>` 复制到 `~/.dsh/skills/<id>`。若目标已存在且内容一致则幂等成功；若已存在但内容不同返回 409，**不覆盖本机改动**。新技能通常在新会话或重启 DSH 后出现。运行时登记是基于已启用插件源码的只读静态识别，不执行插件代码；安装包或插件后来移除了某个 Skill，页面会以新的探测结果为准。
+- **图像与视频生成模型** → 单列本机生成插件（如 `dsh-qwen-image-generate`）当前端点支持的全部目录模型与视频端点映射，包括 `happywan` / `happywan-prime` / `happywan-prime-us` 这些当前视频端点模型，以及使用另一端点的 `wan3.0-video*`/`happyhorse-*` 模型；标明每个模型所属端点、是否匹配本机配置的视频端点，以及缺失的凭据引用。这里只读展示，不发生成请求，不证明账号配额/付费可用。插件源码、preset 与模型目录变更后刷新页面；后端进程是旧版本时需重启控制台。
+- **Agent 预设** → 读取 profile 的 `cordis.patch.yml` overlay 与当前用户 Agent 预设数据源，分类展示本机生效、用户覆盖/自定义和内置项，不把内置默认数当作已持久化的用户自定义项。
 
 所有 DSH 写操作的结果均返回“重新读取后的安全状态”，仍不包含原始密钥。自动备份位于 profile 下的 `.armywan-backups/`，页面会显示其绝对路径；需要回退时请先退出相关修改并人工核对备份内容后替换，不要把含有本机路径的备份提交到 Git。
 
@@ -65,7 +67,7 @@ DSH 页不直接把 `~/.dsh/.credentials.yaml` 原样发给浏览器：它只展
 
 `corps-archive/` 是随 Git 备份的军团本地档案，不依赖 `E:` 原目录或网络下载。索引 `corps-archive/catalog.json` 记录 59 个 Skill 与 3 个本地插件（约 5.9 MB、370 个文件）；README 说明来源、许可与安全边界。第三方 Skill 的来源与链接按原元数据保留，不假称全部为军团原创。
 
-- 59 个 Skill 快照包含 `SKILL.md`、脚本、参考资料和图片；页面可按全部/本地/归档/插件附带/外部只读筛选并搜索，来源、状态与文件数都列出。
+- 59 个**归档** Skill 快照包含 `SKILL.md`、脚本、参考资料和图片；实时 Skills 总数还会加上 **DSH 安装包内置/运行时**、**插件附带**、**本机 Agents/全局目录** 与 **Codex 外部只读**项，互不重算。页面可按全部/已在本地/Git 归档/DSH 内置或运行时/插件附带/本机外部只读筛选并搜索，来源、状态与安装数都列出。例如 `happywan-director` 当前属于“Git 归档 · 可安装”，而 `computer-use`、`dsh-doc`、`office` 等属于“DSH 内置/运行时 · 可用”。
 - 本地插件为 `dsh-blender-mcp`、`dsh-digital-corps`、`dsh-qwen-image-generate`；源码、测试、许可证和 package.json 一并入仓。页面分别列出本机已登记插件（内置/第三方）、本机可用 Skill（插件附带/外部目录）和归档差异；未收入归档的上游 npm 插件只标明来源，不声称已 Git 备份。
 - 归档不含 `.git`、`node_modules`、`.env`、Cookie、账号或真实密钥；构建与使用不会启动外部网络下载或把本机原始目录写进清单。源文件中遗留的本机旧根路径已统一脱敏为 `<CORPS_HOME>` 占位符；其中 `dsh-digital-corps` 有 12 个文件含占位符（含生成好的 `cordis.patch.yml`/`presets.js`），仅设置 `DSH_CORPS_HOME` 不会替换这些字面量，所以不会被列为可一键安装。归档也**不包含**开发根目录的 `org/` 知识库、提示词、运行数据或依赖安装结果。归档可能来自比本机已装版本更新的开发源，页面只对照差异，不用 live 反向覆盖。临时导入清单 `.archive-import.json` 由 `.gitignore` 忽略。
 
@@ -132,6 +134,6 @@ node --test tests/dsh-settings-portal.test.mjs
 - **保存凭据后路由仍用旧 Key / 引用缺失**：确认 Provider 的 `apiKeyEnv` 名称与凭据名一致，并重启 DSH；页面会标出引用是否存在。API Key 指纹不等于已经验证该供应商可调用。
 - **插件/Skill 已安装但当前会话没有出现**：插件需要重启 DSH；Skill 需要新会话或重启，然后检查分类与文件状态。不要为了强制出现而覆盖本机已有内容。
 - **刷新后版本没变**：先确认 DSH 真的退出并切换了二进制/应用，再刷新本页；页面每次 `GET /api/state` 会重新检测，不缓存旧状态。
-- **自动测试**：`node --test tests/portal.test.mjs tests/dsh-settings-portal.test.mjs` 覆盖设置校验、偏好与 Worker 池写回、工作单、本机服务安全头/来源/CSRF/请求大小、只读状态接口，以及 DSH 配置的隔离 fixture 读写/脱敏/备份/不覆盖与归档安装；`npm test` 会连同既有治理与运行时测试一起跑。真实浏览器的隔离端到端脚本在 Git 忽略的 `var/`，不会修改 live profile。
+- **自动测试**：`node --test tests/portal.test.mjs tests/dsh-settings-portal.test.mjs` 覆盖设置校验、偏好与 Worker 池写回、工作单、本机服务安全头/来源/CSRF/请求大小、只读状态接口、DSH 安装包内置/插件运行时 Skill（含模拟 asar 与 `dshmarket` 静态登记）、媒体模型目录/预设，以及 DSH 配置的隔离 fixture 读写/脱敏/备份/不覆盖与归档安装；`npm test` 会连同既有治理与运行时测试一起跑。真实浏览器的隔离端到端脚本在 Git 忽略的 `var/`，不会修改 live profile。
 
 相关代码：`apps/portal/index.mjs`（本机 HTTP 服务与 API）、`apps/portal/settings.mjs`（偏好与工作单合并）、`apps/portal/state.mjs`（只读状态聚合）、`apps/portal/dsh-settings.mjs`（DSH 状态/配置/归档安装）、`portal/portal.js` 与 `portal/dsh.js`、`portal/portal.css` 与 `portal/dsh.css`、`tools/portal.mjs`（启动器）、`tools/build-corps-catalog.mjs`（归档索引）、`tests/dsh-settings-portal.test.mjs`、`start-armywan.cmd`（Windows 双击入口）。

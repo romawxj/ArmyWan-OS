@@ -7,7 +7,7 @@
 
 > **想现在就开始做生意？可以先用“你本人手工发布”的模式。** 不需要先配账号、YAML 或 API Key，没有平台账号资料也能产出策划、文案、脚本和本地交付包；最后登录与点发布由你本人完成。直接看 **[老板开工指南](docs/operator/start-here.md)**，或用 `node tools/steward.mjs "你的业务需求"` 生成本地工作单。手工模式不会把系统自动发布/生产派发从 BLOCKED 改为放行。
 
-> **想先看看军团的家底和怎么开工？** 在仓库根目录运行 **`npm start`**（Windows PowerShell 若禁止运行 `npm.ps1`，用 `npm.cmd start`；也可以直接双击 `start-armywan.cmd`）即可打开根目录 [`index.html`](index.html) 的本地控制台：查看实时 DSH 模型/Provider/API Key 引用/MCP/全部 Skill 与插件，在军团档案中区分本机可用、外部只读、Git 归档和不可移植快照；浏览 59 个 Skill 与 3 个本地开发插件源码快照并安装可用项，快速保存沟通偏好与 Worker 池设置，查看能力/交付物与 DSH 升级指引。本地控制台的用法、安全边界和排障见 [控制台指南](docs/operator/portal-guide.md)。
+> **想先看看军团的家底和怎么开工？** 在仓库根目录运行 **`npm start`**（Windows PowerShell 若禁止运行 `npm.ps1`，用 `npm.cmd start`；也可以直接双击 `start-armywan.cmd`）即可打开根目录 [`index.html`](index.html) 的本地控制台：查看实时 DSH 模型/Provider/API Key 引用/MCP/全部 Skill 与插件，在军团档案中区分 DSH 安装包内置/运行时注册、插件附带、本机外部只读、Git 归档和不可移植快照；还可看到 HappyWan 等全部媒体模型目录、当前用户 Agent 预设，浏览 59 个归档 Skill 与 3 个本地开发插件源码快照并安装可用项，快速保存沟通偏好与 Worker 池设置，查看能力/交付物与 DSH 升级指引。本地控制台的用法、安全边界和排障见 [控制台指南](docs/operator/portal-guide.md)。
 
 ## 当前发布旗标
 
@@ -61,7 +61,7 @@ DSH 把模型、能力与执行权限分开管理：
 
 截至 2026-12-30 的独立 staging 快照：
 
-- `npm.cmd test`：**77/77 passed**（含模块化 DAG、恢复、交付、路径安全正负例、手工发布工作单、DSH HTML 设置页与归档安装）
+- `npm.cmd test`：**83/83 passed**（含模块化 DAG、恢复、交付、路径安全正负例、手工发布工作单、DSH HTML 设置页、内置 Skill/媒体模型目录与归档安装）
 - `npm run verify`：**PASS 11/11**（新增分支基线、旧路径残留、声明式登记表与模块化运行时）
 - 全新干净克隆复测：以本快照实际的 `main` 提交和其 GitHub Actions `verify` 结果为准；历史 `01cdec5` 的 50/50 记录不替代本次复测
 - 最终要求检查器：`configuration_valid=true`、`ready=false`、`verdict=BLOCKED`（放行结论仍为 `BLOCKED_NO_GO`）
@@ -96,6 +96,8 @@ node tools/check-final-requirements.mjs
 根目录 `index.html` 是零构建依赖的原生 HTML/CSS/JS 控制台，由 `npm start` 启动的本机服务（`tools/portal.mjs`、`apps/portal/`）提供。页面六块：总览与第一单、快速配置、军团、资产、**DSH 设置与军团档案**、上手与升级。页面不引用外部脚本、字体或图片；默认发布/迁移/外部动作旗标保持不变。
 
 **DSH 设置 / 军团档案是真实的本地配置入口。** 它从当前 DSH home 的 `desktop` profile 读取状态，并只展示脱敏凭据指纹、账号记录名与真实类型、Provider 路由（含默认模型、继承目录的协议提示）、MCP 服务器（含开关）、已安装/归档插件以及全部 Skill/来源；军团档案页直接展示这份实时清单，历史 staging 登记默认折叠审计。可在页面里：保存/删除 API Key 引用（表单提交后写入 DSH 的 `.credentials.yaml`，明文不回显、不进 `GET /api/dsh/state`、不入 Git）；新增/编辑/删除 Provider 路由（`api` 与 `baseURL` 可留空继承 pi-ai 目录，保存保留未展示的扩展字段）并选择默认模型；新增/编辑/删除自定义 MCP 与开关已有 MCP；安装归档 Skill 和路径完整的本地插件。含 `<CORPS_HOME>` 的插件不会被显示为可一键安装，服务端也会拒绝复制。路由、模型、MCP 与插件的配置文件修改前会在 profile 下自动备份；凭据写入是原子替换，不自动备份且不导出。模型/路由/MCP 和插件改动何时被运行中的 DSH 加载由 DSH 自身决定，插件安装结果会提示需要重启；本页不冒充 DSH 官方设置页以外的账号或付费授权入口——**平台 OAuth、账号授权、付款/充值不在这里办，也不会自动改发布、迁移或付费旗标**。
+
+**不把“没扫到”当成“没有”。** 运行时内置 Skill 分布在 DSH 安装包（Windows 桌面的 `resources/app.asar`）与已启用插件中；控制台会只读识别安装包内置文件，并静态识别已启用 `dshmarket` 源码注册的安装卡片 Skill，不执行第三方代码。媒体生成单列全部图像/视频目录（如 `qwen-image-*`、`wan3.0-video*`、`happywan*`），同时明确标注凭据引用缺口、端点不匹配与“未做生成探测”。详情见 [控制台指南](docs/operator/portal-guide.md)。
 
 归档位于 [`corps-archive/`](corps-archive/README.md)：59 个 Skill、3 个本地开发插件源码快照，索引为 `catalog.json`。Skill 可一键复制到 `~/.dsh/skills/<id>`（已存在且不同不覆盖）；归档插件仅在 DSH profile 未登记、无残留且文件不含 `<CORPS_HOME>` 占位路径时安装，并保留 `package.json` 备份。归档是开发源快照，可能比本机已装版本新，也可能缺少开发根目录的 `org/` 数据与依赖，不保证开箱运行；页面只对照差异，不自动覆盖 live。归档只含脱敏源码/文档，不含账号、Cookie、真实密钥或运行数据。
 

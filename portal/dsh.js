@@ -15,13 +15,13 @@
   const SKILL_STATUS = {
     installed: ['已在本机', 'badge-good'], 'not-installed': ['Git 归档 · 可安装', 'badge-neutral'],
     modified: ['本机版本不同', 'badge-warn'], bundled: ['插件附带 · 可用', 'badge-good'],
-    external: ['本机外部 · 只读', 'badge-neutral'],
+    builtin: ['DSH 内置/运行时 · 可用', 'badge-good'], external: ['本机外部 · 只读', 'badge-neutral'],
   };
   const PLUGIN_STATUS = {
     same: ['与归档一致', 'badge-good'], modified: ['与归档不同', 'badge-warn'],
     missing: ['未安装 · 可从归档装', 'badge-neutral'], incomplete: ['登记不完整', 'badge-blocked'],
   };
-  const ORIGIN_LABEL = { archive: 'Git 归档', bundled: '插件附带', agents: 'Agents 本机', codex: 'Codex 本机', global: 'DSH 全局' };
+  const ORIGIN_LABEL = { archive: 'Git 归档', builtin: 'DSH 内置/运行时', bundled: '插件附带', agents: 'Agents 本机', codex: 'Codex 本机', global: 'DSH 全局' };
 
   function toast(message, { bad = false } = {}) {
     let root = document.querySelector('.dsh-toast-root');
@@ -144,6 +144,7 @@
     renderAccountsAndCredentials();
     renderProviders();
     renderDefaultModelForm();
+    renderMedia();
     renderMcp();
     renderSkills();
     renderPlugins();
@@ -158,15 +159,23 @@
   function renderSummary() {
     const s = S.data;
     const archiveSkills = s.skills.filter((skill) => skill.origin === 'archive');
-    const liveInstalledSkills = s.skills.filter((skill) => skill.installed).length;
+    const liveInstalledSkills = s.skills.filter((skill) => skill.installed && skill.origin !== 'codex').length;
     const thirdParty = s.plugins.installed.filter((plugin) => !plugin.builtin);
+    const localArchiveNames = new Set(s.plugins.archived.map((plugin) => plugin.packageName).filter(Boolean));
+    const localPlugins = thirdParty.filter((plugin) => localArchiveNames.has(plugin.name)).length;
     const enabledMcp = s.mcp.filter((entry) => entry.enabled).length;
+    const textModels = s.providers.reduce((sum, provider) => sum + provider.models.length, 0);
+    const mediaModels = Array.isArray(s.media?.models) ? s.media.models : [];
+    const imageModels = mediaModels.filter((model) => model.category === 'image').length;
+    const videoModels = mediaModels.filter((model) => model.category === 'video').length;
+    const presets = Array.isArray(s.presets) ? s.presets : [];
     const stats = [
       { n: s.providers.length, label: 'Provider 路由', sub: `${s.credentials.length} 个凭据引用` },
+      { n: textModels + mediaModels.length, label: '模型目录', sub: `文本 ${textModels} · 图像 ${imageModels} · 视频 ${videoModels}` },
+      { n: presets.length, label: '军团编制预设', sub: `${presets.filter((preset) => preset.enabled).length} 个已启用 · profile 预设` },
       { n: s.mcp.length, label: 'MCP 服务器', sub: `${enabledMcp} 个已启用 · 当前 profile` },
       { n: s.skills.length, label: 'Skill 总数', sub: `${liveInstalledSkills} 个当下可用 · ${archiveSkills.length} 个 Git 归档` },
-      { n: thirdParty.length, label: '第三方插件', sub: `共 ${s.plugins.installed.length} 个已登记插件` },
-      { n: s.plugins.archived.length, label: '归档插件', sub: `${s.plugins.archived.filter((plugin) => plugin.installable).length} 个可从 Git 一键安装` },
+      { n: s.plugins.installed.length, label: '已登记插件', sub: `第三方 npm ${thirdParty.length - localPlugins} · Git 本地源码 ${localPlugins} · 归档 ${s.plugins.archived.length}` },
     ];
     $('dsh-summary').innerHTML = stats.map((item) => `<div class="dsh-stat"><span class="num">${esc(item.n)}</span><span class="lbl">${esc(item.label)}</span><span class="sub">${esc(item.sub)}</span></div>`).join('');
   }
@@ -178,8 +187,9 @@
       : '<p class="dsh-card-desc">没有读到账号记录。登录、授权码与付费动作不在这个页面处理。</p>';
     const usageText = (cred) => {
       const used = Array.isArray(cred.usedBy) ? cred.usedBy : [];
-      if (!used.length) return '本页未读到 Provider / MCP 对它的直接引用';
-      return `用于 ${used.map((item) => `${item.kind === 'provider' ? 'Provider' : 'MCP'} ${item.id}`).join('、')}`;
+      if (!used.length) return '本页未读到 Provider / MCP / 媒体插件对它的直接引用';
+      const labels = { provider: 'Provider', mcp: 'MCP', media: '图像 / 视频插件' };
+      return `用于 ${used.map((item) => `${labels[item.kind] || item.kind} ${item.id}`).join('、')}`;
     };
     $('dsh-credentials').innerHTML = s.credentials.length
       ? s.credentials.map((cred) => `<div class="dsh-row"><div class="dsh-row-main"><code>${esc(cred.name)}</code><small>${esc(cred.preview)}</small><small>${esc(usageText(cred))}</small></div><div class="dsh-actions"><button class="btn ghost small" type="button" data-dsh-action="cred-edit" data-name="${esc(cred.name)}">更新</button><button class="btn ghost small dsh-danger" type="button" data-dsh-action="cred-delete" data-name="${esc(cred.name)}">删除</button></div></div>`).join('')
@@ -348,24 +358,26 @@
       all: all.length,
       installed: all.filter((skill) => skill.installed).length,
       archive: all.filter((skill) => skill.origin === 'archive').length,
+      builtin: all.filter((skill) => skill.origin === 'builtin').length,
       bundled: all.filter((skill) => skill.origin === 'bundled').length,
-      external: all.filter((skill) => !['archive', 'bundled'].includes(skill.origin)).length,
+      external: all.filter((skill) => !['archive', 'builtin', 'bundled'].includes(skill.origin)).length,
     };
-    const tabs = [['all', '全部'], ['installed', '已在本地'], ['archive', 'Git 归档可装/快照'], ['bundled', '插件附带'], ['external', '本机外部只读']];
+    const tabs = [['all', '全部'], ['installed', '已在本地'], ['archive', 'Git 归档可装/快照'], ['builtin', 'DSH 内置/运行时'], ['bundled', '插件附带'], ['external', '本机外部只读']];
     $('dsh-skill-filters').innerHTML = tabs.map(([id, label]) => `<button class="dsh-tab" type="button" data-dsh-action="skill-filter" data-value="${id}" aria-pressed="${S.skillFilter === id}">${label} <b>${counts[id]}</b></button>`).join('');
     const query = S.skillQuery.trim().toLowerCase();
     const list = all.filter((skill) => {
       if (S.skillFilter === 'installed' && !skill.installed) return false;
       if (S.skillFilter === 'archive' && skill.origin !== 'archive') return false;
+      if (S.skillFilter === 'builtin' && skill.origin !== 'builtin') return false;
       if (S.skillFilter === 'bundled' && skill.origin !== 'bundled') return false;
-      if (S.skillFilter === 'external' && ['archive', 'bundled'].includes(skill.origin)) return false;
+      if (S.skillFilter === 'external' && ['archive', 'builtin', 'bundled'].includes(skill.origin)) return false;
       if (query && ![skill.name, skill.id, skill.description, skill.source, skill.origin].some((value) => String(value || '').toLowerCase().includes(query))) return false;
       return true;
     });
     const archive = all.filter((skill) => skill.origin === 'archive');
     const localArchive = archive.filter((skill) => /本地原创|军团自写|军团本地|自写/.test(String(skill.source || ''))).length;
     const external = counts.external;
-    $('dsh-skill-note').textContent = `当前共 ${all.length} 个 Skill：Git 归档 ${archive.length} 个（其中本地原创/军团自写 ${localArchive} 个，来自存档快照，可一键安装）；本机外部只读 ${external} 个另列，未说成已归档。`;
+    $('dsh-skill-note').textContent = `当前共 ${all.length} 个 Skill：DSH 安装包内置/运行时 ${counts.builtin} 个、插件附带 ${counts.bundled} 个；Git 归档 ${archive.length} 个（其中本地原创/军团自写 ${localArchive} 个，来自存档快照，可一键安装）；本机外部目录 ${external} 个另列，未说成已归档。运行时注册项来自已启用插件源码的静态识别，未执行插件代码。`;
     $('dsh-skill-count').textContent = `显示 ${list.length} / ${all.length}`;
     if (!list.length) {
       $('dsh-skills').innerHTML = '<div class="dsh-empty">没有符合搜索或筛选条件的 Skill。清空搜索框即可看到全部清单。</div>';
@@ -456,6 +468,124 @@
       <p class="dsh-form-help dsh-help-spaced">profile 版本：${esc(profile.version || '未在 package.json 标注')} · bundles ${esc(profile.bundleCount)} · dependencies ${esc(profile.dependencyCount)}。保存配置时，本机服务会把旧 YAML 复制到上面的自动备份目录再原子替换；备份不是 Git，Git 归档只收录可分发快照，不收录账号、Cookie 或凭据。</p>`;
   }
 
+  function mediaEndpointBadge(status) {
+    if (status === 'current-endpoint') return ['当前视频端点适配', 'badge-good'];
+    if (status === 'needs-other-endpoint') return ['需切换视频端点', 'badge-warn'];
+    return ['端点适配未验证', 'badge-neutral'];
+  }
+
+  function mediaModelHtml(model) {
+    let meta = '图像生成';
+    if (model.category === 'video') {
+      const [low, high] = Array.isArray(model.durationRange) ? model.durationRange : [];
+      const durations = Number.isFinite(low) && Number.isFinite(high) ? `${low}–${high} 秒${String(model.id).startsWith('happywan') ? '（-1 自动）' : ''}` : '时长未标注';
+      const resolutions = Array.isArray(model.resolutions) && model.resolutions.length ? model.resolutions.join(' / ') : '分辨率未标注';
+      const [label, cls] = mediaEndpointBadge(model.endpointStatus);
+      meta = `${esc(resolutions)} · ${esc(durations)} · <span class="badge ${cls}">${esc(label)}</span>`;
+    }
+    return `<div class="dsh-model-row dsh-media-model${model.default ? ' is-default' : ''}">
+        <div class="dsh-media-model-head"><code>${esc(model.id)}</code>${model.default ? '<span class="badge badge-good">当前默认</span>' : ''}</div>
+        <small>${meta}</small>
+      </div>`;
+  }
+
+  function mediaPluginHtml(plugin, allModels, warnings = []) {
+    const models = allModels.filter((model) => model.pluginId === plugin.id);
+    const images = models.filter((model) => model.category === 'image');
+    const videos = models.filter((model) => model.category === 'video');
+    const credLabel = plugin.credentialStatus === 'configured' ? '凭据引用已配置' : plugin.credentialStatus === 'reference-missing' ? '凭据引用缺失' : '不需要密钥引用';
+    const credClass = plugin.credentialStatus === 'configured' ? 'badge-good' : plugin.credentialStatus === 'reference-missing' ? 'badge-warn' : 'badge-neutral';
+    const catalogLabel = plugin.catalogSource === 'installed-source' ? '读取已安装插件 src/config.js' : '门户内置回退目录（未读到安装源码）';
+    const warningsHtml = warnings.length
+      ? `<div class="dsh-inline-warning"><strong>这一项需要留意</strong><ul class="dsh-warning-list">${warnings.map((warning) => `<li>${esc(warning)}</li>`).join('')}</ul></div>`
+      : '';
+    const missingKeyAction = plugin.credentialStatus === 'reference-missing' && plugin.apiKeyEnv
+      ? `<div class="dsh-actions"><button class="btn ghost small" type="button" data-dsh-action="provider-key" data-name="${esc(plugin.apiKeyEnv)}">补配 ${esc(plugin.apiKeyEnv)}</button></div>`
+      : '';
+    return `<article class="panel dsh-media-card${plugin.enabled ? '' : ' is-off'}">
+      <div class="dsh-card-head">
+        <div><p class="dsh-kicker">MEDIA CATALOG · ${esc(plugin.version ? `v${plugin.version}` : '版本未知')}</p><h3>${esc(plugin.title)}</h3></div>
+        <div class="dsh-badges"><span class="badge badge-neutral">${esc(plugin.counts?.total ?? models.length)} 个声明模型</span><span class="badge ${plugin.enabled ? 'badge-good' : 'badge-neutral'}">${plugin.enabled ? '已启用' : '已停用'}</span><span class="badge ${credClass}">${esc(credLabel)}</span></div>
+      </div>
+      <p class="dsh-mono">${esc(plugin.packageName)} · <span>${esc(plugin.id)}</span> · 目录来源：${esc(catalogLabel)}</p>
+      <p class="dsh-card-desc">不只列默认项：把图像与视频生成模型全部展开，并把默认项、当前端点适配和凭据引用分开标注。${plugin.description ? ` ${esc(plugin.description)}` : ''}</p>
+      <dl class="dsh-meta">
+        <dt>图像模型</dt><dd>${esc(plugin.counts?.image ?? images.length)} 个 · 默认 <code>${esc(plugin.defaultImageModel)}</code> · 默认尺寸 <code>${esc(plugin.imageSize)}</code></dd>
+        <dt>视频模型</dt><dd>${esc(plugin.counts?.video ?? videos.length)} 个 · 默认 <code>${esc(plugin.defaultVideoModel)}</code> · 默认 ${esc(plugin.videoDefaults?.resolution)} / ${esc(plugin.videoDefaults?.ratio)} / ${esc(plugin.videoDefaults?.duration)} 秒</dd>
+        <dt>图像端点</dt><dd><code>${esc(plugin.baseUrl)}</code></dd>
+        <dt>视频端点</dt><dd><code>${esc(plugin.videoBaseUrl)}</code></dd>
+        <dt>API Key 引用</dt><dd><code>${esc(plugin.apiKeyEnv || '（不使用）')}</code> <span class="badge ${credClass}">${esc(credLabel)}</span>${plugin.credentialStatus === 'reference-missing' ? ' <small>只表示 .credentials.yaml 中未读到，不能断言 DSH 启动环境也没有。</small>' : ''}</dd>
+        <dt>输出目录</dt><dd>${plugin.outputDir ? `<code>${esc(plugin.outputDir)}</code>` : '未单独指定（使用会话工作目录）'}</dd>
+      </dl>
+      <div class="dsh-media-groups">
+        <section class="dsh-media-group" aria-label="图像模型"><h4>图像模型 <span>${images.length}</span></h4><div class="dsh-model-list">${images.map(mediaModelHtml).join('') || '<div class="dsh-empty">未声明图像模型。</div>'}</div></section>
+        <section class="dsh-media-group" aria-label="视频模型"><h4>视频模型 <span>${videos.length}</span></h4><div class="dsh-model-list">${videos.map(mediaModelHtml).join('') || '<div class="dsh-empty">未声明视频模型。</div>'}</div></section>
+      </div>
+      ${missingKeyAction}
+      ${warningsHtml}
+      <p class="dsh-form-help">这是配置目录，不是调用测试。端点适配来自插件契约；即使标记“适配”，也要有可用凭据并且 DSH 运行时确实加载了该插件，才可能生成。</p>
+    </article>`;
+  }
+
+  function renderMedia() {
+    const s = S.data;
+    const media = s.media || { plugins: [], models: [], warnings: [] };
+    const plugins = Array.isArray(media.plugins) ? media.plugins : [];
+    const models = Array.isArray(media.models) ? media.models : [];
+    const warnings = Array.isArray(media.warnings) ? media.warnings : [];
+    const images = models.filter((model) => model.category === 'image').length;
+    const videos = models.filter((model) => model.category === 'video').length;
+    $('dsh-media-count').textContent = plugins.length ? `${plugins.length} 个插件 · ${images} 图像 · ${videos} 视频` : '未读到媒体插件';
+    $('dsh-media-note').textContent = plugins.length
+      ? `从 profile 的 patch 条目找到 ${plugins.length} 个媒体插件，共声明 ${models.length} 个生成模型。`
+      : '当前 profile 的 patch 没有读到媒体生成插件（例如 dsh-qwen-image-generate）。这里不会把未安装的插件列成可用模型。';
+    $('dsh-media').innerHTML = plugins.length
+      ? plugins.map((plugin) => mediaPluginHtml(plugin, models, warnings.filter((warning) => warning.includes(plugin.id)))).join('')
+      : '<div class="dsh-empty">没有读到图像 / 视频生成插件。若已在其他地方安装，请以 DSH 官方工具页为准。</div>';
+  }
+
+  function renderCorpsModels() {
+    const root = $('corps-live-models');
+    if (!root) return;
+    const s = S.data;
+    const media = s.media || { plugins: [], models: [], warnings: [] };
+    const mediaPlugins = Array.isArray(media.plugins) ? media.plugins : [];
+    const mediaModels = Array.isArray(media.models) ? media.models : [];
+    const images = mediaModels.filter((model) => model.category === 'image').length;
+    const videos = mediaModels.filter((model) => model.category === 'video').length;
+    const textModels = s.providers.reduce((sum, provider) => sum + provider.models.length, 0);
+    $('corps-live-models-count').textContent = `文本 ${textModels} · 图像 ${images} · 视频 ${videos} · 共 ${textModels + mediaModels.length} 个`;
+    const textCards = s.providers.map((provider) => {
+      const isDefault = s.defaultModel?.provider === provider.id;
+      const credOK = provider.apiKeyEnv ? credentialConfigured(provider.apiKeyEnv) : true;
+      const models = provider.models.map((model) => `<div class="dsh-model-row"><code>${esc(model.id)}</code><small>${esc(model.name || '未登记显示名')}${model.contextWindow ? ` · 上下文 ${esc(model.contextWindow)}` : ''}${model.maxTokens ? ` · 输出上限 ${esc(model.maxTokens)}` : ''}</small></div>`).join('');
+      return `<article class="panel dsh-media-card">
+        <div class="dsh-card-head"><div><p class="dsh-kicker">TEXT / CHAT MODELS</p><h3>${esc(provider.name || provider.id)} <span class="dsh-mono">· ${esc(provider.id)}</span></h3></div><div class="dsh-badges"><span class="badge badge-neutral">${provider.models.length} 个文本模型</span>${isDefault ? '<span class="badge badge-good">当前默认路由</span>' : ''}</div></div>
+        <p class="dsh-mono">${provider.api ? `协议 ${esc(provider.api)}` : '协议继承内置目录'} · ${provider.baseURL ? `<code>${esc(provider.baseURL)}</code>` : '端点继承内置目录'}</p>
+        <div class="dsh-model-list">${models || '<div class="dsh-empty">这个 Provider 没有显式模型，使用内置目录默认模型。</div>'}</div>
+        <p class="dsh-form-help">${provider.apiKeyEnv ? `API Key 引用 <code>${esc(provider.apiKeyEnv)}</code> · <span class="badge ${credOK ? 'badge-good' : 'badge-warn'}">${credOK ? '引用已配置' : '引用尚未配置'}</span>` : '不使用 API Key 引用'} · 编辑在 <a class="inline-link" href="#dsh">模型与工具</a>。</p>
+      </article>`;
+    });
+    const mediaCards = mediaPlugins.map((plugin) => mediaPluginHtml(plugin, mediaModels, Array.isArray(media.warnings) ? media.warnings.filter((warning) => warning.includes(plugin.id)) : []));
+    const empty = '<div class="dsh-empty">当前 profile 没有读到文本或媒体模型目录。</div>';
+    root.innerHTML = [...textCards, ...mediaCards].join('') || empty;
+  }
+
+  function renderCorpsPresets() {
+    const root = $('corps-live-presets');
+    if (!root) return;
+    const presets = Array.isArray(S.data.presets) ? S.data.presets : [];
+    const enabled = presets.filter((preset) => preset.enabled).length;
+    $('corps-live-presets-count').textContent = presets.length ? `${presets.length} 个编制预设 · ${enabled} 个已启用` : '未读到编制预设';
+    root.innerHTML = presets.length
+      ? `<div class="dsh-preset-grid">${presets.map((preset) => `<article class="dsh-preset${preset.enabled ? '' : ' is-off'}">
+          <div class="dsh-card-head"><h3>${esc(preset.name)}</h3><span class="badge ${preset.enabled ? 'badge-good' : 'badge-neutral'}">${preset.enabled ? '已启用' : '已停用'}</span></div>
+          <p class="dsh-preset-meta"><code>${esc(preset.id)}</code>${preset.configId && preset.configId !== preset.id ? ` · 配置 ${esc(preset.configId)}` : ''}${Number.isFinite(preset.order) ? ` · 排序 ${esc(preset.order)}` : ''}</p>
+          <p class="dsh-preset-desc" title="${esc(preset.description || '')}">${esc(preset.description || '（没有提供岗位说明）')}</p>
+        </article>`).join('')}</div>`
+      : '<div class="dsh-empty">当前 profile patch 没有读到 @deepseek-ai/dsh-agent-preset 编制预设。</div>';
+  }
+
   function renderCorpsLive() {
     const loading = $('corps-live-loading');
     const body = $('corps-live-body');
@@ -479,9 +609,11 @@
     errorBox.hidden = true;
     const s = S.data;
     const archiveSkills = s.skills.filter((skill) => skill.origin === 'archive');
-    const availableSkills = s.skills.filter((skill) => skill.installed);
+    const codexSkills = s.skills.filter((skill) => skill.origin === 'codex').length;
+    const availableSkills = s.skills.filter((skill) => skill.installed && skill.origin !== 'codex');
+    const builtinSkills = s.skills.filter((skill) => skill.origin === 'builtin').length;
     const bundledSkills = s.skills.filter((skill) => skill.origin === 'bundled').length;
-    const externalSkills = s.skills.filter((skill) => ['agents', 'codex'].includes(skill.origin)).length;
+    const externalSkills = s.skills.filter((skill) => ['agents', 'global', 'codex'].includes(skill.origin)).length;
     const installedPlugins = s.plugins.installed;
     const thirdParty = installedPlugins.filter((plugin) => !plugin.builtin);
     const builtin = installedPlugins.length - thirdParty.length;
@@ -491,14 +623,25 @@
     const modified = archivedPlugins.filter((plugin) => plugin.status === 'modified').length;
     const missing = archivedPlugins.filter((plugin) => plugin.installable).length;
     const enabledMcp = s.mcp.filter((entry) => entry.enabled).length;
+    const media = s.media || { plugins: [], models: [], warnings: [] };
+    const mediaModels = Array.isArray(media.models) ? media.models : [];
+    const imageModels = mediaModels.filter((model) => model.category === 'image').length;
+    const videoModels = mediaModels.filter((model) => model.category === 'video').length;
+    const textModels = s.providers.reduce((sum, provider) => sum + provider.models.length, 0);
+    const presets = Array.isArray(s.presets) ? s.presets : [];
+    const localThird = thirdParty.filter((plugin) => archiveByPackage.has(plugin.name)).length;
     const stats = [
       { n: s.providers.length, label: 'Provider 路由', sub: s.defaultModel?.provider ? `默认 ${s.defaultModel.provider} / ${s.defaultModel.model}` : '尚未设置默认模型' },
+      { n: textModels + mediaModels.length, label: '模型目录', sub: `文本 ${textModels} · 图像 ${imageModels} · 视频 ${videoModels}` },
+      { n: presets.length, label: '军团编制预设', sub: `${presets.filter((preset) => preset.enabled).length} 个已启用 · 来自 profile` },
       { n: s.mcp.length, label: 'MCP 服务器', sub: `${enabledMcp} 个已启用 · 来自本机 profile / 插件` },
-      { n: s.skills.length, label: 'Skill 可查总数', sub: `本机当下可用 ${availableSkills.length} · Git 归档 ${archiveSkills.length}` },
-      { n: installedPlugins.length, label: '已登记插件', sub: `第三方 ${thirdParty.length} · 内置 ${builtin}` },
-      { n: archivedPlugins.length, label: 'Git 归档插件', sub: `${aligned} 个与快照一致 · ${modified} 个有差异 · ${missing} 个可安装` },
+      { n: s.skills.length, label: 'Skill 可查总数', sub: `本机可用 ${availableSkills.length}（内置/运行时 ${builtinSkills}）· Git 归档 ${archiveSkills.length}` },
+      { n: installedPlugins.length, label: '已登记插件', sub: `第三方 npm ${thirdParty.length - localThird} · Git 本地源码 ${localThird} · 内置 ${builtin} · 归档一致 ${aligned} / 有差异 ${modified} / 可装 ${missing}` },
     ];
     $('corps-live-summary').innerHTML = stats.map((item) => `<div class="dsh-stat"><span class="num">${esc(item.n)}</span><span class="lbl">${esc(item.label)}</span><span class="sub">${esc(item.sub)}</span></div>`).join('');
+
+    renderCorpsModels();
+    renderCorpsPresets();
 
     $('corps-live-mcp-count').textContent = `${s.mcp.length} 个 · ${enabledMcp} 已启用`;
     $('corps-live-mcp').innerHTML = s.mcp.length
@@ -557,7 +700,7 @@
     const upstreamThird = thirdParty.filter((plugin) => !archiveByPackage.has(plugin.name)).length;
     $('corps-live-coverage').innerHTML = `
       <strong>归档边界，别把清单当成全部已备份</strong>
-      <p>Git 里是 ${archiveSkills.length} 个 Skill 快照和 ${archivedPlugins.length} 个本地开发插件源码快照（${aligned} 个与当前 live 一致、${modified} 个不同）。这些快照可能比本机已装版本新，页面只比较并标注差异，不会用旧 live 覆盖归档。当前本机可用 Skill ${availableSkills.length} 个：插件附带 ${bundledSkills} 个、外部目录 ${externalSkills} 个；它们随安装包或本机 Codex / Agents 目录提供，不在这份归档里。另有 ${upstreamThird} 个第三方 npm 插件和 ${builtin} 个 DSH 内置包只登记在 profile，需要靠原安装来源恢复。</p>
+      <p>Git 里是 ${archiveSkills.length} 个 Skill 快照和 ${archivedPlugins.length} 个本地开发插件源码快照（${aligned} 个与当前 live 一致、${modified} 个不同）。这些快照可能比本机已装版本新，页面只比较并标注差异，不会用旧 live 覆盖归档。当前本机可用 Skill ${availableSkills.length} 个：DSH 安装包内置/运行时 ${builtinSkills} 个、插件附带 ${bundledSkills} 个、Agents 等本机目录 ${externalSkills - codexSkills} 个；另有 ${codexSkills} 个 Codex 目录技能仅作本机外部只读展示，不计入 DSH 运行时可用数。这些技能随安装包或本机目录提供，不在这份归档里。另有 ${upstreamThird} 个第三方 npm 插件和 ${builtin} 个 DSH 内置包只登记在 profile，需要靠原安装来源恢复。</p>
       <p>含 &lt;CORPS_HOME&gt; 占位路径的归档插件不会显示“一键安装”，服务端也会拒绝直接复制；生成的 patch 和模块常量需要先换成真实开发根目录。该根目录下被插件引用的 org 知识库、提示词和运行数据也不在这份归档里。</p>
       <p>本页 ${s.mcp.length} 条 MCP 定义均已列在上方；其中内置 / 插件提供的定义随插件加载，profile 覆盖与自定义 MCP 及密钥值只留在本机，不复制到 Git。写入凭据、登录授权和插件运行数据也不会进入归档。</p>`;
   }

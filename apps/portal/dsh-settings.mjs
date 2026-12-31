@@ -4,13 +4,33 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
+import { discoverDshBuiltinSkills, resolveDshInstallDir } from './dsh-builtin-skills.mjs';
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const MCP_MODULE = '@deepseek-ai/dsh-mcp-client';
 const PROVIDER_ROW = 'llm-pi-ai';
 const DEFAULT_MODEL_ROW = 'agent-default-model';
+const PRESET_MODULE = '@deepseek-ai/dsh-agent-preset';
+const QWEN_PLUGIN_ID = 'dsh-qwen-image-generate';
+const QWEN_PACKAGE = '@dsh-gis/dsh-qwen-image-generate';
 export const API_PROTOCOLS = ['openai-completions', 'openai-responses', 'anthropic-messages', 'google-generative-ai'];
 export const MCP_TRANSPORTS = ['stdio', 'streamable-http'];
+// Fallback mirrors the installed dsh-qwen-image-generate 1.7.0 source. When the
+// package is present we read its plain exported constants, so a newer release
+// can expose new models without editing the portal.
+const QWEN_MEDIA_FALLBACK = {
+  imageModels: ['qwen-image-3.0-pro', 'qwen-image-2.0-pro', 'qwen-image-2.0', 'wan2.7-image', 'wan2.7-image-pro'],
+  videoModels: ['wan3.0-video', 'wan3.0-video-prime', 'happyhorse-1.1-t2v', 'happyhorse-1.1-i2v', 'happyhorse-1.1-r2v', 'happywan', 'happywan-prime', 'happywan-prime-us'],
+  videoResolutions: ['480P', '720P', '1080P'],
+  videoModelResolutions: { happywan: ['480P', '720P', '1080P'], 'happywan-prime': ['480P', '720P', '1080P', '4K'], 'happywan-prime-us': ['480P', '720P', '1080P', '4K'] },
+  videoModelDurationRange: { happywan: [2, 45], 'happywan-prime': [2, 45], 'happywan-prime-us': [2, 45] },
+  defaults: {
+    apiKeyEnv: 'DASHSCOPE_API_KEY', model: 'wan2.7-image-pro', videoModel: 'wan3.0-video', videoResolution: '720P', videoRatio: '16:9', videoDuration: 5, size: '1024*1024',
+    baseUrl: 'https://token-plan.maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation',
+    videoBaseUrl: 'https://token-plan.maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis',
+  },
+};
+const HAPPYWAN_MODELS = new Set(['happywan', 'happywan-prime', 'happywan-prime-us']);
 
 export class DshSettingsError extends Error {
   constructor(status, code, message, details) {
@@ -32,6 +52,7 @@ export function createDshSettings(options = {}) {
   const credentialsPath = path.join(dshHome, '.credentials.yaml');
   const skillsRoot = path.join(dshHome, 'skills');
   const nodeModulesDir = path.join(profileDir, 'node_modules');
+  const dshInstallDir = options.dshInstallDir === null ? '' : (options.dshInstallDir ?? resolveDshInstallDir());
   const now = typeof options.now === 'function' ? options.now : () => new Date();
 
   function requireProfile() {
@@ -97,6 +118,30 @@ export function createDshSettings(options = {}) {
 
   function itemByRowId(seq, id) {
     return seq.items.find((item) => YAML.isMap(item) && rowId(item) === id);
+  }
+
+  // DSH patch files can contain top-level rows or groups of rows under `insert`.
+  // Read both without changing the original YAML nodes (and without exposing
+  // bundled row configuration), so plugin-provided models and presets are found.
+  function patchRows(patch) {
+    const rows = [];
+    const collect = (item) => {
+      if (!YAML.isMap(item)) return;
+      if (item.has('insert')) {
+        const inserted = item.get('insert', true);
+        if (YAML.isSeq(inserted)) {
+          for (const child of inserted.items) collect(child);
+          return;
+        }
+      }
+      rows.push(item);
+    };
+    for (const item of patch.seq.items) collect(item);
+    return rows;
+  }
+
+  function itemByPatchRowId(patch, id) {
+    return patchRows(patch).find((item) => rowId(item) === id);
   }
 
   function patchLocked() {
@@ -719,9 +764,8 @@ export function createDshSettings(options = {}) {
   }
 
   /* ---------------- skills ---------------- */
-  function skillMeta(file, fallbackName) {
-    let text = '';
-    try { text = fs.readFileSync(file, 'utf8'); } catch {}
+  function skillMetaText(content, fallbackName) {
+    const text = typeof content === 'string' ? content : '';
     let name = fallbackName;
     let description = '';
     const match = text.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
@@ -741,6 +785,12 @@ export function createDshSettings(options = {}) {
     return { name, description };
   }
 
+  function skillMeta(file, fallbackName) {
+    let text = '';
+    try { text = fs.readFileSync(file, 'utf8'); } catch {}
+    return skillMetaText(text, fallbackName);
+  }
+
   function installedSkillDirs(root) {
     const result = new Map();
     if (!fs.existsSync(root)) return result;
@@ -752,7 +802,7 @@ export function createDshSettings(options = {}) {
     return result;
   }
 
-  function listSkills(pkg) {
+  function listSkills(pkg, warnings = []) {
     const catalog = readCatalog();
     const skills = [];
     const globalSkills = installedSkillDirs(skillsRoot);
@@ -774,6 +824,29 @@ export function createDshSettings(options = {}) {
       const meta = skillMeta(file, id);
       skills.push({ key: `global:${id}`, id: meta.name || id, name: meta.name || id, description: meta.description, origin: 'global', source: '本机 DSH 全局技能', sourceUrl: '', archivePath: '', installed: true, status: 'installed', installable: false });
     }
+    const builtin = discoverDshBuiltinSkills({ installDir: dshInstallDir, profilePackage: pkg, nodeModulesDir });
+    warnings.push(...builtin.warnings);
+    for (const entry of builtin.entries) {
+      const meta = typeof entry.text === 'string'
+        ? skillMetaText(entry.text, entry.fallbackName)
+        : { name: entry.name || entry.fallbackName, description: entry.description || '' };
+      const source = entry.sourceKind === 'runtime-market'
+        ? 'dshmarket 运行时注册（从已启用插件源码静态识别，未执行插件代码）'
+        : `DSH 安装包内置 · ${entry.packageName}/${entry.relativePath}`;
+      skills.push({
+        key: entry.key,
+        id: entry.id || meta.name || entry.fallbackName,
+        name: meta.name || entry.fallbackName,
+        description: meta.description,
+        origin: 'builtin',
+        source,
+        sourceUrl: '',
+        archivePath: '',
+        installed: true,
+        status: 'builtin',
+        installable: false,
+      });
+    }
     const packageNames = new Set([...Object.keys(pkg?.dependencies ?? {}), ...(Array.isArray(pkg?.dsh?.profile?.bundles) ? pkg.dsh.profile.bundles.filter((name) => typeof name === 'string') : [])]);
     const seenBundled = new Set();
     for (const packageName of packageNames) {
@@ -794,7 +867,7 @@ export function createDshSettings(options = {}) {
         const fallback = path.basename(path.dirname(file)) === 'skills' ? path.basename(path.dirname(path.dirname(file))) : path.basename(dir);
         const id = path.basename(path.dirname(file)) === 'skills' ? path.basename(path.dirname(dir)) : packageName;
         const meta = skillMeta(file, id);
-        skills.push({ key: `bundled:${packageName}:${file}`, id: `${packageName}:${path.relative(dir, file).split(path.sep).join('/')}`, name: meta.name || fallback, description: meta.description, origin: 'bundled', source: `${packageName} 随插件附带`, sourceUrl: '', archivePath: '', installed: true, status: 'bundled', installable: false });
+        skills.push({ key: `bundled:${packageName}:${file}`, id: meta.name || fallback, name: meta.name || fallback, description: meta.description, origin: 'bundled', source: `${packageName} 随插件附带`, sourceUrl: '', archivePath: '', installed: true, status: 'bundled', installable: false });
       }
     }
     for (const dir of [path.join(os.homedir(), '.agents', 'skills'), path.join(os.homedir(), '.codex', 'skills')]) {
@@ -814,7 +887,7 @@ export function createDshSettings(options = {}) {
         if (!fs.existsSync(file)) continue;
         const meta = skillMeta(file, entry.name);
         const label = entry.nested ? `${entry.nested}/${entry.name}` : entry.name;
-        skills.push({ key: `external:${file}`, id: `${codex ? 'codex' : 'agents'}:${label}`, name: meta.name || entry.name, description: meta.description, origin: codex ? 'codex' : 'agents', source: codex ? '本机 Codex 技能目录（只读展示）' : '本机 .agents 技能目录（只读展示）', sourceUrl: '', archivePath: '', installed: true, status: 'external', installable: false });
+        skills.push({ key: `external:${file}`, id: meta.name || label, name: meta.name || entry.name, description: meta.description, origin: codex ? 'codex' : 'agents', source: codex ? '本机 Codex 技能目录（只读展示）' : '本机 .agents 技能目录（只读展示）', sourceUrl: '', archivePath: '', installed: true, status: 'external', installable: false });
       }
     }
     return skills;
@@ -892,6 +965,173 @@ export function createDshSettings(options = {}) {
     return { installed, archived };
   }
 
+  function listAgentPresets(patch) {
+    const seen = new Set();
+    const rows = [];
+    for (const row of patchRows(patch)) {
+      if (rowName(row) !== PRESET_MODULE) continue;
+      const id = rowId(row);
+      const config = row.get('config', true);
+      const configId = String(mapGet(config, 'id') ?? '');
+      if (!id || seen.has(id)) continue;
+      const name = String(mapGet(config, 'name') ?? id);
+      const description = String(mapGet(config, 'description') ?? '');
+      const rawOrder = mapGet(config, 'order');
+      const numericOrder = rawOrder === null || rawOrder === undefined || rawOrder === '' ? NaN : Number(rawOrder);
+      seen.add(id);
+      rows.push({
+        id, configId: configId || id, name, description,
+        order: Number.isFinite(numericOrder) ? numericOrder : null,
+        enabled: !Boolean(mapGet(row, 'disabled')),
+      });
+    }
+    return rows.sort((a, b) => (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER) || a.name.localeCompare(b.name, 'zh-Hans-CN'));
+  }
+
+  function extractStringArray(source, name) {
+    const match = source.match(new RegExp(`export\\s+const\\s+${name}\\s*=\\s*\\[([\\s\\S]*?)\\]`));
+    if (!match) return null;
+    const values = [...match[1].matchAll(/['"]([A-Za-z0-9][A-Za-z0-9._-]{0,80})['"]/g)].map((entry) => entry[1]);
+    return values.length ? [...new Set(values)] : null;
+  }
+
+  function extractScalar(source, name) {
+    const match = source.match(new RegExp(`export\\s+const\\s+${name}\\s*=\\s*(?:'([^']*)'|"([^"]*)"|(-?\\d+(?:\\.\\d+)?))`));
+    if (!match) return undefined;
+    if (match[3] !== undefined) return Number(match[3]);
+    return match[1] ?? match[2] ?? undefined;
+  }
+
+  function extractLiteralObject(source, name) {
+    const start = source.indexOf(`export const ${name}`);
+    if (start < 0) return null;
+    const open = source.indexOf('{', start);
+    if (open < 0) return null;
+    let depth = 0;
+    let end = -1;
+    for (let index = open; index < source.length; index += 1) {
+      if (source[index] === '{') depth += 1;
+      else if (source[index] === '}') {
+        depth -= 1;
+        if (depth === 0) { end = index; break; }
+      }
+    }
+    if (end < 0) return null;
+    const body = source.slice(open + 1, end);
+    const result = {};
+    const entries = /(?:'([^']+)'|"([^"]+)"|([A-Za-z0-9_$-]+))\s*:\s*\[([^\]]*)\]/g;
+    for (const match of body.matchAll(entries)) {
+      const key = match[1] ?? match[2] ?? match[3];
+      const values = [];
+      for (const value of match[4].matchAll(/'([^']+)'|"([^"]+)"|(-?\d+(?:\.\d+)?)/g)) {
+        values.push(value[3] !== undefined ? Number(value[3]) : (value[1] ?? value[2]));
+      }
+      if (values.length) result[key] = values;
+    }
+    return Object.keys(result).length ? result : null;
+  }
+
+  function readQwenCatalog(pluginDir) {
+    const catalog = structuredClone(QWEN_MEDIA_FALLBACK);
+    let catalogSource = 'built-in-fallback';
+    try {
+      const source = fs.readFileSync(path.join(pluginDir, 'src', 'config.js'), 'utf8');
+      const imageModels = extractStringArray(source, 'KNOWN_MODELS');
+      const videoModels = extractStringArray(source, 'KNOWN_VIDEO_MODELS');
+      const videoResolutions = extractStringArray(source, 'VIDEO_RESOLUTIONS');
+      const videoModelResolutions = extractLiteralObject(source, 'VIDEO_MODEL_RESOLUTIONS');
+      const videoModelDurationRange = extractLiteralObject(source, 'VIDEO_MODEL_DURATION_RANGE');
+      if (imageModels) catalog.imageModels = imageModels;
+      if (videoModels) catalog.videoModels = videoModels;
+      if (videoResolutions) catalog.videoResolutions = videoResolutions;
+      if (videoModelResolutions) catalog.videoModelResolutions = videoModelResolutions;
+      if (videoModelDurationRange) {
+        catalog.videoModelDurationRange = Object.fromEntries(Object.entries(videoModelDurationRange).filter((entry) => Array.isArray(entry[1]) && entry[1].length === 2 && entry[1].every(Number.isFinite)));
+      }
+      const scalarMap = { apiKeyEnv: 'DEFAULT_API_KEY_ENV', model: 'DEFAULT_MODEL', videoModel: 'DEFAULT_VIDEO_MODEL', videoResolution: 'DEFAULT_VIDEO_RESOLUTION', videoRatio: 'DEFAULT_VIDEO_RATIO', videoDuration: 'DEFAULT_VIDEO_DURATION', size: 'DEFAULT_SIZE', baseUrl: 'DEFAULT_BASE_URL', videoBaseUrl: 'DEFAULT_VIDEO_BASE_URL' };
+      for (const [key, exportName] of Object.entries(scalarMap)) {
+        const value = extractScalar(source, exportName);
+        if (value !== undefined && value !== '') catalog.defaults[key] = value;
+      }
+      catalogSource = 'installed-source';
+    } catch {
+      // A missing or unexpectedly shaped package falls back to the pinned catalog;
+      // reading configuration never executes package code.
+    }
+    return { ...catalog, catalogSource };
+  }
+
+  function videoEndpointStatus(model, videoBaseUrl) {
+    let host = '';
+    try { host = new URL(videoBaseUrl).hostname.toLowerCase(); } catch {}
+    if (host === 'dashscope.aliyuncs.com') return HAPPYWAN_MODELS.has(model) ? 'current-endpoint' : 'needs-other-endpoint';
+    if (host.includes('token-plan')) return HAPPYWAN_MODELS.has(model) ? 'needs-other-endpoint' : 'current-endpoint';
+    return 'unverified';
+  }
+
+  function listMedia(patch, refs) {
+    const rows = patchRows(patch).filter((row) => rowId(row) === QWEN_PLUGIN_ID || rowName(row) === QWEN_PACKAGE);
+    const plugins = [];
+    const models = [];
+    const warnings = [];
+    for (const row of rows) {
+      const packageName = rowName(row) === QWEN_PACKAGE ? QWEN_PACKAGE : rowName(row);
+      if (packageName !== QWEN_PACKAGE) {
+        warnings.push(`媒体插件 ${rowId(row)} 使用未识别的包 ${packageName || '（空）'}，未纳入声明目录。`);
+        continue;
+      }
+      const config = mapGet(row, 'config');
+      const sourceConfig = config && typeof config === 'object' && !Array.isArray(config) ? config : {};
+      const pluginDir = path.join(nodeModulesDir, ...packageName.split('/'));
+      const info = readPackageInfo(pluginDir, packageName);
+      const catalog = readQwenCatalog(pluginDir);
+      const defaults = catalog.defaults;
+      const textConfig = (key, fallback = '') => typeof sourceConfig[key] === 'string' && sourceConfig[key].trim() ? sourceConfig[key].trim() : fallback;
+      const numberConfig = (key, fallback) => {
+        const value = Number(sourceConfig[key]);
+        return Number.isFinite(value) && value > 0 ? value : fallback;
+      };
+      const apiKeyEnv = textConfig('apiKeyEnv', defaults.apiKeyEnv);
+      const credentialStatus = apiKeyEnv ? (refs.has(apiKeyEnv) ? 'configured' : 'reference-missing') : 'not-required';
+      const defaultImageModel = textConfig('defaultModel', defaults.model);
+      const defaultVideoModel = textConfig('defaultVideoModel', defaults.videoModel);
+      const baseUrl = textConfig('baseUrl', defaults.baseUrl);
+      const videoBaseUrl = textConfig('videoBaseUrl', defaults.videoBaseUrl);
+      const videoDefaults = {
+        resolution: textConfig('defaultVideoResolution', defaults.videoResolution),
+        ratio: textConfig('defaultVideoRatio', defaults.videoRatio),
+        duration: numberConfig('defaultVideoDuration', defaults.videoDuration),
+      };
+      const plugin = {
+        id: rowId(row) || QWEN_PLUGIN_ID, packageName,
+        title: typeof info?.info?.displayName === 'string' && info.info.displayName ? info.info.displayName : 'Qwen 图像 / 视频生成',
+        description: typeof info?.info?.description === 'string' ? info.info.description : '',
+        version: String(info?.info?.version ?? ''), installed: Boolean(info), enabled: !Boolean(mapGet(row, 'disabled')),
+        catalogSource: catalog.catalogSource, apiKeyEnv, credentialStatus,
+        baseUrl, videoBaseUrl, defaultImageModel, defaultVideoModel,
+        imageSize: textConfig('defaultSize', defaults.size), videoDefaults,
+        outputDir: textConfig('outputDir', ''),
+        counts: { image: catalog.imageModels.length, video: catalog.videoModels.length, total: catalog.imageModels.length + catalog.videoModels.length },
+      };
+      plugins.push(plugin);
+      for (const id of catalog.imageModels) {
+        models.push({ id, category: 'image', pluginId: plugin.id, packageName, default: id === defaultImageModel });
+      }
+      for (const id of catalog.videoModels) {
+        const resolutions = Array.isArray(catalog.videoModelResolutions[id]) && catalog.videoModelResolutions[id].length ? catalog.videoModelResolutions[id] : catalog.videoResolutions;
+        const range = Array.isArray(catalog.videoModelDurationRange[id]) && catalog.videoModelDurationRange[id].length === 2 ? catalog.videoModelDurationRange[id] : [2, 30];
+        models.push({ id, category: 'video', pluginId: plugin.id, packageName, default: id === defaultVideoModel, resolutions: [...resolutions], durationRange: [...range], endpointStatus: videoEndpointStatus(id, videoBaseUrl) });
+      }
+      if (!info) warnings.push(`媒体插件 ${plugin.id} 已写入 profile，但本机 node_modules 中未找到 ${packageName}；使用内置目录回退展示。`);
+      if (credentialStatus === 'reference-missing') warnings.push(`媒体插件 ${plugin.id} 需要凭据引用 ${apiKeyEnv}，但 .credentials.yaml 中没有读到它；DSH 也可能从启动环境读取，本页未做生成探测，不能据此断言不可调用。`);
+      if (!catalog.imageModels.includes(defaultImageModel)) warnings.push(`媒体插件 ${plugin.id} 的默认图像模型 ${defaultImageModel} 不在声明目录中。`);
+      if (!catalog.videoModels.includes(defaultVideoModel)) warnings.push(`媒体插件 ${plugin.id} 的默认视频模型 ${defaultVideoModel} 不在声明目录中。`);
+      const incompatible = models.filter((entry) => entry.pluginId === plugin.id && entry.category === 'video' && entry.endpointStatus === 'needs-other-endpoint').length;
+      if (incompatible) warnings.push(`媒体插件 ${plugin.id} 声明了 ${incompatible} 个视频模型与当前视频端点不匹配；切换端点前不能把它们当作可直接调用。`);
+    }
+    return { plugins, models, warnings };
+  }
+
   function installPlugin(id) {
     if (!/^[a-z0-9][a-z0-9-]{0,96}$/.test(id)) throw new DshSettingsError(400, 'DSH_PLUGIN_ID', '插件 ID 格式不正确。');
     const plugin = readCatalog().plugins.find((entry) => String(entry.id) === id);
@@ -965,14 +1205,17 @@ export function createDshSettings(options = {}) {
     const providers = patch ? listProviders(patch) : [];
     let defaultModel = { provider: '', model: '' };
     if (patch) {
-      const row = itemByRowId(patch.seq, DEFAULT_MODEL_ROW);
+      const row = itemByPatchRowId(patch, DEFAULT_MODEL_ROW);
       if (row && YAML.isMap(row) && YAML.isMap(row.get('config', true))) {
         defaultModel = { provider: String(mapGet(row.get('config', true), 'provider') ?? ''), model: String(mapGet(row.get('config', true), 'model') ?? '') };
       }
     }
     const mcp = patch && profile ? collectMcp(profile, patch) : { entries: [], warnings: [] };
     warnings.push(...mcp.warnings);
-    const skills = profile ? listSkills(profile) : [];
+    const presets = patch ? listAgentPresets(patch) : [];
+    const media = patch ? listMedia(patch, credentials.refs) : { plugins: [], models: [], warnings: [] };
+    warnings.push(...media.warnings);
+    const skills = profile ? listSkills(profile, warnings) : [];
     const plugins = profile && patch ? listPlugins(profile, patch.text) : { installed: [], archived: [] };
     const accountRecords = credentials.records.map((entry) => ({ name: entry.name, kind: entry.kind }));
     const consumersOf = (name) => [
@@ -982,6 +1225,7 @@ export function createDshSettings(options = {}) {
         const commandLine = [entry.command, ...(entry.args || [])].join(' ');
         return new RegExp(`process\\.env\\.${name}\\b`).test(commandLine);
       }).map((entry) => ({ kind: 'mcp', id: entry.id })),
+      ...media.plugins.filter((plugin) => plugin.apiKeyEnv === name).map((plugin) => ({ kind: 'media', id: plugin.id })),
     ];
     return {
       generatedAt: now().toISOString(),
@@ -1009,6 +1253,8 @@ export function createDshSettings(options = {}) {
       accountRecords,
       providers,
       defaultModel,
+      presets,
+      media,
       mcp: mcp.entries,
       skills,
       plugins,
