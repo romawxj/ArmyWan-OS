@@ -152,6 +152,7 @@
 
   function renderAll() {
     renderShell();
+    renderCorpsLive();
   }
 
   function renderSummary() {
@@ -174,9 +175,14 @@
     const s = S.data;
     $('dsh-accounts').innerHTML = s.accountRecords.length
       ? s.accountRecords.map((record) => `<div class="dsh-account"><code>${esc(record.name)}</code><small>${esc(record.kind || '类型未标注')}</small></div>`).join('')
-      : '<p class="dsh-card-desc">没有读到大账号记录。登录、授权码与付费动作不在这个页面处理。</p>';
+      : '<p class="dsh-card-desc">没有读到账号记录。登录、授权码与付费动作不在这个页面处理。</p>';
+    const usageText = (cred) => {
+      const used = Array.isArray(cred.usedBy) ? cred.usedBy : [];
+      if (!used.length) return '本页未读到 Provider / MCP 对它的直接引用';
+      return `用于 ${used.map((item) => `${item.kind === 'provider' ? 'Provider' : 'MCP'} ${item.id}`).join('、')}`;
+    };
     $('dsh-credentials').innerHTML = s.credentials.length
-      ? s.credentials.map((cred) => `<div class="dsh-row"><div class="dsh-row-main"><code>${esc(cred.name)}</code><small>${esc(cred.preview)}</small></div><div class="dsh-actions"><button class="btn ghost small" type="button" data-dsh-action="cred-edit" data-name="${esc(cred.name)}">更新</button><button class="btn ghost small dsh-danger" type="button" data-dsh-action="cred-delete" data-name="${esc(cred.name)}">删除</button></div></div>`).join('')
+      ? s.credentials.map((cred) => `<div class="dsh-row"><div class="dsh-row-main"><code>${esc(cred.name)}</code><small>${esc(cred.preview)}</small><small>${esc(usageText(cred))}</small></div><div class="dsh-actions"><button class="btn ghost small" type="button" data-dsh-action="cred-edit" data-name="${esc(cred.name)}">更新</button><button class="btn ghost small dsh-danger" type="button" data-dsh-action="cred-delete" data-name="${esc(cred.name)}">删除</button></div></div>`).join('')
       : '<p class="dsh-card-desc">还没有凭据引用。可在右侧写入本机 DSH 凭据库，或到官方设置页配置。</p>';
     const datalist = $('dsh-cred-names');
     if (datalist) datalist.innerHTML = s.credentials.map((cred) => `<option value="${esc(cred.name)}"></option>`).join('');
@@ -197,12 +203,13 @@
         const credOK = provider.apiKeyEnv ? credentialConfigured(provider.apiKeyEnv) : true;
         const models = provider.models.map((model) => `<div class="dsh-model-row"><code>${esc(model.id)}</code><small>${esc(model.name || '未登记显示名')} · 上下文 ${esc(model.contextWindow ?? '—')} · 输出上限 ${esc(model.maxTokens ?? '—')}</small></div>`).join('');
         return `<article class="panel dsh-provider">
-          <div class="dsh-provider-head"><div><p class="dsh-kicker">PROVIDER ROUTE</p><h3>${esc(provider.id)}</h3></div><div class="dsh-badges">${isDefault ? '<span class="badge badge-good">当前默认路由</span>' : ''}${provider.api ? '' : '<span class="badge badge-warn">协议未登记</span>'}</div></div>
+          <div class="dsh-provider-head"><div><p class="dsh-kicker">PROVIDER ROUTE</p><h3>${esc(provider.id)}</h3></div><div class="dsh-badges">${isDefault ? '<span class="badge badge-good">当前默认路由</span>' : ''}${provider.api ? '' : '<span class="badge badge-neutral">协议继承内置目录</span>'}</div></div>
           <dl class="dsh-meta">
-            <dt>Base URL</dt><dd><code>${esc(provider.baseURL)}</code></dd>
-            <dt>API 协议</dt><dd>${provider.api ? `<code>${esc(provider.api)}</code>` : '<span class="badge badge-warn">待确认：保存前必须在表单里选择协议</span>'}</dd>
+            <dt>Base URL</dt><dd>${provider.baseURL ? `<code>${esc(provider.baseURL)}</code>` : '<span class="badge badge-neutral">未填写：继承 pi-ai 内置目录端点</span>'}</dd>
+            <dt>API 协议</dt><dd>${provider.api ? `<code>${esc(provider.api)}</code>` : '<span class="badge badge-neutral">未填写：继承 pi-ai 内置目录协议</span>'}</dd>
             <dt>API Key 引用</dt><dd>${provider.apiKeyEnv ? `<code>${esc(provider.apiKeyEnv)}</code> <span class="badge ${credOK ? 'badge-good' : 'badge-warn'}">${credOK ? '引用已配置' : '引用尚未配置'}</span>` : '<span class="badge badge-neutral">不使用密钥引用</span>'}</dd>
             <dt>模型（${provider.models.length}）</dt><dd><div class="dsh-model-list">${models || '<small>暂无模型</small>'}</div></dd>
+            ${provider.extraKeys?.length ? `<dt>高级字段</dt><dd><code>${esc(provider.extraKeys.join(', '))}</code> <small>保存时会原样保留</small></dd>` : ''}
           </dl>
           <div class="dsh-actions dsh-actions-gap">${provider.apiKeyEnv && !credOK ? `<button class="btn ghost small" type="button" data-dsh-action="provider-key" data-name="${esc(provider.apiKeyEnv)}">补配凭据</button>` : ''}<button class="btn ghost small" type="button" data-dsh-action="provider-edit" data-id="${esc(provider.id)}">编辑路由</button><button class="btn ghost small dsh-danger" type="button" data-dsh-action="provider-delete" data-id="${esc(provider.id)}">删除</button></div>
         </article>`;
@@ -210,6 +217,7 @@
     }
     const select = $('dsh-provider-api');
     if (select && select.options.length <= 1) {
+      if (select.options.length === 1) select.options[0].textContent = '继承内置目录（可留空）';
       (s.backend?.protocols || []).forEach((protocol) => {
         const option = document.createElement('option');
         option.value = protocol; option.textContent = protocol;
@@ -271,12 +279,18 @@
       root.innerHTML = '<div class="dsh-empty">当前 profile 中没有读到 MCP 服务器。可以点击“新增自定义 MCP”添加 stdio 或 streamable-http 服务。</div>';
       return;
     }
-    root.innerHTML = s.mcp.map((entry) => {
-      const command = entry.transport === 'stdio'
-        ? `${entry.command || ''}${entry.args?.length ? ` ${entry.args.map((arg) => (/\s/.test(arg) ? JSON.stringify(arg) : arg)).join(' ')}` : ''}`
-        : entry.url || '';
-      const source = entry.isCustom ? '自定义' : entry.fromBundle ? '内置/插件提供' : 'profile 条目';
-      return `<article class="panel dsh-mcp ${entry.enabled ? '' : 'is-off'}">
+    root.innerHTML = s.mcp.map((entry) => mcpCardHtml(entry, true)).join('');
+  }
+
+  function mcpCardHtml(entry, withActions = false) {
+    const command = entry.transport === 'stdio'
+      ? `${entry.command || ''}${entry.args?.length ? ` ${entry.args.map((arg) => (/\s/.test(arg) ? JSON.stringify(arg) : arg)).join(' ')}` : ''}`
+      : entry.url || '';
+    const source = entry.isCustom ? '自定义' : entry.fromBundle ? '内置/插件提供' : 'profile 条目';
+    const actions = withActions
+      ? `<div class="dsh-actions dsh-actions-gap"><button class="btn ghost small" type="button" data-dsh-action="mcp-toggle" data-id="${esc(entry.id)}" data-enabled="${entry.enabled ? '1' : '0'}">${entry.enabled ? '停用' : '启用'}</button>${entry.editable ? `<button class="btn ghost small" type="button" data-dsh-action="mcp-edit" data-id="${esc(entry.id)}">编辑</button>` : ''}${entry.isCustom ? `<button class="btn ghost small dsh-danger" type="button" data-dsh-action="mcp-delete" data-id="${esc(entry.id)}">删除</button>` : ''}</div>`
+      : '';
+    return `<article class="panel dsh-mcp ${entry.enabled ? '' : 'is-off'}">
         <div class="dsh-card-head"><div><p class="dsh-kicker">MCP SERVER</p><h3>${esc(entry.serverName)} <span class="dsh-mono">· ${esc(entry.id)}</span></h3></div><div class="dsh-badges"><span class="badge ${entry.enabled ? 'badge-good' : 'badge-neutral'}">${entry.enabled ? '已启用' : '已停用'}</span><span class="badge badge-neutral">${esc(entry.transport)}</span><span class="badge badge-neutral">${esc(source)}</span>${entry.overridden ? '<span class="badge badge-warn">profile 覆盖</span>' : ''}</div></div>
         <code class="dsh-command">${esc(command || '（没有命令或 URL）')}</code>
         <dl class="dsh-meta">
@@ -284,9 +298,8 @@
           ${entry.envKeys?.length ? `<dt>环境变量名</dt><dd><code>${esc(entry.envKeys.join(', '))}</code></dd>` : ''}
           <dt>编辑范围</dt><dd>${entry.editable ? '本页可编辑或删除的自定义配置' : '只允许在本页启停；修改命令/地址仍回官方设置页或所在插件'}</dd>
         </dl>
-        <div class="dsh-actions dsh-actions-gap"><button class="btn ghost small" type="button" data-dsh-action="mcp-toggle" data-id="${esc(entry.id)}" data-enabled="${entry.enabled ? '1' : '0'}">${entry.enabled ? '停用' : '启用'}</button>${entry.editable ? `<button class="btn ghost small" type="button" data-dsh-action="mcp-edit" data-id="${esc(entry.id)}">编辑</button>` : ''}${entry.isCustom ? `<button class="btn ghost small dsh-danger" type="button" data-dsh-action="mcp-delete" data-id="${esc(entry.id)}">删除</button>` : ''}</div>
+        ${actions}
       </article>`;
-    }).join('');
   }
 
   function setMcpTransportFields() {
@@ -358,19 +371,21 @@
       $('dsh-skills').innerHTML = '<div class="dsh-empty">没有符合搜索或筛选条件的 Skill。清空搜索框即可看到全部清单。</div>';
       return;
     }
-    $('dsh-skills').innerHTML = list.map((skill) => {
-      const [statusLabel, badgeClass] = skillStatus(skill);
-      const source = ORIGIN_LABEL[skill.origin] || skill.origin || '未知来源';
-      const action = skill.installable
-        ? `<button class="btn primary small" type="button" data-dsh-action="skill-install" data-id="${esc(skill.id)}">一键安装</button>`
-        : '';
-      return `<article class="dsh-skill${skill.installed ? ' is-installed' : ''}">
+    $('dsh-skills').innerHTML = list.map((skill) => skillCardHtml(skill, true)).join('');
+  }
+
+  function skillCardHtml(skill, withAction = true) {
+    const [statusLabel, badgeClass] = skillStatus(skill);
+    const source = ORIGIN_LABEL[skill.origin] || skill.origin || '未知来源';
+    const action = withAction && skill.installable
+      ? `<button class="btn primary small" type="button" data-dsh-action="skill-install" data-id="${esc(skill.id)}">一键安装</button>`
+      : '';
+    return `<article class="dsh-skill${skill.installed ? ' is-installed' : ''}">
         <div class="dsh-card-head"><h3>${esc(skill.name)}</h3><span class="badge ${badgeClass}">${esc(statusLabel)}</span></div>
         <p class="dsh-skill-desc" title="${esc(skill.description || '')}">${esc(skill.description || '（归档未提供说明）')}</p>
         <div class="dsh-badges"><span class="badge badge-neutral">${esc(source)}</span><small class="dsh-mono">${esc(skill.id)}</small></div>
         <div class="dsh-skill-foot"><small>${esc(skill.source || '来源未标注')}</small>${action}</div>
       </article>`;
-    }).join('');
   }
 
   function renderPlugins() {
@@ -404,12 +419,16 @@
     }
     $('dsh-plugins').innerHTML = list.map((plugin) => {
       if (archiveView) {
-        const [statusLabel, badgeClass] = PLUGIN_STATUS[plugin.status] || [String(plugin.status || '未标注'), 'badge-neutral'];
+        let [statusLabel, badgeClass] = PLUGIN_STATUS[plugin.status] || [String(plugin.status || '未标注'), 'badge-neutral'];
+        if (plugin.requiresMaterialization && !plugin.installed) { statusLabel = `未安装 · ${plugin.placeholderFiles} 个占位文件`; badgeClass = 'badge-warn'; }
+        const blockedReason = plugin.requiresMaterialization
+          ? `含 &lt;CORPS_HOME&gt; 占位路径，未替换前不能一键安装（${esc((plugin.placeholderPaths || []).slice(0, 3).join('、'))}${plugin.placeholderFiles > 3 ? ' 等' : ''}）`
+          : '当前状态不可直接安装';
         return `<article class="panel dsh-plugin">
           <div class="dsh-card-head"><div><p class="dsh-kicker">ARCHIVED PLUGIN</p><h3>${esc(plugin.title || plugin.name)}</h3></div><div class="dsh-badges"><span class="badge ${badgeClass}">${esc(statusLabel)}</span><span class="badge badge-neutral">Git 归档</span></div></div>
           <p class="dsh-mono">${esc(plugin.packageName)} · ${esc(plugin.version || '版本未登记')} · id ${esc(plugin.id)}</p>
           <p class="dsh-card-desc">${esc(plugin.description || '归档没有提供描述。')}</p>
-          <div class="dsh-actions">${plugin.installable ? `<button class="btn primary small" type="button" data-dsh-action="plugin-install" data-id="${esc(plugin.id)}">从 Git 归档一键安装</button>` : `<span class="badge badge-neutral">${plugin.installed ? '当前 profile 已有 live 版本，不用覆盖' : '当前状态不可直接安装'}</span>`}<code>${esc(plugin.archivePath)}</code></div>
+          <div class="dsh-actions">${plugin.installable ? `<button class="btn primary small" type="button" data-dsh-action="plugin-install" data-id="${esc(plugin.id)}">从 Git 归档一键安装</button>` : `<span class="badge badge-neutral">${plugin.installed ? '当前 profile 已有 live 版本，不用覆盖' : blockedReason}</span>`}<code>${esc(plugin.archivePath)}</code></div>
         </article>`;
       }
       return `<article class="panel dsh-plugin">
@@ -435,6 +454,112 @@
     ];
     $('dsh-profile').innerHTML = `<dl class="dsh-profile-dl">${rows.map(([label, value]) => `<dt>${esc(label)}</dt><dd><code>${esc(value || '—')}</code></dd>`).join('')}</dl>
       <p class="dsh-form-help dsh-help-spaced">profile 版本：${esc(profile.version || '未在 package.json 标注')} · bundles ${esc(profile.bundleCount)} · dependencies ${esc(profile.dependencyCount)}。保存配置时，本机服务会把旧 YAML 复制到上面的自动备份目录再原子替换；备份不是 Git，Git 归档只收录可分发快照，不收录账号、Cookie 或凭据。</p>`;
+  }
+
+  function renderCorpsLive() {
+    const loading = $('corps-live-loading');
+    const body = $('corps-live-body');
+    const errorBox = $('corps-live-error');
+    if (!loading || !body || !errorBox) return;
+    if (S.error) {
+      loading.hidden = true;
+      body.hidden = true;
+      errorBox.innerHTML = `<div class="dsh-callout-mark">!</div><div><strong>本机军团档案暂时读取失败</strong><p>${esc(S.error)}</p><p><button class="btn ghost small" type="button" data-dsh-action="refresh">重试读取</button></p></div>`;
+      errorBox.hidden = false;
+      return;
+    }
+    if (!S.data) {
+      loading.hidden = false;
+      body.hidden = true;
+      errorBox.hidden = true;
+      return;
+    }
+    loading.hidden = true;
+    body.hidden = false;
+    errorBox.hidden = true;
+    const s = S.data;
+    const archiveSkills = s.skills.filter((skill) => skill.origin === 'archive');
+    const availableSkills = s.skills.filter((skill) => skill.installed);
+    const bundledSkills = s.skills.filter((skill) => skill.origin === 'bundled').length;
+    const externalSkills = s.skills.filter((skill) => ['agents', 'codex'].includes(skill.origin)).length;
+    const installedPlugins = s.plugins.installed;
+    const thirdParty = installedPlugins.filter((plugin) => !plugin.builtin);
+    const builtin = installedPlugins.length - thirdParty.length;
+    const archivedPlugins = s.plugins.archived;
+    const archiveByPackage = new Map(archivedPlugins.map((plugin) => [plugin.packageName, plugin]));
+    const aligned = archivedPlugins.filter((plugin) => plugin.status === 'same').length;
+    const modified = archivedPlugins.filter((plugin) => plugin.status === 'modified').length;
+    const missing = archivedPlugins.filter((plugin) => plugin.installable).length;
+    const enabledMcp = s.mcp.filter((entry) => entry.enabled).length;
+    const stats = [
+      { n: s.providers.length, label: 'Provider 路由', sub: s.defaultModel?.provider ? `默认 ${s.defaultModel.provider} / ${s.defaultModel.model}` : '尚未设置默认模型' },
+      { n: s.mcp.length, label: 'MCP 服务器', sub: `${enabledMcp} 个已启用 · 来自本机 profile / 插件` },
+      { n: s.skills.length, label: 'Skill 可查总数', sub: `本机当下可用 ${availableSkills.length} · Git 归档 ${archiveSkills.length}` },
+      { n: installedPlugins.length, label: '已登记插件', sub: `第三方 ${thirdParty.length} · 内置 ${builtin}` },
+      { n: archivedPlugins.length, label: 'Git 归档插件', sub: `${aligned} 个与快照一致 · ${modified} 个有差异 · ${missing} 个可安装` },
+    ];
+    $('corps-live-summary').innerHTML = stats.map((item) => `<div class="dsh-stat"><span class="num">${esc(item.n)}</span><span class="lbl">${esc(item.label)}</span><span class="sub">${esc(item.sub)}</span></div>`).join('');
+
+    $('corps-live-mcp-count').textContent = `${s.mcp.length} 个 · ${enabledMcp} 已启用`;
+    $('corps-live-mcp').innerHTML = s.mcp.length
+      ? s.mcp.map((entry) => mcpCardHtml(entry, false)).join('')
+      : '<div class="dsh-empty">当前 desktop profile 没有读到 MCP 定义。</div>';
+
+    $('corps-live-skills-live-count').textContent = `${availableSkills.length} 个本机当下可用`;
+    $('corps-live-skills-live').innerHTML = availableSkills.length
+      ? availableSkills.map((skill) => skillCardHtml(skill, false)).join('')
+      : '<div class="dsh-empty">当前 profile 没有读到本机可用的 Skill。</div>';
+
+    $('corps-live-skills-archive-count').textContent = `${archiveSkills.length} 个快照 · ${archiveSkills.filter((skill) => skill.installable).length} 个待安装`;
+    $('corps-live-skills-archive').innerHTML = archiveSkills.length
+      ? archiveSkills.map((skill) => {
+        const action = skill.installable
+          ? `<button class="btn ghost small" type="button" data-dsh-action="skill-install" data-id="${esc(skill.id)}">一键安装</button>`
+          : `<span class="badge ${skill.installed ? 'badge-good' : 'badge-neutral'}">${esc(skill.installed ? '已安装' : '已归档')}</span>`;
+        return `<div class="dsh-row corps-inv-row"><div class="dsh-row-main"><strong>${esc(skill.name)}</strong><code>${esc(skill.id)}</code><small>${esc(skill.source || '来源未标注')}</small></div><div class="dsh-actions">${action}</div></div>`;
+      }).join('')
+      : '<div class="dsh-empty">Git 归档没有 Skill 快照。</div>';
+
+    $('corps-live-plugins-installed-count').textContent = `${installedPlugins.length} 个已登记`;
+    $('corps-live-plugins-installed').innerHTML = installedPlugins.length
+      ? installedPlugins.map((plugin) => {
+        const archived = archiveByPackage.get(plugin.name);
+        const archiveBadge = !archived
+          ? '<span class="badge badge-neutral">上游包 · 未收入源码快照</span>'
+          : archived.status === 'same'
+            ? '<span class="badge badge-good">Git 归档一致</span>'
+            : archived.status === 'modified'
+              ? '<span class="badge badge-warn">Git 归档有差异</span>'
+              : '<span class="badge badge-blocked">Git 归档不完整</span>';
+        return `<div class="dsh-row corps-inv-row">
+          <div class="dsh-row-main"><strong>${esc(plugin.title || plugin.name)}</strong><code>${esc(plugin.name)}</code><small>v${esc(plugin.version || '未知')} · ${plugin.builtin ? 'DSH 内置' : '第三方'}</small></div>
+          <div class="dsh-badges"><span class="badge ${plugin.enabled ? 'badge-good' : 'badge-neutral'}">${plugin.enabled ? '已启用' : '已安装 · 未启用'}</span>${archiveBadge}</div>
+        </div>`;
+      }).join('')
+      : '<div class="dsh-empty">当前 profile 没有读到已登记插件。</div>';
+
+    $('corps-live-plugins-archive-count').textContent = `${archivedPlugins.length} 个本地开发插件快照`;
+    $('corps-live-plugins-archive').innerHTML = archivedPlugins.length
+      ? archivedPlugins.map((plugin) => {
+        const [statusLabel, badgeClass] = PLUGIN_STATUS[plugin.status] || [String(plugin.status || '未标注'), 'badge-neutral'];
+        const action = plugin.installable
+          ? `<button class="btn primary small" type="button" data-dsh-action="plugin-install" data-id="${esc(plugin.id)}">从 Git 归档一键安装</button>`
+          : plugin.requiresMaterialization && !plugin.installed
+            ? `<span class="badge badge-warn">含占位路径 · 不可一键装</span>`
+            : `<span class="badge ${badgeClass}">${esc(statusLabel)}</span>`;
+        return `<div class="dsh-row corps-inv-row">
+          <div class="dsh-row-main"><strong>${esc(plugin.title || plugin.id)}</strong><code>${esc(plugin.packageName)}</code><small>${esc(plugin.description || plugin.archivePath || '本地开发插件快照')}</small></div>
+          <div class="dsh-actions">${action}</div>
+        </div>`;
+      }).join('')
+      : '<div class="dsh-empty">Git 归档没有本地插件快照。</div>';
+
+    const upstreamThird = thirdParty.filter((plugin) => !archiveByPackage.has(plugin.name)).length;
+    $('corps-live-coverage').innerHTML = `
+      <strong>归档边界，别把清单当成全部已备份</strong>
+      <p>Git 里是 ${archiveSkills.length} 个 Skill 快照和 ${archivedPlugins.length} 个本地开发插件源码快照（${aligned} 个与当前 live 一致、${modified} 个不同）。这些快照可能比本机已装版本新，页面只比较并标注差异，不会用旧 live 覆盖归档。当前本机可用 Skill ${availableSkills.length} 个：插件附带 ${bundledSkills} 个、外部目录 ${externalSkills} 个；它们随安装包或本机 Codex / Agents 目录提供，不在这份归档里。另有 ${upstreamThird} 个第三方 npm 插件和 ${builtin} 个 DSH 内置包只登记在 profile，需要靠原安装来源恢复。</p>
+      <p>含 &lt;CORPS_HOME&gt; 占位路径的归档插件不会显示“一键安装”，服务端也会拒绝直接复制；生成的 patch 和模块常量需要先换成真实开发根目录。该根目录下被插件引用的 org 知识库、提示词和运行数据也不在这份归档里。</p>
+      <p>本页 ${s.mcp.length} 条 MCP 定义均已列在上方；其中内置 / 插件提供的定义随插件加载，profile 覆盖与自定义 MCP 及密钥值只留在本机，不复制到 Git。写入凭据、登录授权和插件运行数据也不会进入归档。</p>`;
   }
 
   /* ---------- mutations ---------- */
@@ -472,13 +597,12 @@
     const payload = { api: apiValue, baseURL, apiKeyEnv, models };
     showError('dsh-provider-error', '');
     if (!/^[a-z][a-z0-9-]{0,47}$/.test(id)) { showError('dsh-provider-error', 'Provider ID 需以小写字母开头，只含小写字母、数字和连字符（最多 48 位）。'); return; }
-    if (!apiValue) { showError('dsh-provider-error', '请选择 API 协议；现有配置的协议为空时不会被自动猜成某个协议。'); return; }
     if (!models.length) { showError('dsh-provider-error', '请至少填写一个模型 ID，每行一个。'); return; }
     setBusy(form, true);
     try {
       if (S.editingProviderId) await api('PUT', `/api/dsh/providers/${encodeURIComponent(id)}`, payload);
       else await api('POST', '/api/dsh/providers', { id, ...payload });
-      toast(`Provider ${id} 已保存；旧配置已备份到本机 .armywan-backups。`);
+      toast(`Provider ${id} 已保存${apiValue ? '' : '（API 协议继承内置目录）'}；旧配置已备份到本机 .armywan-backups。`);
       closeProviderForm();
     } catch (error) {
       showError('dsh-provider-error', error.message);
@@ -601,7 +725,7 @@
       try {
         const data = await api('POST', `/api/dsh/skills/${encodeURIComponent(id)}/install`);
         toast(data.result?.changed === false ? `Skill ${id} 已经在 ~/.dsh/skills 中，无需重装。` : `Skill ${id} 已安装到 ~/.dsh/skills；新会话或重启 DSH 后可用。`);
-      } catch (error) { toast(error.message, { bad: true }); if (S.data) renderSkills(); }
+      } catch (error) { toast(error.message, { bad: true }); if (S.data) renderAll(); }
       return;
     }
     if (action === 'plugin-install') {
@@ -611,7 +735,7 @@
       try {
         const data = await api('POST', `/api/dsh/plugins/${encodeURIComponent(id)}/install`);
         toast(data.result?.restartRequired ? `插件 ${id} 已从 Git 归档安装到 profile；重启 DSH 后加载。` : `插件 ${id} 已安装或已存在。`);
-      } catch (error) { toast(error.message, { bad: true }); if (S.data) renderPlugins(); }
+      } catch (error) { toast(error.message, { bad: true }); if (S.data) renderAll(); }
       return;
     }
   }
@@ -635,11 +759,21 @@
     });
     $('dsh-skill-search').addEventListener('input', (event) => { S.skillQuery = event.target.value; if (S.data) renderSkills(); });
     $('dsh-plugin-search').addEventListener('input', (event) => { S.pluginQuery = event.target.value; if (S.data) renderPlugins(); });
-    window.addEventListener('hashchange', () => { if (window.location.hash === '#dsh') ensureLoaded(); });
+    const corpsLive = $('corps-live');
+    if (corpsLive) {
+      corpsLive.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-dsh-action]');
+        if (!button || button.disabled) return;
+        handleAction(button).catch((error) => toast(error.message || '操作失败。', { bad: true }));
+      });
+    }
+    window.addEventListener('hashchange', () => {
+      if (['#dsh', '#corps'].includes(window.location.hash)) ensureLoaded();
+    });
   }
 
   window.addEventListener('DOMContentLoaded', () => {
     bind();
-    if (window.location.hash === '#dsh') ensureLoaded();
+    if (['#dsh', '#corps'].includes(window.location.hash)) ensureLoaded();
   });
 }());

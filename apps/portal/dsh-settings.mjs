@@ -200,6 +200,27 @@ export function createDshSettings(options = {}) {
     }
   }
 
+  // 归档中有些开发插件把原机路径脱敏为 <CORPS_HOME>。这些字面量若原样复制进
+  // profile，生成好的 cordis.patch.yml 和模块顶层常量并不会因为设置了环境变量
+  // 就自动恢复，因此不把这种快照当成可运行的一键安装包。
+  function placeholderUsage(root) {
+    const files = [];
+    const needle = Buffer.from('<CORPS_HOME>');
+    const visit = (dir, relative = '') => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === '.git' || entry.name === 'node_modules') continue;
+        const nextRelative = relative ? path.join(relative, entry.name) : entry.name;
+        const absolute = path.join(dir, entry.name);
+        const stat = fs.lstatSync(absolute);
+        if (stat.isSymbolicLink()) throw new DshSettingsError(409, 'ARCHIVE_UNSAFE', `归档含有符号链接，已停止读取：${absolute}`);
+        if (stat.isDirectory()) visit(absolute, nextRelative);
+        else if (stat.isFile() && fs.readFileSync(absolute).includes(needle)) files.push(nextRelative.split(path.sep).join('/'));
+      }
+    };
+    visit(root);
+    return files;
+  }
+
   function safeArchivePath(value) {
     if (typeof value !== 'string' || !value) throw new DshSettingsError(404, 'ARCHIVE_PATH_MISSING', '归档条目缺少路径');
     const resolved = path.resolve(archiveRoot, value);
@@ -256,8 +277,12 @@ export function createDshSettings(options = {}) {
         let kind = '';
         try {
           if (YAML.isMap(item.value)) {
+            // DSH 的授权记录把类型写在记录顶层（kind: grant），payload 里是具体凭据字段。
+            // 旧测试数据曾有 payload.kind；仅在顶层缺失时回退读取，绝不把 payload 值带到页面。
+            const record = nodePlain(item.value) ?? {};
             const payloadNode = item.value.get('payload', true);
-            if (YAML.isMap(payloadNode)) kind = String(mapGet(payloadNode, 'kind') ?? '');
+            const payload = YAML.isMap(payloadNode) ? nodePlain(payloadNode) ?? {} : {};
+            kind = String(record.kind ?? payload.kind ?? '');
           }
         } catch {}
         return { name, kind };
@@ -370,6 +395,9 @@ export function createDshSettings(options = {}) {
         baseURL: typeof value.baseURL === 'string' ? value.baseURL : '',
         api: typeof value.api === 'string' ? value.api : '',
         apiKeyEnv: typeof value.apiKeyEnv === 'string' ? value.apiKeyEnv : '',
+        apiInherited: !(typeof value.api === 'string' && value.api),
+        baseURLInherited: !(typeof value.baseURL === 'string' && value.baseURL),
+        extraKeys: Object.keys(value).filter((key) => !['baseURL', 'api', 'apiKeyEnv', 'models'].includes(key)),
         models: Array.isArray(value.models) ? value.models.map((model) => ({ id: String(model?.id ?? ''), name: typeof model?.name === 'string' ? model.name : '', contextWindow: typeof model?.contextWindow === 'number' ? model.contextWindow : null, maxTokens: typeof model?.maxTokens === 'number' ? model.maxTokens : null })).filter((model) => model.id) : [],
       });
     }
@@ -379,16 +407,21 @@ export function createDshSettings(options = {}) {
   function normalizeProvider(id, input) {
     if (!/^[a-z][a-z0-9-]{0,47}$/.test(id)) throw new DshSettingsError(400, 'DSH_PROVIDER_ID', 'Provider ID 需以小写字母开头，只含小写字母、数字和连字符（最多 48 位）。');
     if (!input || typeof input !== 'object' || Array.isArray(input)) throw new DshSettingsError(400, 'DSH_PROVIDER_BODY', '请提交 Provider 配置。');
-    if (!API_PROTOCOLS.includes(input.api)) throw new DshSettingsError(400, 'DSH_PROVIDER_API', `API 协议必须是：${API_PROTOCOLS.join(' / ')}。`);
-    if (typeof input.baseURL !== 'string') throw new DshSettingsError(400, 'DSH_PROVIDER_URL', '请填写 Base URL。');
-    const rawBaseURL = input.baseURL.trim();
-    if (!rawBaseURL || rawBaseURL.length > 512 || /[\s\u0000-\u001f]/.test(rawBaseURL)) throw new DshSettingsError(400, 'DSH_PROVIDER_URL', 'Base URL 格式不正确。');
-    let url;
-    try { url = new URL(rawBaseURL); } catch { throw new DshSettingsError(400, 'DSH_PROVIDER_URL', 'Base URL 不是有效的网址。'); }
-    if (!['http:', 'https:'].includes(url.protocol)) throw new DshSettingsError(400, 'DSH_PROVIDER_URL', 'Base URL 只支持 http 或 https。');
-    if (url.username || url.password) throw new DshSettingsError(400, 'DSH_PROVIDER_URL', '不要把账号或密钥写在 Base URL 中；请使用下方的 API Key 引用。');
-    if (url.hash) throw new DshSettingsError(400, 'DSH_PROVIDER_URL', 'Base URL 不应包含 # 片段。');
-    const baseURL = rawBaseURL.replace(/\/+$/, '') || rawBaseURL;
+    // 与 DSH 的 PiAiProviderProfile 对齐：api 与 baseURL 都可省略，省略时继承 pi-ai 内置目录。
+    // 显式填写时才校验；未知模型若不在内置目录里，仍需要自己提供明确协议与地址。
+    const api = typeof input.api === 'string' ? input.api.trim() : '';
+    if (api && !API_PROTOCOLS.includes(api)) throw new DshSettingsError(400, 'DSH_PROVIDER_API', `API 协议必须是：${API_PROTOCOLS.join(' / ')}。也可留空继承内置目录，但不能填写未知协议。`);
+    const rawBaseURL = typeof input.baseURL === 'string' ? input.baseURL.trim() : '';
+    let baseURL = '';
+    if (rawBaseURL) {
+      if (rawBaseURL.length > 512 || /[\s\u0000-\u001f]/.test(rawBaseURL)) throw new DshSettingsError(400, 'DSH_PROVIDER_URL', 'Base URL 格式不正确。');
+      let url;
+      try { url = new URL(rawBaseURL); } catch { throw new DshSettingsError(400, 'DSH_PROVIDER_URL', 'Base URL 不是有效的网址。'); }
+      if (!['http:', 'https:'].includes(url.protocol)) throw new DshSettingsError(400, 'DSH_PROVIDER_URL', 'Base URL 只支持 http 或 https。');
+      if (url.username || url.password) throw new DshSettingsError(400, 'DSH_PROVIDER_URL', '不要把账号或密钥写在 Base URL 中；请使用下方的 API Key 引用。');
+      if (url.hash) throw new DshSettingsError(400, 'DSH_PROVIDER_URL', 'Base URL 不应包含 # 片段。');
+      baseURL = rawBaseURL.replace(/\/+$/, '') || rawBaseURL;
+    }
     const apiKeyEnv = typeof input.apiKeyEnv === 'string' ? input.apiKeyEnv.trim() : '';
     if (apiKeyEnv && !/^[A-Z][A-Z0-9_]{1,127}$/.test(apiKeyEnv)) throw new DshSettingsError(400, 'DSH_PROVIDER_KEY_ENV', 'API Key 引用名需为 2–128 位大写字母、数字或下划线，且以字母开头；本地免密钥服务可留空。');
     if (!Array.isArray(input.models) || input.models.length < 1) throw new DshSettingsError(400, 'DSH_PROVIDER_MODELS', '至少填写一个模型 ID。');
@@ -402,7 +435,7 @@ export function createDshSettings(options = {}) {
       seen.add(modelId);
       models.push(modelId);
     }
-    return { baseURL, api: input.api, apiKeyEnv, models };
+    return { baseURL, api, apiKeyEnv, models };
   }
 
   function saveProvider(id, input) {
@@ -420,17 +453,24 @@ export function createDshSettings(options = {}) {
     });
     if (existing) {
       const node = holder.providers.get(id, true);
-      node.set('baseURL', normalized.baseURL);
-      node.set('api', normalized.api);
+      if (normalized.baseURL) node.set('baseURL', normalized.baseURL);
+      else node.delete('baseURL');
+      if (normalized.api) node.set('api', normalized.api);
+      else node.delete('api');
       if (normalized.apiKeyEnv) node.set('apiKeyEnv', normalized.apiKeyEnv);
       else node.delete('apiKeyEnv');
       node.set('models', patch.doc.createNode(mergedModels));
     } else {
-      const entry = { baseURL: normalized.baseURL, api: normalized.api, ...(normalized.apiKeyEnv ? { apiKeyEnv: normalized.apiKeyEnv } : {}), models: mergedModels };
+      const entry = {
+        ...(normalized.baseURL ? { baseURL: normalized.baseURL } : {}),
+        ...(normalized.api ? { api: normalized.api } : {}),
+        ...(normalized.apiKeyEnv ? { apiKeyEnv: normalized.apiKeyEnv } : {}),
+        models: mergedModels,
+      };
       holder.providers.set(id, patch.doc.createNode(entry));
     }
     const backup = savePatch(patch, 'providers');
-    return { id, created: !existing, configured: false, backup };
+    return { id, created: !existing, configured: false, backup, apiInherited: !normalized.api, baseURLInherited: !normalized.baseURL };
   }
 
   function deleteProvider(id) {
@@ -839,13 +879,15 @@ export function createDshSettings(options = {}) {
       const registered = Boolean(packageName) && (Object.hasOwn(dependencies, packageName) || bundleSet.has(packageName));
       const isInstalled = physical && registered;
       let status = 'missing';
+      let placeholderFiles = [];
       if (isInstalled) {
         try {
           const archiveDir = catalogArchivePath(plugin.archive_dir || path.join('plugins', plugin.id));
           status = sameTree(archiveDir, dependencyDir) ? 'same' : 'modified';
         } catch { status = 'modified'; }
       } else if (physical || registered) status = 'incomplete';
-      archived.push({ id: String(plugin.id), packageName, name: String(plugin.name || packageName), title: String(plugin.title || ''), version: String(plugin.version || ''), description: String(plugin.description || ''), archivePath: String(plugin.archive_dir || ''), status, installed: isInstalled, installable: status === 'missing', enabled: bundleSet.has(packageName) });
+      try { placeholderFiles = placeholderUsage(catalogArchivePath(plugin.archive_dir || path.join('plugins', plugin.id))); } catch {}
+      archived.push({ id: String(plugin.id), packageName, name: String(plugin.name || packageName), title: String(plugin.title || ''), version: String(plugin.version || ''), description: String(plugin.description || ''), archivePath: String(plugin.archive_dir || ''), status, installed: isInstalled, installable: status === 'missing' && placeholderFiles.length === 0, enabled: bundleSet.has(packageName), requiresMaterialization: placeholderFiles.length > 0, placeholderFiles: placeholderFiles.length, placeholderPaths: placeholderFiles });
     }
     return { installed, archived };
   }
@@ -860,6 +902,8 @@ export function createDshSettings(options = {}) {
     const packageName = String(infoPack.info.name);
     if (plugin.package_name && packageName !== plugin.package_name) throw new DshSettingsError(409, 'DSH_PLUGIN_ARCHIVE_INVALID', '插件归档 package.json 与目录索引不一致。');
     if (!/^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(packageName)) throw new DshSettingsError(409, 'DSH_PLUGIN_ARCHIVE_INVALID', '插件包名格式无效。');
+    const placeholderFiles = placeholderUsage(source);
+    if (placeholderFiles.length) throw new DshSettingsError(409, 'DSH_PLUGIN_PLACEHOLDER_PATHS', `归档插件含 <CORPS_HOME> 占位路径（${placeholderFiles.length} 个文件：${placeholderFiles.slice(0, 4).join('、')}${placeholderFiles.length > 4 ? ' 等' : ''}）。直接复制后无法保证运行，本页没有安装、也没有改动 profile；请从原开发目录安装，或先准备已替换路径的归档快照。`);
     const loaded = requireProfile();
     const originalText = loaded.packageText;
     const pkg = JSON.parse(originalText);
@@ -931,6 +975,14 @@ export function createDshSettings(options = {}) {
     const skills = profile ? listSkills(profile) : [];
     const plugins = profile && patch ? listPlugins(profile, patch.text) : { installed: [], archived: [] };
     const accountRecords = credentials.records.map((entry) => ({ name: entry.name, kind: entry.kind }));
+    const consumersOf = (name) => [
+      ...providers.filter((provider) => provider.apiKeyEnv === name).map((provider) => ({ kind: 'provider', id: provider.id })),
+      ...mcp.entries.filter((entry) => {
+        if (entry.envKeys.includes(name)) return true;
+        const commandLine = [entry.command, ...(entry.args || [])].join(' ');
+        return new RegExp(`process\\.env\\.${name}\\b`).test(commandLine);
+      }).map((entry) => ({ kind: 'mcp', id: entry.id })),
+    ];
     return {
       generatedAt: now().toISOString(),
       home: dshHome,
@@ -953,7 +1005,7 @@ export function createDshSettings(options = {}) {
         transports: MCP_TRANSPORTS,
         persistentTarget: 'DSH 官方本地 profile、凭据引用与技能目录',
       },
-      credentials: [...credentials.refs.entries()].map(([name, value]) => ({ name, preview: maskSecret(value) })).sort((a, b) => a.name.localeCompare(b.name)),
+      credentials: [...credentials.refs.entries()].map(([name, value]) => ({ name, preview: maskSecret(value), usedBy: consumersOf(name) })).sort((a, b) => a.name.localeCompare(b.name)),
       accountRecords,
       providers,
       defaultModel,

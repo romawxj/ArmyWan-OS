@@ -377,11 +377,63 @@
           <p class="data-note" id="models-authority-note"></p>
         </section>
 
+        <section class="stack-section" id="corps-live" aria-labelledby="corps-live-heading">
+          <div class="section-head section-head-small">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>LIVE CORPS INVENTORY</p><h2 id="corps-live-heading">本机实装：MCP、Skill 与插件</h2></div>
+            <button class="btn ghost small" type="button" data-dsh-action="refresh">刷新本机档案</button>
+          </div>
+          <div class="dsh-callout">
+            <div class="dsh-callout-mark" aria-hidden="true">i</div>
+            <div>
+              <strong>这一段直接读取这台电脑的 DSH desktop profile；上方旧登记表和下方 staging 快照不再充当本机清单。</strong>
+              <p>MCP、已登记插件、插件附带的 Skill、本机外部 Skill 以及 Git 归档里的待安装快照全部拆开列出。可在这里直接安装归档项；增删改 Provider、凭据、MCP 请到 <a class="inline-link" href="#dsh">模型与工具</a>。</p>
+            </div>
+          </div>
+          <div id="corps-live-error" class="dsh-callout dsh-callout-danger" hidden></div>
+          <div id="corps-live-loading" class="dsh-loading">正在读取本机 DSH profile 的军团资产档案…</div>
+          <div id="corps-live-body" hidden>
+            <div id="corps-live-summary" class="dsh-summary" aria-label="本机军团资产摘要"></div>
+
+            <div class="subblock">
+              <div class="subblock-head"><h3>MCP 服务器</h3><span class="section-note" id="corps-live-mcp-count"></span></div>
+              <p class="data-note">来自内置 / 插件声明或 profile 覆盖的真实条目；只读列出，启停与自定义配置在“模型与工具”。</p>
+              <div id="corps-live-mcp" class="dsh-stack"></div>
+            </div>
+
+            <div class="subblock">
+              <div class="subblock-head"><h3>本机当下可用的 Skill</h3><span class="section-note" id="corps-live-skills-live-count"></span></div>
+              <p class="data-note">插件附带和 ~/.agents、~/.codex 外部目录中的 Skill 现在就能被 DSH 读取；外部目录是只读清单。</p>
+              <div id="corps-live-skills-live" class="dsh-skill-grid"></div>
+            </div>
+
+            <div class="subblock">
+              <div class="subblock-head"><h3>Git 归档里的 Skill 快照</h3><span class="section-note" id="corps-live-skills-archive-count"></span></div>
+              <p class="data-note">这些是仓库 corps-archive 中备份的快照，尚未装到本机 ~/.dsh/skills。点击一键安装只复制到该目录，不覆盖已有本地版本。</p>
+              <div id="corps-live-skills-archive" class="panel dsh-card corps-inv-list"></div>
+            </div>
+
+            <div class="subblock">
+              <div class="subblock-head"><h3>已登记插件</h3><span class="section-note" id="corps-live-plugins-installed-count"></span></div>
+              <p class="data-note">列出 profile 的 dependencies 与 bundles 并集；标记“Git 归档一致/有差异”的条目才在仓库里有对应本地源码快照。</p>
+              <div id="corps-live-plugins-installed" class="panel dsh-card corps-inv-list"></div>
+            </div>
+
+            <div class="subblock">
+              <div class="subblock-head"><h3>Git 归档里的本地开发插件</h3><span class="section-note" id="corps-live-plugins-archive-count"></span></div>
+              <div id="corps-live-plugins-archive" class="panel dsh-card corps-inv-list"></div>
+            </div>
+
+            <div id="corps-live-coverage" class="dsh-callout dsh-callout-warn"></div>
+          </div>
+        </section>
+
         <section class="stack-section" aria-labelledby="mcp-heading">
           <div class="section-head section-head-small">
-            <div><p class="eyebrow"><span class="eyebrow-line"></span>MCP &amp; EXTENSIONS</p><h2 id="mcp-heading">MCP、插件与技能</h2></div>
-            <span class="section-note">staging 登记 · 实时配置见“模型与工具”</span>
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>STAGING SNAPSHOT · HISTORICAL</p><h2 id="mcp-heading">历史 staging 登记（仅供审计）</h2></div>
+            <span class="section-note">不是本机现状 · 默认收起</span>
           </div>
+          <details class="corps-legacy">
+            <summary>展开隔离 staging 的旧 MCP、集成与技能登记</summary>
           <div id="mcp-status" class="mcp-banner"></div>
           <div class="mcp-grid">
             <div class="panel mini-panel">
@@ -399,6 +451,7 @@
             <p class="mini-panel-desc">“已登记 / 隔离演练”不等于已上线。提案中的技能不当作可用能力展示。</p>
             <div id="skills-grid" class="skills-grid"></div>
           </div>
+          </details>
         </section>
 
         <section class="stack-section" aria-labelledby="deps-heading">
@@ -482,17 +535,17 @@
                   <select id="dsh-provider-api">
                     <option value="">请选择协议</option>
                   </select>
-                  <span class="dsh-form-help">必须按供应商文档明确选择，不会猜测现有空值。</span>
+                  <span class="dsh-form-help">可留空继承 pi-ai 内置目录；仅内置目录已收录的模型可直接使用。自定义端点或目录外模型必须按供应商文档明确选择。</span>
                 </label>
-                <label class="dsh-field-wide">Base URL
-                  <input id="dsh-provider-base" type="url" maxlength="2048" spellcheck="false" placeholder="https://api.example.com/v1" autocomplete="off">
+                <label class="dsh-field-wide">Base URL <span class="dsh-form-help dsh-inline-help">（可留空）</span>
+                  <input id="dsh-provider-base" type="url" maxlength="2048" spellcheck="false" placeholder="留空继承内置目录端点，或填写 https://api.example.com/v1" autocomplete="off">
                 </label>
                 <label>API Key 引用名 <span class="dsh-form-help dsh-inline-help">（可留空）</span>
                   <input id="dsh-provider-key-env" type="text" maxlength="128" spellcheck="false" placeholder="DEEPSEEK_API_KEY" list="dsh-cred-names" autocomplete="off">
                 </label>
                 <label>模型 ID（每行一个）
                   <textarea id="dsh-provider-models" rows="4" spellcheck="false" placeholder="deepseek-chat&#10;deepseek-reasoner"></textarea>
-                  <span class="dsh-form-help">新增模型按 ID 保存；已有同名模型会保留原元数据。</span>
+                  <span class="dsh-form-help">页面保留显式模型列表以便默认模型下拉可选；同名模型的原元数据（名称、上下文、输出上限等）会保留，Provider 其它高级字段也不改动。</span>
                 </label>
               </div>
               <p id="dsh-provider-error" class="dsh-form-error" hidden></p>

@@ -456,3 +456,118 @@ test('DSH settings API installs local Skill and plugin archives without overwrit
     fs.rmSync(fixture.tmp, { recursive: true, force: true });
   }
 });
+
+test('DSH settings reads DSH grant records, maps credential consumers, and allows catalog-inherited Provider fields', async () => {
+  const fixture = makeFixture();
+  const portal = await openPortal(fixture);
+  try {
+    const grantPayload = 'grant-payload-must-stay-private-987654321';
+    fs.writeFileSync(fixture.credentialsPath, YAML.stringify({
+      version: 1,
+      records: {
+        oauth_fixture: { payload: { kind: 'oauth', note: 'legacy fixture metadata only' } },
+        grant_fixture: { kind: 'grant', payload: { token: grantPayload } },
+      },
+      refs: { EXISTING_API_KEY: INITIAL_SECRET },
+    }));
+    let state = await portal.getState();
+    assert.equal(state.accountRecords.find((entry) => entry.name === 'grant_fixture').kind, 'grant');
+    assert.equal(state.accountRecords.find((entry) => entry.name === 'oauth_fixture').kind, 'oauth');
+    assert.equal(JSON.stringify(state).includes(grantPayload), false, 'grant payloads must never be serialized into state');
+    assert.deepEqual(state.credentials.find((entry) => entry.name === 'EXISTING_API_KEY').usedBy, [{ kind: 'provider', id: 'existing' }]);
+
+    const created = await portal.write('POST', '/api/dsh/providers', {
+      id: 'catalog-route', apiKeyEnv: 'CATALOG_ROUTE_KEY', models: ['catalog-model'],
+    });
+    assert.equal(created.status, 201);
+    let provider = created.json().state.providers.find((entry) => entry.id === 'catalog-route');
+    assert.equal(provider.api, '');
+    assert.equal(provider.baseURL, '');
+    assert.equal(provider.apiInherited, true);
+    assert.equal(provider.baseURLInherited, true);
+    let patch = YAML.parse(fs.readFileSync(fixture.patchPath, 'utf8'));
+    const providerNode = patch.find((row) => row.id === 'llm-pi-ai').config.providers['catalog-route'];
+    assert.equal(Object.hasOwn(providerNode, 'api'), false);
+    assert.equal(Object.hasOwn(providerNode, 'baseURL'), false);
+    assert.equal(providerNode.models[0].id, 'catalog-model');
+
+    const advancedInput = {
+      api: 'openai-completions', baseURL: 'https://advanced.example.test/v1', apiKeyEnv: 'EXISTING_API_KEY',
+      headers: { 'X-Fixture': 'kept' }, routing: { mode: 'ordered' },
+      models: [{ id: 'advanced-model', idAlias: 'must-not-replace-id', name: 'Advanced', contextWindow: 77777, maxTokens: 4321, input: ['text', 'image'], extra: { enabled: true } }],
+    };
+    patch = YAML.parse(fs.readFileSync(fixture.patchPath, 'utf8'));
+    patch.find((row) => row.id === 'llm-pi-ai').config.providers.advanced = advancedInput;
+    fs.writeFileSync(fixture.patchPath, YAML.stringify(patch));
+    state = await portal.getState();
+    provider = state.providers.find((entry) => entry.id === 'advanced');
+    assert.deepEqual(provider.extraKeys.sort(), ['headers', 'routing']);
+    assert.equal(provider.apiInherited, false);
+
+    const edited = await portal.write('PUT', '/api/dsh/providers/advanced', {
+      api: '', baseURL: '', apiKeyEnv: 'EXISTING_API_KEY', models: ['advanced-model', 'new-model'],
+    });
+    assert.equal(edited.status, 200);
+    patch = YAML.parse(fs.readFileSync(fixture.patchPath, 'utf8'));
+    const advancedNode = patch.find((row) => row.id === 'llm-pi-ai').config.providers.advanced;
+    assert.equal(Object.hasOwn(advancedNode, 'api'), false);
+    assert.equal(Object.hasOwn(advancedNode, 'baseURL'), false);
+    assert.deepEqual(advancedNode.headers, { 'X-Fixture': 'kept' });
+    assert.deepEqual(advancedNode.routing, { mode: 'ordered' });
+    assert.deepEqual(advancedNode.models[0], {
+      ...advancedInput.models[0],
+    });
+    assert.deepEqual(advancedNode.models[1], { id: 'new-model' });
+  } finally {
+    await portal.close();
+    fs.rmSync(fixture.tmp, { recursive: true, force: true });
+  }
+});
+
+test('portal exposes live corps inventory and keeps historical staging MCP content collapsed', () => {
+  const root = REPO_ROOT.replaceAll('\\', '/');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const dshJs = fs.readFileSync(path.join(root, 'portal', 'dsh.js'), 'utf8');
+  const dshCss = fs.readFileSync(path.join(root, 'portal', 'dsh.css'), 'utf8');
+  const corpsSection = html.slice(html.indexOf('id="corps-live"'), html.indexOf('id="mcp-heading"'));
+  for (const id of [
+    'corps-live-summary', 'corps-live-mcp', 'corps-live-skills-live', 'corps-live-skills-archive',
+    'corps-live-plugins-installed', 'corps-live-plugins-archive', 'corps-live-coverage',
+  ]) assert.match(corpsSection, new RegExp(`id="${id}"`), `${id} must be in the live corps section`);
+  assert.match(html, /<details class="corps-legacy">[\s\S]*?id="mcp-status"[\s\S]*?<\/details>/);
+  assert.match(html, /历史 staging 登记（仅供审计）/);
+  assert.match(dshJs, /function renderCorpsLive\(/);
+  assert.match(dshJs, /if \(\['#dsh', '#corps'\]\.includes\(window\.location\.hash\)\) ensureLoaded\(\);/);
+  assert.match(dshJs, /\(skill\) => skill\.origin === 'bundled'/);
+  assert.match(dshJs, /Git 归档一致/);
+  assert.match(dshCss, /\.corps-inv-row/);
+});
+
+test('DSH settings marks placeholder-bearing archived plugins as non-installable and refuses installing unresolved paths', async () => {
+  const fixture = makeFixture();
+  writeArchive(fixture.archiveRoot, 'plugins/fixture-plugin/lib/paths.js', "export const CORPS_HOME = '<CORPS_HOME>';\n");
+  const portal = await openPortal(fixture);
+  try {
+    let state = await portal.getState();
+    const archived = state.plugins.archived.find((plugin) => plugin.id === 'fixture-plugin');
+    assert.equal(archived.status, 'missing');
+    assert.equal(archived.installable, false);
+    assert.equal(archived.requiresMaterialization, true);
+    assert.equal(archived.placeholderFiles, 1);
+    assert.deepEqual(archived.placeholderPaths, ['lib/paths.js']);
+
+    const rejected = await portal.write('POST', '/api/dsh/plugins/fixture-plugin/install');
+    assert.equal(rejected.status, 409);
+    assert.equal(rejected.json().error.code, 'DSH_PLUGIN_PLACEHOLDER_PATHS');
+    assert.match(rejected.json().error.message, /没有安装、也没有改动 profile/);
+    assert.equal(fs.existsSync(path.join(fixture.profileDir, 'node_modules', 'fixture-dsh-plugin')), false);
+    const pkg = JSON.parse(fs.readFileSync(fixture.packagePath, 'utf8'));
+    assert.deepEqual(pkg.dependencies, {});
+    assert.deepEqual(pkg.dsh.profile.bundles, []);
+    state = await portal.getState();
+    assert.equal(state.plugins.archived.find((plugin) => plugin.id === 'fixture-plugin').requiresMaterialization, true);
+  } finally {
+    await portal.close();
+    fs.rmSync(fixture.tmp, { recursive: true, force: true });
+  }
+});

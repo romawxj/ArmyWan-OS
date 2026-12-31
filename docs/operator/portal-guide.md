@@ -21,7 +21,7 @@ npm.cmd start -- --no-runtime-detect  # 离线检查界面，不调用本机 dsh
 
 建议不要从 `index.html` 文件本身进入：浏览器以 `file://` 打开它时不能直接读写本机文件，因此只会显示启动提示。请点击页面上的“打开本地控制台”，或直接在地址栏输入 `http://127.0.0.1:4318/`；同时确认运行 `start-armywan.cmd` 的黑色终端窗口仍然开着（关掉它，服务就停止了）。通过本机 HTTP 地址打开后，页面才能读取 DSH/仓库登记并保存设置。
 
-服务只绑定 loopback 本机地址（`127.0.0.1`、`localhost` 或 `::1`），不为公网或局域网提供服务；没有登录系统，不要用端口转发或反向代理把它暴露出去。地址栏中的 `#dsh` 可直达 DSH 设置页。
+服务只绑定 loopback 本机地址（`127.0.0.1`、`localhost` 或 `::1`），不为公网或局域网提供服务；没有登录系统，不要用端口转发或反向代理把它暴露出去。地址栏中的 `#dsh` 可直达模型与工具页，`#corps` 可直达读取本机实时状态的军团档案页。
 
 ## 2. 页面能做什么
 
@@ -31,7 +31,7 @@ npm.cmd start -- --no-runtime-detect  # 离线检查界面，不调用本机 dsh
 | 快速配置 | 修改称呼、空间名称、默认目标、优先平台、产出形式、语气和期望的下一步；修改 Worker 池并发与超时；处理前会要求保存或放弃未保存改动 |
 | 军团 | 角色、能力及阻断状态、工作流、Worker 池、模型/路由、Skill、MCP/集成、插件 bundle 观测、DSH 适配与隔离候选观察 |
 | 资产 | 最终审计报告与交付物、目录地图、阅读顺序、发布硬门；明确区分已复核能力和未验证项 |
-| DSH 设置与军团档案 | 读取当前 desktop profile 的模型、Provider 路由、脱敏凭据列表、账号记录名、MCP、插件与 Skill；在页面内新增/编辑/删除本地配置；浏览全部 Skill/插件并一键安装归档项 |
+| DSH 设置与军团档案 | **军团档案**读取当前 desktop profile 的实时 Provider、MCP、全部 Skill 来源、已登记插件与归档差异，不把旧 staging 清单混在正上方；**模型与工具**还可在页面内新增/编辑/删除本地配置。未安装且路径完整的归档项可一键安装，含 `<CORPS_HOME>` 占位符的插件会明确标为不可直接安装 |
 | 上手与升级 | DSH 首次使用四步、从一句话开始的开工流程、DSH 升级步骤、官方入口、前后台能力边界、新手问答 |
 
 其余页面读取仓库里的登记表、`docs/` 文档清单、`deliverables/` 报告、当前 Git 版本与本机 DSH 版本。缺失的 MCP 或账号资料会显示“未采集/未验证”，不会伪装成 0 或已授权。整体发布结论与阻断项来自 stage-control 最终检查器，保持 fail-closed。
@@ -51,10 +51,10 @@ DSH 页不直接把 `~/.dsh/.credentials.yaml` 原样发给浏览器：它只展
 只读接口 `GET /api/dsh/state` 从 `DSH_HOME`（未设置时为 `~/.dsh`）下的 `desktop` profile 汇总状态，不回传原始密钥、Cookie 或账号令牌。以下写操作都需要同源 CSRF 令牌、JSON Content-Type 和校验后的字段：
 
 - **API Key 引用** → DSH 自己使用的 `.credentials.yaml` 顶层 `refs`。可以新增/替换或删除引用名；凭据值经本机 loopback 表单 POST 写入，不进入 ArmyWan 仓库、`config/`、静态文件或 `GET /api/dsh/state`，保存成功后输入框立即清空。状态只显示掩盖后的指纹，例如 `sk-a…wxyz`。修改前会再次核对文件是否被 DSH 并发改写；并发冲突返回 409，不覆盖外部改动。凭据文件写入是原子替换、尽力设为仅当前用户可读写；本页不自动备份也不导出密钥。新 Key 何时被 DSH 当前进程加载取决于 DSH；如引用未生效，重启 DSH 后再试。
-- **Provider 路由** → profile 的 `cordis.patch.yml` 中 `llm-pi-ai` 行。支持 `openai-completions`、`openai-responses`、`anthropic-messages`、`google-generative-ai` 四种协议，校验 Base URL、模型 ID、可选的 `apiKeyEnv` 引用名，保留未知字段和既有模型元数据。已有路由若没有显式协议，页面会标注“待确认”，保存前必须由你明确选择，不会猜。不能删除当前默认路由（409）。写回前保存 `providers-*.yml` 自动备份（同类保留最近 10 份）。
+- **Provider 路由** → profile 的 `cordis.patch.yml` 中 `llm-pi-ai` 行。`api` 和 `baseURL` 都可以留空：DSH 的 pi-ai 目录能为目录内模型自动继承协议和端点，页面会明确标注“继承内置目录”；新增的未知路由或自定义端点仍应填写这两个字段。`api` 非空时只接受 `openai-completions`、`openai-responses`、`anthropic-messages`、`google-generative-ai` 四种协议；模型 ID、可选 `apiKeyEnv` 引用名、Base URL 格式继续校验。保存保留未展示的 Provider 顶层字段（如 headers/routing）和同名模型既有元数据（显示名、上下文、输出上限等）；不能删除当前默认路由（409）。写回前保存 `providers-*.yml` 自动备份（同类保留最近 10 份）。
 - **默认模型** → 同文件 `agent-default-model` 行；只能选择已存在 Provider 的已登记模型。写回前保存 `patch` 自动备份。模型路由和 MCP/Provider 改动通常需要在 DSH 重新加载后生效。
 - **MCP 服务器** → 页面读取 profile bundle 提供和用户 overlay 的配置；内置/插件提供的服务器只可开关（写入 disabled overlay）或恢复，不能在此改命令。自定义 MCP 可新增/编辑/删除，使用 `custom-mcp-*` 行；状态只返回环境变量的**键名**，不回显值。编辑时环境变量输入留空会保留旧值，填写则替换。写入前备份 `cordis.patch.yml`。这属于改 DSH profile 配置，不是在 ArmyWan 里另造一套 MCP 管理器。
-- **插件** → `~/.dsh/skills` 与 profile `package.json`/`node_modules` 的包登记状态会被列出；归档插件仅在本机未登记且无残留时一键安装到 profile 的 `node_modules`，并按归档中是否存在 `cordis.patch.yml` 决定是否追加 bundle。安装前自动备份 `package.json`；不覆盖 live 版本，不卸载/禁用插件（仍去 DSH 官方插件页）。安装结果是“已安装到文件”，需重启 DSH 后加载；归档外的 npm 依赖不由本页代为联网安装。
+- **插件** → `~/.dsh/skills` 与 profile `package.json`/`node_modules` 的包登记状态会被列出；归档插件仅在本机未登记、无残留且归档文件不含 `<CORPS_HOME>` 占位符时一键安装到 profile 的 `node_modules`，并按归档中是否存在 `cordis.patch.yml` 决定是否追加 bundle。含占位符的快照在页面会标为不可一键安装，直接调用安装 API 也会返回 409 并保持 profile 不变。安装前自动备份 `package.json`；不覆盖 live 版本，不卸载/禁用插件（仍去 DSH 官方插件页）。安装结果是“已安装到文件”，需重启 DSH 后加载；归档外的 npm 依赖不由本页代为联网安装。
 - **Skill** → 列出 DSH 技能、Agents/Codex 外部只读技能与 Git 归档；一键安装只把 `corps-archive/skills/<id>` 复制到 `~/.dsh/skills/<id>`。若目标已存在且内容一致则幂等成功；若已存在但内容不同返回 409，**不覆盖本机改动**。新技能通常在新会话或重启 DSH 后出现。
 
 所有 DSH 写操作的结果均返回“重新读取后的安全状态”，仍不包含原始密钥。自动备份位于 profile 下的 `.armywan-backups/`，页面会显示其绝对路径；需要回退时请先退出相关修改并人工核对备份内容后替换，不要把含有本机路径的备份提交到 Git。
@@ -66,8 +66,8 @@ DSH 页不直接把 `~/.dsh/.credentials.yaml` 原样发给浏览器：它只展
 `corps-archive/` 是随 Git 备份的军团本地档案，不依赖 `E:` 原目录或网络下载。索引 `corps-archive/catalog.json` 记录 59 个 Skill 与 3 个本地插件（约 5.9 MB、370 个文件）；README 说明来源、许可与安全边界。第三方 Skill 的来源与链接按原元数据保留，不假称全部为军团原创。
 
 - 59 个 Skill 快照包含 `SKILL.md`、脚本、参考资料和图片；页面可按全部/本地/归档/插件附带/外部只读筛选并搜索，来源、状态与文件数都列出。
-- 本地插件为 `dsh-blender-mcp`、`dsh-digital-corps`、`dsh-qwen-image-generate`；源码、测试、许可证和 package.json 一并入仓。页面同时列出 profile 全部插件（内置/第三方/Git 归档），不会把“已安装”与“归档可装”混为一谈。
-- 归档不含 `.git`、`node_modules`、`.env`、Cookie、账号或真实密钥；构建与使用不会启动外部网络下载或把本机原始目录写进清单。源文件中遗留的本机旧根路径已统一脱敏为 `<CORPS_HOME>` 占位符，复用依赖该路径的旧插件脚本前设置 `DSH_CORPS_HOME`。临时导入清单 `.archive-import.json` 由 `.gitignore` 忽略。
+- 本地插件为 `dsh-blender-mcp`、`dsh-digital-corps`、`dsh-qwen-image-generate`；源码、测试、许可证和 package.json 一并入仓。页面分别列出本机已登记插件（内置/第三方）、本机可用 Skill（插件附带/外部目录）和归档差异；未收入归档的上游 npm 插件只标明来源，不声称已 Git 备份。
+- 归档不含 `.git`、`node_modules`、`.env`、Cookie、账号或真实密钥；构建与使用不会启动外部网络下载或把本机原始目录写进清单。源文件中遗留的本机旧根路径已统一脱敏为 `<CORPS_HOME>` 占位符；其中 `dsh-digital-corps` 有 12 个文件含占位符（含生成好的 `cordis.patch.yml`/`presets.js`），仅设置 `DSH_CORPS_HOME` 不会替换这些字面量，所以不会被列为可一键安装。归档也**不包含**开发根目录的 `org/` 知识库、提示词、运行数据或依赖安装结果。归档可能来自比本机已装版本更新的开发源，页面只对照差异，不用 live 反向覆盖。临时导入清单 `.archive-import.json` 由 `.gitignore` 忽略。
 
 重建索引与独立复验（不会写 DSH profile）：
 
