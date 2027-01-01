@@ -53,14 +53,18 @@ const { registry: REGISTRY, sha256: REGISTRY_SHA256 } = loadRegistry();
   if (!v.ok) throw new Error('model-registry.yaml is invalid: ' + v.errors.slice(0, 10).join(' | '));
 }
 
+const toPosix = (p) => p.split(path.sep).join('/');
+// Skills are mounted from the checkout doing the rebuild (main tree, clean
+// clone, CI runner, or the isolated relocation test), never from the path
+// where the committed artifacts happened to be generated.
 const SKILL_DIRS = {
-  director: 'E:/ArmyWan/integrations/dsh-armywan-v5/skills/director-pipeline',
-  'shot-library': 'E:/ArmyWan/skills/pipelines/shot-library',
-  'bri-cover-generate': 'E:/ArmyWan/skills/creator-selected/bri-cover-generate',
-  'bri-video-srt': 'E:/ArmyWan/skills/creator-selected/bri-video-srt',
-  'hook-3s-script': 'E:/ArmyWan/skills/creator-selected/hook-3s-script',
-  'viral-remake': 'E:/ArmyWan/skills/creator-selected/viral-remake',
-  'bri-chinese-typeset': 'E:/ArmyWan/skills/creator-selected/bri-chinese-typeset',
+  director: toPosix(path.join(PKG, 'skills', 'director-pipeline')),
+  'shot-library': toPosix(path.join(REPO, 'skills', 'pipelines', 'shot-library')),
+  'bri-cover-generate': toPosix(path.join(REPO, 'skills', 'creator-selected', 'bri-cover-generate')),
+  'bri-video-srt': toPosix(path.join(REPO, 'skills', 'creator-selected', 'bri-video-srt')),
+  'hook-3s-script': toPosix(path.join(REPO, 'skills', 'creator-selected', 'hook-3s-script')),
+  'viral-remake': toPosix(path.join(REPO, 'skills', 'creator-selected', 'viral-remake')),
+  'bri-chinese-typeset': toPosix(path.join(REPO, 'skills', 'creator-selected', 'bri-chinese-typeset')),
 };
 function skillDirsFor(m) {
   return m.skill_names.map((n) => {
