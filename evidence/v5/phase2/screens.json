@@ -1,0 +1,129 @@
+{
+  "captured_at": "2027-01-01T06:05:50.166Z",
+  "base": "http://127.0.0.1:4318",
+  "order": "V5-20270101-135811-5ea228",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "shots": [
+    {
+      "name": "portal-task",
+      "url": "http://127.0.0.1:4318/#task/V5-20270101-135811-5ea228",
+      "ok": true,
+      "bytes": 824711,
+      "width": 1440,
+      "height": 3769,
+      "state": {
+        "href": "http://127.0.0.1:4318/#task/V5-20270101-135811-5ea228",
+        "hash": "#task/V5-20270101-135811-5ea228",
+        "title": "ArmyWan 管家 · 工作单",
+        "ready": "complete",
+        "v5view": "task",
+        "activeViews": "view-task",
+        "heading": "周末慢启动｜小红书图文种草（双入口演示单）",
+        "stewardSelected": null,
+        "scrollH": 3769,
+        "textLen": 4979
+      }
+    },
+    {
+      "name": "steward-task",
+      "url": "http://127.0.0.1:4318/steward#V5-20270101-135811-5ea228",
+      "ok": true,
+      "bytes": 360283,
+      "width": 1440,
+      "height": 2790,
+      "state": {
+        "href": "http://127.0.0.1:4318/steward#V5-20270101-135811-5ea228",
+        "hash": "#V5-20270101-135811-5ea228",
+        "title": "ArmyWan 管家 · 周末慢启动｜小红书图文种草（双入口演示单）",
+        "ready": "complete",
+        "v5view": null,
+        "activeViews": "",
+        "heading": null,
+        "stewardSelected": "门户工作台2027-01-01 13:58 周末慢启动｜小红书图文种草（双入口演示单） 已完成 · 已验收 下一步 · 已完成 · 已验收 V5-20270101-135811-5ea228",
+        "scrollH": 2790,
+        "textLen": 2884
+      }
+    },
+    {
+      "name": "portal-desk",
+      "url": "http://127.0.0.1:4318/#desk",
+      "ok": true,
+      "bytes": 607502,
+      "width": 1440,
+      "height": 2187,
+      "state": {
+        "href": "http://127.0.0.1:4318/#desk",
+        "hash": "#desk",
+        "title": "ArmyWan 管家 · 任务台",
+        "ready": "complete",
+        "v5view": "desk",
+        "activeViews": "view-desk",
+        "heading": "把想法说出来，剩下的交给管家。",
+        "stewardSelected": null,
+        "scrollH": 2187,
+        "textLen": 1910
+      }
+    },
+    {
+      "name": "portal-legion",
+      "url": "http://127.0.0.1:4318/#legion",
+      "ok": true,
+      "bytes": 1296775,
+      "width": 1440,
+      "height": 5924,
+      "state": {
+        "href": "http://127.0.0.1:4318/#legion",
+        "hash": "#legion",
+        "title": "ArmyWan 管家 · 军团",
+        "ready": "complete",
+        "v5view": "legion",
+        "activeViews": "view-legion",
+        "heading": "军团：谁在岗、谁休眠、唤醒谁要你点头。",
+        "stewardSelected": null,
+        "scrollH": 5924,
+        "textLen": 7797
+      }
+    },
+    {
+      "name": "portal-settings",
+      "url": "http://127.0.0.1:4318/#settings",
+      "ok": true,
+      "bytes": 519147,
+      "width": 1440,
+      "height": 2121,
+      "state": {
+        "href": "http://127.0.0.1:4318/#settings",
+        "hash": "#settings",
+        "title": "ArmyWan 管家 · 设置",
+        "ready": "complete",
+        "v5view": "settings",
+        "activeViews": "view-settings",
+        "heading": "设置：预算、界面偏好与工具状态",
+        "stewardSelected": null,
+        "scrollH": 2121,
+        "textLen": 2572
+      }
+    },
+    {
+      "name": "portal-delivery",
+      "url": "http://127.0.0.1:4318/#delivery",
+      "ok": true,
+      "bytes": 469203,
+      "width": 1440,
+      "height": 1468,
+      "state": {
+        "href": "http://127.0.0.1:4318/#delivery",
+        "hash": "#delivery",
+        "title": "ArmyWan 管家 · 交付",
+        "ready": "complete",
+        "v5view": "delivery",
+        "activeViews": "view-delivery",
+        "heading": "交付：给创始人的结果，和给审计的内部台账。",
+        "stewardSelected": null,
+        "scrollH": 1468,
+        "textLen": 1388
+      }
+    }
+  ],
+  "finished_at": "2027-01-01T06:06:59.685Z"
+}

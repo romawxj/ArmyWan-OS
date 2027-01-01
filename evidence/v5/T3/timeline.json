@@ -1,0 +1,58 @@
+{
+  "schema": "armywan.v5.t3.timeline.v1",
+  "order_id": "T3-2027-01-budget",
+  "timezone": "Asia/Shanghai (UTC+08:00)",
+  "note": "时间取自会话日期上下文、文件系统 CreationTime 与验证输出 generated_at；13:17 起点为会话开始约值，首个证据文件落盘为 13:18:29。人工等待为 0（未向创始人提问或等回复）。",
+  "events": [
+    {
+      "at_local": "2027-01-01T13:17:00+08:00",
+      "stage": "kickoff",
+      "note": "v5 lead 通过 Agent Teams 派单 task-13（owner=v5-t3-order）。先读 E:\\ArmyWan\\docs\\v5\\requirements-v5.md 全文，重点 §8/§9 T3/§10/§11；选定 T3 类型：预算测算（budget_model）。"
+    },
+    {
+      "at_local": "2027-01-01T13:18:29+08:00",
+      "stage": "sources",
+      "note": "开始抓取官方定价页。web_search 返回 402 不可用后改用 PowerShell Invoke-WebRequest / curl.exe 公开未登录 GET；共探测 13 个快照（含 308/403/JS 空页），最终保留 8 个 HTTP 200 官方页；抓到 runway 的 308→runway.com/pricing 重定向并重抓。"
+    },
+    {
+      "at_local": "2027-01-01T13:20:10+08:00",
+      "stage": "normalize",
+      "note": "8 个页面 HTML → 规范化文本（strip script/style/tags, decode entities, collapse spaces）；记录 bytes、SHA-256、fetched_at（文件 mtime）、final_url；写 source-url-check.txt 复验 URL 200。"
+    },
+    {
+      "at_local": "2027-01-01T13:24:00+08:00",
+      "stage": "inputs",
+      "note": "逐页抽价格：42 条带 quote+regex 的 fact、5 条 rule；写 22 条显式假设 H01–H22（含候选 cap $200/$6.50 标注为非创始人已定值）。build_sources/build_inputs 脚本与快照存 evidence/source。"
+    },
+    {
+      "at_local": "2027-01-01T13:29:00+08:00",
+      "stage": "model_v1",
+      "note": "calculate.mjs 写完并首跑：修复 Math.min(...values) 栈溢出；发现并修正 runway 2×Max 阈值公式；产出 budget.json / monte-carlo.json / 2 个 CSV。"
+    },
+    {
+      "at_local": "2027-01-01T13:31:00+08:00",
+      "stage": "verify_v1",
+      "note": "verify.mjs 独立重算首跑 FAIL（~1084/1219）；修 snapshot 路径、pricing schema 名、带逗号数值 regex、mc.config.distribution 位置等；再跑 FAIL 1292/1307，仅剩 claims/report/evidence/test 未写。"
+    },
+    {
+      "at_local": "2027-01-01T13:33:00+08:00",
+      "stage": "tests_write",
+      "note": "写 node:test 测试 23 条（calculate.mjs 单测 + 报告/claims 锚点）；首跑 21 pass / 2 fail（文本 off-peak 月费、阈值边界），核对输出后修正测试断言，23/23 pass。"
+    },
+    {
+      "at_local": "2027-01-01T13:36:30+08:00",
+      "stage": "claims_report",
+      "note": "写 model/claims.json（30 条 claim，S/H/calc 证据）与 report.md（含 35 个必须数值锚点、PENDING、未确认）；首验 36/38 报告锚点（缺全球/480P 月费两句，补入）并修 verify 的 source/H/fallback 指针 bug。"
+    },
+    {
+      "at_local": "2027-01-01T13:39:00+08:00",
+      "stage": "evidence_package",
+      "note": "写 order-record.json / timeline.json / founder-acceptance.json / 证据 README / docs/v5/T3.md；清理 _probe/_work 临时文件；运行 verify 全量（含证据）生成 verification-output.json。"
+    },
+    {
+      "at_local": "2027-01-01T13:42:00+08:00",
+      "stage": "final_verification",
+      "note": "首次全量验证 13:41:27 PASS（1525/1525），同步 order-record 后 13:42:00 最终重跑同样 PASS：1525/1525 项、0 失败（17 个 category）；claims 30/30 在报告、8/8 来源被引用、38/38 报告锚点、evidence 29/29；重建证据索引哈希，23 条测试全过。"
+    }
+  ]
+}

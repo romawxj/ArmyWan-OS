@@ -1,0 +1,137 @@
+{
+  "schema": "armywan.t1.audio-build.v1",
+  "generated_at": "2027-01-01",
+  "tools": {
+    "tts": "edge-tts 7.2.7 via Microsoft Edge online voice service",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "rate": "+16%",
+    "muxer": "ffmpeg 9.0.2-full_build",
+    "music_bed": "SYNTHETIC numpy sine pad (bgm_pad_synthetic_48k_stereo.wav)",
+    "mixing": "t1_audio.py numpy sample-accurate placement at 48000 Hz, 15.000 s (720000 samples), 2ch; music bed is gated (8 ms smooth edges) to the 6 narration windows so gaps are true silence for QA voiced-interval detection"
+  },
+  "bed_gating": {
+    "gated_to": "VO_START..VO_START+VO_DUR for each cue",
+    "edge_smoothing_ms": 8,
+    "reason": "attempt-1 QA failed SUBTITLE_VOICE_COVERAGE_LOW because a continuous bed made all 14.76s read as voiced while subtitles cover 10.72s"
+  },
+  "vo_starts_s": [
+    0.2,
+    2.7,
+    4.7,
+    6.95,
+    9.45,
+    12.3
+  ],
+  "vo_durations_s": [
+    2.01,
+    1.191,
+    1.671,
+    1.892,
+    2.091,
+    1.863
+  ],
+  "vo_end_s": [
+    2.21,
+    3.891,
+    6.371,
+    8.842,
+    11.541,
+    14.163
+  ],
+  "trim_windows_s": [
+    [
+      0.111,
+      2.121
+    ],
+    [
+      0.125,
+      1.316
+    ],
+    [
+      0.118,
+      1.789
+    ],
+    [
+      0.118,
+      2.01
+    ],
+    [
+      0.117,
+      2.208
+    ],
+    [
+      0.114,
+      1.977
+    ]
+  ],
+  "decoded_vo": [
+    {
+      "vo": "vo01",
+      "samples": 96480,
+      "duration_s": 2.01,
+      "placed_at_s": 0.2,
+      "placed_samples": 96480
+    },
+    {
+      "vo": "vo02",
+      "samples": 57168,
+      "duration_s": 1.191,
+      "placed_at_s": 2.7,
+      "placed_samples": 57168
+    },
+    {
+      "vo": "vo03",
+      "samples": 80208,
+      "duration_s": 1.671,
+      "placed_at_s": 4.7,
+      "placed_samples": 80208
+    },
+    {
+      "vo": "vo04",
+      "samples": 90816,
+      "duration_s": 1.892,
+      "placed_at_s": 6.95,
+      "placed_samples": 90816
+    },
+    {
+      "vo": "vo05",
+      "samples": 100368,
+      "duration_s": 2.091,
+      "placed_at_s": 9.45,
+      "placed_samples": 100368
+    },
+    {
+      "vo": "vo06",
+      "samples": 89424,
+      "duration_s": 1.863,
+      "placed_at_s": 12.3,
+      "placed_samples": 89424
+    }
+  ],
+  "pad": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_s": 15.0,
+    "note": "synthetic sine-pad bed, numpy-generated, no samples/audio assets"
+  },
+  "premaster": {
+    "path": "E:\\ArmyWan\\evidence\\v5\\T1\\build\\audio_premaster.wav",
+    "samples": 720000,
+    "duration_s": 15.0,
+    "integrated_lufs": -17.6,
+    "true_peak_dbfs": -3.3
+  },
+  "gain_db_applied": 0.6,
+  "peak_limited": false,
+  "final": {
+    "path": "E:\\ArmyWan\\deliverables\\v5\\T1\\assets\\audio\\T1_final_mix_48k_stereo.wav",
+    "integrated_lufs": -17.0,
+    "true_peak_dbfs": -2.7,
+    "samples": 720000
+  },
+  "targets": {
+    "integrated_lufs": -17.0,
+    "true_peak_dbfs_max": -1.5
+  },
+  "label": "music bed is SYNTHETIC placeholder; voice is edge-tts synthetic narration; not a licensed music asset"
+}

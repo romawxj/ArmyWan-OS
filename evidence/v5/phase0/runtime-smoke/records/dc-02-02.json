@@ -1,0 +1,79 @@
+{
+  "schema": "armywan.v5.phase0.runtime-smoke.record.v1",
+  "id": "dc-02-02",
+  "preset_id": "preset-dc-02-02",
+  "name": "手串产品策划（DC-02-02）",
+  "expected_model": {
+    "provider": "qwen-token-plan-cn",
+    "model": "deepseek-v4.1-flash-1214"
+  },
+  "session": {
+    "header_agentPreset": "dc-02-02",
+    "header_matches_expected": true,
+    "sessionId": "session-v5-sdk-dc-02-02-1798785707614",
+    "session_created_at": 1798785713578,
+    "raw_session_path": "%USERPROFILE%/.dsh/sessions/--E-ArmyWan--/session-v5-sdk-dc-02-02-1798785707614/session.v4.jsonl.zstd",
+    "raw_session_bytes": 53664,
+    "raw_session_sha256": "9ace3a8b8352384264e8cddbb1e7ed782c554d447c65b526b7b374003d803f0a"
+  },
+  "model_selection_observed": {
+    "provider": "qwen-token-plan-cn",
+    "model": "deepseek-v4.1-flash-1214",
+    "request_config": {
+      "provider": "qwen-token-plan-cn",
+      "model": "deepseek-v4.1-flash-1214",
+      "maxTokens": 384000
+    },
+    "matches_expected_binding": true
+  },
+  "mounted_preset": {
+    "system_message_present": true,
+    "system_prompt_chars": 13703,
+    "system_prompt_sha256": "f637834f11e3925748738dda265c1d399b87043b25d2c2f65348bc334239986d",
+    "system_prompt_excerpt": "You are an AI agent powered by DeepSeek Harness.【ArmyWan-OS v5 Phase 0 迁移注（2026-01-01）】\n- 本预设由旧版军团预设（git e6cb164）重建：旧机器上的私有路径已改为 E:/ArmyWan；旧本地派工/复核工具行已移除，旧命令名改为中文动作名（派工/结单/复核等），由 DSH 原生工具与管家编排承接，专业派工插件 Phase 1 再补。\n- 旧共享技能库目录与旧知识库目录已随 v5 归档、不再存在，文中相关引用仅作历史纪律说明；本岗位实际挂载技能以本预设 skill-filesystem.customSkillDirs 为准（见 E:/ArmyWan/roles/mapping.md）。《HappyWan 制作约束》= 旧视频导演技能规则摘要，原文件已归档。\n- 模型绑定（§5.2）：armywan-model-router 在本预设 agent 创建时执行 agent.model.select({provider:'qwen-token-plan-cn', model:'deepseek-v4.",
+    "tool_count": 11,
+    "tool_names": [
+      "edit",
+      "glob",
+      "grep",
+      "pwsh",
+      "read",
+      "read_image",
+      "skill",
+      "todo_write",
+      "web_fetch",
+      "web_search",
+      "write"
+    ],
+    "note": "Preset header + system/message + available_skills are read from the raw compressed session; raw file is not copied into the repo."
+  },
+  "skill_catalog": {
+    "expected_custom_names": [],
+    "actual_custom_names": [],
+    "actual_all_names": [
+      "diagnose-windows-sandbox-acl",
+      "office",
+      "official-plugins",
+      "personalized-pages"
+    ],
+    "generic_names": [
+      "diagnose-windows-sandbox-acl",
+      "office",
+      "official-plugins",
+      "personalized-pages"
+    ],
+    "missing_expected": [],
+    "extra_custom": [],
+    "matches_expected": true
+  },
+  "turn": {
+    "exit_code": 0,
+    "error": null,
+    "duration_ms": 8710,
+    "turn_end_reason": "completed",
+    "assistant_messages": 1,
+    "assistant_reply": "我是手串产品策划（DC-02-02），但当前会话挂载的技能列表里只有 `diagnose-windows-sandbox-acl`、`office` 等 DSH 内置技能，没有看到任何 ArmyWan 专属技能名称，不编造。"
+  },
+  "output_path": "evidence/v5/phase0/runtime-smoke/records/dc-02-02.json",
+  "result": "PASS"
+}

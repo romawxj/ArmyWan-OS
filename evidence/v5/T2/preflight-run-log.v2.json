@@ -1,0 +1,115 @@
+{
+  "schema": "armywan.t2.preflight-run-log.v1",
+  "generated_at": "2027-01-01T05:27:42.686Z",
+  "cli": "skills/armywan-content-preflight/scripts/compliance-preflight.mjs",
+  "runs": [
+    {
+      "key": "main",
+      "label": "T2 post as-is (illustrative, non-commercial, AI-labelled)",
+      "is_post": true,
+      "input": "evidence/v5/T2/compliance/input-main.json",
+      "report": "evidence/v5/T2/compliance/report-main.json",
+      "ran_at": "2027-01-01T05:27:41.003Z",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "report: PASS {\"block\":0,\"warn\":0,\"info\":1,\"total\":1} approval=APPROVED rules=11; written E:\\ArmyWan\\evidence\\v5\\T2\\compliance\\report-main.json",
+      "verdict": "PASS",
+      "counts": {
+        "block": 0,
+        "warn": 0,
+        "info": 1,
+        "total": 1
+      },
+      "approval": "APPROVED",
+      "finding_codes": [
+        "INFO:AI-LABEL-PRESENT"
+      ]
+    },
+    {
+      "key": "sensitivity-commercial-no-adlabel",
+      "label": "sensitivity only: same copy if commercial, no ad label",
+      "is_post": false,
+      "input": "evidence/v5/T2/compliance/input-sensitivity-commercial-no-adlabel.json",
+      "report": "evidence/v5/T2/compliance/report-sensitivity-commercial-no-adlabel.json",
+      "ran_at": "2027-01-01T05:27:41.466Z",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "report: WARN {\"block\":0,\"warn\":1,\"info\":1,\"total\":2} approval=APPROVED_WITH_WARNINGS rules=11; written E:\\ArmyWan\\evidence\\v5\\T2\\compliance\\report-sensitivity-commercial-no-adlabel.json",
+      "verdict": "WARN",
+      "counts": {
+        "block": 0,
+        "warn": 1,
+        "info": 1,
+        "total": 2
+      },
+      "approval": "APPROVED_WITH_WARNINGS",
+      "finding_codes": [
+        "WARN:AD-IDENTIFIABILITY",
+        "INFO:AI-LABEL-PRESENT"
+      ]
+    },
+    {
+      "key": "sensitivity-commercial-adlabel",
+      "label": "sensitivity only: same copy if commercial + 广告 label in caption",
+      "is_post": false,
+      "input": "evidence/v5/T2/compliance/input-sensitivity-commercial-adlabel.json",
+      "report": "evidence/v5/T2/compliance/report-sensitivity-commercial-adlabel.json",
+      "ran_at": "2027-01-01T05:27:41.902Z",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "report: PASS {\"block\":0,\"warn\":0,\"info\":2,\"total\":2} approval=APPROVED rules=11; written E:\\ArmyWan\\evidence\\v5\\T2\\compliance\\report-sensitivity-commercial-adlabel.json",
+      "verdict": "PASS",
+      "counts": {
+        "block": 0,
+        "warn": 0,
+        "info": 2,
+        "total": 2
+      },
+      "approval": "APPROVED",
+      "finding_codes": [
+        "INFO:AD-LABEL-PRESENT",
+        "INFO:AI-LABEL-PRESENT"
+      ]
+    },
+    {
+      "key": "negative-control",
+      "label": "negative control (deliberately violating text; NEVER part of the post)",
+      "is_post": false,
+      "input": "evidence/v5/T2/compliance/input-negative-control.json",
+      "report": "evidence/v5/T2/compliance/report-negative-control.json",
+      "ran_at": "2027-01-01T05:27:42.287Z",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "report: BLOCK {\"block\":18,\"warn\":1,\"info\":0,\"total\":19} approval=BLOCKED rules=11; written E:\\ArmyWan\\evidence\\v5\\T2\\compliance\\report-negative-control.json",
+      "verdict": "BLOCK",
+      "counts": {
+        "block": 18,
+        "warn": 1,
+        "info": 0,
+        "total": 19
+      },
+      "approval": "BLOCKED",
+      "finding_codes": [
+        "BLOCK:AD-ABSOLUTE-TERMS",
+        "BLOCK:AD-UNVERIFIED-EFFICACY",
+        "BLOCK:AD-UNVERIFIED-EFFICACY",
+        "BLOCK:AD-ABSOLUTE-TERMS",
+        "BLOCK:AD-DISEASE-TREATMENT",
+        "BLOCK:AD-UNVERIFIED-EFFICACY",
+        "BLOCK:AD-UNVERIFIED-EFFICACY",
+        "BLOCK:AD-UNVERIFIED-EFFICACY",
+        "BLOCK:AD-UNVERIFIED-EFFICACY",
+        "BLOCK:AD-ABSOLUTE-TERMS",
+        "BLOCK:AD-DISEASE-TREATMENT",
+        "BLOCK:AD-UNVERIFIED-EFFICACY",
+        "BLOCK:AD-ABSOLUTE-TERMS",
+        "BLOCK:AD-DISEASE-TREATMENT",
+        "BLOCK:AD-UNVERIFIED-EFFICACY",
+        "BLOCK:AD-UNVERIFIED-EFFICACY",
+        "BLOCK:AD-UNVERIFIED-EFFICACY",
+        "WARN:AD-IDENTIFIABILITY",
+        "BLOCK:AI-LABEL-REQUIRED"
+      ]
+    }
+  ]
+}

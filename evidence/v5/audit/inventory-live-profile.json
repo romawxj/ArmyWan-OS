@@ -1,0 +1,389 @@
+{
+  "generatedAt": "2027-01-01T05:15:13.671Z",
+  "profile": "C:/Users/<user>/.dsh/profiles/desktop",
+  "keyFiles": {
+    "cordis.patch.yml": {
+      "size": 7504,
+      "sha256": "3e7b6da8577db643411ec432ba08ea8ed226d98edb910f166668a986578b79b4",
+      "mtime": "2027-01-01T04:17:45.937Z"
+    },
+    "package.json": {
+      "size": 1556,
+      "sha256": "e945a807b03c2edb06d0b511e0ebdb86a0a4567effebba1055cf296608045da9",
+      "mtime": "2027-01-01T04:17:45.912Z"
+    },
+    "cordis.yml": {
+      "size": 223,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e",
+      "mtime": "2027-01-01T04:37:12.941Z"
+    },
+    "pnpm-workspace.yaml": {
+      "size": 138,
+      "sha256": "70d639cf1416ea4ae4cb3af05fc99cb154b01bc36ad0ded56e4590c15c8103a9",
+      "mtime": "2026-12-31T15:28:05.485Z"
+    },
+    "pnpm-lock.yaml": {
+      "size": 82522,
+      "sha256": "57b5b9b3d7eef059439d3334752495d7c4bf05abdf2c9d2738cfd2b1f8093675",
+      "mtime": "2027-01-01T04:18:04.478Z"
+    }
+  },
+  "bundles": {
+    "count": 22,
+    "list": [
+      "@deepseek-ai/dsh-base",
+      "@deepseek-ai/dsh-web-app",
+      "@deepseek-ai/dsh-desktop-host",
+      "@dsh-gis/dsh-qwen-image-generate",
+      "dshmarket",
+      "dsh-context",
+      "dsh-better-sidebar",
+      "billion-context",
+      "dsh-skill-browser",
+      "@crosery/dsh-viewer",
+      "@orderg-x/dsh-pages",
+      "dsh-agent-skill",
+      "dsh-windows-mcp",
+      "dsh-jianying-mcp",
+      "@deepseek-ai/dsh-wecom",
+      "@deepseek-ai/dsh-client-ui-sidechat",
+      "@deepseek-ai/dsh-client-ui-connectors",
+      "@deepseek-ai/dsh-experimental-auto-review",
+      "@deepseek-ai/dsh-experimental-forge-bundle",
+      "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+      "dsh-blender-mcp",
+      "dsh-vibeboard"
+    ]
+  },
+  "dependencies": {
+    "count": 16,
+    "names": [
+      "@crosery/dsh-viewer",
+      "@deepseek-ai/dsh-client-ui-sidechat",
+      "@deepseek-ai/dsh-wecom",
+      "@dsh-gis/dsh-qwen-image-generate",
+      "@orderg-x/dsh-pages",
+      "billion-context",
+      "ds-dot",
+      "dsh-agent-skill",
+      "dsh-better-sidebar",
+      "dsh-blender-mcp",
+      "dsh-context",
+      "dsh-jianying-mcp",
+      "dsh-skill-browser",
+      "dsh-vibeboard",
+      "dsh-windows-mcp",
+      "dshmarket"
+    ]
+  },
+  "patch": {
+    "sizeBytes": 7504,
+    "chars": 7404,
+    "topLevelEntries": 12,
+    "rows": [
+      {
+        "kind": "row",
+        "id": "ui-settings-account",
+        "name": "@deepseek-ai/dsh-client-ui-settings-account",
+        "disabled": null,
+        "configKeys": [
+          "version",
+          "step",
+          "purpose",
+          "process",
+          "completion",
+          "usage",
+          "developerTools"
+        ]
+      },
+      {
+        "kind": "row",
+        "id": "ui-chat",
+        "name": "@deepseek-ai/dsh-client-ui-chat",
+        "disabled": null,
+        "configKeys": [
+          "transcriptView",
+          "performanceUsage"
+        ]
+      },
+      {
+        "kind": "row",
+        "id": "ui-settings",
+        "name": "@deepseek-ai/dsh-client-ui-settings",
+        "disabled": null,
+        "configKeys": [
+          "enabled"
+        ]
+      },
+      {
+        "kind": "row",
+        "id": "llm-pi-ai",
+        "name": "@deepseek-ai/dsh-llm-pi-ai",
+        "disabled": null,
+        "configKeys": [
+          "providers"
+        ]
+      },
+      {
+        "kind": "row",
+        "id": "agent-default-model",
+        "name": "@deepseek-ai/dsh-agent-default-model",
+        "disabled": null,
+        "configKeys": [
+          "provider",
+          "model"
+        ]
+      },
+      {
+        "kind": "insert",
+        "ids": [
+          "dsh-qwen-image-generate"
+        ]
+      },
+      {
+        "kind": "row",
+        "id": "ui-cua",
+        "name": "@deepseek-ai/dsh-cua",
+        "disabled": null,
+        "configKeys": [
+          "blockSystemInput"
+        ]
+      },
+      {
+        "kind": "row",
+        "id": "windows-mcp-bridge",
+        "name": null,
+        "disabled": false,
+        "configKeys": [
+          "serverName",
+          "transport",
+          "command",
+          "args",
+          "toolCallTimeoutMs",
+          "failOnStartupError",
+          "reconnect",
+          "env"
+        ]
+      },
+      {
+        "kind": "row",
+        "id": "dot-attribution",
+        "name": "ds-dot/attribution",
+        "disabled": true,
+        "configKeys": []
+      },
+      {
+        "kind": "row",
+        "id": "deep-view",
+        "name": "@klarkxy/dsh-deep-view",
+        "disabled": true,
+        "configKeys": []
+      },
+      {
+        "kind": "row",
+        "id": "dot",
+        "name": "ds-dot",
+        "disabled": true,
+        "configKeys": []
+      },
+      {
+        "kind": "row",
+        "id": "plugin-market",
+        "name": "@deepseek-ai/dsh-plugin-market",
+        "disabled": null,
+        "configKeys": [
+          "indexes"
+        ]
+      }
+    ],
+    "topLevelRowCount": 11,
+    "insertEntryIds": [
+      "dsh-qwen-image-generate"
+    ],
+    "presetRowCount": 0,
+    "disabledRows": [
+      "dot-attribution",
+      "deep-view",
+      "dot"
+    ]
+  },
+  "uiSettings": {
+    "exists": true,
+    "config": {
+      "enabled": false
+    },
+    "enabled": false,
+    "uiSettingsAccountDevTools": false
+  },
+  "llm": {
+    "providerId": "qwen-token-plan-cn",
+    "baseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "apiKeyEnv": "QWEN_TOKEN_PLAN_CN_API_KEY",
+    "models": [
+      {
+        "id": "deepseek-v4.1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214",
+        "contextWindow": 1000000,
+        "maxTokens": 384000,
+        "input": [
+          "text"
+        ]
+      },
+      {
+        "id": "glm-5.3",
+        "name": "GLM-5.3",
+        "contextWindow": 1000000,
+        "maxTokens": 131072,
+        "input": [
+          "text"
+        ]
+      },
+      {
+        "id": "qwen3.8-flash",
+        "name": "Qwen3.8 Flash",
+        "contextWindow": 1000000,
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ]
+      }
+    ],
+    "defaultModel": {
+      "provider": "qwen-token-plan-cn",
+      "model": "deepseek-v4.1-flash-1214"
+    }
+  },
+  "qwenImage": {
+    "id": "dsh-qwen-image-generate",
+    "name": "@dsh-gis/dsh-qwen-image-generate",
+    "apiKeyEnv": "QWEN_HAPPYWAN_API_KEY",
+    "baseUrl": "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+    "defaultModel": "wan2.7-image-pro",
+    "defaultVideoModel": "happywan",
+    "defaultVideoResolution": "480P",
+    "recipe": "1024*1024",
+    "visionModel": "qwen3.8-flash"
+  },
+  "mcp": {
+    "registrations": [
+      {
+        "sourceFile": "C:\\Users\\<user>\\.dsh\\profiles\\desktop\\node_modules\\dsh-blender-mcp\\cordis.patch.yml",
+        "package": "dsh-blender-mcp",
+        "activeBundle": true,
+        "id": "blender-mcp",
+        "name": "@deepseek-ai/dsh-mcp-client",
+        "serverName": "blender",
+        "disabled": null,
+        "transport": "stdio",
+        "command": "blender-mcp",
+        "args": null,
+        "effectiveDisabled": false,
+        "overriddenByProfile": false
+      },
+      {
+        "sourceFile": "C:\\Users\\<user>\\.dsh\\profiles\\desktop\\node_modules\\dsh-jianying-mcp\\cordis.patch.yml",
+        "package": "dsh-jianying-mcp",
+        "activeBundle": true,
+        "id": "jianying-mcp",
+        "name": "@deepseek-ai/dsh-mcp-client",
+        "serverName": "jianying",
+        "disabled": null,
+        "transport": "stdio",
+        "command": "<js>",
+        "args": "<js>",
+        "effectiveDisabled": false,
+        "overriddenByProfile": false
+      },
+      {
+        "sourceFile": "C:\\Users\\<user>\\.dsh\\profiles\\desktop\\node_modules\\dsh-windows-mcp\\cordis.patch.yml",
+        "package": "dsh-windows-mcp",
+        "activeBundle": true,
+        "id": "windows-mcp-bridge",
+        "name": "@deepseek-ai/dsh-mcp-client",
+        "serverName": "windows",
+        "disabled": false,
+        "transport": "stdio",
+        "command": "uvx",
+        "args": "windows-mcp@0.8.8 serve --exclude-tools App,PowerShell,FileSystem",
+        "effectiveDisabled": false,
+        "overriddenByProfile": true
+      }
+    ],
+    "distinctServerNames": [
+      "blender",
+      "jianying",
+      "windows"
+    ],
+    "windowBridge": {
+      "id": "windows-mcp-bridge",
+      "disabled": false,
+      "serverName": "windows",
+      "transport": "stdio",
+      "command": "C:/Users/<user>/.dsh\\dsh-windows-mcp\\toolchain\\0.8.8\\windows-mcp\\Scripts\\windows-mcp.exe",
+      "args": [
+        "serve",
+        "--exclude-tools",
+        "App,PowerShell,FileSystem"
+      ],
+      "excludedTools": "serve --exclude-tools App,PowerShell,FileSystem"
+    },
+    "absentUpstream": [
+      "codebase-memory",
+      "Agent-Reach",
+      "OpenFilm",
+      "reel",
+      "reach",
+      "openfilm"
+    ]
+  },
+  "oldDigitalCorps": {
+    "activeConfigMentions": {
+      "digital-corps": {
+        "total": 0,
+        "hits": []
+      },
+      "preset-dc": {
+        "total": 0,
+        "hits": []
+      },
+      "preset-ai-steward": {
+        "total": 0,
+        "hits": []
+      },
+      "CORPS_HOME": {
+        "total": 0,
+        "hits": []
+      }
+    },
+    "nodeModulesHasDigitalCorps": false,
+    "backupHasOldPresets": true,
+    "backupFiles": [
+      {
+        "name": "cordis.patch.yml",
+        "size": 954571,
+        "sha256": "137203cd8b9b877e4b0807048c74846ddb7e9cc81a413d1b16018f265278646a"
+      },
+      {
+        "name": "dispatch.js",
+        "size": 112121,
+        "sha256": "632f68aec0dcb355db1cf7a9e53c2054fd31b0d795ab009f2b7e0f0afe581dd8"
+      },
+      {
+        "name": "presets.js",
+        "size": 976820,
+        "sha256": "5763cbc1a4b4b430f7194e12cf9fcc60d1791381d175a78ccb35cc5326f525a6"
+      },
+      {
+        "name": "scripts__build_presets.cjs",
+        "size": 76989,
+        "sha256": "cb0e0ef47709cc13d0117442c13a8c48153a1778b7e42f82ae0096958bb98997"
+      },
+      {
+        "name": "worktree.js",
+        "size": 22737,
+        "sha256": "f0bbdc1f8a7f4dc3eecf89cbe7892f0b4c4ab68f52a56c2851114ffec403055a"
+      }
+    ]
+  }
+}

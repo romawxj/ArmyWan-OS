@@ -1,0 +1,1747 @@
+{
+  "schema": "armywan.v5.delivery-ledger.v1",
+  "generatedAt": "2027-01-01T06:16:07.562Z",
+  "generator": "tools/check-v5-delivery.mjs",
+  "head": "fc9fbfd",
+  "baselineHead": "fc9fbfd",
+  "ok": true,
+  "ledgerStatus": {
+    "verified": true,
+    "ready": false
+  },
+  "audit": {
+    "ok": true,
+    "baselineHead": "fc9fbfd",
+    "generatedAt": "2027-01-01T05:28:57.995Z",
+    "counts": {
+      "presets": 35,
+      "deviations": 13,
+      "upstreams": 8,
+      "residualSkills": 7,
+      "sourcePluginInstances": 464,
+      "snapshotPluginInstances": 463,
+      "oldSkills": 59,
+      "oldArchiveTotalFiles": 378
+    },
+    "report": {
+      "presetRows": 35,
+      "deviationRows": 13,
+      "deviationIds": [
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "D8",
+        "D9",
+        "D10",
+        "D11",
+        "D12",
+        "D13"
+      ],
+      "states13Deviations": true,
+      "statesOrgRetiredNoCopy": true,
+      "lines": 348
+    },
+    "orgKnowledge": {
+      "verdict": "DECLARED_RETIRED_NOT_AUTHORITATIVE_NO_COPY",
+      "repoCopy": false,
+      "localCopy": false,
+      "filesFound": 0,
+      "treeCopyFound": false,
+      "note": "org/knowledge 已退役、非权威、无副本；不得重建或从旧档案复制。首次数据包走 Portal 数据包，否则只能标注假设。"
+    },
+    "checks": [
+      {
+        "name": "presets_count_35",
+        "ok": true
+      },
+      {
+        "name": "source_preset_count_35",
+        "ok": true
+      },
+      {
+        "name": "snapshot_preset_count_35",
+        "ok": true
+      },
+      {
+        "name": "preset_ids_unique",
+        "ok": true
+      },
+      {
+        "name": "deviations_count_13",
+        "ok": true
+      },
+      {
+        "name": "deviation_ids_unique",
+        "ok": true
+      },
+      {
+        "name": "source_plugin_instance_sum",
+        "ok": true
+      },
+      {
+        "name": "snapshot_plugin_instance_sum",
+        "ok": true
+      },
+      {
+        "name": "report_preset_rows_35",
+        "ok": true
+      },
+      {
+        "name": "report_deviation_rows_13",
+        "ok": true
+      },
+      {
+        "name": "report_has_13_deviations_wording",
+        "ok": true
+      },
+      {
+        "name": "report_declares_org_retired",
+        "ok": true
+      },
+      {
+        "name": "report_says_no_copy",
+        "ok": true
+      },
+      {
+        "name": "org_verdict_retired_no_copy",
+        "ok": true
+      },
+      {
+        "name": "org_json_no_local_repo_copy",
+        "ok": true
+      },
+      {
+        "name": "org_dir_not_recreated",
+        "ok": true
+      },
+      {
+        "name": "no_retired_org_knowledge_copy_in_tree",
+        "ok": true
+      }
+    ],
+    "evidence": {
+      "total": 13,
+      "present": 13,
+      "missing": []
+    },
+    "checksDetail": []
+  },
+  "phases": {
+    "phase0": {
+      "ok": true,
+      "complete": false,
+      "files": {
+        "docs/v5/phase0.md": true,
+        "roles/mapping.md": true,
+        "integrations/dsh-armywan-v5/presets.js": true,
+        "integrations/dsh-armywan-v5/cordis.patch.yml": true,
+        "integrations/dsh-armywan-v5/roster.json": true,
+        "evidence/v5/phase0/presets-build.json": true,
+        "evidence/v5/phase0/static-verification.json": true,
+        "evidence/v5/phase0/live-mount.json": true
+      },
+      "presetCount": {
+        "roster": 35,
+        "patch": 35,
+        "live": 35,
+        "_debug": {
+          "auditIds": 35,
+          "patchChars": 613601,
+          "sample": "# GENERATED FILE - DO NOT EDIT BY HAND.\n# Source: integrations/dsh-armywan-v5/pr"
+        }
+      },
+      "modelBindings": {
+        "expected": 35,
+        "matched": 35,
+        "mismatches": []
+      },
+      "onDuty": {
+        "expected": [
+          "ai-steward",
+          "dc-01-01",
+          "dc-02",
+          "dc-04",
+          "dc-12",
+          "dc-16",
+          "dc-16-01",
+          "dc-16-02",
+          "dc-16-03",
+          "dc-16-04"
+        ],
+        "actual": [
+          "ai-steward",
+          "dc-01-01",
+          "dc-02",
+          "dc-04",
+          "dc-12",
+          "dc-16",
+          "dc-16-01",
+          "dc-16-02",
+          "dc-16-03",
+          "dc-16-04"
+        ],
+        "match": true
+      },
+      "mapping": {
+        "rows": 28,
+        "matchedIds": 35,
+        "missingIds": []
+      },
+      "qwen": {
+        "decision": "live profile cordis.patch.yml lines 55-95: founder decision comment 2026-12-26 (\"480P 可以用，默认 480P\", 720P/1080P by founder instruction, no 360P tier) + '2026-12-26 已确认'",
+        "removedStopOrders": 156,
+        "remainingStopOrders": 0,
+        "caveatOpen": "audit D7: QWEN_HAPPYWAN_API_KEY not present in .credentials.yaml refs / process env at audit time; no real harmless Qwen image/video call was made in Phase 0. This is a prose contradiction cleanup on the documented founder decision, not runtime proof that credentials work. D7 remains OPEN and must be verified before claiming image/video readiness.",
+        "evidenceRefs": null
+      },
+      "stale": {
+        "staleRefs": 0,
+        "localPluginsRemaining": 0,
+        "corpsToolRefsRemaining": null,
+        "qwenStopOrders": 0,
+        "oldSkillRefs": 0
+      },
+      "liveMount": {
+        "allPresetsMounted": true,
+        "presetCount": 35,
+        "missing": [],
+        "runtimeVerified": false,
+        "evidence": {
+          "status": "installed_and_config_discovered_runtime_unverified",
+          "generatedAt": "2027-01-01T14:13:30+08:00",
+          "installed": true,
+          "configDiscovered": true,
+          "runtimeVerified": false,
+          "runtime": {
+            "session_mounted_with_preset": false,
+            "per_preset_model_selection_observed": false,
+            "skill_filesystem_listing_observed": false,
+            "mcp_handshake_observed": false,
+            "qwen_image_video_real_call_observed": false,
+            "dsh_restarted": false
+          }
+        }
+      },
+      "verification": {
+        "status": "all_static_checks_pass_runtime_open",
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "exitCode": 0,
+        "log": "evidence/v5/phase0/node-test.log",
+        "checks": 14,
+        "notVerified": [
+          {
+            "id": "session-mounted-with-preset",
+            "detail": "No agent session was created on one of the new presets during Phase 0 (lead to smoke-test)."
+          },
+          {
+            "id": "model-router-live",
+            "detail": "agent.model.select per-preset at runtime not observed; only static + unit test of apply()."
+          },
+          {
+            "id": "skill-filesystem-live-listing",
+            "detail": "mounted skill dirs not listed in a live session."
+          },
+          {
+            "id": "mcp-handshake",
+            "detail": "jianying MCP connection/tools not handshaken in this task; openfilm/codebase-memory/agent-reach not installed."
+          },
+          {
+            "id": "qwen-image-video-real-call",
+            "detail": "audit D7 remains open: no real harmless call; credential reference name unverified."
+          },
+          {
+            "id": "registry-sync",
+            "detail": "blocked by schema/const models; not edited."
+          },
+          {
+            "id": "domain-tools",
+            "detail": "corps-dispatch / corps-review / corps-pxf @local plugin not rebuilt or installed; prose claims removed. Steward/reviewer/PXF dispatch capability is a Phase 1 gap."
+          }
+        ]
+      },
+      "evidenceFiles": 7,
+      "staticOk": true
+    },
+    "phase1": {
+      "ok": true,
+      "statusPath": "evidence/v5/phase1/capabilities-status.json",
+      "statusLoaded": true,
+      "generatedAt": "2027-01-01T06:11:45.993Z",
+      "matrix": [
+        {
+          "id": "codebase-memory",
+          "title": "codebase-memory",
+          "repoRegistered": true,
+          "dshMounted": true,
+          "realInvocation": true,
+          "invocationKind": "real_local_cbm_cli_query_trace_and_benchmark",
+          "overallStatus": "three_gates_passed",
+          "gates": {
+            "repo": {
+              "claimed": true,
+              "evidenceCount": 3,
+              "evidencePresent": 3,
+              "evidenceMissing": 0,
+              "passed": true
+            },
+            "dsh": {
+              "claimed": true,
+              "evidenceCount": 2,
+              "evidencePresent": 2,
+              "evidenceMissing": 0,
+              "liveSupport": true,
+              "passed": true
+            },
+            "real": {
+              "claimed": true,
+              "evidenceCount": 5,
+              "evidencePresent": 5,
+              "evidenceMissing": 0,
+              "invocationKind": "real_local_cbm_cli_query_trace_and_benchmark",
+              "passed": true
+            }
+          },
+          "gaps": [],
+          "blockers": [],
+          "threeGates": true
+        },
+        {
+          "id": "agent-reach",
+          "title": "agent-reach",
+          "repoRegistered": true,
+          "dshMounted": true,
+          "realInvocation": true,
+          "invocationKind": "real_local_agent_reach_cli_plus_web_search_fetch_sample",
+          "overallStatus": "three_gates_passed",
+          "gates": {
+            "repo": {
+              "claimed": true,
+              "evidenceCount": 4,
+              "evidencePresent": 4,
+              "evidenceMissing": 0,
+              "passed": true
+            },
+            "dsh": {
+              "claimed": true,
+              "evidenceCount": 2,
+              "evidencePresent": 2,
+              "evidenceMissing": 0,
+              "liveSupport": true,
+              "passed": true
+            },
+            "real": {
+              "claimed": true,
+              "evidenceCount": 8,
+              "evidencePresent": 8,
+              "evidenceMissing": 0,
+              "invocationKind": "real_local_agent_reach_cli_plus_web_search_fetch_sample",
+              "passed": true
+            }
+          },
+          "gaps": [],
+          "blockers": [],
+          "threeGates": true
+        },
+        {
+          "id": "shot-library",
+          "title": "shot-library",
+          "repoRegistered": true,
+          "dshMounted": true,
+          "realInvocation": true,
+          "invocationKind": "deterministic_local_shot_library_selection_not_model_output",
+          "overallStatus": "three_gates_passed",
+          "gates": {
+            "repo": {
+              "claimed": true,
+              "evidenceCount": 3,
+              "evidencePresent": 3,
+              "evidenceMissing": 0,
+              "passed": true
+            },
+            "dsh": {
+              "claimed": true,
+              "evidenceCount": 1,
+              "evidencePresent": 1,
+              "evidenceMissing": 0,
+              "liveSupport": true,
+              "passed": true
+            },
+            "real": {
+              "claimed": true,
+              "evidenceCount": 3,
+              "evidencePresent": 3,
+              "evidenceMissing": 0,
+              "invocationKind": "deterministic_local_shot_library_selection_not_model_output",
+              "passed": true
+            }
+          },
+          "gaps": [],
+          "blockers": [
+            "Selection drill is deterministic library output; no model-generated shots, and selected sample MP4 media is not checked into the repo."
+          ],
+          "threeGates": true
+        },
+        {
+          "id": "creator-skills",
+          "title": "creator-skills",
+          "repoRegistered": true,
+          "dshMounted": true,
+          "realInvocation": true,
+          "invocationKind": "deterministic_local_creator_skill_contract_samples_not_model_output",
+          "overallStatus": "three_gates_passed",
+          "gates": {
+            "repo": {
+              "claimed": true,
+              "evidenceCount": 6,
+              "evidencePresent": 6,
+              "evidenceMissing": 0,
+              "passed": true
+            },
+            "dsh": {
+              "claimed": true,
+              "evidenceCount": 1,
+              "evidencePresent": 1,
+              "evidenceMissing": 0,
+              "liveSupport": true,
+              "passed": true
+            },
+            "real": {
+              "claimed": true,
+              "evidenceCount": 8,
+              "evidencePresent": 8,
+              "evidenceMissing": 0,
+              "invocationKind": "deterministic_local_creator_skill_contract_samples_not_model_output",
+              "passed": true
+            }
+          },
+          "gaps": [],
+          "blockers": [
+            "Samples are deterministic local fixtures following each SKILL.md contract, not LLM/media output. Real cover-image generation and real-audio SRT remain blocked on this host (see summary/environment evidence)."
+          ],
+          "threeGates": true
+        },
+        {
+          "id": "director-pipeline",
+          "title": "director-pipeline",
+          "repoRegistered": true,
+          "dshMounted": true,
+          "realInvocation": true,
+          "invocationKind": "real_local_deterministic_director_pipeline_clean_and_kill_resume",
+          "overallStatus": "three_gates_passed",
+          "gates": {
+            "repo": {
+              "claimed": true,
+              "evidenceCount": 4,
+              "evidencePresent": 4,
+              "evidenceMissing": 0,
+              "passed": true
+            },
+            "dsh": {
+              "claimed": true,
+              "evidenceCount": 1,
+              "evidencePresent": 1,
+              "evidenceMissing": 0,
+              "liveSupport": true,
+              "passed": true
+            },
+            "real": {
+              "claimed": true,
+              "evidenceCount": 4,
+              "evidencePresent": 4,
+              "evidenceMissing": 0,
+              "invocationKind": "real_local_deterministic_director_pipeline_clean_and_kill_resume",
+              "passed": true
+            }
+          },
+          "gaps": [],
+          "blockers": [
+            "Produces a local SVG preview only; no MP4 export and no LLM/paid/external calls."
+          ],
+          "threeGates": true
+        },
+        {
+          "id": "jianying",
+          "title": "jianying",
+          "repoRegistered": true,
+          "dshMounted": true,
+          "realInvocation": false,
+          "invocationKind": "unverified_runtime_incompatible",
+          "overallStatus": "blocked_runtime_incompatible",
+          "gates": {
+            "repo": {
+              "claimed": true,
+              "evidenceCount": 4,
+              "evidencePresent": 4,
+              "evidenceMissing": 0,
+              "passed": true
+            },
+            "dsh": {
+              "claimed": true,
+              "evidenceCount": 2,
+              "evidencePresent": 2,
+              "evidenceMissing": 0,
+              "liveSupport": true,
+              "passed": true
+            },
+            "real": {
+              "claimed": false,
+              "evidenceCount": 1,
+              "evidencePresent": 1,
+              "evidenceMissing": 0,
+              "invocationKind": "unverified_runtime_incompatible",
+              "passed": false
+            }
+          },
+          "gaps": [
+            "real_invocation=false"
+          ],
+          "blockers": [
+            "MCP get_jianying_state reports installation.status=runtime_incompatible (resolved app 11.9.7.14887); userGuidance says the version lacks Hub Agent Host and must be updated. Updating requires explicit user confirmation; not done here.",
+            "No JianYing project/edit/export was performed."
+          ],
+          "threeGates": false
+        },
+        {
+          "id": "openfilm",
+          "title": "openfilm",
+          "repoRegistered": true,
+          "dshMounted": true,
+          "realInvocation": true,
+          "invocationKind": "real_openfilm_mcp_jsonrpc_handshake_and_dsh_tool_reachability",
+          "overallStatus": "three_gates_passed_handshake_only",
+          "gates": {
+            "repo": {
+              "claimed": true,
+              "evidenceCount": 4,
+              "evidencePresent": 4,
+              "evidenceMissing": 0,
+              "passed": true
+            },
+            "dsh": {
+              "claimed": true,
+              "evidenceCount": 2,
+              "evidencePresent": 2,
+              "evidenceMissing": 0,
+              "liveSupport": true,
+              "passed": true
+            },
+            "real": {
+              "claimed": true,
+              "evidenceCount": 2,
+              "evidencePresent": 2,
+              "evidenceMissing": 0,
+              "invocationKind": "real_openfilm_mcp_jsonrpc_handshake_and_dsh_tool_reachability",
+              "passed": true
+            }
+          },
+          "gaps": [],
+          "blockers": [
+            "Only MCP handshake, discovery and DSH tool reachability were exercised; no OpenFilm project was opened and no film, edit, export or paid media was produced."
+          ],
+          "threeGates": true
+        }
+      ],
+      "capabilitiesComplete": 6,
+      "missing": [],
+      "openfilmGap": null,
+      "live": {
+        "profileReadable": true,
+        "allPresetsMounted": true,
+        "presetCount": 35,
+        "refs": {
+          "agentReach": true,
+          "shotLibrary": true,
+          "creatorSkills": true,
+          "directorPipeline": true,
+          "codebaseMemory": true,
+          "jianying": true,
+          "openfilm": true,
+          "uiSettingsDisabled": true
+        },
+        "support": {
+          "codebase-memory": true,
+          "agent-reach": true,
+          "shot-library": true,
+          "creator-skills": true,
+          "director-pipeline": true,
+          "jianying": true,
+          "openfilm": true
+        }
+      },
+      "threeGateCount": 6
+    },
+    "phase2": {
+      "ok": true,
+      "complete": true,
+      "files": {
+        "docs/v5/phase2.md": true,
+        "apps/portal/index.mjs": true,
+        "apps/steward/v5-chat.mjs": true,
+        "tests/v5-portal.test.mjs": true
+      },
+      "portalV5Modules": [
+        "apps/portal/v5-capabilities.mjs",
+        "apps/portal/v5-errors.mjs",
+        "apps/portal/v5-legion.mjs",
+        "apps/portal/v5-model.mjs",
+        "apps/portal/v5-store.mjs"
+      ],
+      "stewardV5Modules": [
+        "apps/steward/v5-chat.mjs"
+      ],
+      "evidence": {
+        "files": 500,
+        "json": 20,
+        "filesWithPassFlag": [
+          "evidence/v5/phase2/live-e2e-summary.json",
+          "evidence/v5/phase2/screens.json"
+        ]
+      },
+      "note": "Portal/Steward tests are executed by npm test; this phase check validates presence/structure, not a re-run of every UI test."
+    },
+    "phase3": {
+      "ok": false,
+      "complete": false,
+      "files": {
+        "docs/v5/T1.md": false,
+        "docs/v5/T2.md": true,
+        "docs/v5/T3.md": true
+      },
+      "evidenceCounts": {
+        "T1": 55,
+        "T2": 110,
+        "T3": 29
+      },
+      "ordersPassed": [
+        "T1",
+        "T2",
+        "T3"
+      ],
+      "ordersSigned": []
+    }
+  },
+  "capabilityMatrix": [
+    {
+      "id": "codebase-memory",
+      "title": "codebase-memory",
+      "repoRegistered": true,
+      "dshMounted": true,
+      "realInvocation": true,
+      "invocationKind": "real_local_cbm_cli_query_trace_and_benchmark",
+      "overallStatus": "three_gates_passed",
+      "gates": {
+        "repo": {
+          "claimed": true,
+          "evidenceCount": 3,
+          "evidencePresent": 3,
+          "evidenceMissing": 0,
+          "passed": true
+        },
+        "dsh": {
+          "claimed": true,
+          "evidenceCount": 2,
+          "evidencePresent": 2,
+          "evidenceMissing": 0,
+          "liveSupport": true,
+          "passed": true
+        },
+        "real": {
+          "claimed": true,
+          "evidenceCount": 5,
+          "evidencePresent": 5,
+          "evidenceMissing": 0,
+          "invocationKind": "real_local_cbm_cli_query_trace_and_benchmark",
+          "passed": true
+        }
+      },
+      "gaps": [],
+      "blockers": [],
+      "threeGates": true
+    },
+    {
+      "id": "agent-reach",
+      "title": "agent-reach",
+      "repoRegistered": true,
+      "dshMounted": true,
+      "realInvocation": true,
+      "invocationKind": "real_local_agent_reach_cli_plus_web_search_fetch_sample",
+      "overallStatus": "three_gates_passed",
+      "gates": {
+        "repo": {
+          "claimed": true,
+          "evidenceCount": 4,
+          "evidencePresent": 4,
+          "evidenceMissing": 0,
+          "passed": true
+        },
+        "dsh": {
+          "claimed": true,
+          "evidenceCount": 2,
+          "evidencePresent": 2,
+          "evidenceMissing": 0,
+          "liveSupport": true,
+          "passed": true
+        },
+        "real": {
+          "claimed": true,
+          "evidenceCount": 8,
+          "evidencePresent": 8,
+          "evidenceMissing": 0,
+          "invocationKind": "real_local_agent_reach_cli_plus_web_search_fetch_sample",
+          "passed": true
+        }
+      },
+      "gaps": [],
+      "blockers": [],
+      "threeGates": true
+    },
+    {
+      "id": "shot-library",
+      "title": "shot-library",
+      "repoRegistered": true,
+      "dshMounted": true,
+      "realInvocation": true,
+      "invocationKind": "deterministic_local_shot_library_selection_not_model_output",
+      "overallStatus": "three_gates_passed",
+      "gates": {
+        "repo": {
+          "claimed": true,
+          "evidenceCount": 3,
+          "evidencePresent": 3,
+          "evidenceMissing": 0,
+          "passed": true
+        },
+        "dsh": {
+          "claimed": true,
+          "evidenceCount": 1,
+          "evidencePresent": 1,
+          "evidenceMissing": 0,
+          "liveSupport": true,
+          "passed": true
+        },
+        "real": {
+          "claimed": true,
+          "evidenceCount": 3,
+          "evidencePresent": 3,
+          "evidenceMissing": 0,
+          "invocationKind": "deterministic_local_shot_library_selection_not_model_output",
+          "passed": true
+        }
+      },
+      "gaps": [],
+      "blockers": [
+        "Selection drill is deterministic library output; no model-generated shots, and selected sample MP4 media is not checked into the repo."
+      ],
+      "threeGates": true
+    },
+    {
+      "id": "creator-skills",
+      "title": "creator-skills",
+      "repoRegistered": true,
+      "dshMounted": true,
+      "realInvocation": true,
+      "invocationKind": "deterministic_local_creator_skill_contract_samples_not_model_output",
+      "overallStatus": "three_gates_passed",
+      "gates": {
+        "repo": {
+          "claimed": true,
+          "evidenceCount": 6,
+          "evidencePresent": 6,
+          "evidenceMissing": 0,
+          "passed": true
+        },
+        "dsh": {
+          "claimed": true,
+          "evidenceCount": 1,
+          "evidencePresent": 1,
+          "evidenceMissing": 0,
+          "liveSupport": true,
+          "passed": true
+        },
+        "real": {
+          "claimed": true,
+          "evidenceCount": 8,
+          "evidencePresent": 8,
+          "evidenceMissing": 0,
+          "invocationKind": "deterministic_local_creator_skill_contract_samples_not_model_output",
+          "passed": true
+        }
+      },
+      "gaps": [],
+      "blockers": [
+        "Samples are deterministic local fixtures following each SKILL.md contract, not LLM/media output. Real cover-image generation and real-audio SRT remain blocked on this host (see summary/environment evidence)."
+      ],
+      "threeGates": true
+    },
+    {
+      "id": "director-pipeline",
+      "title": "director-pipeline",
+      "repoRegistered": true,
+      "dshMounted": true,
+      "realInvocation": true,
+      "invocationKind": "real_local_deterministic_director_pipeline_clean_and_kill_resume",
+      "overallStatus": "three_gates_passed",
+      "gates": {
+        "repo": {
+          "claimed": true,
+          "evidenceCount": 4,
+          "evidencePresent": 4,
+          "evidenceMissing": 0,
+          "passed": true
+        },
+        "dsh": {
+          "claimed": true,
+          "evidenceCount": 1,
+          "evidencePresent": 1,
+          "evidenceMissing": 0,
+          "liveSupport": true,
+          "passed": true
+        },
+        "real": {
+          "claimed": true,
+          "evidenceCount": 4,
+          "evidencePresent": 4,
+          "evidenceMissing": 0,
+          "invocationKind": "real_local_deterministic_director_pipeline_clean_and_kill_resume",
+          "passed": true
+        }
+      },
+      "gaps": [],
+      "blockers": [
+        "Produces a local SVG preview only; no MP4 export and no LLM/paid/external calls."
+      ],
+      "threeGates": true
+    },
+    {
+      "id": "jianying",
+      "title": "jianying",
+      "repoRegistered": true,
+      "dshMounted": true,
+      "realInvocation": false,
+      "invocationKind": "unverified_runtime_incompatible",
+      "overallStatus": "blocked_runtime_incompatible",
+      "gates": {
+        "repo": {
+          "claimed": true,
+          "evidenceCount": 4,
+          "evidencePresent": 4,
+          "evidenceMissing": 0,
+          "passed": true
+        },
+        "dsh": {
+          "claimed": true,
+          "evidenceCount": 2,
+          "evidencePresent": 2,
+          "evidenceMissing": 0,
+          "liveSupport": true,
+          "passed": true
+        },
+        "real": {
+          "claimed": false,
+          "evidenceCount": 1,
+          "evidencePresent": 1,
+          "evidenceMissing": 0,
+          "invocationKind": "unverified_runtime_incompatible",
+          "passed": false
+        }
+      },
+      "gaps": [
+        "real_invocation=false"
+      ],
+      "blockers": [
+        "MCP get_jianying_state reports installation.status=runtime_incompatible (resolved app 11.9.7.14887); userGuidance says the version lacks Hub Agent Host and must be updated. Updating requires explicit user confirmation; not done here.",
+        "No JianYing project/edit/export was performed."
+      ],
+      "threeGates": false
+    },
+    {
+      "id": "openfilm",
+      "title": "openfilm",
+      "repoRegistered": true,
+      "dshMounted": true,
+      "realInvocation": true,
+      "invocationKind": "real_openfilm_mcp_jsonrpc_handshake_and_dsh_tool_reachability",
+      "overallStatus": "three_gates_passed_handshake_only",
+      "gates": {
+        "repo": {
+          "claimed": true,
+          "evidenceCount": 4,
+          "evidencePresent": 4,
+          "evidenceMissing": 0,
+          "passed": true
+        },
+        "dsh": {
+          "claimed": true,
+          "evidenceCount": 2,
+          "evidencePresent": 2,
+          "evidenceMissing": 0,
+          "liveSupport": true,
+          "passed": true
+        },
+        "real": {
+          "claimed": true,
+          "evidenceCount": 2,
+          "evidencePresent": 2,
+          "evidenceMissing": 0,
+          "invocationKind": "real_openfilm_mcp_jsonrpc_handshake_and_dsh_tool_reachability",
+          "passed": true
+        }
+      },
+      "gaps": [],
+      "blockers": [
+        "Only MCP handshake, discovery and DSH tool reachability were exercised; no OpenFilm project was opened and no film, edit, export or paid media was produced."
+      ],
+      "threeGates": true
+    }
+  ],
+  "orders": {
+    "T1": {
+      "type": "T1",
+      "found": true,
+      "orderPath": "evidence/v5/T1/order.json",
+      "orderId": "ORD-V5-T1-20270101-MOONLIT-HUG",
+      "source": "chat",
+      "sourceOk": true,
+      "qaOk": true,
+      "artifactsOk": true,
+      "citationOk": true,
+      "provenanceOk": true,
+      "realPass": true,
+      "artifacts": {
+        "video": {
+          "ref": "deliverables/v5/T1/04_T1_15s_product_short.mp4",
+          "path": "deliverables/v5/T1/04_T1_15s_product_short.mp4",
+          "bytes": 6843389,
+          "ok": true,
+          "why": "ok",
+          "magic": true
+        },
+        "srt": {
+          "ref": "deliverables/v5/T1/05_subtitles.srt",
+          "path": "deliverables/v5/T1/05_subtitles.srt",
+          "bytes": 398,
+          "ok": true,
+          "why": "ok",
+          "valid": true,
+          "aligned": true
+        },
+        "cover": {
+          "ref": "deliverables/v5/T1/02_cover.png",
+          "path": "deliverables/v5/T1/02_cover.png",
+          "bytes": 1266248,
+          "ok": true,
+          "why": "ok"
+        },
+        "script": {
+          "ref": "deliverables/v5/T1/01_script-and-copy.md",
+          "path": "deliverables/v5/T1/01_script-and-copy.md",
+          "bytes": 10108,
+          "ok": true,
+          "why": "ok"
+        },
+        "storyboard": {
+          "ref": "deliverables/v5/T1/03_storyboard.md",
+          "path": "deliverables/v5/T1/03_storyboard.md",
+          "bytes": 10215,
+          "ok": true,
+          "why": "ok",
+          "cards": {
+            "shots": 6,
+            "uniqueCards": 6,
+            "cards": [
+              "brand-ink-open",
+              "spotlight-hero-card",
+              "paper-title-card",
+              "type-and-filter",
+              "chart-live-moves",
+              "outro-group-photo-launch"
+            ]
+          }
+        },
+        "evidenceFiles": 55
+      },
+      "blockers": [],
+      "gaps": [],
+      "reworkCount": 1,
+      "timing": {
+        "start": "2027-01-01T05:17:37.000Z",
+        "draft": "2027-01-01T05:52:53.000Z",
+        "complete": "2027-01-01T06:13:15.000Z",
+        "draftMin": 35.3,
+        "totalMin": 55.6,
+        "raw": {
+          "order_created_at": "2027-01-01T13:17:37+08:00",
+          "draft_ready_at": "2027-01-01T13:52:53+08:00",
+          "completed_at": "2027-01-01T14:13:15+08:00",
+          "started_at": "2027-01-01T13:17:37+08:00",
+          "timezone": "Asia/Shanghai (+08:00)",
+          "total_min": 55.6,
+          "to_draft_min": 35.3,
+          "manual_wait_min": 0,
+          "clock_note": "order_created_at = 会话首条 T1 指令时间 13:17:37；draft_ready_at = 画面+Srt 首个完整草稿落盘 13:52:53；completed_at = 订单证据落盘时刻。无人工等待；G1/G2 验收等待从 completed_at 起为 PENDING，未计入。"
+        }
+      },
+      "citation": {
+        "ratio": 1
+      },
+      "provenance": {
+        "declared": true,
+        "wholeOrderSynthetic": false,
+        "evidenceFiles": 4
+      },
+      "founder": {
+        "status": "PENDING",
+        "signed": false,
+        "forged": false,
+        "dedicated": {
+          "exists": true,
+          "path": "evidence/v5/T1/founder-acceptance.json",
+          "status": "PENDING",
+          "kind": "PENDING",
+          "signer": null,
+          "signedAt": null,
+          "signatureEvidence": [],
+          "reason": "pending",
+          "checks": null
+        },
+        "claims": [
+          {
+            "name": "signatures.g1",
+            "status": "PENDING",
+            "kind": "PENDING"
+          },
+          {
+            "name": "signatures.g2",
+            "status": "PENDING",
+            "kind": "PENDING"
+          },
+          {
+            "name": "founder_acceptance",
+            "status": "PENDING",
+            "kind": "PENDING"
+          }
+        ],
+        "pendingGates": [
+          "signatures.g1",
+          "signatures.g2",
+          "founder_acceptance"
+        ],
+        "claimedSigned": false
+      },
+      "pass": true,
+      "status": "PASS_TECHNICAL_SIGNATURE_PENDING"
+    },
+    "T2": {
+      "type": "T2",
+      "found": true,
+      "orderPath": "evidence/v5/T2/order.json",
+      "orderId": "V5-20270101-135705-72ce0c",
+      "source": "portal",
+      "sourceOk": true,
+      "qaOk": true,
+      "artifactsOk": true,
+      "citationOk": true,
+      "provenanceOk": true,
+      "realPass": true,
+      "artifacts": {
+        "post": {
+          "exists": true,
+          "bytes": 4729
+        },
+        "images": {
+          "count": 6,
+          "files": [
+            "deliverables/v5/T2/images/01-cover.jpg",
+            "deliverables/v5/T2/images/02-phone.jpg",
+            "deliverables/v5/T2/images/03-hero.jpg",
+            "deliverables/v5/T2/images/04-knit.jpg",
+            "deliverables/v5/T2/images/05-lamp.jpg",
+            "deliverables/v5/T2/images/06-closing.jpg"
+          ]
+        },
+        "contactSheet": "deliverables/v5/T2/layout/contact-sheet.png",
+        "preview": "deliverables/v5/T2/layout/preview.html",
+        "claims": true
+      },
+      "blockers": [],
+      "gaps": [],
+      "reworkCount": 2,
+      "timing": {
+        "start": "2027-01-01T05:57:05.094Z",
+        "draft": "2027-01-01T05:49:53.000Z",
+        "complete": "2027-01-01T06:13:48.840Z",
+        "draftMin": null,
+        "totalMin": 16.7,
+        "raw": {
+          "task_dispatched_at": "2027-01-01T13:17:37+08:00",
+          "task_dispatched_note": "ACP timestamp of lead dispatch message (m00002), the start of T2 work in this session.",
+          "task_claimed_at": "2027-01-01T13:17:47+08:00",
+          "first_copy_written_at": "2027-01-01T13:22:48.225+08:00",
+          "v1_compliance_pass_at": "2027-01-01T05:24:22.001Z",
+          "qwen_image_attempts_at": "2027-01-01T13:25:00+08:00 (first) – 13:25:31+08:00 (last); recorded 13:26:56+08:00",
+          "v2_compliance_pass_at": "2027-01-01T05:27:41.422Z",
+          "video_clips_generated_at": [
+            "2027-01-01T05:33:31.602Z",
+            "2027-01-01T05:35:21.810Z",
+            "2027-01-01T05:37:13.432Z",
+            "2027-01-01T05:38:49.573Z"
+          ],
+          "post_v3_written_at": "2027-01-01T13:43:19+08:00",
+          "v3_compliance_pass_at": "2027-01-01T05:44:41.353Z",
+          "final_images_written_at": "2027-01-01T13:49:15–16+08:00",
+          "contact_sheet_written_at": "2027-01-01T05:49:18.228Z",
+          "final_vision_qa_pass_at": "2027-01-01T13:49:53+08:00",
+          "video_record_recorded_at": "2027-01-01T05:50:09.966Z",
+          "cost_estimate_recorded_at": "2027-01-01T13:51:00+08:00",
+          "portal_first_live_seen_at": "2027-01-01T13:54:34+08:00",
+          "portal_order_created_at": "2027-01-01T05:57:05.094Z",
+          "portal_plan_approved_at": "2027-01-01T05:57:39.344Z",
+          "portal_wake_recorded_at": "2027-01-01T05:57:39.365Z",
+          "preview_html_written_at": "2027-01-01T06:12:08.308Z",
+          "order_created_at": "2027-01-01T05:57:05.094Z",
+          "draft_ready_at": "2027-01-01T13:49:53+08:00",
+          "draft_ready_at_basis": "Final vision-QA PASS on the assembled draft (post v3 + 6 images + contact sheet + compliance PASS). preview.html and order.json are packaging produced later; the content work was completed BEFORE the portal order was created (13:57:05Z) because the lead asked to use the existing outputs. draftMin will therefore be negative — this is the real order, not an error.",
+          "delivered_at": "2027-01-01T06:13:48.840Z",
+          "first_artifact_delivered_at": "2027-01-01T06:08:11.102Z",
+          "completed_at": null,
+          "accepted_at": null,
+          "snapshot_captured_at": "2027-01-01T14:16:01.396+08:00",
+          "snapshot_file": "evidence/v5/T2/portal/order-after-batch2.json"
+        }
+      },
+      "compliance": {
+        "verdict": "PASS",
+        "blockCount": 0,
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 1,
+          "total": 1
+        },
+        "report": "evidence/v5/T2/compliance/report-main.json"
+      },
+      "citation": {
+        "ratio": 1,
+        "evidence": "evidence/v5/T2/claims-coverage.json"
+      },
+      "provenance": {
+        "manifest": "evidence/v5/T2/images-manifest.json",
+        "schema": "armywan.t2.images-manifest.v2",
+        "generator": "qwen_video_generate (happywan) frames via ffmpeg + local Pillow typography overlay (evidence/v5/T2/scripts/compose_cards_from_frames.py)",
+        "flags": {
+          "isQwenImageOutput": false,
+          "isQwenVideoFrame": true,
+          "isPhotograph": false,
+          "modelGenerated": true,
+          "programmaticOnly": false
+        },
+        "videoFrameCards": {
+          "present": true,
+          "cards": 6,
+          "imageHashesMatched": 6,
+          "frameHashesMatched": 6,
+          "clipHashesMatched": 6,
+          "cardsOk": true,
+          "missing": []
+        },
+        "wholeOrderSynthetic": false
+      },
+      "dualEntry": {
+        "ok": true,
+        "path": null,
+        "reason": "same order id visible in both entries",
+        "evidence": {
+          "schema": "armywan.v5.t2.dual-entry-proof.v1",
+          "order_id": "V5-20270101-135705-72ce0c",
+          "verified_at": "2027-01-01T06:09:09.938Z",
+          "same_order_id": true,
+          "same_store": true,
+          "both_http_200": true,
+          "portal": {
+            "entry": "portal",
+            "view_path": "/#task/V5-20270101-135705-72ce0c",
+            "ui_url": "http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+            "api_url": "http://127.0.0.1:4318/api/v5/orders/V5-20270101-135705-72ce0c",
+            "http_status": 200,
+            "order_id": "V5-20270101-135705-72ce0c",
+            "title": "睡前关机仪式｜把手机放远，抱一会儿",
+            "status": "awaiting_acceptance",
+            "source": "portal",
+            "artifacts_count": 15,
+            "current_version": 1,
+            "updated_at": "2027-01-01T06:08:12.723Z",
+            "captured_at": "2027-01-01T06:09:09.834Z",
+            "response_file": "evidence/v5/T2/portal/portal-view-response.json"
+          },
+          "steward": {
+            "entry": "steward",
+            "view_path": "/steward#V5-20270101-135705-72ce0c",
+            "ui_url": "http://127.0.0.1:4318/steward#V5-20270101-135705-72ce0c",
+            "api_url": "http://127.0.0.1:4318/api/v5/steward/state",
+            "http_status": 200,
+            "order_id": "V5-20270101-135705-72ce0c",
+            "title": "睡前关机仪式｜把手机放远，抱一会儿",
+            "status": "awaiting_acceptance",
+            "source": "portal",
+            "artifacts_count": 15,
+            "current_version": 1,
+            "updated_at": "2027-01-01T06:08:12.723Z",
+            "captured_at": "2027-01-01T06:09:09.919Z",
+            "response_file": "evidence/v5/T2/portal/steward-view-response.json",
+            "found_in": "steward.orders[]",
+            "orders_count": 5
+          },
+          "checks": {
+            "portal_http_200": true,
+            "steward_http_200": true,
+            "same_order_id_in_both_entries": true,
+            "same_title": true,
+            "same_status": true,
+            "same_artifact_count": true,
+            "same_updated_at": true
+          },
+          "summary": {
+            "same_order_id": true,
+            "portal_http_status": 200,
+            "steward_http_status": 200,
+            "portal_status": "awaiting_acceptance",
+            "steward_status": "awaiting_acceptance",
+            "artifacts_count": 15,
+            "captured_at": "2027-01-01T06:09:09.938Z"
+          },
+          "note": "两入口由同一 v5-store 读取同一订单文件 var/v5/orders/<id>.json；上面 HTTP 200 与响应原文均来自本机 127.0.0.1:4318 的实际 GET（原始响应已另存）。门户 UI 的 #task/<id> 视图与管家 /steward#<id> 读取同一 order_id。",
+          "evidence": [
+            "evidence/v5/T2/portal/portal-view-response.json",
+            "evidence/v5/T2/portal/steward-view-response.json",
+            "evidence/v5/T2/portal/order-id.txt"
+          ]
+        }
+      },
+      "founder": {
+        "status": "PENDING",
+        "signed": false,
+        "forged": false,
+        "dedicated": {
+          "exists": true,
+          "path": "evidence/v5/T2/founder-acceptance.json",
+          "status": "PENDING",
+          "kind": "PENDING",
+          "signer": null,
+          "signedAt": null,
+          "signatureEvidence": [],
+          "reason": "pending",
+          "checks": null
+        },
+        "claims": [
+          {
+            "name": "founder_acceptance",
+            "status": "PENDING",
+            "kind": "PENDING"
+          }
+        ],
+        "pendingGates": [
+          "founder_acceptance"
+        ],
+        "claimedSigned": false
+      },
+      "pass": true,
+      "status": "PASS_TECHNICAL_SIGNATURE_PENDING"
+    },
+    "T3": {
+      "type": "T3",
+      "found": true,
+      "orderPath": "evidence/v5/T3/order-record.json",
+      "orderId": "T3-2027-01-budget",
+      "source": "agent_team（v5 lead 通过 Agent Teams 派单；非 Portal、非创始人直接建单）",
+      "sourceOk": true,
+      "qaOk": true,
+      "artifactsOk": true,
+      "citationOk": true,
+      "provenanceOk": true,
+      "realPass": true,
+      "artifacts": {
+        "required": {
+          "deliverables/v5/T3/report.md": true,
+          "deliverables/v5/T3/model/calculate.mjs": true,
+          "deliverables/v5/T3/model/verify.mjs": true,
+          "deliverables/v5/T3/model/sources.json": true,
+          "deliverables/v5/T3/model/assumptions.json": true,
+          "deliverables/v5/T3/model/claims.json": true,
+          "deliverables/v5/T3/outputs/budget.json": true,
+          "deliverables/v5/T3/outputs/monte-carlo.json": true,
+          "deliverables/v5/T3/outputs/sensitivity-retake.csv": true,
+          "deliverables/v5/T3/outputs/sensitivity-resolution.csv": true
+        },
+        "modelFiles": 23,
+        "deliverablesFiles": 29,
+        "evidenceFiles": 29
+      },
+      "blockers": [],
+      "gaps": [],
+      "reworkCount": 3,
+      "timing": {
+        "start": "2027-01-01T05:17:00.000Z",
+        "draft": "2027-01-01T05:37:43.000Z",
+        "complete": "2027-01-01T05:42:00.000Z",
+        "draftMin": 20.7,
+        "totalMin": 25,
+        "raw": {
+          "started_local": "2027-01-01T13:17:00+08:00",
+          "first_evidence_file_local": "2027-01-01T13:18:29+08:00",
+          "reviewable_draft_local": "2027-01-01T13:37:43+08:00",
+          "completed_local": "2027-01-01T13:42:00+08:00",
+          "timezone": "Asia/Shanghai (UTC+08:00)",
+          "start_precision": "会话开始约值（系统时间上下文 13:17）；首个落盘证据 13:18:29 精确。",
+          "human_wait": "0（全程未向创始人提问或等待回复；创始人验收 PENDING 不计入交付耗时）",
+          "elapsed_to_reviewable_draft_minutes_approx": 21,
+          "elapsed_to_final_minutes_approx": 25
+        }
+      },
+      "sourceKind": "portal",
+      "verification": {
+        "command": "node deliverables/v5/T3/model/verify.mjs",
+        "exitCode": 0,
+        "recomputed": true,
+        "outputTail": "_sensitivity     87/87\n  ok   resolution_sensitivity 26/26\n  ok   cap                    63/63\n  ok   key_figures            70/70\n  ok   spec                   11/11\n  ok   monte_carlo            72/72\n  ok   csv                    2/2\n  ok   claims                 161/161\n  ok   report_anchors         38/38\n  ok   evidence               29/29\n  claims: {\"total\":30,\"claim_ids_referenced_in_report\":30,\"missing_in_report\":0,\"unknown_markers_in_report\":0,\"refs\":{\"with_source\":23,\"with_hypothesis\":25,\"with_calc\":65},\"coverage_pct\":100,\"sources_cited\":8,\"sources_total\":8,\"report_markers_total\":51}",
+        "recorded": {
+          "command": "node deliverables/v5/T3/model/verify.mjs --out evidence/v5/T3/verification-output.json",
+          "result": "PASS"
+        }
+      },
+      "citation": {
+        "ratio": 1,
+        "sourcesCount": null,
+        "sourceRecords": 8
+      },
+      "provenance": {
+        "realSourcesSnapshot": true,
+        "declaredRealVsSynthetic": false,
+        "wholeOrderSynthetic": false
+      },
+      "founder": {
+        "status": "PENDING",
+        "signed": false,
+        "forged": false,
+        "dedicated": {
+          "exists": true,
+          "path": "evidence/v5/T3/founder-acceptance.json",
+          "status": "PENDING",
+          "kind": "PENDING",
+          "signer": null,
+          "signedAt": null,
+          "signatureEvidence": [],
+          "reason": "pending",
+          "checks": null
+        },
+        "claims": [
+          {
+            "name": "founder_acceptance",
+            "status": "PENDING",
+            "kind": "PENDING"
+          }
+        ],
+        "pendingGates": [
+          "founder_acceptance"
+        ],
+        "claimedSigned": false
+      },
+      "pass": true,
+      "status": "PASS_TECHNICAL_SIGNATURE_PENDING"
+    }
+  },
+  "founderAcceptance": {
+    "overall": "PENDING",
+    "signed": false,
+    "T1": {
+      "status": "PENDING",
+      "signed": false,
+      "gates": [
+        "signatures.g1=PENDING",
+        "signatures.g2=PENDING",
+        "founder_acceptance=PENDING"
+      ],
+      "dedicated": "evidence/v5/T1/founder-acceptance.json"
+    },
+    "T2": {
+      "status": "PENDING",
+      "signed": false,
+      "gates": [
+        "founder_acceptance=PENDING"
+      ],
+      "dedicated": "evidence/v5/T2/founder-acceptance.json"
+    },
+    "T3": {
+      "status": "PENDING",
+      "signed": false,
+      "gates": [
+        "founder_acceptance=PENDING"
+      ],
+      "dedicated": "evidence/v5/T3/founder-acceptance.json"
+    },
+    "note": "创始人签字严格以 evidence/v5/T*/founder-acceptance.json 的可验证签字凭证为准；PENDING 时不得宣称已验收或可干活。"
+  },
+  "metrics": {
+    "met": false,
+    "checks": {
+      "draftWithin30Min": {
+        "ok": false,
+        "detail": "1/3 known orders ≤30min (known=2/3)"
+      },
+      "deliverableWithin4h": {
+        "ok": true,
+        "detail": "3/3 known orders ≤240min (known=3/3)"
+      },
+      "qaFirstPassAtLeast2of3": {
+        "ok": false,
+        "detail": "0/3 orders first-pass (reworkCount=0 && QA pass)"
+      },
+      "avgReworkAtMost1": {
+        "ok": false,
+        "detail": "avg rework=2"
+      },
+      "citationCoverage100": {
+        "ok": true,
+        "detail": "3/3 orders citation/claims coverage 100%"
+      },
+      "costKnownWithinCap": {
+        "ok": false,
+        "detail": "0/3 orders have confirmed actual cost (未确认 counts as not met)"
+      }
+    },
+    "perOrder": {
+      "T1": {
+        "draftMin": 35.3,
+        "totalMin": 55.6,
+        "reworkCount": 1,
+        "firstPass": false,
+        "citationOk": true,
+        "costKnown": false,
+        "cost": {
+          "known": false,
+          "status": "未确认",
+          "amount": null
+        }
+      },
+      "T2": {
+        "draftMin": null,
+        "totalMin": 16.7,
+        "reworkCount": 2,
+        "firstPass": false,
+        "citationOk": true,
+        "costKnown": false,
+        "cost": {
+          "known": false,
+          "status": "未确认",
+          "amount": null
+        }
+      },
+      "T3": {
+        "draftMin": 20.7,
+        "totalMin": 25,
+        "reworkCount": 3,
+        "firstPass": false,
+        "citationOk": true,
+        "costKnown": false,
+        "cost": {
+          "known": false,
+          "status": "未确认",
+          "amount": null
+        }
+      }
+    },
+    "avgRework": 2,
+    "qaFirstPass": 0
+  },
+  "conclusion": {
+    "verdict": "可试用",
+    "code": "TRIAL_ONLY",
+    "passedOrders": [
+      "T1",
+      "T2",
+      "T3"
+    ],
+    "failedOrders": [],
+    "founderSigned": false,
+    "founderOverall": "PENDING",
+    "metricsMet": false,
+    "violations": 0,
+    "blockers": [
+      "创始人签字 PENDING（T1=PENDING / T2=PENDING / T3=PENDING）",
+      "§10 指标未达标/不可验证：draftWithin30Min（1/3 known orders ≤30min (known=2/3)）",
+      "§10 指标未达标/不可验证：qaFirstPassAtLeast2of3（0/3 orders first-pass (reworkCount=0 && QA pass)）",
+      "§10 指标未达标/不可验证：avgReworkAtMost1（avg rework=2）",
+      "§10 指标未达标/不可验证：costKnownWithinCap（0/3 orders have confirmed actual cost (未确认 counts as not met)）"
+    ],
+    "rule": "可干活 仅当 T1/T2/T3 三单均 realPass、创始人验收已签、§10 指标达标且无违规；只要有任何不变量违规即 不可干活；否则至少一单 realPass 为 可试用，全不过为 不可干活。",
+    "summary": "可试用：realPass=3/3（T1,T2,T3）；创始人签字=PENDING；§10 指标=未全部达标/不可验证；违规=0"
+  },
+  "gaps": [
+    {
+      "code": "FOUNDER_SIGNATURE_PENDING",
+      "message": "T1: 创始人签字 PENDING（signatures.g1=PENDING, signatures.g2=PENDING, founder_acceptance=PENDING）；未签字前不得宣称可干活",
+      "path": "evidence/v5/T1/founder-acceptance.json"
+    },
+    {
+      "code": "FOUNDER_SIGNATURE_PENDING",
+      "message": "T2: 创始人签字 PENDING（founder_acceptance=PENDING）；未签字前不得宣称可干活",
+      "path": "evidence/v5/T2/founder-acceptance.json"
+    },
+    {
+      "code": "FOUNDER_SIGNATURE_PENDING",
+      "message": "T3: 创始人签字 PENDING（founder_acceptance=PENDING）；未签字前不得宣称可干活",
+      "path": "evidence/v5/T3/founder-acceptance.json"
+    },
+    {
+      "code": "PHASE0_QWEN_CREDENTIALS_UNVERIFIED",
+      "message": "Qwen 停用守则已按 2026-12-26 权益决策清理（静态），但审计 D7 仍开：凭据来源未验证、未做真实 Qwen 生图/视频调用；不得宣称图像/视频就绪",
+      "path": "evidence/v5/phase0/presets-build.json"
+    },
+    {
+      "code": "PHASE0_RUNTIME_UNVERIFIED",
+      "message": "Phase 0 预设已装入 live profile 且经 Config 发现，但真实会话挂载预设、按角色选模型、技能目录、MCP 握手均未验证（live-mount runtime flags 全为 false）",
+      "path": "evidence/v5/phase0/live-mount.json"
+    },
+    {
+      "code": "PHASE1_DOC_MISSING",
+      "message": "docs/v5/phase1.md is missing",
+      "path": "docs/v5/phase1.md"
+    },
+    {
+      "code": "PHASE3_DOC_MISSING",
+      "message": "phase 3 order doc missing: docs/v5/T1.md",
+      "path": "docs/v5/T1.md"
+    }
+  ],
+  "warnings": [],
+  "violations": [],
+  "claims": [
+    {
+      "id": "audit-counts",
+      "claim": "旧预设 35 个、偏差 13 项、org/knowledge 已退役且仓库/本机无副本",
+      "status": "verified",
+      "evidence": "docs/v5/audit.json + docs/v5/audit-report.md"
+    },
+    {
+      "id": "phase0-rebuild",
+      "claim": "35 个预设已按源重建并生成 mapping/roster，模型绑定符合 §5.2",
+      "status": "verified-in-repo",
+      "evidence": "integrations/dsh-armywan-v5 + roles/mapping.md + evidence/v5/phase0"
+    },
+    {
+      "id": "phase0-live-mount",
+      "claim": "35 个预设已挂载到本机 DSH profile（当前 35/35）",
+      "status": "verified-live",
+      "evidence": "local DSH profile (read-only inspection) + evidence/v5/phase0/live-mount.json"
+    },
+    {
+      "id": "phase1-capabilities",
+      "claim": "能力三闸矩阵：仓库注册 / DSH 已挂载 / 真实调用各自独立取证",
+      "status": "recorded",
+      "evidence": "evidence/v5/phase1/capabilities-status.json"
+    },
+    {
+      "id": "phase2-portal",
+      "claim": "Portal + Steward v5 链路与证据存在",
+      "status": "verified-presence",
+      "evidence": "apps/portal + apps/steward + tests/v5-portal.test.mjs + evidence/v5/phase2"
+    },
+    {
+      "id": "t1",
+      "claim": "T1 真实对话单（15s 产品短片）realPass",
+      "status": "verified",
+      "evidence": "evidence/v5/T1/order.json"
+    },
+    {
+      "id": "t2",
+      "claim": "T2 图文种草单 realPass（Portal 发起、双端可见、真实配图）",
+      "status": "verified",
+      "evidence": "evidence/v5/T2/order.json"
+    },
+    {
+      "id": "t3",
+      "claim": "T3 预算模型单 realPass（可重算、真实来源）",
+      "status": "verified",
+      "evidence": "evidence/v5/T3/order-record.json"
+    },
+    {
+      "id": "founder-signature",
+      "claim": "创始人验收已签（T1 G1/G2、T2、T3）",
+      "status": "PENDING",
+      "evidence": "evidence/v5/T*/founder-acceptance.json + order signatures"
+    },
+    {
+      "id": "final-flags",
+      "claim": "最终需求校验仍 configuration_valid=true、ready=false，发布/付费旗标保持 false",
+      "status": "verified",
+      "evidence": "tools/check-final-requirements.mjs"
+    },
+    {
+      "id": "external-publish",
+      "claim": "外部发布：仍为创始人手工（未自动发布、未代发）",
+      "status": "corpus-constraint; external_publish_allowed=false",
+      "evidence": "docs/v5/requirements-v5.md §7/§11 + final checker release flags"
+    },
+    {
+      "id": "secret-scan",
+      "claim": "tracked v5 文件无 API key/secret 字面量",
+      "status": "clean",
+      "evidence": "scan 61 files; findings=0"
+    },
+    {
+      "id": "conclusion",
+      "claim": "当前结论：可试用",
+      "status": "derived",
+      "evidence": "this ledger (generatedAt)"
+    }
+  ],
+  "secretScan": {
+    "filesScanned": 61,
+    "binarySkipped": 0,
+    "tooLargeSkipped": 0,
+    "findings": [],
+    "source": "git tracked + untracked-not-ignored",
+    "files": [
+      "README.md",
+      "apps/portal/deliverables.mjs",
+      "apps/portal/dsh-builtin-skills.mjs",
+      "apps/portal/dsh-settings.mjs",
+      "apps/portal/index.mjs",
+      "apps/portal/settings.mjs",
+      "apps/portal/state.mjs",
+      "apps/steward/demo-delivery.mjs",
+      "package.json",
+      "apps/portal/v5-capabilities.mjs",
+      "apps/portal/v5-errors.mjs",
+      "apps/portal/v5-legion.mjs",
+      "apps/portal/v5-model.mjs",
+      "apps/portal/v5-store.mjs",
+      "apps/steward/v5-chat.mjs",
+      "docs/v5/T2.md",
+      "docs/v5/T3.md",
+      "docs/v5/audit-report.md",
+      "docs/v5/audit.json",
+      "docs/v5/phase0.md",
+      "docs/v5/phase2.md",
+      "docs/v5/requirements-v5.md",
+      "docs/v5/runbook.md",
+      "docs/v5/troubleshooting.md",
+      "integrations/dsh-armywan-v5/README.md",
+      "integrations/dsh-armywan-v5/cordis.patch.yml",
+      "integrations/dsh-armywan-v5/meta/preset-build-report.json",
+      "integrations/dsh-armywan-v5/meta/preset-meta.json",
+      "integrations/dsh-armywan-v5/meta/roster-build-report.json",
+      "integrations/dsh-armywan-v5/model-router.js",
+      "integrations/dsh-armywan-v5/package.json",
+      "integrations/dsh-armywan-v5/presets.js",
+      "integrations/dsh-armywan-v5/roster.json",
+      "integrations/dsh-armywan-v5/scripts/build_meta.cjs",
+      "integrations/dsh-armywan-v5/scripts/build_presets.cjs",
+      "integrations/dsh-armywan-v5/scripts/build_roster.cjs",
+      "integrations/dsh-armywan-v5/scripts/js-yaml-tag.cjs",
+      "integrations/dsh-armywan-v5/scripts/rebuild_legacy_presets.cjs",
+      "integrations/dsh-armywan-v5/skills/director-pipeline/SKILL.md",
+      "integrations/v5-capabilities/mcp-servers-bundle/README.md",
+      "integrations/v5-capabilities/mcp-servers-bundle/cordis.patch.yml",
+      "integrations/v5-capabilities/mcp-servers-bundle/icon.svg",
+      "integrations/v5-capabilities/mcp-servers-bundle/locale/en.json",
+      "integrations/v5-capabilities/mcp-servers-bundle/locale/zh.json",
+      "integrations/v5-capabilities/mcp-servers-bundle/package.json",
+      "integrations/v5-capabilities/mcp/README.md",
+      "integrations/v5-capabilities/mcp/desktop-profile.patch.yml",
+      "integrations/v5-capabilities/mcp/manager-servers.patch.yml",
+      "roles/mapping.md",
+      "tests/v5-capabilities.test.mjs",
+      "tests/v5-delivery-ledger.test.mjs",
+      "tests/v5-portal-http.test.mjs",
+      "tests/v5-portal.test.mjs",
+      "tests/v5-presets.test.mjs",
+      "tools/check-v5-delivery.mjs",
+      "tools/v5-capabilities-benchmark.mjs",
+      "tools/v5-capabilities-status.mjs",
+      "tools/v5-creator-samples.mjs",
+      "tools/v5-openfilm-handshake.mjs",
+      "tools/v5-research-drill.mjs",
+      "tools/v5-shot-library-drill.mjs"
+    ]
+  },
+  "finalRequirements": {
+    "available": true,
+    "script": "tools/check-final-requirements.mjs",
+    "exitCode": 0,
+    "requireReadyExitCode": 1,
+    "configuration_valid": true,
+    "ready": false,
+    "verdict": "BLOCKED",
+    "blockers": [
+      "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+      "PLATFORMS_NOT_VALIDATED_IN_STAGING_6",
+      "PLATFORM_ACCOUNTS_NOT_VALIDATED_6",
+      "PLATFORM_ACCOUNTS_NOT_COLLECTED"
+    ],
+    "invariantErrors": 0,
+    "release": {
+      "production_dispatch_allowed": false,
+      "migration_ready": false,
+      "external_publish_allowed": false,
+      "paid_action_allowed": false,
+      "live_profile_switch_allowed": false,
+      "founder_signature_verified": false
+    },
+    "checked": true,
+    "ok": true
+  },
+  "ledgerConsistency": {
+    "present": false,
+    "path": "docs/v5/delivery-ledger.json",
+    "previousGeneratedAt": null,
+    "previousHead": null,
+    "consistent": true,
+    "staleUpgrades": []
+  },
+  "hashes": {
+    "docs/v5/requirements-v5.md": "1aef62b36dc18ab7cac9d9b9cb38ec270983b2a6410e5eb23f8160e034c8e0e1",
+    "docs/v5/audit.json": "6a6c0744f739789d96405a2cf8670b7ce73cdc76d1ec47bd2f1ef55fafdd16d5",
+    "docs/v5/audit-report.md": "f446f7b5d6132e0276b3b4cc60c70289e67e6d5fc44b93c4c01fca03afaa2272",
+    "docs/v5/phase0.md": "6963ba50063072b6f2587e4e933cbd12fbe324eef63d6dc0b25815e36af72051",
+    "docs/v5/phase2.md": "573c905f63596e07e0758460f005238604df37b65373f7700fb678c60d5127a3",
+    "docs/v5/T2.md": "0528ed15d5104dd8897e257444f189ba1fe9423363ee9498bb1cec3d10c4bcf5",
+    "docs/v5/T3.md": "e456bab03652c4e19694d4a3fff186235d2f49d87e31fb829639bdb1e5eb6819",
+    "integrations/dsh-armywan-v5/presets.js": "bd9e960a11fba01171b3ce7dfd7d6e23c13c94abcdb5fc38f0c9ba2acddbf01b",
+    "integrations/dsh-armywan-v5/cordis.patch.yml": "5c422f50f990e195fa5778fd807ef5a1936798e9d55b2981809010fb31174a1a",
+    "integrations/dsh-armywan-v5/roster.json": "f069c0b273dfbb2345fc836dd933f9b119584199be073eafa65d8887a6947426",
+    "roles/mapping.md": "15d1b696ea813d5ee41bc5a56b5ed2e037d02bc6a1a8a90b9a4c911a38e1a1c6",
+    "evidence/v5/phase1/capabilities-status.json": "0f0ba770001ad766d36a010412d76c944c9466e1b586e20e14c1ca76074b0a0a",
+    "evidence/v5/T1/order.json": "aff8fb1866e1ad1e9c7d22da61a8a928dc3b8235f358efab8f6aca10793049ca",
+    "evidence/v5/T2/order.json": "5c30a145014708783e48a20c2934f9dce6ae4ada887dfdbc3ead647a0557256c",
+    "evidence/v5/T3/order-record.json": "3dc5af7e8785516c6b17589fd4cbcc75ddd386ac34954ea2b1de3a880859ea1b",
+    "evidence/v5/T3/founder-acceptance.json": "a258f22b3a94a3b852444da41f4081cf03ac4cde07e58a4ffb77e1f49819f0ac",
+    "evidence/v5/T1/founder-acceptance.json": "8bf7e4ba43330efc7b00d1c1922bbd6d4b1856c8b96d1f82e62a1db5e4aa614f",
+    "evidence/v5/T2/founder-acceptance.json": "352da9fad8526e12324d21a8b8819c8206e2994393896be410ffe92414d47989",
+    "tools/check-v5-delivery.mjs": "9c2e08fc0930a6b8c96ef7030d013c37f83c0e89506e7c7b7b76c46f5f7197b1",
+    "tools/check-final-requirements.mjs": "0c6980802e34924248f41334f1bbf80dd18e20c5530c6583f801a3f935f4c03f",
+    "tests/v5-delivery-ledger.test.mjs": "18300417ee1e225f5b1d4f87652c586191c5bb129f24bd33d5a6fa916d096574"
+  },
+  "evidenceDir": "evidence/v5/ledger",
+  "fixedOutputBlockHint": {
+    "conclusion": "【结论】可试用",
+    "reconciliation": "对账结果：DSH 与仓库差异 13 项，已收敛按 docs/v5/audit-report.md + docs/v5/phase0.md 实际数字填写，本机独有档案 0（已退役无副本）",
+    "orders": "三单结果：T1/T2/T3（见 orders 与 docs/v5/final-report.md）",
+    "unverified": [
+      "FOUNDER_SIGNATURE_PENDING",
+      "FOUNDER_SIGNATURE_PENDING",
+      "FOUNDER_SIGNATURE_PENDING",
+      "PHASE0_QWEN_CREDENTIALS_UNVERIFIED",
+      "PHASE0_RUNTIME_UNVERIFIED",
+      "PHASE1_DOC_MISSING",
+      "PHASE3_DOC_MISSING"
+    ],
+    "falseFlags": "production_dispatch / migration_ready / external_publish / paid_action / founder_signature_verified = false",
+    "externalPublish": "外部发布：仍为创始人手工"
+  }
+}

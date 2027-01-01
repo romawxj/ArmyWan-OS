@@ -1,0 +1,91 @@
+{
+  "saved_at": "2027-01-01T05:58:11.936Z",
+  "order_id": "V5-20270101-135811-5ea228",
+  "founder": {
+    "count": 2,
+    "item": {
+      "title": "周末慢启动｜小红书图文种草（双入口演示单）",
+      "accepted_at": "2027-01-01T05:58:11.923Z",
+      "accepted_version": 2,
+      "summary": "v2 可以，按这个版本交付。",
+      "files": [
+        {
+          "id": "AR-1-de78e371",
+          "title": "需求拆解与事实清单（v1）",
+          "kind": "markdown",
+          "file_name": "v1-01-copy.md",
+          "size_bytes": 491,
+          "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-de78e371/raw",
+          "download_url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-de78e371/raw?download=1"
+        },
+        {
+          "id": "AR-2-f080ef6d",
+          "title": "第二段：两个具体场景（v2，按批注修订）",
+          "kind": "markdown",
+          "file_name": "v2-s2-layout.md",
+          "size_bytes": 448,
+          "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-2-f080ef6d/raw",
+          "download_url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-2-f080ef6d/raw?download=1"
+        },
+        {
+          "id": "AR-1-66ec8f3c",
+          "title": "视觉与版式制作（v1）",
+          "kind": "markdown",
+          "file_name": "v1-03-preflight.md",
+          "size_bytes": 484,
+          "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-66ec8f3c/raw",
+          "download_url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-66ec8f3c/raw?download=1"
+        },
+        {
+          "id": "AR-1-c594cb7d",
+          "title": "合规预检与交付验收（v1）",
+          "kind": "markdown",
+          "file_name": "v1-04-acceptance.md",
+          "size_bytes": 487,
+          "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-c594cb7d/raw",
+          "download_url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-c594cb7d/raw?download=1"
+        }
+      ]
+    }
+  },
+  "ledger": {
+    "order_count": 5,
+    "item": {
+      "order_id": "V5-20270101-135811-5ea228",
+      "title": "周末慢启动｜小红书图文种草（双入口演示单）",
+      "status": "completed",
+      "annotations": [
+        {
+          "id": "AN-c6dded",
+          "at": "2027-01-01T05:58:11.807Z",
+          "author": "founder",
+          "artifact_id": "AR-1-eeb71280",
+          "artifact_title": "标题与正文起草（v1）",
+          "target_label": "v1 · 标题与正文起草（v1）",
+          "quote": "睡前 30 分钟，把手机放远一点，抱一会儿",
+          "note": "第二段请补一个具体使用场景，再说清楚这句的取舍。",
+          "state": "included",
+          "included_in_version": 2,
+          "created_on_version": 1
+        }
+      ],
+      "activity_count": 16,
+      "artifacts": [
+        "v1-01-copy.md",
+        "v1-02-layout.md",
+        "v1-03-preflight.md",
+        "v1-04-acceptance.md",
+        "v2-s2-layout.md"
+      ]
+    }
+  },
+  "checks": {
+    "founder_has_only_accepted_files": [
+      "v1-01-copy.md",
+      "v1-03-preflight.md",
+      "v1-04-acceptance.md",
+      "v2-s2-layout.md"
+    ],
+    "internal_fields_leaked_into_founder": []
+  }
+}

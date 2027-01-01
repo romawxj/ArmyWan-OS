@@ -1,0 +1,240 @@
+{
+  "schema": "armywan.v5.cbm-benchmark.v1",
+  "generated_at": "2027-01-01T05:34:03.115Z",
+  "repo": "ArmyWan",
+  "task": {
+    "id": "v3-rq-301-fix",
+    "description": "Fix invalid createdAt handling in createManualWorkOrder and add a regression test (a real, already-landed founder-facing change documented in docs/v3/rq-301.md).",
+    "expected_files": [
+      "packages/manual-delivery/index.mjs",
+      "tests/manual-delivery.test.mjs"
+    ]
+  },
+  "method": {
+    "full_repo_read": "read the full bytes of every git-tracked existing text file (NUL-byte binary probe in first 8 KiB); files read with fs.readFileSync; tracked list from git ls-files -z; binary files excluded from text read",
+    "graph_read": "spawn `node tools/codebase-memory.mjs query createManualWorkOrder`; require mode=graph; read result.file plus every connected entry that resolves to an existing repo file; no other files opened as content",
+    "graph_query_included_in_wall": true,
+    "trace": "one separate `node tools/codebase-memory.mjs trace createManualWorkOrder`; not included in every graph iteration; reported separately",
+    "warmup_runs_per_arm": 1,
+    "iterations": 7,
+    "clock": "process.hrtime.bigint elapsed in ms; graph arm measured as wall time around the child process + file reads",
+    "time_is_gate": false,
+    "file_count_gate": "graph-read files <= 50% of full-repo read files"
+  },
+  "environment": {
+    "node": "v24.5.0",
+    "platform": "win32-x64",
+    "cbm_version": "0.13.0",
+    "cbm_version_output": "codebase-memory-mcp 0.13.0",
+    "cbm_binary": "%LOCALAPPDATA%\\Programs\\codebase-memory-mcp\\codebase-memory-mcp.exe",
+    "cbm_project": "armywan-os (local index outside git)"
+  },
+  "measured": {
+    "full_repo": {
+      "tracked_files": 1627,
+      "text_files_read": 1449,
+      "binary_files_skipped": 178,
+      "missing_tracked_files": 0,
+      "bytes_read": 12144903,
+      "lines": 236722,
+      "checksum": 12271201,
+      "timings_ms": [
+        366.61,
+        297.72,
+        276.11,
+        315.21,
+        280.18,
+        345.09,
+        302.97
+      ],
+      "median_ms": 302.97,
+      "min_ms": 276.11,
+      "max_ms": 366.61
+    },
+    "graph_read": {
+      "files": [
+        "packages/manual-delivery/index.mjs",
+        "tests/manual-delivery.test.mjs",
+        "tools/steward.mjs"
+      ],
+      "file_count": 3,
+      "bytes_read": 12345,
+      "per_iteration": [
+        {
+          "iteration": 1,
+          "wall_ms": 927.73,
+          "wrapper_reported_elapsed_ms": 832.09,
+          "read_ms": 0.37,
+          "files": [
+            "packages/manual-delivery/index.mjs",
+            "tests/manual-delivery.test.mjs",
+            "tools/steward.mjs"
+          ],
+          "bytes": 12345
+        },
+        {
+          "iteration": 2,
+          "wall_ms": 913.37,
+          "wrapper_reported_elapsed_ms": 824.92,
+          "read_ms": 0.321,
+          "files": [
+            "packages/manual-delivery/index.mjs",
+            "tests/manual-delivery.test.mjs",
+            "tools/steward.mjs"
+          ],
+          "bytes": 12345
+        },
+        {
+          "iteration": 3,
+          "wall_ms": 1205.1,
+          "wrapper_reported_elapsed_ms": 882.55,
+          "read_ms": 0.328,
+          "files": [
+            "packages/manual-delivery/index.mjs",
+            "tests/manual-delivery.test.mjs",
+            "tools/steward.mjs"
+          ],
+          "bytes": 12345
+        },
+        {
+          "iteration": 4,
+          "wall_ms": 876.81,
+          "wrapper_reported_elapsed_ms": 782.7,
+          "read_ms": 0.552,
+          "files": [
+            "packages/manual-delivery/index.mjs",
+            "tests/manual-delivery.test.mjs",
+            "tools/steward.mjs"
+          ],
+          "bytes": 12345
+        },
+        {
+          "iteration": 5,
+          "wall_ms": 914.78,
+          "wrapper_reported_elapsed_ms": 826.43,
+          "read_ms": 0.511,
+          "files": [
+            "packages/manual-delivery/index.mjs",
+            "tests/manual-delivery.test.mjs",
+            "tools/steward.mjs"
+          ],
+          "bytes": 12345
+        },
+        {
+          "iteration": 6,
+          "wall_ms": 897.56,
+          "wrapper_reported_elapsed_ms": 797.41,
+          "read_ms": 0.517,
+          "files": [
+            "packages/manual-delivery/index.mjs",
+            "tests/manual-delivery.test.mjs",
+            "tools/steward.mjs"
+          ],
+          "bytes": 12345
+        },
+        {
+          "iteration": 7,
+          "wall_ms": 1066.93,
+          "wrapper_reported_elapsed_ms": 968.75,
+          "read_ms": 0.371,
+          "files": [
+            "packages/manual-delivery/index.mjs",
+            "tests/manual-delivery.test.mjs",
+            "tools/steward.mjs"
+          ],
+          "bytes": 12345
+        }
+      ],
+      "wall_timings_ms": [
+        927.73,
+        913.37,
+        1205.1,
+        876.81,
+        914.78,
+        897.56,
+        1066.93
+      ],
+      "median_wall_ms": 914.78,
+      "min_wall_ms": 876.81,
+      "max_wall_ms": 1205.1,
+      "includes_target_file": true,
+      "includes_test_file": true,
+      "expected_fix_files_present": true,
+      "query_result": {
+        "name": "createManualWorkOrder",
+        "qualifiedName": "armywan-os.packages.manual-delivery.createManualWorkOrder",
+        "label": "Function",
+        "file": "packages/manual-delivery/index.mjs",
+        "lines": "42-149",
+        "in": 3,
+        "out": 10,
+        "connected": [
+          "createPortalServer",
+          "tests/manual-delivery.test.mjs",
+          "tools/steward.mjs",
+          "ManualIntakeError",
+          "workOrderTimestamp",
+          "newWorkOrderId",
+          "quoted"
+        ]
+      }
+    },
+    "comparison": {
+      "files_full": 1449,
+      "files_graph": 3,
+      "file_reduction_ratio": 0.99793,
+      "file_reduction_pct": 99.79,
+      "bytes_full": 12144903,
+      "bytes_graph": 12345,
+      "byte_reduction_ratio": 0.998984,
+      "byte_reduction_pct": 99.9,
+      "median_full_ms": 302.97,
+      "median_graph_ms": 914.78,
+      "time_ratio_graph_over_full": 3.02,
+      "graph_slower_wall_clock": true,
+      "note": "Graph lookup saves files/bytes read, but its one-shot CLI + graph-query startup is slower in wall clock than the in-process full read on this 12 MB repo. Time is not a gate; do not quote time savings."
+    },
+    "trace": {
+      "wall_ms": 1262.23,
+      "total_callers": 3,
+      "callers": [
+        {
+          "name": "createPortalServer",
+          "module": "armywan-os.apps.portal",
+          "hop": 1,
+          "test": false
+        },
+        {
+          "name": "test",
+          "module": "armywan-os.tests.manual-delivery",
+          "hop": 1,
+          "test": true
+        },
+        {
+          "name": "steward",
+          "module": "armywan-os.tools",
+          "hop": 1,
+          "test": false
+        }
+      ],
+      "test_caller": {
+        "name": "test",
+        "module": "armywan-os.tests.manual-delivery",
+        "hop": 1,
+        "test": true
+      }
+    }
+  },
+  "gates": {
+    "file_count_reduction_at_least_50pct": true,
+    "graph_mode_real": true,
+    "expected_fix_files_localized": true,
+    "trace_has_test_caller": true,
+    "time_faster": false
+  },
+  "verdict": {
+    "measured_file_reduction_pct": 99.79,
+    "replaces_v3_estimate_pct": 98.4,
+    "statement": "Measured: graph path read 3/1449 tracked text files (99.79% fewer; 12345/12144903 bytes, 99.9% fewer). Median wall clock: graph 914.78 ms vs full-repo read 302.97 ms (graph 3.02x slower; time is not a gate)."
+  }
+}

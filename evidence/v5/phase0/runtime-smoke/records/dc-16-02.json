@@ -1,0 +1,87 @@
+{
+  "schema": "armywan.v5.phase0.runtime-smoke.record.v1",
+  "id": "dc-16-02",
+  "preset_id": "preset-dc-16-02",
+  "name": "视觉制作（DC-16-02）",
+  "expected_model": {
+    "provider": "qwen-token-plan-cn",
+    "model": "qwen3.8-flash"
+  },
+  "session": {
+    "header_agentPreset": "dc-16-02",
+    "header_matches_expected": true,
+    "sessionId": "session-v5-sdk-dc-16-02-1798785807108",
+    "session_created_at": 1798785812885,
+    "raw_session_path": "%USERPROFILE%/.dsh/sessions/--E-ArmyWan--/session-v5-sdk-dc-16-02-1798785807108/session.v4.jsonl.zstd",
+    "raw_session_bytes": 61294,
+    "raw_session_sha256": "d94db72b988e542af4e1f9fe2e293dcbb67e6a4060aa5bdfe41bf49c231e7db1"
+  },
+  "model_selection_observed": {
+    "provider": "qwen-token-plan-cn",
+    "model": "qwen3.8-flash",
+    "request_config": {
+      "provider": "qwen-token-plan-cn",
+      "model": "qwen3.8-flash",
+      "maxTokens": 131072
+    },
+    "matches_expected_binding": true
+  },
+  "mounted_preset": {
+    "system_message_present": true,
+    "system_prompt_chars": 17943,
+    "system_prompt_sha256": "0a8115e754125d77ac6ffa15e00846fd67d20865b2c47bc443e889295a200aae",
+    "system_prompt_excerpt": "You are an AI agent powered by DeepSeek Harness.【ArmyWan-OS v5 Phase 0 迁移注（2026-01-01）】\n- 本预设由旧版军团预设（git e6cb164）重建：旧机器上的私有路径已改为 E:/ArmyWan；旧本地派工/复核工具行已移除，旧命令名改为中文动作名（派工/结单/复核等），由 DSH 原生工具与管家编排承接，专业派工插件 Phase 1 再补。\n- 旧共享技能库目录与旧知识库目录已随 v5 归档、不再存在，文中相关引用仅作历史纪律说明；本岗位实际挂载技能以本预设 skill-filesystem.customSkillDirs 为准（见 E:/ArmyWan/roles/mapping.md）。《HappyWan 制作约束》= 旧视频导演技能规则摘要，原文件已归档。\n- 模型绑定（§5.2）：armywan-model-router 在本预设 agent 创建时执行 agent.model.select({provider:'qwen-token-plan-cn', model:'qwen3.8-flas",
+    "tool_count": 11,
+    "tool_names": [
+      "edit",
+      "glob",
+      "grep",
+      "pwsh",
+      "read",
+      "read_image",
+      "skill",
+      "todo_write",
+      "web_fetch",
+      "web_search",
+      "write"
+    ],
+    "note": "Preset header + system/message + available_skills are read from the raw compressed session; raw file is not copied into the repo."
+  },
+  "skill_catalog": {
+    "expected_custom_names": [
+      "bri-cover-generate",
+      "shot-library"
+    ],
+    "actual_custom_names": [
+      "bri-cover-generate",
+      "shot-library"
+    ],
+    "actual_all_names": [
+      "bri-cover-generate",
+      "diagnose-windows-sandbox-acl",
+      "office",
+      "official-plugins",
+      "personalized-pages",
+      "shot-library"
+    ],
+    "generic_names": [
+      "diagnose-windows-sandbox-acl",
+      "office",
+      "official-plugins",
+      "personalized-pages"
+    ],
+    "missing_expected": [],
+    "extra_custom": [],
+    "matches_expected": true
+  },
+  "turn": {
+    "exit_code": 0,
+    "error": null,
+    "duration_ms": 8663,
+    "turn_end_reason": "completed",
+    "assistant_messages": 1,
+    "assistant_reply": "我是视觉制作（DC-16-02），负责 G1 签后低清外观校样、G2 签后定稿渲染并管理模型/渲染共享资产；当前可见的 ArmyWan 专属技能如 `shot-library`（视频镜头卡库）。"
+  },
+  "output_path": "evidence/v5/phase0/runtime-smoke/records/dc-16-02.json",
+  "result": "PASS"
+}

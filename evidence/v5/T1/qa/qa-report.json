@@ -1,0 +1,529 @@
+{
+  "schema": "armywan.qa-report.v1",
+  "report_id": "QA-T1-V5-20270101-MOONLIT-HUG-DRAFT-a2",
+  "quest": "RQ-304",
+  "deliverable_id": "T1-V5-20270101-MOONLIT-HUG-DRAFT",
+  "title": "T1 · 15 秒产品短视频《月光睡眠抱枕》假设草案 DRAFT",
+  "order_id": "ORD-V5-T1-20270101-MOONLIT-HUG",
+  "generated_at": "2027-01-01T05:58:17.888Z",
+  "attempt": 2,
+  "conclusion": "PASS",
+  "gates": {
+    "pre_compose": {
+      "schema": "armywan.qa-pre-compose-result.v1",
+      "quest": "RQ-304",
+      "gate": "pre_compose",
+      "deliverable_id": "T1-V5-20270101-MOONLIT-HUG-DRAFT",
+      "title": "T1 · 15 秒产品短视频《月光睡眠抱枕》假设草案 DRAFT",
+      "input_sha256": "6b1512accbb61d7e43c3fe5b0a286e49a2d1c1f7b5f65614e0ffd42fd5ef6bbd",
+      "conclusion": "PASS",
+      "render_blocked": false,
+      "checks": [
+        {
+          "id": "min_shots",
+          "status": "PASS",
+          "measured": {
+            "shots": 6
+          },
+          "limit": {
+            "min_shots": 3
+          }
+        },
+        {
+          "id": "shot_ids",
+          "status": "PASS",
+          "measured": {
+            "unique_shot_ids": 6,
+            "duplicate_ids": []
+          }
+        },
+        {
+          "id": "shot_durations",
+          "status": "PASS",
+          "measured": {
+            "valid_durations": 6
+          },
+          "limit": {
+            "min_s": 0.8,
+            "max_s": 8
+          }
+        },
+        {
+          "id": "total_duration",
+          "status": "PASS",
+          "measured": {
+            "total_duration_s": 15
+          },
+          "limit": {
+            "min_s": 3,
+            "max_s": 60
+          }
+        },
+        {
+          "id": "asset_references",
+          "status": "PASS",
+          "measured": {
+            "shots_with_asset_check": 6,
+            "asset_root_verified": true
+          }
+        },
+        {
+          "id": "renderer_registered",
+          "status": "PASS",
+          "measured": {
+            "renderer_id": "local-ffmpeg",
+            "registry_entry_kind": "local_ffmpeg"
+          }
+        },
+        {
+          "id": "delivery_fields",
+          "status": "PASS",
+          "measured": {
+            "missing": [],
+            "required": [
+              "report_html",
+              "report_pdf",
+              "report_md",
+              "raw_media",
+              "manifest",
+              "index"
+            ]
+          }
+        }
+      ],
+      "violations": [],
+      "limits": {
+        "min_shots": 3,
+        "shot_duration_s": {
+          "min": 0.8,
+          "max": 8
+        },
+        "total_duration_s": {
+          "min": 3,
+          "max": 60
+        },
+        "required_delivery_fields": [
+          "report_html",
+          "report_pdf",
+          "report_md",
+          "raw_media",
+          "manifest",
+          "index"
+        ]
+      },
+      "policy": {
+        "path": "qa/qa-policy.t1.yaml",
+        "sha256": "a14d7446adb7fd02bae4f01dbd2ef430de629a9ba5df8aa3b00741a8a7d6475a",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      },
+      "checked_at": "2027-01-01T05:58:13.445Z",
+      "elapsed_ms": 2.61
+    },
+    "post_render": {
+      "schema": "armywan.qa-post-render-result.v1",
+      "quest": "RQ-304",
+      "gate": "post_render",
+      "deliverable_id": "T1-V5-20270101-MOONLIT-HUG-DRAFT",
+      "video": {
+        "path": "deliverables/v5/T1/04_T1_15s_product_short.mp4",
+        "sha256": "191f8881f0eb7d4245dc4fa1187c8d2b288f5507804c0b4d51c869ccd4d35aea",
+        "bytes": 6843389,
+        "duration_s": 15,
+        "width": 1080,
+        "height": 1920,
+        "fps": 24,
+        "fps_raw": "24/1",
+        "codec": "h264",
+        "audio_codec": "aac",
+        "sample_rate_hz": 48000,
+        "channels": 2,
+        "audio_duration_s": 15,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "expected": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 24,
+        "duration_s": 15,
+        "fps_tolerance": 0.05,
+        "duration_tolerance_s": 0.35,
+        "allowed_resolutions": [
+          {
+            "width": 320,
+            "height": 180
+          },
+          {
+            "width": 1080,
+            "height": 1920
+          }
+        ],
+        "allowed_fps": [
+          24
+        ]
+      },
+      "frames": {
+        "sample_count": 6,
+        "extracted": 6,
+        "black": 0,
+        "corrupt": 0,
+        "frames_dir": "evidence/v5/T1/qa/qa-frames",
+        "timestamps_s": [
+          1.25,
+          3.75,
+          6.25,
+          8.75,
+          11.25,
+          13.75
+        ],
+        "items": [
+          {
+            "index": 1,
+            "timestamp_s": 1.25,
+            "file": "evidence/v5/T1/qa/qa-frames/frame-01.jpg",
+            "width": 1080,
+            "height": 1920,
+            "pixels": 2073600,
+            "mean_luma": 52.09,
+            "luma_std": 47.89,
+            "luma_range": 254.86,
+            "edge_energy": 1.828,
+            "color_buckets": 2755,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 112341,
+            "sha256": "b2f1072b27c9cfddce2074db45ec605826151be798831e9e75951ad071293264"
+          },
+          {
+            "index": 2,
+            "timestamp_s": 3.75,
+            "file": "evidence/v5/T1/qa/qa-frames/frame-02.jpg",
+            "width": 1080,
+            "height": 1920,
+            "pixels": 2073600,
+            "mean_luma": 84.43,
+            "luma_std": 65.03,
+            "luma_range": 254.86,
+            "edge_energy": 2.4735,
+            "color_buckets": 2373,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 151643,
+            "sha256": "cb12a551388dd2a20bea1a354c8af1eb1d770f411b0ac30062cdc89fd23c0771"
+          },
+          {
+            "index": 3,
+            "timestamp_s": 6.25,
+            "file": "evidence/v5/T1/qa/qa-frames/frame-03.jpg",
+            "width": 1080,
+            "height": 1920,
+            "pixels": 2073600,
+            "mean_luma": 213.19,
+            "luma_std": 53.8,
+            "luma_range": 245.29,
+            "edge_energy": 1.3997,
+            "color_buckets": 1377,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 86253,
+            "sha256": "76a46b48f99a99949e6bffbff7d664969b1deb0e21f6e1600d4b0af5ffbef6c9"
+          },
+          {
+            "index": 4,
+            "timestamp_s": 8.75,
+            "file": "evidence/v5/T1/qa/qa-frames/frame-04.jpg",
+            "width": 1080,
+            "height": 1920,
+            "pixels": 2073600,
+            "mean_luma": 68.09,
+            "luma_std": 59.9,
+            "luma_range": 254.35,
+            "edge_energy": 2.2463,
+            "color_buckets": 2357,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 135068,
+            "sha256": "73e8f5cbf1906bedacfeb529781237167a2d88a7c42a27fe3e347f81693e8108"
+          },
+          {
+            "index": 5,
+            "timestamp_s": 11.25,
+            "file": "evidence/v5/T1/qa/qa-frames/frame-05.jpg",
+            "width": 1080,
+            "height": 1920,
+            "pixels": 2073600,
+            "mean_luma": 35.17,
+            "luma_std": 48.98,
+            "luma_range": 255,
+            "edge_energy": 2.9953,
+            "color_buckets": 2253,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 150352,
+            "sha256": "b7bcc8309e3b443c10dc5373b82264b67796be4f6f1c2351c6a0e4d26a3cb8c9"
+          },
+          {
+            "index": 6,
+            "timestamp_s": 13.75,
+            "file": "evidence/v5/T1/qa/qa-frames/frame-06.jpg",
+            "width": 1080,
+            "height": 1920,
+            "pixels": 2073600,
+            "mean_luma": 59.24,
+            "luma_std": 51.61,
+            "luma_range": 254.71,
+            "edge_energy": 1.9905,
+            "color_buckets": 1918,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 125126,
+            "sha256": "72c47116cb8386c491db64bcf12e5e7216c90c7978a84f8225f2a09b10ffc850"
+          }
+        ]
+      },
+      "audio": {
+        "mean_volume_dbfs": -20.2,
+        "max_volume_dbfs": -2.7,
+        "integrated_lufs": -17,
+        "true_peak_dbfs": -2.7,
+        "silence_intervals": [
+          [
+            0,
+            0.207
+          ],
+          [
+            2.212,
+            2.697
+          ],
+          [
+            3.893,
+            4.698
+          ],
+          [
+            6.373,
+            6.948
+          ],
+          [
+            8.844,
+            9.448
+          ],
+          [
+            11.543,
+            12.298
+          ],
+          [
+            14.165,
+            15
+          ]
+        ],
+        "voiced_intervals": [
+          [
+            0.207,
+            2.212
+          ],
+          [
+            2.697,
+            3.893
+          ],
+          [
+            4.698,
+            6.373
+          ],
+          [
+            6.948,
+            8.844
+          ],
+          [
+            9.448,
+            11.543
+          ],
+          [
+            12.298,
+            14.165
+          ]
+        ],
+        "voiced_total_s": 10.736,
+        "voiced_ratio": 0.7157,
+        "thresholds": {
+          "silence_noise_db": -45,
+          "silence_min_duration_s": 0.2,
+          "loudness_target_min_lufs": -24,
+          "loudness_target_max_lufs": -12
+        },
+        "codec": "aac",
+        "sample_rate_hz": 48000,
+        "channels": 2,
+        "audio_duration_s": 15,
+        "duration_ratio": 1
+      },
+      "subtitles": {
+        "cue_count": 6,
+        "valid_cue_count": 6,
+        "voice_total_s": 10.734,
+        "subtitle_total_s": 10.718,
+        "covered_s": 10.711,
+        "voice_coverage": 0.9979,
+        "subtitle_coverage": 0.9993,
+        "thresholds": {
+          "target_voice_coverage_min": 0.98,
+          "hard_voice_coverage_min": 0.9,
+          "target_subtitle_coverage_min": 0.98,
+          "hard_subtitle_coverage_min": 0.9
+        }
+      },
+      "checks": [
+        {
+          "id": "video_stream",
+          "status": "PASS",
+          "note": "codec=h264"
+        },
+        {
+          "id": "resolution",
+          "status": "PASS",
+          "note": "1080x1920"
+        },
+        {
+          "id": "fps",
+          "status": "PASS",
+          "note": "fps=24"
+        },
+        {
+          "id": "duration",
+          "status": "PASS",
+          "note": "15s"
+        },
+        {
+          "id": "frames_extracted",
+          "status": "PASS",
+          "note": "6/6 frames analyzed"
+        },
+        {
+          "id": "frames_black",
+          "status": "PASS",
+          "note": "0 black frame(s)"
+        },
+        {
+          "id": "frames_corrupt",
+          "status": "PASS",
+          "note": "0 corrupt frame(s)"
+        },
+        {
+          "id": "audio_stream",
+          "status": "PASS",
+          "note": "codec=aac 48000Hz 2ch"
+        },
+        {
+          "id": "audio_sample_rate",
+          "status": "PASS",
+          "note": "48000Hz"
+        },
+        {
+          "id": "audio_duration",
+          "status": "PASS",
+          "note": "1 of video"
+        },
+        {
+          "id": "audio_silence",
+          "status": "PASS",
+          "note": "mean -20.2 dBFS, voiced_ratio=0.7157"
+        },
+        {
+          "id": "audio_loudness",
+          "status": "PASS",
+          "note": "-17 LUFS"
+        },
+        {
+          "id": "audio_peak",
+          "status": "PASS",
+          "note": "-2.7 dBFS"
+        },
+        {
+          "id": "subtitle_cues",
+          "status": "PASS",
+          "note": "6 cue(s), 6 with valid timing"
+        },
+        {
+          "id": "subtitle_voice_coverage",
+          "status": "PASS",
+          "note": "voice_coverage=0.9979"
+        },
+        {
+          "id": "subtitle_subtitle_coverage",
+          "status": "PASS",
+          "note": "subtitle_coverage=0.9993"
+        }
+      ],
+      "violations": [],
+      "warnings": [],
+      "conditions": [],
+      "conclusion": "PASS",
+      "policy": {
+        "path": "qa/qa-policy.t1.yaml",
+        "sha256": "a14d7446adb7fd02bae4f01dbd2ef430de629a9ba5df8aa3b00741a8a7d6475a",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      },
+      "checked_at": "2027-01-01T05:58:17.887Z",
+      "elapsed_ms": 4439.66
+    }
+  },
+  "failed_gates": [],
+  "render": {
+    "called": false,
+    "blocked_by_pre_compose": false,
+    "video_path_label": "deliverables/v5/T1/04_T1_15s_product_short.mp4",
+    "video_sha256": "191f8881f0eb7d4245dc4fa1187c8d2b288f5507804c0b4d51c869ccd4d35aea"
+  },
+  "frame_evidence": {
+    "frames_dir": "evidence/v5/T1/qa/qa-frames",
+    "sample_count": 6,
+    "extracted": 6
+  },
+  "warnings": [],
+  "conditions": [],
+  "return_ticket": null,
+  "decision_log_entry": {
+    "schema": "armywan.qa-decision.v1",
+    "quest": "RQ-304",
+    "ts": "2027-01-01T05:58:17.888Z",
+    "actor": "qa-gate",
+    "action": "PASS",
+    "report_id": "QA-T1-V5-20270101-MOONLIT-HUG-DRAFT-a2",
+    "deliverable_id": "T1-V5-20270101-MOONLIT-HUG-DRAFT",
+    "attempt": 2,
+    "conclusion": "PASS",
+    "target_stage": null,
+    "reason_codes": [],
+    "ticket_id": null,
+    "failed_gates": [],
+    "conditions": [],
+    "gates": {
+      "pre_compose": "PASS",
+      "post_render": "PASS"
+    },
+    "policy": {
+      "path": "qa/qa-policy.t1.yaml",
+      "sha256": "a14d7446adb7fd02bae4f01dbd2ef430de629a9ba5df8aa3b00741a8a7d6475a",
+      "version": 1,
+      "schema": "armywan.qa-policy.v1",
+      "id": "armywan-qa-policy-v1"
+    }
+  },
+  "policy": {
+    "path": "qa/qa-policy.t1.yaml",
+    "sha256": "a14d7446adb7fd02bae4f01dbd2ef430de629a9ba5df8aa3b00741a8a7d6475a",
+    "version": 1,
+    "schema": "armywan.qa-policy.v1",
+    "id": "armywan-qa-policy-v1"
+  },
+  "elapsed_ms": 4445.6,
+  "decision_log": "evidence/v5/T1/qa/decision-log.jsonl"
+}

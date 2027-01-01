@@ -1,0 +1,95 @@
+{
+  "schema": "armywan.director.script.v1",
+  "run_id": "rq303-drill-20270101",
+  "title": "《七段导演流水线：让本地内容交付可检查、可恢复》旁白脚本",
+  "selected_option_id": "opt-evidence-first",
+  "target_duration_s": 45,
+  "written_at": "2027-01-01T02:32:00.000Z",
+  "sentences": [
+    {
+      "id": "s-01",
+      "role": "hook",
+      "kind": "hypothesis",
+      "text": "如果一次内容制作在第五步被中断，第二天还能拿到逐字节相同的产物吗？",
+      "start_s": 0,
+      "end_s": 4,
+      "source_id": "hypothesis"
+    },
+    {
+      "id": "s-02",
+      "role": "body",
+      "kind": "fact",
+      "text": "ArmyWan 导演流水线把制作拆成 research 到 qa 七个顺序阶段。",
+      "start_s": 4,
+      "end_s": 10.5,
+      "source_id": "lc-01",
+      "fact_id": "fact-01"
+    },
+    {
+      "id": "s-03",
+      "role": "body",
+      "kind": "fact",
+      "text": "提案阶段先给出范围、交付物与估算成本，等待创始人明确批准。",
+      "start_s": 10.5,
+      "end_s": 16.5,
+      "source_id": "lc-02",
+      "fact_id": "fact-03"
+    },
+    {
+      "id": "s-04",
+      "role": "body",
+      "kind": "fact",
+      "text": "预检会比较估算成本与预算上限，超限即停。",
+      "start_s": 16.5,
+      "end_s": 21.5,
+      "source_id": "lc-02",
+      "fact_id": "fact-04"
+    },
+    {
+      "id": "s-05",
+      "role": "body",
+      "kind": "fact",
+      "text": "每句事实陈述都必须挂接 knowledge source ID，撑不起来源的句子只能显式标为 hypothesis。",
+      "start_s": 21.5,
+      "end_s": 27.5,
+      "source_id": "lc-03",
+      "fact_id": "fact-05"
+    },
+    {
+      "id": "s-06",
+      "role": "body",
+      "kind": "fact",
+      "text": "验收时事实句引用覆盖率必须达到 100%，缺一条即退回。",
+      "start_s": 27.5,
+      "end_s": 32,
+      "source_id": "lc-03",
+      "fact_id": "fact-06"
+    },
+    {
+      "id": "s-07",
+      "role": "body",
+      "kind": "fact",
+      "text": "每个阶段完成后写 checkpoint，记录产物和决策日志的哈希，并链接到上一个 checkpoint。",
+      "start_s": 32,
+      "end_s": 38.5,
+      "source_id": "lc-04",
+      "fact_id": "fact-07"
+    },
+    {
+      "id": "s-08",
+      "role": "cta",
+      "kind": "hypothesis",
+      "text": "所以下次开工前先问一句：在任意一步被杀之后，这一步的产物哈希还复现得出来吗？",
+      "start_s": 38.5,
+      "end_s": 45,
+      "source_id": "hypothesis"
+    }
+  ],
+  "citation_summary": {
+    "total_sentences": 8,
+    "fact_sentences": 6,
+    "hypothesis_sentences": 2,
+    "cited_fact_sentences": 6,
+    "coverage": 1
+  }
+}

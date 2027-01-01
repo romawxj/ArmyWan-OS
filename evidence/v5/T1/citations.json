@@ -1,0 +1,602 @@
+{
+  "schema": "armywan.citations.v1",
+  "order_id": "ORD-V5-T1-20270101-MOONLIT-HUG",
+  "generated_at": "2027-01-01T14:17:28+08:00",
+  "rule": "requirements-v5 §10：每一句事实性表述要么有来源，要么明确标 hypothesis；本文件登记全部可检出的事实/主张/素材断言。hypothesis = 声明为假设（画面已显著标注），不代表已核实；sourced = 仓库内可核来源；process = 生产过程中可复验的客观事实。",
+  "summary": {
+    "total": 34,
+    "covered": 34,
+    "unsupported": 0,
+    "hypothesis": 16,
+    "sourced": 11,
+    "process": 7,
+    "coverage_ratio": 1,
+    "coverage_pct": 100
+  },
+  "unsupported": [],
+  "items": [
+    {
+      "id": "C-H01",
+      "claim": "产品名「月光睡眠抱枕」/ 英文「MOONLIT HUG」— 假设产品名称，不是已核实商品名。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S1",
+        "S2",
+        "S3",
+        "S6",
+        "封面",
+        "VO-2"
+      ],
+      "declared_on_screen": "S1 角标「假设草案 DRAFT · 非真实产品数据」；S2/S3 脚注「概念草案 DRAFT — 假设产品，非真实在售」；封面 DRAFT 提示条；S6「概念草案 · 假设产品，非真实在售商品」。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H02",
+      "claim": "场景「零点四十七，手机还亮着。」— 想象情景（非用户调研/非真实访谈）。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S1",
+        "VO-1",
+        "字幕-1"
+      ],
+      "declared_on_screen": "S1 角标 DRAFT；全片片尾声明。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H03",
+      "claim": "目标人群/痛点「熬夜刷手机的人，想早点睡」— 假设受众洞察。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "brief",
+        "S4 搜索框「今晚，想早点睡」",
+        "封面副标",
+        "S5 标题"
+      ],
+      "declared_on_screen": "S5「假设情景 · 非实测 · 仅作版式演示」；S4 为假设 UI 文案；全片片尾声明。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H04",
+      "claim": "产品形态「月牙形护颈/睡眠抱枕」（S4/S6 画面与 S2 hero/Pillow 形态）— 假设产品概念，非真实产品规格；且 S2 静物底片为方形月亮刺绣抱枕，与 S4/S6 月牙形不一致（AI 底片缺陷）。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S2",
+        "S4",
+        "S6",
+        "封面",
+        "VO-2"
+      ],
+      "declared_on_screen": "S2 脚注、S6 脚注、封面 DRAFT 提示条；S2 角标 DRAFT。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H05",
+      "claim": "核心主张「把手机放远，抱一会儿」— 假设仪式主张，不是经证实的功效。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S3",
+        "VO-3",
+        "封面副标",
+        "字幕-3"
+      ],
+      "declared_on_screen": "S3 底脚「概念草案 DRAFT — 假设产品…」；S3 处无疗效宣称。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H06",
+      "claim": "行动「先放下手机，再抱抱它。」— 假设使用动作（S4 演示）。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S4",
+        "VO-4",
+        "字幕-4"
+      ],
+      "declared_on_screen": "S4 顶部「04 / 动作演示」；全片片尾声明；无功效证据。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H07",
+      "claim": "价值主张「别让屏幕，替你决定几点睡。」— 假设情绪/价值表述。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S5",
+        "VO-5",
+        "字幕-5"
+      ],
+      "declared_on_screen": "S5「假设情景 · 非实测 · 仅作版式演示」及 4 处免责声明。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H08",
+      "claim": "行动号召「今晚，把手机放远一点。／今晚，抱一抱。」— 假设 CTA。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S6",
+        "VO-6",
+        "封面副标",
+        "字幕-6"
+      ],
+      "declared_on_screen": "S6 脚注「概念草案 · 假设产品，非真实在售商品」；封面 DRAFT 提示条。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H09",
+      "claim": "「睡前 30 分钟」— 假设基准窗口，无任何实测/研究来源。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S5"
+      ],
+      "declared_on_screen": "S5「假设基准 · 睡前 30 分钟手机使用」。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H10",
+      "claim": "「刷手机时 28 min」— 假设示意数值，不是真实测量。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S5"
+      ],
+      "declared_on_screen": "S5「示意数据 · 非实测、非功效证据 · 仅用于演示版式」「假设情景 · 非实测」。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "25 px 小字免责声明对比度偏低（视觉终审提示，非阻断）；同时出现在三个不同位置。"
+    },
+    {
+      "id": "C-H11",
+      "claim": "「做完睡前仪式后 6 min」— 假设示意数值，不是真实测量。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S5"
+      ],
+      "declared_on_screen": "同 C-H10。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H12",
+      "claim": "「少了 22 分钟，留给自己」— 由假设数值 28−6 推导的示意差值（非实测收益）。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S5"
+      ],
+      "declared_on_screen": "S5 顶部 HYPOTHESIS / 非实测 / 非功效证据 / 数据缺失显著声明。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H13",
+      "claim": "「12 → 3 个仪式」「筛选结果 · 3 个睡前仪式」— 假设 UI 示意数字/结果。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S4"
+      ],
+      "declared_on_screen": "S4 为假设动作演示；全片为 DRAFT/HYPOTHESIS；无真实产品数据包。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H14",
+      "claim": "标题「把月亮，抱进怀里。」— 假设品牌诗性文案（封面/S2）。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S2",
+        "封面"
+      ],
+      "declared_on_screen": "S2 脚注、封面 DRAFT 提示条。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H15",
+      "claim": "标题「把夜晚，还给自己。／然后，抱一会儿。」— 假设品牌诗性文案（S6）。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S6"
+      ],
+      "declared_on_screen": "S6 脚注 DRAFT。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-H16",
+      "claim": "「睡前仪式 STEP 03」（暗示 STEP 01/02 存在）— 假设仪式流程的版式字，无真实流程来源。",
+      "type": "hypothesis",
+      "label": "hypothesis",
+      "covered": true,
+      "surface": [
+        "S2",
+        "S3"
+      ],
+      "declared_on_screen": "全片「假设草案」声明；无真实产品流程数据包。",
+      "source_refs": [],
+      "unsupported": false,
+      "note": "无外部来源：假设情景/假设文案；按 §7.3 与 §10 标 hypothesis 并在画面显著处标注未核实。"
+    },
+    {
+      "id": "C-S17",
+      "claim": "镜头卡 `brand-ink-open` 的类型/用途与 S1 对应：开场字标墨印压印 + 打字机副标。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "S1",
+        "storyboard"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "skills/pipelines/shot-library/shots/opening/brand-ink-open.md",
+        "evidence/v5/T1/storyboard.plan.json",
+        "evidence/v5/T1/qa/qa-plan.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-S18",
+      "claim": "镜头卡 `spotlight-hero-card` 的用途与 S2 对应：聚光灯扫过锁定单一主角（产品 hero）。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "S2",
+        "storyboard"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "skills/pipelines/shot-library/shots/opening/spotlight-hero-card.md",
+        "evidence/v5/T1/storyboard.plan.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-S19",
+      "claim": "镜头卡 `paper-title-card` 的用途与 S3 对应：纸感标题卡 + 单句压印 + 一处 accent 下划线。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "S3",
+        "storyboard"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+        "evidence/v5/T1/storyboard.plan.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-S20",
+      "claim": "镜头卡 `type-and-filter` 的用途与 S4 对应：打字输入 + 筛选结果标签的动作演示。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "S4",
+        "storyboard"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "skills/pipelines/shot-library/shots/interaction/type-and-filter.md",
+        "evidence/v5/T1/storyboard.plan.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-S21",
+      "claim": "镜头卡 `chart-live-moves` 的用途与 S5 对应：生长对比条 + delta chip 的数据叙事版式。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "S5",
+        "storyboard"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "skills/pipelines/shot-library/shots/data/chart-live-moves.md",
+        "evidence/v5/T1/storyboard.plan.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-S22",
+      "claim": "镜头卡 `outro-group-photo-launch` 的用途与 S6 对应：元素汇聚/合影式收束 + CTA。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "S6",
+        "storyboard"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "skills/pipelines/shot-library/shots/outro/outro-group-photo-launch.md",
+        "evidence/v5/T1/storyboard.plan.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-S23",
+      "claim": "6 张唯一镜头库卡被选入（hits 6/6）：brand-ink-open、spotlight-hero-card、paper-title-card、type-and-filter、chart-live-moves、outro-group-photo-launch；计划总长 15.8 s → 重定时为 15.0 s。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "storyboard"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/storyboard.plan.json",
+        "evidence/v5/T1/build/plan-storyboard.mjs",
+        "skills/pipelines/shot-library/library.mjs"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-S24",
+      "claim": "双门 QA 判定：pre_compose PASS（7/7 checks），post_render PASS（16/16 checks，violations []，warnings []），结论 PASS（attempt 2）。阈值来自 policies/qa-policy.yaml；T1 交付 profile 只把 1080×1920 加入 allowed_resolutions，其余阈值未变。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "qa"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "policies/qa-policy.yaml",
+        "evidence/v5/T1/qa/qa-policy.t1.yaml",
+        "evidence/v5/T1/qa/qa-report.json",
+        "evidence/v5/T1/qa/qa-pre-compose.json",
+        "evidence/v5/T1/qa/qa-post-render.json",
+        "evidence/v5/T1/qa/attempts/attempt-1/qa-report.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-S25",
+      "claim": "成片技术规格：15.0 s、1080×1920、24 fps、H.264 (h264) + AAC 48 kHz stereo；360 帧；6 条采样帧全部 ok（0 black / 0 corrupt）。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "qa",
+        "deliverable"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/qa/qa-post-render.json",
+        "evidence/v5/T1/qa/qa-report.json",
+        "deliverables/v5/T1/04_T1_15s_product_short.mp4"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-S26",
+      "claim": "字幕对齐：6 条字幕（cue_count 6，valid 6）；voice_coverage 0.9979（阈值 ≥0.98）、subtitle_coverage 0.9993（阈值 ≥0.98）；音轨 voiced_ratio 0.7157，integrated −17 LUFS，true peak −2.7 dBFS。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "qa",
+        "subtitles"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/qa/qa-post-render.json",
+        "evidence/v5/T1/qa/qa-report.json",
+        "deliverables/v5/T1/05_subtitles.srt",
+        "deliverables/v5/T1/assets/audio/narration_timeline.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-P27",
+      "claim": "4 条底片由真实 AI 视频模型 happywan 生成（qwen_video_generate），非现有素材；每次成功调用 taskId/requestId/文件字节数均记录。",
+      "type": "process",
+      "label": "process-evidence",
+      "covered": true,
+      "surface": [
+        "assets/clips"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/source-review/video-generation.manifest.jsonl",
+        "evidence/v5/T1/calls.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-P28",
+      "claim": "封面 `02_cover.png` 为程序化合成的 3:4 图（取 happywan 静物底片 3.10 s 帧 + 暗部渐变 + 衬线标题 + DRAFT 提示），非 Qwen 图片模型输出；5 个图片模型 403 的尝试已记录，另 1 次为 output_dir 本地校验拒绝。",
+      "type": "process",
+      "label": "process-evidence",
+      "covered": true,
+      "surface": [
+        "封面",
+        "assets/images"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/build/t1_visual.py",
+        "evidence/v5/T1/calls.json",
+        "deliverables/v5/T1/02_cover.png"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-P29",
+      "claim": "口播为 edge-tts 合成语音 zh-CN-XiaoxiaoNeural @+16%（非真人），共 31 次合成调用（1 测试 + 5 轮 × 6 句：+3%/+8%/+15%/+5%/+16%），成片只用 +16% 的 vo01..06；中间轮被覆盖，仅留在调用记录。",
+      "type": "process",
+      "label": "process-evidence",
+      "covered": true,
+      "surface": [
+        "assets/audio",
+        "VO-1..6"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/calls.json",
+        "evidence/v5/T1/build/audio-build-report.json",
+        "deliverables/v5/T1/assets/audio/vo01.mp3"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-P30",
+      "claim": "配乐为 numpy 合成 sine pad（无外部采样/无版权素材），且只垫在 6 个口播窗口内（8 ms 余弦门控），因此口播间隙是真空静音；这是 attempt-2 相对 attempt-1 的修复。",
+      "type": "process",
+      "label": "process-evidence",
+      "covered": true,
+      "surface": [
+        "assets/audio"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/build/audio-build-report.json",
+        "evidence/v5/T1/build/t1_audio.py",
+        "evidence/v5/T1/qa/qa-report.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-P31",
+      "claim": "全片按「假设草案」标识：所有 6 镜均带 DRAFT/假设 声明或片尾统一声明；S5 有 4 处「假设/非实测/非功效证据/真实产品数据包缺失」声明；片尾声明「画面为 AI 合成示意 · 非实拍」。",
+      "type": "process",
+      "label": "process-evidence",
+      "covered": true,
+      "surface": [
+        "全片 6 镜"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/build/t1_visual.py",
+        "deliverables/v5/T1/01_script-and-copy.md",
+        "deliverables/v5/T1/assets/frames/contact-sheet.jpg"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-P32",
+      "claim": "真实产品数据包缺失（已查：organization/ 仅 departments/members/roles；knowledge/ 无产品包，仅 research-briefs/来源清单；全库检索「月光/月亮/睡眠抱枕/Moonlit Hug」无创始人产品资料，仅需求文档与旧演示案例）→ 本单产品事实全部按 hypothesis 处理。",
+      "type": "sourced",
+      "label": "sourced",
+      "covered": true,
+      "surface": [
+        "order",
+        "pack"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/order.json",
+        "docs/v5/T1.md",
+        "docs/v5/requirements-v5.md"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-P33",
+      "claim": "创始人 G1/G2 签字 PENDING（无签名/无验收）：`evidence/v5/T1/founder-acceptance.json` status=PENDING, signed=false, signature=null。",
+      "type": "process",
+      "label": "process-evidence",
+      "covered": true,
+      "surface": [
+        "order",
+        "acceptance"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/founder-acceptance.json",
+        "evidence/v5/T1/order.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    },
+    {
+      "id": "C-P34",
+      "claim": "成本「未确认」：工具回执未披露 happywan/其他调用计费；未编造金额（actual_usd=null, status=未确认）。",
+      "type": "process",
+      "label": "process-evidence",
+      "covered": true,
+      "surface": [
+        "order",
+        "calls"
+      ],
+      "declared_on_screen": false,
+      "source_refs": [
+        "evidence/v5/T1/calls.json",
+        "evidence/v5/T1/order.json"
+      ],
+      "unsupported": false,
+      "note": ""
+    }
+  ]
+}

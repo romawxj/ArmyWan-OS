@@ -1,0 +1,48 @@
+{
+  "schema": "armywan.t2.xiaohongshu-post.v3",
+  "revision": 3,
+  "revision_reason": "v1 在 qwen_image_generate 全部模型 403 之前写成；v2 改为本地程序化版式示意插画并改文案；lead 13:30 指示改用 qwen_video_generate（happywan，3 秒 9:16）生成真实片段并抽帧后，v3 把配图/AI 声明改为「AI 生成画面·视频抽帧·非实拍」并同步 claims（v1 存档 evidence/v5/T2/copy-v1/，v2 存档 evidence/v5/T2/copy-v2/，v2 插画存档 evidence/v5/T2/archive/v2-local-illustrations/）。",
+  "status": "illustrative-draft-not-published",
+  "platform": "xiaohongshu",
+  "format": "图文笔记：1 张封面 + 5 张内页（共 6 图）",
+  "title": "睡前关机仪式｜把手机放远，抱一会儿",
+  "cover_copy": "睡前关机仪式\n把手机放远一点，抱一会儿\nAI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍",
+  "subtitles": [
+    "01｜手机放远一点，开勿扰\n把屏幕朝下，世界安静一半\nAI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍",
+    "02｜抱起这只“月亮”\n月光睡眠抱枕 Moonlit Hug〔假设H1〕\nAI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍",
+    "03｜针织外套，可拆洗〔假设H3〕\n55×35cm，抱个满怀〔假设H2〕\nAI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍",
+    "04｜关大灯，留一盏小夜灯\n抱一会儿，发会儿呆，不刷了\nAI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍",
+    "05｜今晚，给自己一个“关机”理由\n不承诺任何功效 · 未发布 · AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+  ],
+  "script": [
+    "〔示例设定〕睡前总想再刷五分钟，一抬眼已经半夜。后来我给自己定了个小规则：睡前十分钟，把手机屏幕朝下放到够不着的地方，抱起一只“月亮”，发会儿呆。",
+    "🌙 我为什么选它（以下产品信息均为待核实假设）",
+    "· 月光睡眠抱枕 Moonlit Hug，一只圆滚滚的睡前抱枕〔假设H1〕",
+    "· 55×35cm，刚好能抱个满怀〔假设H2〕",
+    "· 针织外套可以拆洗，日常好打理〔假设H3〕",
+    "· 弯月形小挂饰挂在枕角，像一个“该关机了”的小提醒〔假设H4〕",
+    "🛏 我的睡前关机仪式（个人草案，不是功效承诺）",
+    "1️⃣ 手机放到够不着的地方，打开勿扰",
+    "2️⃣ 关掉大灯，只留一盏床头灯",
+    "3️⃣ 抱起枕头，发会儿呆，不做别的",
+    "4️⃣ 困了就把枕头放好，关灯",
+    "它不承诺任何功效，只是给“该放下手机了”一个看得见的信号。",
+    "📌 示例草稿说明：本文为 ArmyWan-OS v5 T2 内部验收示例。产品「月光睡眠抱枕 Moonlit Hug」为假设示例，名称、尺寸、材质及可拆洗均为未核实假设（H1–H4），不是真实商品，也没有价格与售后信息；本文由 AI 辅助生成（示例草稿），配图由 qwen_video_generate 视频模型（happywan）生成的 3 秒片段抽帧而来，再由本地程序化排版叠加文字，是 AI 生成画面，非实拍，也不是 qwen_image_generate 输出；无商业合作、无购买链接，未对外发布，请勿当作真实商品推荐。",
+    "#睡前仪式 #卧室好物 #晚安 #图文种草 #示例草稿"
+  ],
+  "caption": "睡前关机仪式｜把手机放远一点，抱一会儿。AI 生成示例草稿：产品信息为假设，配图为 qwen_video_generate 视频抽帧（AI 生成画面，非实拍），未对外发布，不构成购买建议。",
+  "hashtags": ["睡前仪式", "卧室好物", "晚安", "图文种草", "示例草稿"],
+  "declared_state": {
+    "ai_generated": true,
+    "ai_label_declared": true,
+    "commercial": false,
+    "ad_label_present": false
+  },
+  "state_note": "ai_generated=true：本文与配图由 AI 辅助生成（示例草稿），配图为 qwen_video_generate 视频模型（happywan）3 秒 9:16 视频抽帧并经本地程序化排版叠加文字（非实拍、非 qwen_image_generate 输出），图上/正文/说明均带 AI 生成声明。commercial=false：这是无真实品牌、无商业合作、无购买链接、未发布的内部验收示例；commercial 字段描述的是这只示例，不代表真实种草发布场景。真实商业种草须把 commercial=true 且 ad_label_present=true。",
+  "product": {
+    "name": "月光睡眠抱枕 Moonlit Hug",
+    "status": "hypothesis-illustrative-example",
+    "founder_data_pack": false,
+    "founder_acceptance": "PENDING"
+  }
+}

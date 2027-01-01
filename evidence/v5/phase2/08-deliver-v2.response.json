@@ -1,0 +1,67 @@
+{
+  "saved_at": "2027-01-01T05:58:11.920Z",
+  "order_id": "V5-20270101-135811-5ea228",
+  "status": "awaiting_acceptance",
+  "current_version": 2,
+  "annotation": {
+    "id": "AN-c6dded",
+    "at": "2027-01-01T05:58:11.807Z",
+    "author": "founder",
+    "artifact_id": "AR-1-eeb71280",
+    "artifact_title": "标题与正文起草（v1）",
+    "target_label": "v1 · 标题与正文起草（v1）",
+    "quote": "睡前 30 分钟，把手机放远一点，抱一会儿",
+    "note": "第二段请补一个具体使用场景，再说清楚这句的取舍。",
+    "state": "included",
+    "included_in_version": 2,
+    "created_on_version": 1
+  },
+  "cli": "✓ 已交付：AR-2-f080ef6d · v2 · markdown · 第二段：两个具体场景（v2，按批注修订）（448 字节，sha256 28b09bfe4dbb…）\n  工单 V5-20270101-135811-5ea228 现在：待你验收 · 下一步（founder）：验收 v2\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135811-5ea228",
+  "artifacts": [
+    {
+      "id": "AR-1-de78e371",
+      "step_id": "s1",
+      "version": 1,
+      "title": "需求拆解与事实清单（v1）",
+      "kind": "markdown",
+      "file_name": "v1-01-copy.md",
+      "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-de78e371/raw"
+    },
+    {
+      "id": "AR-1-eeb71280",
+      "step_id": "s2",
+      "version": 1,
+      "title": "标题与正文起草（v1）",
+      "kind": "markdown",
+      "file_name": "v1-02-layout.md",
+      "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-eeb71280/raw"
+    },
+    {
+      "id": "AR-1-66ec8f3c",
+      "step_id": "s3",
+      "version": 1,
+      "title": "视觉与版式制作（v1）",
+      "kind": "markdown",
+      "file_name": "v1-03-preflight.md",
+      "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-66ec8f3c/raw"
+    },
+    {
+      "id": "AR-1-c594cb7d",
+      "step_id": "s4",
+      "version": 1,
+      "title": "合规预检与交付验收（v1）",
+      "kind": "markdown",
+      "file_name": "v1-04-acceptance.md",
+      "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-c594cb7d/raw"
+    },
+    {
+      "id": "AR-2-f080ef6d",
+      "step_id": "s2",
+      "version": 2,
+      "title": "第二段：两个具体场景（v2，按批注修订）",
+      "kind": "markdown",
+      "file_name": "v2-s2-layout.md",
+      "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-2-f080ef6d/raw"
+    }
+  ]
+}

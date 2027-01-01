@@ -1,0 +1,36 @@
+{
+  "schema": "armywan.founder-acceptance.v1",
+  "order_id": "ORD-V5-T1-20270101-MOONLIT-HUG",
+  "deliverable_id": "T1-V5-20270101-MOONLIT-HUG-DRAFT",
+  "status": "PENDING",
+  "signed": false,
+  "signature": null,
+  "signer": null,
+  "signedAt": null,
+  "accepted": false,
+  "gates": {
+    "G1": {
+      "name": "方向 / 脚本 / 素材口径确认",
+      "working_definition": "需求与 GOVERNANCE 只出现 G1/G2 节点名、未给出操作定义；此处为管家工作定义，需创始人确认。",
+      "status": "PENDING",
+      "signed": false,
+      "signer": null,
+      "signed_at": null,
+      "artifact": null,
+      "what_needs_decision": "确认产品方向、假设产品名、6 句口播/画面文案与\"假设\"标注口径；确认真实产品数据包是否提供。"
+    },
+    "G2": {
+      "name": "成片验收",
+      "working_definition": "对最终 MP4/封面/字幕与 QA 双门证据做人工验收签字。",
+      "status": "PENDING",
+      "signed": false,
+      "signer": null,
+      "signed_at": null,
+      "artifact": null,
+      "what_needs_decision": "观看 04_T1_15s_product_short.mp4 与 06_qa-report.*，确认是否接受为可对外版本（当前仅授权审阅，不授权发布）。"
+    }
+  },
+  "required_signatory": "roma wan（创始人 / 本机验收人，见 docs/v5/requirements-v5.md 抬头）",
+  "note": "本文件仅为 PENDING 占位：没有任何签名、没有签名图/回执。创始人尚未对 G1 或 G2 作出任何确认；本交付只能作为 DRAFT / HYPOTHESIS 审阅稿，不得对外发布，也不得宣称\"已验收\"。",
+  "generated_at": "2027-01-01T14:17:28+08:00"
+}

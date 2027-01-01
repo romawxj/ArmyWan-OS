@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+const order = JSON.parse(fs.readFileSync('evidence/v5/T2/order.json', 'utf8'));
+const pick = (o, ks) => Object.fromEntries(ks.map((k) => [k, o[k]]));
+console.log('rework_log:', JSON.stringify(order.rework_log, null, 1));
+console.log('layout_qa_log:', JSON.stringify(order.layout_qa_log, null, 1).slice(0, 1500));
+console.log('rework_summary:', JSON.stringify(order.rework_summary));
+console.log('order_links:', JSON.stringify(order.order_links));
+console.log('status/next:', order.status_label, '|', order.next_action);
+console.log('portal snapshot summary:', JSON.stringify(order.portal_snapshot_summary, null, 1).slice(0, 1800));
+console.log('dual_entry:', JSON.stringify(order.dual_entry, null, 1).slice(0, 900));
+console.log('artifacts[0]:', JSON.stringify((order.artifacts || [])[0], null, 1).slice(0, 500));
+console.log('real_vs_synthetic:', JSON.stringify(order.real_vs_synthetic, null, 1).slice(0, 1800));
+console.log('external_actions:', JSON.stringify(order.external_actions));
+console.log('known_limitations:', JSON.stringify(order.known_limitations, null, 1).slice(0, 1600));
+console.log('founder_data_pack:', JSON.stringify(order.founder_data_pack).slice(0, 500));
+console.log('founder_acceptance:', JSON.stringify(order.founder_acceptance).slice(0, 500));
+console.log('original words:', order.original_words);
+console.log('original source:', order.original_words_source);

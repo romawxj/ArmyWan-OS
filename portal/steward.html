@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="ArmyWan-OS v5 管家对话入口：与门户任务台共用同一份工单存储。">
+  <title>ArmyWan 管家 · 管家对话</title>
+  <link rel="icon" href="/portal/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portal/tokens.css">
+  <link rel="stylesheet" href="/portal/v5.css">
+  <script src="/portal/steward.js" defer></script>
+</head>
+<body class="steward-body">
+  <header class="steward-top">
+    <a class="brand" href="/" aria-label="回到 ArmyWan 门户任务台">
+      <span class="brand-mark" aria-hidden="true">AW</span>
+      <span class="brand-word">ArmyWan <em>OS</em></span>
+      <span class="brand-v5">V5 · STEWARD</span>
+    </a>
+    <nav class="steward-topnav" aria-label="管家对话导航">
+      <a class="v5-btn ghost small" href="/#desk">← 门户任务台</a>
+      <a class="v5-btn ghost small" href="/#legion">军团</a>
+      <a class="v5-btn ghost small" href="/#delivery">交付</a>
+    </nav>
+  </header>
+
+  <main id="steward-root" class="v5 steward-main" aria-live="polite">
+    <section class="v5-panel">
+      <p class="v5-kicker">STEWARD CHAT</p>
+      <h1>管家对话</h1>
+      <p class="v5-lead">正在读取与门户任务台共用的工单存储…</p>
+      <p class="v5-muted v5-small">如果长时间没有内容，请确认本地控制台（4231/4318）正在运行，然后刷新本页。</p>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="steward-noscript">
+      <p>管家对话需要 JavaScript。你也可以直接调用接口：</p>
+      <p><code>GET /api/v5/steward/state</code> · <code>POST /api/v5/steward/orders</code> · <code>GET /api/v5/state</code></p>
+    </div>
+  </noscript>
+</body>
+</html>

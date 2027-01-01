@@ -1,0 +1,25 @@
+{
+  "project": "armywan-os",
+  "functionName": "createManualWorkOrder",
+  "total": 3,
+  "callers": [
+    {
+      "name": "createPortalServer",
+      "module": "armywan-os.apps.portal",
+      "hop": 1,
+      "test": false
+    },
+    {
+      "name": "test",
+      "module": "armywan-os.tests.manual-delivery",
+      "hop": 1,
+      "test": true
+    },
+    {
+      "name": "steward",
+      "module": "armywan-os.tools",
+      "hop": 1,
+      "test": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "@armywan/dsh-armywan-v5",
+  "version": "5.0.0-phase0.1",
+  "description": "ArmyWan-OS v5 Phase 0: 35 rebuilt agent presets, per-preset §5.2 model router rows and mountable skill dirs, shipped as a DSH bundle (cordis.patch.yml).",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "exports": {
+    ".": "./presets.js",
+    "./presets": "./presets.js",
+    "./model-router": "./model-router.js",
+    "./roster.json": "./roster.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "package.json",
+    "presets.js",
+    "model-router.js",
+    "cordis.patch.yml",
+    "roster.json",
+    "README.md",
+    "meta/",
+    "scripts/",
+    "skills/"
+  ],
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "scripts": {
+    "build": "node scripts/build_presets.cjs",
+    "check": "node scripts/build_presets.cjs --check",
+    "test": "node --test ../../tests/v5-presets.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

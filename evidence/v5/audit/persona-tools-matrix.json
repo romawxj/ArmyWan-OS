@@ -1,0 +1,2350 @@
+{
+  "source": "e6cb164:corps-archive/plugins/dsh-digital-corps/presets.js",
+  "sha256": "c79734f61689e9c3307a4c8bd34be207726e0e0581023e0264cacc220d6ba912",
+  "aggregate": {
+    "presets": 35,
+    "withDigitalCorps": [
+      "ai-steward",
+      "dc-12",
+      "dc-01-01"
+    ],
+    "withMcpClient": [
+      "dc-16",
+      "dc-16-01",
+      "dc-16-02",
+      "dc-16-03",
+      "dc-16-04"
+    ],
+    "withBash": [
+      "digital-worker",
+      "dc-16",
+      "dc-01-01",
+      "dc-02-01",
+      "dc-02-02",
+      "dc-04-01",
+      "dc-04-02",
+      "dc-06-01",
+      "dc-06-02",
+      "dc-06-03",
+      "dc-06-04",
+      "dc-10-01",
+      "dc-10-02",
+      "dc-10-03",
+      "dc-11",
+      "dc-16-01",
+      "dc-16-02",
+      "dc-16-03",
+      "dc-16-04"
+    ],
+    "withWeb": [
+      "digital-worker",
+      "dc-01",
+      "dc-02",
+      "dc-03",
+      "dc-04",
+      "dc-05",
+      "dc-06",
+      "dc-07",
+      "dc-08",
+      "dc-09",
+      "dc-10",
+      "dc-12",
+      "dc-13",
+      "dc-14",
+      "dc-15",
+      "dc-16",
+      "dc-17",
+      "dc-01-01",
+      "dc-02-01",
+      "dc-02-02",
+      "dc-04-01",
+      "dc-04-02",
+      "dc-06-01",
+      "dc-06-02",
+      "dc-06-03",
+      "dc-06-04",
+      "dc-10-01",
+      "dc-10-02",
+      "dc-10-03",
+      "dc-11",
+      "dc-16-01",
+      "dc-16-02",
+      "dc-16-03",
+      "dc-16-04"
+    ],
+    "withAnyUnmountedCorpsClaim": [
+      {
+        "id": "digital-worker",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-01",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-02",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-03",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-04",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-05",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-06",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-07",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-08",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-09",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-10",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-13",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-14",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-15",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-16",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-17",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-02-01",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-02-02",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-04-01",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-04-02",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-06-01",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-06-02",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-06-03",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-06-04",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-10-01",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-10-02",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-10-03",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-11",
+        "tools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-16-01",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-16-02",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-16-03",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      },
+      {
+        "id": "dc-16-04",
+        "tools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ]
+      }
+    ],
+    "withSkillPathClaims": [
+      "dc-02",
+      "dc-03",
+      "dc-04",
+      "dc-05",
+      "dc-06",
+      "dc-07",
+      "dc-08",
+      "dc-09",
+      "dc-10",
+      "dc-12",
+      "dc-16",
+      "dc-16-01",
+      "dc-16-02",
+      "dc-16-03",
+      "dc-16-04"
+    ],
+    "withKnowledgePathClaims": [
+      "ai-steward",
+      "digital-worker",
+      "dc-01",
+      "dc-02",
+      "dc-03",
+      "dc-04",
+      "dc-05",
+      "dc-06",
+      "dc-07",
+      "dc-08",
+      "dc-09",
+      "dc-10",
+      "dc-12",
+      "dc-13",
+      "dc-14",
+      "dc-15",
+      "dc-16",
+      "dc-17",
+      "dc-01-01",
+      "dc-02-01",
+      "dc-02-02",
+      "dc-04-01",
+      "dc-04-02",
+      "dc-06-01",
+      "dc-06-02",
+      "dc-06-03",
+      "dc-06-04",
+      "dc-10-01",
+      "dc-10-02",
+      "dc-10-03",
+      "dc-11",
+      "dc-16-01",
+      "dc-16-02",
+      "dc-16-03",
+      "dc-16-04"
+    ],
+    "qwenStopTotal": 175,
+    "noModelBindingPlugin": 35,
+    "skillDirVariants": [
+      "{\"provider\":null,\"custom\":[\"<CORPS_HOME>/org/skills\"],\"bundled\":false}",
+      "{\"provider\":\"jianying-mcp\",\"custom\":null,\"bundled\":true}"
+    ]
+  },
+  "rows": [
+    {
+      "presetId": "preset-ai-steward",
+      "id": "ai-steward",
+      "name": "管家",
+      "order": 0,
+      "pluginCount": 13,
+      "mounts": {
+        "digitalCorps": true,
+        "bash": false,
+        "pwsh": false,
+        "web": false,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": false,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 13433,
+      "claims": {
+        "corpsTools": [
+          "corps_hire",
+          "corps_check",
+          "corps_review",
+          "corps_deliver",
+          "corps_open",
+          "corps_list",
+          "corps_stop",
+          "corps_reopen",
+          "corps_cloud_sync",
+          "corps_repair",
+          "corps_knowledge_ingest",
+          "corps_approve"
+        ],
+        "unmountedCorps": [],
+        "skillPaths": [],
+        "skillPathCount": 0,
+        "knowledgePathCount": 16,
+        "knowledgeFilesUnique": 10,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-digital-worker",
+      "id": "digital-worker",
+      "name": "数字员工",
+      "order": 7,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": false,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [],
+      "mcpServers": [],
+      "personaChars": 7530,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 0,
+        "knowledgePathCount": 6,
+        "knowledgeFilesUnique": 6,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-01",
+      "id": "dc-01",
+      "name": "人力（DC-01）",
+      "order": 20,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 15125,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 0,
+        "knowledgePathCount": 14,
+        "knowledgeFilesUnique": 10,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-02",
+      "id": "dc-02",
+      "name": "产品经理（DC-02）",
+      "order": 21,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 12701,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "cm-cloud"
+        ],
+        "skillPathCount": 2,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-03",
+      "id": "dc-03",
+      "name": "财务经理（DC-03）",
+      "order": 22,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 12714,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "cm-cloud"
+        ],
+        "skillPathCount": 2,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-04",
+      "id": "dc-04",
+      "name": "市场经理（DC-04）",
+      "order": 23,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 12786,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "cm-cloud"
+        ],
+        "skillPathCount": 2,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-05",
+      "id": "dc-05",
+      "name": "销售经理（DC-05）",
+      "order": 24,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 12730,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "cm-cloud"
+        ],
+        "skillPathCount": 2,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-06",
+      "id": "dc-06",
+      "name": "电商运营经理（DC-06）",
+      "order": 25,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 12695,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "cm-cloud"
+        ],
+        "skillPathCount": 2,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-07",
+      "id": "dc-07",
+      "name": "供应链经理（DC-07）",
+      "order": 26,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 12550,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "cm-cloud"
+        ],
+        "skillPathCount": 2,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-08",
+      "id": "dc-08",
+      "name": "售后经理（DC-08）",
+      "order": 27,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 12512,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "cm-cloud"
+        ],
+        "skillPathCount": 2,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-09",
+      "id": "dc-09",
+      "name": "硬件研发经理（DC-09）",
+      "order": 28,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 12629,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "cm-cloud"
+        ],
+        "skillPathCount": 2,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-10",
+      "id": "dc-10",
+      "name": "研发经理（DC-10）",
+      "order": 29,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 13822,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "cm-cloud"
+        ],
+        "skillPathCount": 2,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-12",
+      "id": "dc-12",
+      "name": "交付验收（DC-12）",
+      "order": 31,
+      "pluginCount": 12,
+      "mounts": {
+        "digitalCorps": true,
+        "bash": false,
+        "pwsh": false,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 13798,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire",
+          "corps_review"
+        ],
+        "unmountedCorps": [],
+        "skillPaths": [
+          "README.md"
+        ],
+        "skillPathCount": 1,
+        "knowledgePathCount": 13,
+        "knowledgeFilesUnique": 9,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-13",
+      "id": "dc-13",
+      "name": "设计经理（DC-13）",
+      "order": 32,
+      "pluginCount": 11,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": false,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10281,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 0,
+        "knowledgePathCount": 6,
+        "knowledgeFilesUnique": 6,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-14",
+      "id": "dc-14",
+      "name": "图像生成（DC-14）",
+      "order": 33,
+      "pluginCount": 11,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": false,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10460,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 0,
+        "knowledgePathCount": 6,
+        "knowledgeFilesUnique": 6,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-15",
+      "id": "dc-15",
+      "name": "版式设计（DC-15）",
+      "order": 34,
+      "pluginCount": 11,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": false,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10231,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 0,
+        "knowledgePathCount": 6,
+        "knowledgeFilesUnique": 6,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-16",
+      "id": "dc-16",
+      "name": "视频制作经理（DC-16）",
+      "order": 35,
+      "pluginCount": 16,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": true,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": "jianying-mcp",
+          "custom": null,
+          "bundled": true
+        },
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [
+        {
+          "id": "jianying-mcp",
+          "serverName": "jianying",
+          "transport": "stdio"
+        }
+      ],
+      "personaChars": 15797,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "happywan-director"
+        ],
+        "skillPathCount": 1,
+        "knowledgePathCount": 13,
+        "knowledgeFilesUnique": 7,
+        "qwenStopCount": 5,
+        "jianyingMention": 1
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-17",
+      "id": "dc-17",
+      "name": "款式设计（DC-17）",
+      "order": 36,
+      "pluginCount": 11,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": false,
+        "pwsh": false,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": true,
+        "present": true,
+        "compaction": false
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10319,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 0,
+        "knowledgePathCount": 6,
+        "knowledgeFilesUnique": 6,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-01-01",
+      "id": "dc-01-01",
+      "name": "体验评审（DC-01-01）",
+      "order": 40,
+      "pluginCount": 15,
+      "mounts": {
+        "digitalCorps": true,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 12931,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire",
+          "corps_pxf_review"
+        ],
+        "unmountedCorps": [],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 16,
+        "knowledgeFilesUnique": 12,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-02-01",
+      "id": "dc-02-01",
+      "name": "戒指产品策划（DC-02-01）",
+      "order": 41,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10555,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-02-02",
+      "id": "dc-02-02",
+      "name": "手串产品策划（DC-02-02）",
+      "order": 42,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10450,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-04-01",
+      "id": "dc-04-01",
+      "name": "竞品调研（DC-04-01）",
+      "order": 43,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10213,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-04-02",
+      "id": "dc-04-02",
+      "name": "页面设计（DC-04-02）",
+      "order": 44,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10475,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-06-01",
+      "id": "dc-06-01",
+      "name": "店铺运营（DC-06-01）",
+      "order": 45,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10412,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-06-02",
+      "id": "dc-06-02",
+      "name": "内容排期（DC-06-02）",
+      "order": 46,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10330,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-06-03",
+      "id": "dc-06-03",
+      "name": "大促运营（DC-06-03）",
+      "order": 47,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10353,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-06-04",
+      "id": "dc-06-04",
+      "name": "差评归因（DC-06-04）",
+      "order": 48,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10387,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-10-01",
+      "id": "dc-10-01",
+      "name": "权限管理（DC-10-01）",
+      "order": 49,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10139,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-10-02",
+      "id": "dc-10-02",
+      "name": "平台执行（DC-10-02）",
+      "order": 50,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10167,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-10-03",
+      "id": "dc-10-03",
+      "name": "页面开发（DC-10-03）",
+      "order": 51,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10519,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-11",
+      "id": "dc-11",
+      "name": "演示设计（DC-11）",
+      "order": 52,
+      "pluginCount": 14,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": false,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [],
+      "personaChars": 10671,
+      "claims": {
+        "corpsTools": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_deliver",
+          "corps_cloud_sync",
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [],
+        "skillPathCount": 1,
+        "knowledgePathCount": 15,
+        "knowledgeFilesUnique": 11,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-16-01",
+      "id": "dc-16-01",
+      "name": "视频编导（DC-16-01）",
+      "order": 53,
+      "pluginCount": 16,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": true,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": "jianying-mcp",
+          "custom": null,
+          "bundled": true
+        },
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [
+        {
+          "id": "jianying-mcp",
+          "serverName": "jianying",
+          "transport": "stdio"
+        }
+      ],
+      "personaChars": 14029,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "happywan-director"
+        ],
+        "skillPathCount": 1,
+        "knowledgePathCount": 12,
+        "knowledgeFilesUnique": 7,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-16-02",
+      "id": "dc-16-02",
+      "name": "视觉制作（DC-16-02）",
+      "order": 54,
+      "pluginCount": 16,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": true,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": "jianying-mcp",
+          "custom": null,
+          "bundled": true
+        },
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [
+        {
+          "id": "jianying-mcp",
+          "serverName": "jianying",
+          "transport": "stdio"
+        }
+      ],
+      "personaChars": 14721,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "happywan-director"
+        ],
+        "skillPathCount": 1,
+        "knowledgePathCount": 12,
+        "knowledgeFilesUnique": 7,
+        "qwenStopCount": 5,
+        "jianyingMention": 0
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-16-03",
+      "id": "dc-16-03",
+      "name": "声音字幕（DC-16-03）",
+      "order": 55,
+      "pluginCount": 16,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": true,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": "jianying-mcp",
+          "custom": null,
+          "bundled": true
+        },
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [
+        {
+          "id": "jianying-mcp",
+          "serverName": "jianying",
+          "transport": "stdio"
+        }
+      ],
+      "personaChars": 13983,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "happywan-director"
+        ],
+        "skillPathCount": 1,
+        "knowledgePathCount": 12,
+        "knowledgeFilesUnique": 7,
+        "qwenStopCount": 5,
+        "jianyingMention": 1
+      },
+      "modelConfigPlugins": []
+    },
+    {
+      "presetId": "preset-dc-16-04",
+      "id": "dc-16-04",
+      "name": "成片质检（DC-16-04）",
+      "order": 56,
+      "pluginCount": 16,
+      "mounts": {
+        "digitalCorps": false,
+        "bash": true,
+        "pwsh": true,
+        "web": true,
+        "mcpClient": true,
+        "fsWrite": true,
+        "fsSearch": true,
+        "skill": true,
+        "askUser": false,
+        "present": false,
+        "compaction": true
+      },
+      "skillDirs": [
+        {
+          "provider": "jianying-mcp",
+          "custom": null,
+          "bundled": true
+        },
+        {
+          "provider": null,
+          "custom": [
+            "<CORPS_HOME>/org/skills"
+          ],
+          "bundled": false
+        }
+      ],
+      "mcpServers": [
+        {
+          "id": "jianying-mcp",
+          "serverName": "jianying",
+          "transport": "stdio"
+        }
+      ],
+      "personaChars": 14224,
+      "claims": {
+        "corpsTools": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "unmountedCorps": [
+          "corps_stop",
+          "corps_open",
+          "corps_hire"
+        ],
+        "skillPaths": [
+          "happywan-director"
+        ],
+        "skillPathCount": 1,
+        "knowledgePathCount": 13,
+        "knowledgeFilesUnique": 7,
+        "qwenStopCount": 5,
+        "jianyingMention": 1
+      },
+      "modelConfigPlugins": []
+    }
+  ]
+}

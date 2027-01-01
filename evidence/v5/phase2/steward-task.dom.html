@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="ArmyWan-OS v5 管家对话入口：与门户任务台共用同一份工单存储。">
+  <title>ArmyWan 管家 · 周末慢启动｜小红书图文种草（双入口演示单）</title>
+  <link rel="icon" href="/portal/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/portal/tokens.css">
+  <link rel="stylesheet" href="/portal/v5.css">
+  <script src="/portal/steward.js" defer=""></script>
+</head>
+<body class="steward-body">
+  <header class="steward-top">
+    <a class="brand" href="/" aria-label="回到 ArmyWan 门户任务台">
+      <span class="brand-mark" aria-hidden="true">AW</span>
+      <span class="brand-word">ArmyWan <em>OS</em></span>
+      <span class="brand-v5">V5 · STEWARD</span>
+    </a>
+    <nav class="steward-topnav" aria-label="管家对话导航">
+      <a class="v5-btn ghost small" href="/#desk">← 门户任务台</a>
+      <a class="v5-btn ghost small" href="/#legion">军团</a>
+      <a class="v5-btn ghost small" href="/#delivery">交付</a>
+    </nav>
+  </header>
+
+  <main id="steward-root" class="v5 steward-main" aria-live="polite"><header class="v5-task-head">
+      <p class="v5-kicker">STEWARD CHAT · 管家对话</p>
+      <h1>管家对话：同一张工单的另一个入口</h1>
+      <p class="v5-lead">在对话里开单、看进度、接下一步。这里读写的每一张单，都和门户任务台共用同一份存储（<code>var/v5</code> · shared_with_portal: true），不是第二套数据。</p>
+      <div class="v5-row wrap">
+        <span class="v5-tag">全部 5 张</span>
+        <span class="v5-tag">待创始人确认 2</span>
+        <span class="v5-tag">管家队列 1</span>
+        <span class="v5-tag">已完成 2</span>
+        <button class="v5-btn ghost small" type="button" data-st-action="refresh">↻ 刷新</button>
+      </div>
+    </header><div class="steward-layout">
+      <aside class="steward-side">
+        <section class="v5-panel">
+      <div class="v5-panel-head"><div><p class="v5-kicker">SAY IT IN CHAT · 在对话里开单</p><h2>对管家说一句</h2></div></div>
+      <form class="steward-create" data-steward-form="create" novalidate="">
+        <label class="v5-field" for="st-intent"><span class="v5-label">一句话需求</span>
+          <textarea class="v5-textarea" id="st-intent" name="intent" rows="3" maxlength="2000" placeholder="例：帮我做一份开年全员会的 10 分钟演讲稿，先给大纲再定稿。" required=""></textarea></label>
+        <div class="v5-form-row">
+          <label class="v5-field" for="st-title"><span class="v5-label">标题（可选）</span><input class="v5-input" id="st-title" name="title" maxlength="120" placeholder="留空则由管家起标题"></label>
+          <label class="v5-field" for="st-family"><span class="v5-label">类型（可选）</span><select class="v5-select" id="st-family" name="task_family"><option value="">自动判断（推荐）</option><option value="content">内容生产</option><option value="research">调研取证</option><option value="product_brand">产品与品牌</option><option value="finance">经营财务</option><option value="ecommerce">电商运营</option><option value="acquisition">获客增长</option><option value="delivery">交付与验收</option><option value="engineering">研发与自动化</option><option value="people">人事与行政</option></select></label>
+        </div>
+        <button class="v5-btn primary" type="submit">交给管家开单 →</button>
+        <p class="v5-form-error" data-steward-error="" role="alert" hidden=""></p>
+      </form>
+      <p class="v5-muted v5-small">来源记为「管家对话」（<code>source=chat</code>），走 <code>POST /api/v5/steward/orders</code>。开单后，批准计划、唤醒岗位、验收等创始人决定仍到门户的同一张工作单里完成。</p>
+    </section>
+        <section class="v5-panel">
+      <div class="v5-row between"><p class="v5-kicker" style="margin:0">THREADS · 工单（5）</p><span class="v5-muted v5-small">按最近更新排序</span></div>
+      <div class="steward-thread" role="list">
+        <a class="steward-msg" role="listitem" href="#V5-20270101-135811-5ea228" data-order-link="V5-20270101-135811-5ea228" aria-current="true">
+          <div class="v5-msg-top"><span class="v5-tag">门户工作台</span><span class="v5-muted v5-small">2027-01-01 13:58</span></div>
+          <strong>周末慢启动｜小红书图文种草（双入口演示单）</strong>
+          <div class="v5-msg-next"><span class="v5-badge good">已完成 · 已验收</span> 下一步 · 已完成 · 已验收</div>
+          <div class="v5-muted v5-small v5-mono">V5-20270101-135811-5ea228</div>
+        </a><a class="steward-msg" role="listitem" href="#V5-20270101-135811-4ea0b5" data-order-link="V5-20270101-135811-4ea0b5">
+          <div class="v5-msg-top"><span class="v5-tag">管家对话</span><span class="v5-muted v5-small">2027-01-01 13:58</span></div>
+          <strong>差旅报销与发票对账（管家入口演示单）</strong>
+          <div class="v5-msg-next"><span class="v5-badge warn">待你批准计划与预算</span> 下一步 · 批准计划与预算</div>
+          <div class="v5-muted v5-small v5-mono">V5-20270101-135811-4ea0b5</div>
+        </a><a class="steward-msg" role="listitem" href="#V5-20270101-135751-5c397b" data-order-link="V5-20270101-135751-5c397b">
+          <div class="v5-msg-top"><span class="v5-tag">门户工作台</span><span class="v5-muted v5-small">2027-01-01 13:57</span></div>
+          <strong>周末慢启动｜小红书图文种草（双入口演示单）</strong>
+          <div class="v5-msg-next"><span class="v5-badge good">已完成 · 已验收</span> 下一步 · 已完成 · 已验收</div>
+          <div class="v5-muted v5-small v5-mono">V5-20270101-135751-5c397b</div>
+        </a><a class="steward-msg" role="listitem" href="#V5-20270101-135751-c72428" data-order-link="V5-20270101-135751-c72428">
+          <div class="v5-msg-top"><span class="v5-tag">管家对话</span><span class="v5-muted v5-small">2027-01-01 13:57</span></div>
+          <strong>差旅报销与发票对账（管家入口演示单）</strong>
+          <div class="v5-msg-next"><span class="v5-badge warn">待你批准计划与预算</span> 下一步 · 批准计划与预算</div>
+          <div class="v5-muted v5-small v5-mono">V5-20270101-135751-c72428</div>
+        </a><a class="steward-msg" role="listitem" href="#V5-20270101-135705-72ce0c" data-order-link="V5-20270101-135705-72ce0c">
+          <div class="v5-msg-top"><span class="v5-tag">门户工作台</span><span class="v5-muted v5-small">2027-01-01 13:57</span></div>
+          <strong>睡前关机仪式｜把手机放远，抱一会儿</strong>
+          <div class="v5-msg-next"><span class="v5-badge info">执行中</span> 下一步 · 管家执行中</div>
+          <div class="v5-muted v5-small v5-mono">V5-20270101-135705-72ce0c</div>
+        </a>
+      </div>
+    </section>
+        <section class="v5-panel flat">
+      <div class="v5-row between"><p class="v5-kicker" style="margin:0">WAITING FOR FOUNDER · 等你确认</p><span class="v5-tag">2</span></div>
+      <div class="v5-stack tight" style="margin-top:10px">
+        <a class="v5-order-card" href="/#task/V5-20270101-135811-4ea0b5">
+          <div class="v5-row between"><strong>差旅报销与发票对账（管家入口演示单）</strong><span class="v5-badge warn">待你批准计划与预算</span></div>
+          <div class="v5-next">批准计划与预算 <span class="v5-muted">→ 在门户工作单里完成</span></div>
+        </a><a class="v5-order-card" href="/#task/V5-20270101-135751-c72428">
+          <div class="v5-row between"><strong>差旅报销与发票对账（管家入口演示单）</strong><span class="v5-badge warn">待你批准计划与预算</span></div>
+          <div class="v5-next">批准计划与预算 <span class="v5-muted">→ 在门户工作单里完成</span></div>
+        </a>
+      </div>
+    </section>
+        <section class="v5-panel flat">
+          <p class="v5-kicker" style="margin-bottom:4px">API · 两个入口，一份数据</p>
+          <p class="v5-muted v5-small"><code>GET /api/v5/steward/state</code> 读管家视图；<code>POST /api/v5/steward/orders</code> 以 <code>source=chat</code> 开单；<code>GET /api/v5/state</code> 是门户任务台读的同一个 store。</p>
+        </section>
+      </aside>
+      <div class="steward-main" id="steward-detail"><section class="v5-stack">
+      <article class="v5-panel">
+        <div class="v5-row between wrap">
+          <div>
+            <p class="v5-kicker">SAME ORDER · 同一张工单</p>
+            <h2>周末慢启动｜小红书图文种草（双入口演示单）</h2>
+            <div class="v5-row wrap"><span class="v5-badge good">已完成 · 已验收</span><span class="v5-badge plain">来源：门户工作台</span><span class="v5-badge plain">内容生产</span><span class="v5-badge plain">当前版本 v2</span></div>
+          </div>
+          <div class="v5-row wrap"><a class="v5-btn primary small" href="/#task/V5-20270101-135811-5ea228">在门户打开这张单 ↗</a><button class="v5-btn ghost small" type="button" data-st-action="copy" data-copy="http://127.0.0.1:4318/#task/V5-20270101-135811-5ea228">复制门户链接</button></div>
+        </div>
+        <p class="v5-muted v5-small">工单号 <code>V5-20270101-135811-5ea228</code> · 两个入口同号：门户 <code>/#task/V5-20270101-135811-5ea228</code> ↔ 管家 <code>/steward#V5-20270101-135811-5ea228</code> · 同一存储 <code>var/v5</code> · 创建于 2027-01-01 13:58 · 更新于 2027-01-01 13:58</p>
+        <div class="v5-banner info"><span class="v5-banner-ico" aria-hidden="true">→</span><div class="v5-grow"><p>下一步：<strong>已完成 · 已验收</strong> — 验收版本 v2</p></div></div>
+        
+      </article>
+      <section class="v5-panel">
+      <div class="v5-panel-head"><div><p class="v5-kicker">CONVERSATION · 同一张单的对话</p><h2>谁在什么时候说了什么</h2><p>来自工单自己的 <code>activity</code>：门户上的操作、管家的交付、系统的阻塞，都在这条时间线里。</p></div><span class="v5-tag">16 条</span></div>
+      <div class="steward-chat"><div class="steward-bubble founder">
+            <span class="avatar" aria-hidden="true">你</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>创始人</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>门户工作台 创建工单：周末慢启动｜小红书图文种草（双入口演示单）（任务族：内容生产）</p></div>
+          </div><div class="steward-bubble steward">
+            <span class="avatar" aria-hidden="true">管</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>管家</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>管家拟了 4 步计划，粗估 32–66 分钟；预算冻结待批。</p></div>
+          </div><div class="steward-bubble founder">
+            <span class="avatar" aria-hidden="true">你</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>创始人</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>你批准了计划与预算（单笔上限 ¥20，含 2 个未定价步骤按上限内实报）。</p></div>
+          </div><div class="steward-bubble system">
+            <span class="avatar" aria-hidden="true">系</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>系统</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>计划已批准，管家开始执行。</p></div>
+          </div><div class="steward-bubble steward">
+            <span class="avatar" aria-hidden="true">管</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>管家</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>管家交付 s1「需求拆解与事实清单（v1）」→ v1（v1-01-copy.md，491 字节）。</p></div>
+          </div><div class="steward-bubble steward">
+            <span class="avatar" aria-hidden="true">管</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>管家</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>管家交付 s2「标题与正文起草（v1）」→ v1（v1-02-layout.md，475 字节）。</p></div>
+          </div><div class="steward-bubble steward">
+            <span class="avatar" aria-hidden="true">管</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>管家</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>管家交付 s3「视觉与版式制作（v1）」→ v1（v1-03-preflight.md，484 字节）。</p></div>
+          </div><div class="steward-bubble steward">
+            <span class="avatar" aria-hidden="true">管</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>管家</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>管家交付 s4「合规预检与交付验收（v1）」→ v1（v1-04-acceptance.md，487 字节）。</p></div>
+          </div><div class="steward-bubble system">
+            <span class="avatar" aria-hidden="true">系</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>系统</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>v1 已就绪，等待你验收。</p></div>
+          </div><div class="steward-bubble founder">
+            <span class="avatar" aria-hidden="true">你</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>创始人</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>你留了批注 AN-c6dded（引用：“睡前 30 分钟，把手机放远一点，抱一会儿”）：第二段请补一个具体使用场景，再说清楚这句的取舍。。</p></div>
+          </div><div class="steward-bubble system">
+            <span class="avatar" aria-hidden="true">系</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>系统</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>已通知管家按批注修订 v2。</p></div>
+          </div><div class="steward-bubble steward">
+            <span class="avatar" aria-hidden="true">管</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>管家</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>管家提交 v2 修订：s2「第二段：两个具体场景（v2，按批注修订）」（回应 1 条批注）。</p></div>
+          </div><div class="steward-bubble system">
+            <span class="avatar" aria-hidden="true">系</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>系统</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>1 条批注已在 v2 中回应，等待你重新验收。</p></div>
+          </div><div class="steward-bubble system">
+            <span class="avatar" aria-hidden="true">系</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>系统</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>v2 已就绪，等待你验收（批注已修订）。</p></div>
+          </div><div class="steward-bubble founder">
+            <span class="avatar" aria-hidden="true">你</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>创始人</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>你验收通过了 v2：v2 可以，按这个版本交付。。</p></div>
+          </div><div class="steward-bubble system">
+            <span class="avatar" aria-hidden="true">系</span>
+            <div class="bubble"><div class="v5-msg-top"><strong>系统</strong><span class="v5-muted v5-small">2027-01-01 13:58</span></div><p>工单完成并归档：交付物、批注修订记录、成本与验收单都在同一张单里。</p></div>
+          </div></div>
+    </section>
+      <section class="v5-panel">
+      <div class="v5-panel-head"><div><p class="v5-kicker">DELIVERABLES · 交付物</p><h2>这张单的交付物</h2><p>当前版本 v2 · 已验收 v2</p></div><span class="v5-tag">5 个文件</span></div>
+      <div class="v5-stack"><article class="v5-art is-current">
+      <div class="v5-art-head">
+        <div class="v5-row"><h4>第二段：两个具体场景（v2，按批注修订）</h4><span class="v5-badge info">v2</span><span class="v5-badge plain">markdown</span><span class="v5-muted v5-small">s2 · 标题与正文起草</span></div>
+        <div class="v5-row"><a class="v5-btn ghost small" href="/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-2-f080ef6d/raw" target="_blank" rel="noopener">打开</a><a class="v5-btn ghost small" href="/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-2-f080ef6d/raw?download=1" download="">下载</a></div>
+      </div>
+      <div class="v5-art-meta"><span class="v5-mono">v2-s2-layout.md</span><span>448 B</span><span>管家交付于 2027-01-01 13:58</span></div>
+      <p class="v5-art-note">按 founder 批注修订</p>
+    </article></div><details class="v5-more"><summary>历史版本（4 个文件）</summary><div class="v5-stack"><article class="v5-art">
+      <div class="v5-art-head">
+        <div class="v5-row"><h4>需求拆解与事实清单（v1）</h4><span class="v5-badge plain">v1</span><span class="v5-badge plain">markdown</span><span class="v5-muted v5-small">s1 · 需求拆解与事实清单</span></div>
+        <div class="v5-row"><a class="v5-btn ghost small" href="/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-de78e371/raw" target="_blank" rel="noopener">打开</a><a class="v5-btn ghost small" href="/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-de78e371/raw?download=1" download="">下载</a></div>
+      </div>
+      <div class="v5-art-meta"><span class="v5-mono">v1-01-copy.md</span><span>491 B</span><span>管家交付于 2027-01-01 13:58</span></div>
+      <p class="v5-art-note">v5 Phase 2 双入口演示交付</p>
+    </article><article class="v5-art">
+      <div class="v5-art-head">
+        <div class="v5-row"><h4>标题与正文起草（v1）</h4><span class="v5-badge plain">v1</span><span class="v5-badge plain">markdown</span><span class="v5-muted v5-small">s2 · 标题与正文起草</span></div>
+        <div class="v5-row"><a class="v5-btn ghost small" href="/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-eeb71280/raw" target="_blank" rel="noopener">打开</a><a class="v5-btn ghost small" href="/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-eeb71280/raw?download=1" download="">下载</a></div>
+      </div>
+      <div class="v5-art-meta"><span class="v5-mono">v1-02-layout.md</span><span>475 B</span><span>管家交付于 2027-01-01 13:58</span></div>
+      <p class="v5-art-note">v5 Phase 2 双入口演示交付</p>
+    </article><article class="v5-art">
+      <div class="v5-art-head">
+        <div class="v5-row"><h4>视觉与版式制作（v1）</h4><span class="v5-badge plain">v1</span><span class="v5-badge plain">markdown</span><span class="v5-muted v5-small">s3 · 视觉与版式制作</span></div>
+        <div class="v5-row"><a class="v5-btn ghost small" href="/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-66ec8f3c/raw" target="_blank" rel="noopener">打开</a><a class="v5-btn ghost small" href="/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-66ec8f3c/raw?download=1" download="">下载</a></div>
+      </div>
+      <div class="v5-art-meta"><span class="v5-mono">v1-03-preflight.md</span><span>484 B</span><span>管家交付于 2027-01-01 13:58</span></div>
+      <p class="v5-art-note">v5 Phase 2 双入口演示交付</p>
+    </article><article class="v5-art">
+      <div class="v5-art-head">
+        <div class="v5-row"><h4>合规预检与交付验收（v1）</h4><span class="v5-badge plain">v1</span><span class="v5-badge plain">markdown</span><span class="v5-muted v5-small">s4 · 合规预检与交付验收</span></div>
+        <div class="v5-row"><a class="v5-btn ghost small" href="/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-c594cb7d/raw" target="_blank" rel="noopener">打开</a><a class="v5-btn ghost small" href="/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-c594cb7d/raw?download=1" download="">下载</a></div>
+      </div>
+      <div class="v5-art-meta"><span class="v5-mono">v1-04-acceptance.md</span><span>487 B</span><span>管家交付于 2027-01-01 13:58</span></div>
+      <p class="v5-art-note">v5 Phase 2 双入口演示交付</p>
+    </article></div></details>
+    </section>
+      <section class="v5-panel flat">
+      <div class="v5-panel-head"><div><p class="v5-kicker">STEWARD TURN · 下一步怎么接</p><h2>目前没有待办</h2><p>验收版本 v2</p></div></div>
+      <p class="v5-muted v5-small" style="margin-bottom:4px">待交付步骤：所有步骤已完成。</p>
+      <p class="v5-label">管家在自己的终端里运行（CLI 入口同样写这份共享存储）：</p>
+      <pre class="v5-pre" id="steward-cmd">node apps/steward/v5-chat.mjs show --order V5-20270101-135811-5ea228</pre>
+      <div class="v5-row wrap"><button class="v5-btn ghost small" type="button" data-st-action="copy" data-copy="node apps/steward/v5-chat.mjs show --order V5-20270101-135811-5ea228">复制命令</button></div>
+      <details class="v5-more"><summary>管家 CLI 全部命令（apps/steward/v5-chat.mjs）</summary><div class="v5-stack tight" style="margin-top:8px"><div><p class="v5-kicker" style="margin-bottom:2px">create</p><pre class="v5-pre">node apps/steward/v5-chat.mjs order --intent "&lt;一句话需求&gt;" --title "&lt;标题&gt;" [--family 内容生产]</pre></div><div><p class="v5-kicker" style="margin-bottom:2px">deliver</p><pre class="v5-pre">node apps/steward/v5-chat.mjs deliver --order &lt;id&gt; --step s2 --title "&lt;交付物标题&gt;" --file &lt;绝对路径&gt; [--kind markdown]</pre></div><div><p class="v5-kicker" style="margin-bottom:2px">cost</p><pre class="v5-pre">node apps/steward/v5-chat.mjs cost --order &lt;id&gt; --cny 0.8 --note "&lt;依据&gt;"  |  --unknown --note "账单未出"</pre></div><div><p class="v5-kicker" style="margin-bottom:2px">block</p><pre class="v5-pre">node apps/steward/v5-chat.mjs block --order &lt;id&gt; --reason "&lt;阻塞原因&gt;"</pre></div><div><p class="v5-kicker" style="margin-bottom:2px">revise</p><pre class="v5-pre">node apps/steward/v5-chat.mjs deliver --order &lt;id&gt; --step s2 --file &lt;v2 文件&gt; --title "&lt;标题&gt;" --summary "按批注修订 v2"</pre></div><div><p class="v5-kicker" style="margin-bottom:2px">list</p><pre class="v5-pre">node apps/steward/v5-chat.mjs show --order &lt;id&gt; | node apps/steward/v5-chat.mjs list</pre></div></div></details>
+    </section>
+    </section></div>
+    </div></main>
+
+  <noscript>
+    <div class="steward-noscript">
+      <p>管家对话需要 JavaScript。你也可以直接调用接口：</p>
+      <p><code>GET /api/v5/steward/state</code> · <code>POST /api/v5/steward/orders</code> · <code>GET /api/v5/state</code></p>
+    </div>
+  </noscript>
+
+
+</body></html>

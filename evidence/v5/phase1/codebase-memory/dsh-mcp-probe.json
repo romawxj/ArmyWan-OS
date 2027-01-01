@@ -1,0 +1,43 @@
+{
+  "schema": "armywan.v5.cbm-dsh-mcp-probe.v1",
+  "captured_at": "2027-01-01T14:10:04+08:00",
+  "evidence_kind": "real_dsh_mounted_mcp_tool_results",
+  "context": "After the team lead installed @armywan/dsh-v5-mcp-servers (link:E:/ArmyWan/integrations/v5-capabilities/mcp-servers-bundle) into the live desktop profile, the DSH session exposed the codebase-memory MCP tools and these calls were made through that mounted server.",
+  "tool_calls": [
+    {
+      "tool": "mcp__codebase-memory__list_projects",
+      "arguments": { "detail": "identity", "limit": 20 },
+      "result_text": "projects: 1  (cols: name root_path branch)\n  armywan-os E:/ArmyWan main\ntotal: 1\nreturned: 1\nhas_more: false"
+    },
+    {
+      "tool": "mcp__codebase-memory__search_graph",
+      "arguments": {
+        "project": "armywan-os",
+        "name_pattern": "^createManualWorkOrder$",
+        "limit": 5,
+        "max_output_tokens": 4000,
+        "format": "json"
+      },
+      "result_json": {
+        "qn_rule": "qn = qn_prefix == \"\" ? name : qn_prefix + \".\" + name",
+        "cols": ["name", "label", "lines", "in", "out"],
+        "groups": [
+          {
+            "qn_prefix": "armywan-os.packages.manual-delivery",
+            "file": "packages/manual-delivery/index.mjs",
+            "rows": [["createManualWorkOrder", "Function", "42-149", 3, 10]]
+          }
+        ],
+        "total": 1,
+        "returned": 1,
+        "count": 1,
+        "has_more": false,
+        "truncated": false
+      }
+    }
+  ],
+  "notes": [
+    "This probe proves a real DSH->mcp-manager->codebase-memory invocation path; it does not by itself prove automatic graph refresh or any write operation.",
+    "The deterministic measured comparison against full-repo reads remains in evidence/v5/phase1/codebase-memory/benchmark.json."
+  ]
+}

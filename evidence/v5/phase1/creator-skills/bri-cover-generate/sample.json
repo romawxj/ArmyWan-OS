@@ -1,0 +1,184 @@
+{
+  "schema": "armywan.v5.creator-skill-sample.v1",
+  "skill": "bri-cover-generate",
+  "role": "图文岗",
+  "purpose": "视频封面四比例成品（观点输出型/实操型）",
+  "generated_at_utc": "2027-01-01T05:42:32.392Z",
+  "invocation_kind": "deterministic_local_sample",
+  "model_generated": false,
+  "provenance": {
+    "skill_dir": "skills/creator-selected/bri-cover-generate",
+    "skill_md": "skills/creator-selected/bri-cover-generate/SKILL.md",
+    "skill_md_sha256": "1ef5391bcc7704e4ea5b9e602f814597ea7f300177294c2c02a9e6ad1749d81e",
+    "source_json": {
+      "skill": "bri-cover-generate",
+      "workflow": "cover",
+      "source_repo": "bridge-wang/creator-skills",
+      "source_url": "https://github.com/bridge-wang/creator-skills",
+      "source_commit": "c31a289a3d5a25944e4f61847eb081f067b5594a",
+      "license": "MIT",
+      "upstream_path": "skills/bri-cover-generate/SKILL.md",
+      "copied": "2027-01-01, from local clone",
+      "copied_files": "23 files; assets/fonts/ (约 43MB 的 NotoSansSC/SourceHanSerifSC 字体) 未复制，见本文件 omitted 说明",
+      "screening_record": "docs/v3/skill-screening.md",
+      "trial_evidence": "evidence/v3/rq-312/cover",
+      "omitted": [
+        "assets/fonts/NotoSansSC-Variable.ttf",
+        "assets/fonts/SourceHanSerifSC-Bold.otf",
+        "assets/fonts/LICENSE.txt",
+        "assets/fonts/NotoSansSC-OFL.txt",
+        "assets/fonts/provenance.json"
+      ],
+      "note": "脚本与规范文本已复制；字体未复制，本地未运行 Python 封面渲染，试跑为规范级。"
+    }
+  },
+  "checks": {
+    "branch_opinion_selected": true,
+    "four_ratio_plus_overview_planned": true,
+    "honest_not_rendered": true,
+    "blockers_recorded": true,
+    "no_fake_images_or_success_claim": true
+  },
+  "overall_passed": true,
+  "sample": {
+    "fixture_note": "仅验证观点输出型（opinion）分支的规划字段与四比例交付契约；没有渲染任何 PNG，因为本机缺少 Pillow/NumPy、Swift/Apple Vision，且没有真实用户视频。",
+    "branch": "opinion",
+    "branch_reason": "演示选择；真实新任务未指定类型时须先单选确认，不可代选。",
+    "inputs": {
+      "product_title_lines": [
+        "侧睡脖子",
+        "总悬空？"
+      ],
+      "motif": "问号",
+      "video": "TODO/用户原视频.mp4（未提供）",
+      "title_author_confirmed": false
+    },
+    "planned_outputs": [
+      {
+        "ratio": "3:4",
+        "file": "TODO/封面/3x4.png"
+      },
+      {
+        "ratio": "4:3",
+        "file": "TODO/封面/4x3.png"
+      },
+      {
+        "ratio": "9:16",
+        "file": "TODO/封面/9x16.png"
+      },
+      {
+        "ratio": "16:9",
+        "file": "TODO/封面/16x9.png"
+      },
+      {
+        "ratio": "overview",
+        "file": "TODO/封面/总预览图.jpg"
+      }
+    ],
+    "pipeline_steps": [
+      "python3 scripts/cover.py --type opinion doctor",
+      "python3 scripts/cover.py --type opinion prepare --video '<真实视频路径>' --title '侧睡脖子·总悬空？'",
+      "python3 scripts/cover.py sample --job '<job.json>' --times <已确认时间>",
+      "python3 scripts/cover.py candidates --job '<job.json>' --times <时间> --motif 问号",
+      "python3 scripts/cover.py finalize --job '<job.json>' --pick <A/B/C>",
+      "python3 scripts/cover.py deliver --job '<job.json>'"
+    ],
+    "render_attempted": false,
+    "rendered_images": [],
+    "blockers": [
+      "Python 3.12.4 is available via `py -3.12` (Python 3.12.4), but Pillow/NumPy are not: `py -c import PIL; print('PIL', PIL.__version__)` → exit 1 (Traceback (most recent call last):).",
+      "Skill's opinion branch requires Swift and Apple Vision (SKILL.md:48); host is win32 and `swift --version` failed: ENOENT.",
+      "No real user video or title provided; preparing a real cover is out of scope for this fixture."
+    ],
+    "environment_probe": [
+      {
+        "command": "python --version",
+        "ran": true,
+        "available": false,
+        "exit_code": 9009,
+        "error": null,
+        "first_line": null
+      },
+      {
+        "command": "python3 --version",
+        "ran": true,
+        "available": false,
+        "exit_code": 9009,
+        "error": null,
+        "first_line": null
+      },
+      {
+        "command": "py --version",
+        "ran": true,
+        "available": true,
+        "exit_code": 0,
+        "error": null,
+        "first_line": "Python 3.13.5"
+      },
+      {
+        "command": "py -3.12 --version",
+        "ran": true,
+        "available": true,
+        "exit_code": 0,
+        "error": null,
+        "first_line": "Python 3.12.4"
+      },
+      {
+        "command": "py -c import PIL; print('PIL', PIL.__version__)",
+        "ran": true,
+        "available": false,
+        "exit_code": 1,
+        "error": null,
+        "first_line": "Traceback (most recent call last):"
+      },
+      {
+        "command": "py -c import numpy; print('numpy', numpy.__version__)",
+        "ran": true,
+        "available": false,
+        "exit_code": 1,
+        "error": null,
+        "first_line": "Traceback (most recent call last):"
+      },
+      {
+        "command": "ffmpeg -version",
+        "ran": true,
+        "available": true,
+        "exit_code": 0,
+        "error": null,
+        "first_line": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+      },
+      {
+        "command": "ffprobe -version",
+        "ran": true,
+        "available": true,
+        "exit_code": 0,
+        "error": null,
+        "first_line": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+      },
+      {
+        "command": "whisper-cli --version",
+        "ran": false,
+        "available": false,
+        "exit_code": null,
+        "error": "ENOENT",
+        "first_line": null
+      },
+      {
+        "command": "C:\\Users\\<user>\\.local\\bin\\uv.exe --version",
+        "ran": true,
+        "available": true,
+        "exit_code": 0,
+        "error": null,
+        "first_line": "uv 0.13.0 (4ecd0eff2 2026-10-09 x86_64-pc-windows-msvc)"
+      },
+      {
+        "command": "swift --version",
+        "ran": false,
+        "available": false,
+        "exit_code": null,
+        "error": "ENOENT",
+        "first_line": null
+      }
+    ]
+  }
+}

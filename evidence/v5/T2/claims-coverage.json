@@ -1,0 +1,154 @@
+{
+  "schema": "armywan.t2.claims-coverage.v1",
+  "evaluated_at": "2027-01-01T06:16:01.526Z",
+  "source_post": "deliverables/v5/T2/copy/post.json",
+  "source_ledger": "deliverables/v5/T2/copy/claims.json",
+  "total_factual_claims": 10,
+  "hypotheses": 6,
+  "sourced_process_facts": 4,
+  "covered": 10,
+  "coverage_ratio": 1,
+  "verified_external_product_facts": 0,
+  "verified_external_source_count": 0,
+  "recommendations_excluded_from_denominator": 13,
+  "founder_acceptance": "PENDING",
+  "claims": [
+    {
+      "id": "H1",
+      "kind": "product_fact",
+      "status": "hypothesis",
+      "excerpt_found": true,
+      "evidence_ref": null,
+      "ok": true
+    },
+    {
+      "id": "H2",
+      "kind": "product_fact",
+      "status": "hypothesis",
+      "excerpt_found": true,
+      "evidence_ref": null,
+      "ok": true
+    },
+    {
+      "id": "H3",
+      "kind": "product_fact",
+      "status": "hypothesis",
+      "excerpt_found": true,
+      "evidence_ref": null,
+      "ok": true
+    },
+    {
+      "id": "H4",
+      "kind": "product_fact",
+      "status": "hypothesis",
+      "excerpt_found": true,
+      "evidence_ref": null,
+      "ok": true
+    },
+    {
+      "id": "H5",
+      "kind": "experience",
+      "status": "hypothesis",
+      "excerpt_found": true,
+      "evidence_ref": null,
+      "ok": true
+    },
+    {
+      "id": "H6",
+      "kind": "experience",
+      "status": "hypothesis",
+      "excerpt_found": true,
+      "evidence_ref": null,
+      "ok": true
+    },
+    {
+      "id": "S1",
+      "kind": "process_fact",
+      "status": "sourced",
+      "excerpt_found": true,
+      "evidence_ref": "evidence/v5/T2/video-generation-record.json",
+      "ok": true
+    },
+    {
+      "id": "S2",
+      "kind": "process_fact",
+      "status": "sourced",
+      "excerpt_found": true,
+      "evidence_ref": "evidence/v5/T2/order.json",
+      "ok": true
+    },
+    {
+      "id": "S3",
+      "kind": "process_fact",
+      "status": "sourced",
+      "excerpt_found": true,
+      "evidence_ref": "evidence/v5/T2/data-pack-gap.json",
+      "ok": true
+    },
+    {
+      "id": "S4",
+      "kind": "process_fact",
+      "status": "sourced",
+      "excerpt_found": true,
+      "evidence_ref": "evidence/v5/T2/order.json",
+      "ok": true
+    }
+  ],
+  "recommendations": [
+    {
+      "excerpt": "睡前十分钟，把手机屏幕朝下放到够不着的地方，抱起一只“月亮”，发会儿呆。",
+      "found": true
+    },
+    {
+      "excerpt": "1️⃣ 手机放到够不着的地方，打开勿扰",
+      "found": true
+    },
+    {
+      "excerpt": "2️⃣ 关掉大灯，只留一盏床头灯",
+      "found": true
+    },
+    {
+      "excerpt": "3️⃣ 抱起枕头，发会儿呆，不做别的",
+      "found": true
+    },
+    {
+      "excerpt": "4️⃣ 困了就把枕头放好，关灯",
+      "found": true
+    },
+    {
+      "excerpt": "它不承诺任何功效，只是给“该放下手机了”一个看得见的信号。",
+      "found": true
+    },
+    {
+      "excerpt": "不承诺任何功效",
+      "found": true
+    },
+    {
+      "excerpt": "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍",
+      "found": true
+    },
+    {
+      "excerpt": "不承诺任何功效 · 未发布 · AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍",
+      "found": true
+    },
+    {
+      "excerpt": "配图为 qwen_video_generate 视频抽帧（AI 生成画面，非实拍）",
+      "found": true
+    },
+    {
+      "excerpt": "把屏幕朝下，世界安静一半",
+      "found": true
+    },
+    {
+      "excerpt": "抱一会儿，发会儿呆，不刷了",
+      "found": true
+    },
+    {
+      "excerpt": "今晚，给自己一个“关机”理由",
+      "found": true
+    }
+  ],
+  "problems": [],
+  "ok": true,
+  "note": "所有产品/体验断言都是显式假设（无创始人数据包）；被计为 sourced 的只是流程事实（配图 AI 生成、示例草稿、无商业合作/未发布），不是产品功效或市场事实。不存在经核实的真实产品事实。"
+}

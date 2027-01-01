@@ -1,0 +1,19 @@
+﻿✔ checked-in capabilities-status.json has 7 rows, existing evidence, honest jianying block (11.8624ms)
+✔ captured session skill catalog is required for the Agent-Reach mount evidence path (10.5639ms)
+✔ inspectLiveProfile counts 35 preset rows only from installed bundle files (18.2869ms)
+✔ a 34/35 preset bundle is not reported as mounted (10.5402ms)
+✔ generator is dynamic: MCP-only profile mounts 3 MCP rows, not the preset skills (20.683ms)
+✔ writeCapabilitiesStatus produces self-consistent snapshot + status for a full fixture root (176.6119ms)
+✔ generator with a profile that has none of the bundle rows mounts nothing (no hard-coded true) (123.8037ms)
+✔ generator with missing agent-reach catalog does not claim the mount (19.1586ms)
+✔ research evidence reproduces raw stdout SHA-256, canonical item hashes, timestamps and verbatim quotes offline (5.549ms)
+✔ codebase-memory benchmark evidence records a real graph read and the measured reduction arithmetic (1.3693ms)
+✔ director evidence keeps seven stages, clean/recovery equality and the SVG-only limit (1.1428ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 618.0844

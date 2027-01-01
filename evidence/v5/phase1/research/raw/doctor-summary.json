@@ -1,0 +1,137 @@
+{
+  "schema": "armywan.v5.agent-reach-doctor-summary.v1",
+  "captured_at_utc": "2027-01-01T06:17:38.440Z",
+  "source": "agent-reach doctor (trimmed summary, no capability_summary duplication)",
+  "version": "1.6.3",
+  "ok": true,
+  "channels": [
+    {
+      "channel": "github",
+      "level": "default",
+      "status": "ready",
+      "problems": [],
+      "verified_actions": [
+        "search",
+        "read"
+      ],
+      "checked_at": "2027-01-01T05:26:21Z"
+    },
+    {
+      "channel": "twitter",
+      "level": "experimental",
+      "status": "not_added",
+      "problems": [],
+      "hint": "agent-reach add twitter"
+    },
+    {
+      "channel": "youtube",
+      "level": "default",
+      "status": "ready",
+      "problems": [],
+      "verified_actions": [
+        "read",
+        "search",
+        "subtitle"
+      ],
+      "checked_at": "2027-01-01T05:26:21Z"
+    },
+    {
+      "channel": "reddit",
+      "level": "optional",
+      "status": "not_added",
+      "problems": [],
+      "hint": "agent-reach add reddit"
+    },
+    {
+      "channel": "facebook",
+      "level": "experimental",
+      "status": "not_added",
+      "problems": [],
+      "hint": "agent-reach add facebook"
+    },
+    {
+      "channel": "instagram",
+      "level": "experimental",
+      "status": "not_added",
+      "problems": [],
+      "hint": "agent-reach add instagram"
+    },
+    {
+      "channel": "bilibili",
+      "level": "default",
+      "status": "broken",
+      "problems": [
+        "live check failed: subtitle"
+      ],
+      "checked_at": "2027-01-01T05:26:21Z"
+    },
+    {
+      "channel": "xiaohongshu",
+      "level": "optional",
+      "status": "not_added",
+      "problems": [],
+      "hint": "agent-reach add xiaohongshu"
+    },
+    {
+      "channel": "linkedin",
+      "level": "optional",
+      "status": "not_added",
+      "problems": [],
+      "hint": "agent-reach add linkedin"
+    },
+    {
+      "channel": "boss",
+      "level": "optional",
+      "status": "not_added",
+      "problems": [],
+      "hint": "agent-reach add boss"
+    },
+    {
+      "channel": "v2ex",
+      "level": "default",
+      "status": "ready",
+      "problems": [],
+      "verified_actions": [
+        "hot",
+        "node",
+        "read",
+        "user"
+      ],
+      "checked_at": "2027-01-01T05:26:21Z"
+    },
+    {
+      "channel": "xueqiu",
+      "level": "optional",
+      "status": "not_added",
+      "problems": [],
+      "hint": "agent-reach add xueqiu"
+    },
+    {
+      "channel": "xiaoyuzhou",
+      "level": "optional",
+      "status": "not_added",
+      "problems": [],
+      "hint": "agent-reach add xiaoyuzhou"
+    },
+    {
+      "channel": "web",
+      "level": "default",
+      "status": "ready",
+      "problems": [],
+      "verified_actions": [
+        "search",
+        "read"
+      ],
+      "checked_at": "2027-01-01T05:26:21Z"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "bili-cli",
+      "owner": "agent-reach",
+      "scope": "private",
+      "version": "0.6.2"
+    }
+  ],
+  "note": "doctor marks bilibili broken because its live subtitle check failed; the research drill is a point-in-time snapshot from earlier the same day where bilibili search/read calls returned ok; no bilibili subtitle call was made. bilibili doctor state can change between runs; ask before enabling login-gated subtitle."
+}

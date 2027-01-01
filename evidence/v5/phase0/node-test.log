@@ -1,0 +1,20 @@
+✔ package.json is an installable DSH bundle manifest (name, dsh.bundle.patch, exports) (10.8516ms)
+✔ 35 real presets: ids/order/name/description match legacy source and audit (2.3583ms)
+✔ generated cordis.patch.yml is byte-fresh (build --check) and matches report sha256 (450.0822ms)
+✔ cleanup: no @local plugin rows, stale roots, dead skill paths or Qwen stop-order contradictions remain (13.3779ms)
+✔ §5.2 model binding: every preset carries exactly one router row with its audited model (1.1006ms)
+✔ model-router behaviour: selects provider/model on agent/created, never guesses or throws (0.8426ms)
+✔ §6 skill mounts: real, mountable dirs with SKILL.md; exact per-preset customSkillDirs; bridge for director (8.4686ms)
+✔ MCP (audit D12): no duplicate jianying rows in presets; reuse installed dsh-jianying-mcp bundle; planned MCPs not claimed (8.4064ms)
+✔ roster.json: 35 rows, 10 on-duty, roles/profiles/pools/models/skills/MCP match meta and audit (5.4429ms)
+✔ portal contract: apps/portal/v5-model.mjs presetsFromRoster accepts the roster and yields 35 presets + 10 duty (3.3758ms)
+✔ roles/mapping.md: 35 complete rows, generated from the same meta; build_roster --check passes (224.0179ms)
+✔ model-registry.yaml assigned_roles: legacy contract untouched (schema-locked) and v5 bindings tracked separately (11.2498ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1108.7794

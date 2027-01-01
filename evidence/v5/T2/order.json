@@ -1,0 +1,1364 @@
+{
+  "schema": "armywan.v5.t2.order-record.v1",
+  "record_id": "T2-72ce0c",
+  "generated_at": "2027-01-01T14:16:01.396+08:00",
+  "task": {
+    "id": "T2",
+    "name": "图文种草",
+    "family": "content",
+    "family_label": "内容生产",
+    "platform": "xiaohongshu",
+    "order_id": "V5-20270101-135705-72ce0c"
+  },
+  "order_id": "V5-20270101-135705-72ce0c",
+  "source": "portal",
+  "task_family": "content",
+  "task_family_label": "内容生产",
+  "title": "睡前关机仪式｜把手机放远，抱一会儿",
+  "status_at_snapshot": "awaiting_acceptance",
+  "status_label": "待你验收",
+  "next_action": {
+    "owner": "founder",
+    "label": "验收 v1",
+    "href": "#task/V5-20270101-135705-72ce0c",
+    "hint": "看交付物 / 留批注，满意后点验收；有批注则管家修订 v2"
+  },
+  "original_words": "做一组小红书图文种草：主题「睡前关机仪式」，给睡前爱刷手机的人一个放下手机的温柔理由。示例产品：月光睡眠抱枕 Moonlit Hug（无创始人数据包，产品名称/55×35cm/可拆洗针织外套/弯月形小挂饰均为假设示例，全文显著标注）。需要：标题、正文、封面图、5 张内页多图排版、合规预检无 BLOCK、可评审 HTML 预览与 PNG 拼版。只用示例假设，不写功效，不发布。",
+  "original_words_source": "portal order.intent (created from evidence/v5/T2/portal/create-request.json, verbatim lead brief)",
+  "order_links": {
+    "portal": "/#task/V5-20270101-135705-72ce0c",
+    "steward": "/steward#V5-20270101-135705-72ce0c",
+    "portal_api": "/api/v5/orders/V5-20270101-135705-72ce0c",
+    "steward_api": "/api/v5/steward/state"
+  },
+  "timestamps": {
+    "task_dispatched_at": "2027-01-01T13:17:37+08:00",
+    "task_dispatched_note": "ACP timestamp of lead dispatch message (m00002), the start of T2 work in this session.",
+    "task_claimed_at": "2027-01-01T13:17:47+08:00",
+    "first_copy_written_at": "2027-01-01T13:22:48.225+08:00",
+    "v1_compliance_pass_at": "2027-01-01T05:24:22.001Z",
+    "qwen_image_attempts_at": "2027-01-01T13:25:00+08:00 (first) – 13:25:31+08:00 (last); recorded 13:26:56+08:00",
+    "v2_compliance_pass_at": "2027-01-01T05:27:41.422Z",
+    "video_clips_generated_at": [
+      "2027-01-01T05:33:31.602Z",
+      "2027-01-01T05:35:21.810Z",
+      "2027-01-01T05:37:13.432Z",
+      "2027-01-01T05:38:49.573Z"
+    ],
+    "post_v3_written_at": "2027-01-01T13:43:19+08:00",
+    "v3_compliance_pass_at": "2027-01-01T05:44:41.353Z",
+    "final_images_written_at": "2027-01-01T13:49:15–16+08:00",
+    "contact_sheet_written_at": "2027-01-01T05:49:18.228Z",
+    "final_vision_qa_pass_at": "2027-01-01T13:49:53+08:00",
+    "video_record_recorded_at": "2027-01-01T05:50:09.966Z",
+    "cost_estimate_recorded_at": "2027-01-01T13:51:00+08:00",
+    "portal_first_live_seen_at": "2027-01-01T13:54:34+08:00",
+    "portal_order_created_at": "2027-01-01T05:57:05.094Z",
+    "portal_plan_approved_at": "2027-01-01T05:57:39.344Z",
+    "portal_wake_recorded_at": "2027-01-01T05:57:39.365Z",
+    "preview_html_written_at": "2027-01-01T06:12:08.308Z",
+    "order_created_at": "2027-01-01T05:57:05.094Z",
+    "draft_ready_at": "2027-01-01T13:49:53+08:00",
+    "draft_ready_at_basis": "Final vision-QA PASS on the assembled draft (post v3 + 6 images + contact sheet + compliance PASS). preview.html and order.json are packaging produced later; the content work was completed BEFORE the portal order was created (13:57:05Z) because the lead asked to use the existing outputs. draftMin will therefore be negative — this is the real order, not an error.",
+    "delivered_at": "2027-01-01T06:13:48.840Z",
+    "first_artifact_delivered_at": "2027-01-01T06:08:11.102Z",
+    "completed_at": null,
+    "accepted_at": null,
+    "snapshot_captured_at": "2027-01-01T14:16:01.396+08:00",
+    "snapshot_file": "evidence/v5/T2/portal/order-after-batch2.json"
+  },
+  "work_timeline": [
+    {
+      "at": "2027-01-01T13:17:37+08:00",
+      "event": "lead 分派 T2 任务（图文种草 evidence pack）",
+      "evidence": "ACP message m00002; team task task-12"
+    },
+    {
+      "at": "2027-01-01T13:17:47+08:00",
+      "event": "领取 task-12",
+      "evidence": "team_task_list owner=v5-t2-social revision"
+    },
+    {
+      "at": "2027-01-01T13:22:48+08:00",
+      "event": "v1 文案 + claims 初稿写入（已归档 copy-v1/）",
+      "evidence": "evidence/v5/T2/copy-v1/post.json (mtime)"
+    },
+    {
+      "at": "2027-01-01T13:24:22+08:00",
+      "event": "v1 合规预检 PASS（0 BLOCK / 0 WARN / 1 INFO AI 标识）",
+      "evidence": "evidence/v5/T2/compliance/v1/report-main.json"
+    },
+    {
+      "at": "2027-01-01T13:25:00+08:00",
+      "event": "qwen_image_generate 6 次尝试（1 次本地参数校验失败 + 5 次 HTTP 403，全部未生成图片）",
+      "evidence": "evidence/v5/T2/image-generation-attempts.json"
+    },
+    {
+      "at": "2027-01-01T13:27:41+08:00",
+      "event": "v2 文案：qwen 图片不可用 → 改本地程序化插画并重写 claims/声明；合规 PASS",
+      "evidence": "evidence/v5/T2/compliance/v2/report-main.json"
+    },
+    {
+      "at": "2027-01-01T13:30:32+08:00",
+      "event": "vision QA v2 拼版：发现手机横条与拉链小瑕疵（后修）",
+      "evidence": "evidence/v5/T2/vision-qa.json calls[0]"
+    },
+    {
+      "at": "2027-01-01T13:30:52+08:00",
+      "event": "lead 指示改用 qwen_video_generate 生成真实视频抽帧替换插画",
+      "evidence": "ACP message m00310; transcript in context summary"
+    },
+    {
+      "at": "2027-01-01T13:33:31+08:00",
+      "event": "happywan 视频 A 生成成功（1080P, 3s）",
+      "evidence": "evidence/v5/T2/generated/clips/qwen-video-manifest.jsonl"
+    },
+    {
+      "at": "2027-01-01T13:35:21+08:00",
+      "event": "视频 B 生成成功（720P, 3s）",
+      "evidence": "video-generation-record.json"
+    },
+    {
+      "at": "2027-01-01T13:37:13+08:00",
+      "event": "视频 C 生成成功（720P, 3s）",
+      "evidence": "video-generation-record.json"
+    },
+    {
+      "at": "2027-01-01T13:38:49+08:00",
+      "event": "视频 D 生成成功（720P, 3s；评估后未用于最终卡片）",
+      "evidence": "video-generation-record.json"
+    },
+    {
+      "at": "2027-01-01T13:43:19+08:00",
+      "event": "post v3 + claims v2：正文/标题/声明改写为「视频抽帧 AI 画面（非实拍）」",
+      "evidence": "deliverables/v5/T2/copy/post.json, claims.json"
+    },
+    {
+      "at": "2027-01-01T13:44:41+08:00",
+      "event": "v3 合规预检 PASS（主输入 0/0/1；敏感性变体与阴性对照均运行）",
+      "evidence": "evidence/v5/T2/compliance/report-main.json, preflight-run-log.json"
+    },
+    {
+      "at": "2027-01-01T13:46:22+08:00",
+      "event": "vision QA v3 六卡：指出尾图构图/脚注换行/对比度问题",
+      "evidence": "evidence/v5/T2/vision-qa.json"
+    },
+    {
+      "at": "2027-01-01T13:47:33+08:00",
+      "event": "vision QA 备选尾图帧 → 选定 A@2.4s",
+      "evidence": "evidence/v5/T2/vision-qa.json"
+    },
+    {
+      "at": "2027-01-01T13:48:54+08:00",
+      "event": "vision QA 修订版：要求修 caption 裁切、脚注孤立点、提高 scrim",
+      "evidence": "evidence/v5/T2/vision-qa.json"
+    },
+    {
+      "at": "2027-01-01T13:49:15+08:00",
+      "event": "6 张 1080×1440 终稿图片写入 deliverables/v5/T2/images/",
+      "evidence": "file mtimes; images-manifest.json"
+    },
+    {
+      "at": "2027-01-01T13:49:18+08:00",
+      "event": "contact-sheet.png（3×2，2704×1924）写入",
+      "evidence": "file mtime"
+    },
+    {
+      "at": "2027-01-01T13:49:53+08:00",
+      "event": "vision QA 终检 PASS（4 复核 + 拼版）；DRAFT READY",
+      "evidence": "evidence/v5/T2/vision-qa.json"
+    },
+    {
+      "at": "2027-01-01T13:50:09+08:00",
+      "event": "video-generation-record.json 定稿（4 clips / 12s / 抽帧映射）",
+      "evidence": "evidence/v5/T2/video-generation-record.json"
+    },
+    {
+      "at": "2027-01-01T13:51:00+08:00",
+      "event": "cost-estimate.json 更新：实际成本未确认；估算 USD 0.60–2.40",
+      "evidence": "evidence/v5/T2/cost-estimate.json"
+    },
+    {
+      "at": "2027-01-01T13:54:34+08:00",
+      "event": "v5 portal 首次 HTTP 200 可用（此前 404）；GET /api/v5/state 获取 CSRF",
+      "evidence": "evidence/v5/T2/portal/"
+    },
+    {
+      "at": "2027-01-01T13:57:05+08:00",
+      "event": "POST /api/v5/orders → HTTP 201，真实门户单创建（source=portal，awaiting_plan_approval）",
+      "evidence": "evidence/v5/T2/portal/create-response.json"
+    },
+    {
+      "at": "2027-01-01T13:57:39+08:00",
+      "event": "POST approve-plan（allow_unpriced=true）→ 200；POST wake dc-04-02 → 200（WK-20270101-f767e7）；status in_progress",
+      "evidence": "evidence/v5/T2/portal/order-after-approval.json, portal-actions-log.json"
+    },
+    {
+      "at": "2027-01-01T06:12:08.308Z",
+      "event": "自包含 HTML 排版预览 preview.html 生成",
+      "evidence": "deliverables/v5/T2/layout/preview.html"
+    },
+    {
+      "at": "2027-01-01T14:16:01.396+08:00",
+      "event": "order.json / evidence-index / docs/v5/T2.md 定稿；通过 steward CLI 将产出逐项挂回 s1–s4；等待创始人验收（PENDING）",
+      "evidence": "evidence/v5/T2/portal/ & docs/v5/T2.md"
+    }
+  ],
+  "portal_snapshot_summary": {
+    "snapshot_file": "evidence/v5/T2/portal/order-after-batch2.json",
+    "status": "awaiting_acceptance",
+    "created_at": "2027-01-01T05:57:05.094Z",
+    "approved_at": "2027-01-01T05:57:39.344Z",
+    "updated_at": "2027-01-01T06:13:48.840Z",
+    "budget_status": "approved",
+    "budget_actual": {
+      "cny": null,
+      "status": "unconfirmed",
+      "note": "未确认：尚无实际账单登记",
+      "recorded_at": null,
+      "entries": 0
+    },
+    "artifacts_count": 25,
+    "artifacts": [
+      {
+        "id": "AR-1-9137cb5c",
+        "title": "T2 需求拆解 + 事实/假设清单 + 数据包缺口",
+        "step_id": "s1",
+        "kind": "markdown",
+        "at": null
+      },
+      {
+        "id": "AR-1-f963f126",
+        "title": "数据包缺口核查（无创始人数据包）",
+        "step_id": "s1",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-c61a5fdc",
+        "title": "小红书图文文案 v3（标题/正文/配文/话题标签）",
+        "step_id": "s2",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-dadb7aaf",
+        "title": "声明与引用清单 v2（H1–H6 假设 / S1–S4 来源）",
+        "step_id": "s2",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-676691da",
+        "title": "引用覆盖核对结果（10/10 = 100%）",
+        "step_id": "s2",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-010be81c",
+        "title": "01 封面 · 睡前关机仪式（1080×1440）",
+        "step_id": "s3",
+        "kind": "image",
+        "at": null
+      },
+      {
+        "id": "AR-1-93e56596",
+        "title": "02 手机放远一点（1080×1440）",
+        "step_id": "s3",
+        "kind": "image",
+        "at": null
+      },
+      {
+        "id": "AR-1-5b07ffc4",
+        "title": "03 抱起这只“月亮”（1080×1440）",
+        "step_id": "s3",
+        "kind": "image",
+        "at": null
+      },
+      {
+        "id": "AR-1-65ea2a70",
+        "title": "04 针织细节（1080×1440）",
+        "step_id": "s3",
+        "kind": "image",
+        "at": null
+      },
+      {
+        "id": "AR-1-18260830",
+        "title": "05 关大灯，留一盏小夜灯（1080×1440）",
+        "step_id": "s3",
+        "kind": "image",
+        "at": null
+      },
+      {
+        "id": "AR-1-c1e5a7ba",
+        "title": "06 收尾：今晚给自己一个“关机”理由（1080×1440）",
+        "step_id": "s3",
+        "kind": "image",
+        "at": null
+      },
+      {
+        "id": "AR-1-c8eb8423",
+        "title": "六图拼版 contact sheet（3×2，1596×1680）",
+        "step_id": "s3",
+        "kind": "image",
+        "at": null
+      },
+      {
+        "id": "AR-1-045fa4e1",
+        "title": "图像来源清单（raw frame/clip/final sha256）",
+        "step_id": "s3",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-0235c643",
+        "title": "合规预检报告（PASS · 0 BLOCK / 0 WARN / 1 INFO）",
+        "step_id": "s4",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-049c9283",
+        "title": "验收单（PENDING，未签字）",
+        "step_id": "s4",
+        "kind": "markdown",
+        "at": null
+      },
+      {
+        "id": "AR-1-d5f418ec",
+        "title": "可评审 HTML 预览（自包含，内联 CSS + base64 图）",
+        "step_id": "s3",
+        "kind": "html",
+        "at": null
+      },
+      {
+        "id": "AR-1-5ac579e1",
+        "title": "生成链路记录：4 条 happywan 视频 / 12s",
+        "step_id": "s3",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-2b8426e7",
+        "title": "qwen_image_generate 尝试记录（0 产出）",
+        "step_id": "s3",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-1f55024b",
+        "title": "合规预检运行日志（4 runs）",
+        "step_id": "s4",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-6b35cbb9",
+        "title": "视觉 QA 记录（6 次 qwen_vision_inspect）",
+        "step_id": "s4",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-573f745f",
+        "title": "成本估算（实际未确认）",
+        "step_id": "s4",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-b0d4904a",
+        "title": "订单记录 order.json（source=portal）",
+        "step_id": "s4",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-43e4dd3f",
+        "title": "同单双入口证明 dual-entry-proof.json",
+        "step_id": "s4",
+        "kind": "json",
+        "at": null
+      },
+      {
+        "id": "AR-1-40dd2332",
+        "title": "证据索引 evidence-index.md",
+        "step_id": "s4",
+        "kind": "markdown",
+        "at": null
+      },
+      {
+        "id": "AR-1-d079250a",
+        "title": "T2 交付说明 docs/v5/T2.md",
+        "step_id": "s4",
+        "kind": "markdown",
+        "at": null
+      }
+    ],
+    "activity_tail": [
+      {
+        "at": "2027-01-01T06:13:48.521Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「订单记录 order.json（source=portal）」→ v1（order.json，54814 字节）。"
+      },
+      {
+        "at": "2027-01-01T06:13:48.521Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。"
+      },
+      {
+        "at": "2027-01-01T06:13:48.615Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「同单双入口证明 dual-entry-proof.json」→ v1（dual-entry-proof.json，2534 字节）。"
+      },
+      {
+        "at": "2027-01-01T06:13:48.615Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。"
+      },
+      {
+        "at": "2027-01-01T06:13:48.727Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「证据索引 evidence-index.md」→ v1（evidence-index.md，31502 字节）。"
+      },
+      {
+        "at": "2027-01-01T06:13:48.727Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。"
+      },
+      {
+        "at": "2027-01-01T06:13:48.840Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「T2 交付说明 docs/v5/T2.md」→ v1（T2.md，23781 字节）。"
+      },
+      {
+        "at": "2027-01-01T06:13:48.840Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。"
+      }
+    ]
+  },
+  "original_words_is_illustrative": true,
+  "founder_data_pack": {
+    "present": false,
+    "organization_files": null,
+    "evidence": "evidence/v5/T2/data-pack-gap.json",
+    "note": "无创始人数据包：所有产品事实与第一人称体验均为例示假设，不是来自创始人的真实数据；全文与每张图片均标注「AI 生成（示例草稿）/ 产品信息为假设 / 示意画面（非实拍）」。",
+    "details": {
+      "schema": "armywan.t2.data-pack-gap.v1",
+      "checked_at": "2027-01-01T05:24:07.468Z",
+      "founder_data_pack_present": false,
+      "conclusion": "No founder data pack exists for T2. Therefore all product, audience, material and experiential statements in the post are illustrative hypotheses (H1–H6), explicitly tagged in the copy; founder acceptance is PENDING and no signature is recorded.",
+      "checks": [
+        {
+          "path": "organization/",
+          "exists": true,
+          "files_found": 0,
+          "result": "empty — no founder/organization profile or data pack files"
+        },
+        {
+          "path": "knowledge/sources.yaml",
+          "exists": true,
+          "sha256": "d8eccc08570533eaaabdda742b6e93f1b481b7e561202fee6186fd804f45120f",
+          "source_count": 2,
+          "source_ids": [
+            "knowledge:armywan-architecture-directive",
+            "knowledge:staging-release-policy"
+          ],
+          "source_classes": [
+            "internal",
+            "internal"
+          ],
+          "result": "only 2 internal directive/policy sources; intentionally no verified product/audience/efficacy/brand sources (file header states so)"
+        },
+        {
+          "path": "knowledge/research-briefs/latest.json",
+          "exists": true,
+          "sha256": "8d4b2878f8b87d58445b1c4cd191253aa57f5580592ed9bf471d9efac97f40b3",
+          "brief_id": "rb-e74c5708da82",
+          "topic": "智能睡眠抱枕：七类知识源内容证据简报",
+          "provenance_class": "synthetic-fixture",
+          "provenance": {
+            "adapter": "local-fixture",
+            "network": "none",
+            "synthetic": true,
+            "corpus": "evidence/v3/rq-302/fixtures/corpus.json",
+            "upstream_repo": "https://github.com/Panniantong/Agent-Reach",
+            "upstream_commit": "6b0b283ef90c6078ba1e49d84bfd8b1b24b05722",
+            "note": "本地合成夹具；未调用真实 Agent-Reach 或任何网络渠道；数字与账号均为合成，不代表真实平台内容。"
+          },
+          "usable_as_verified_product_fact": false,
+          "result": "synthetic-fixture research brief (fixture.armywan.local, network:none, synthetic:true) — NOT a founder data pack and NOT real evidence. It is not cited as fact in the post."
+        },
+        {
+          "path": "knowledge/research-sources.yaml",
+          "exists": true,
+          "sha256": "7e1bee114a9800717f2ae14e1a49b2ea5d995676f29323b7144d11145263e7c9",
+          "synthetic_fixture": true,
+          "usable_as_verified_product_fact": false,
+          "result": "registry for the synthetic fixture brief only"
+        },
+        {
+          "path": "work-orders/",
+          "exists": true,
+          "order_dirs": [
+            "WO-20270101-032734-b5a6bb"
+          ],
+          "is_founder_data_pack": false,
+          "result": "pre-existing legacy WO-20270101-032734-b5a6bb (portal console intake) is a work order, not a founder product data pack"
+        }
+      ],
+      "consequence": {
+        "product_name_size_material_shape": "hypothesis H1–H4 (illustrative example agreed with T1)",
+        "first_person_experience": "hypothesis H5–H6 (示例设定, not a real user testimonial)",
+        "external_verified_fact_count": 0,
+        "founder_acceptance": "PENDING"
+      }
+    }
+  },
+  "founder_acceptance": {
+    "status": "PENDING",
+    "signer": null,
+    "signature": null,
+    "signed_at": null,
+    "evidence": "evidence/v5/T2/founder-acceptance.json",
+    "note": "创始人未验收、未签字、未授权发布。验收单为 PENDING 模板；plan 批准/唤醒是 v5-t2-social 经门户 API 代行的演示操作，不等于验收。"
+  },
+  "founder_acceptance_pending": true,
+  "founder_acceptance_status": "PENDING",
+  "rework_count": 2,
+  "rework_count_definition": "内容修订轮数（v1→v2→v3 共 2 轮）；不含内部视觉 QA 修复 3 轮与创始人批注 0 轮。",
+  "rework_log": [
+    {
+      "id": "R1",
+      "kind": "content_revision",
+      "from": "post v1",
+      "to": "post v2",
+      "at": "2027-01-01T13:27:41+08:00",
+      "trigger": "qwen_image_generate 不可用（5×HTTP 403，见 image-generation-attempts.json）",
+      "change": "从「照片风真实商品图」改为本地程序化示意插画；正文/标题/声明改写为 AI 生成 + 示意插画 + 假设示例；claims 同步。",
+      "compliance": {
+        "before": "v1 PASS",
+        "after": "v2 PASS (cmp-da189655b9a9)"
+      },
+      "evidence": [
+        "evidence/v5/T2/copy-v1/",
+        "evidence/v5/T2/compliance/v2/report-main.json"
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "content_revision",
+      "from": "post v2",
+      "to": "post v3",
+      "at": "2027-01-01T13:43:19+08:00",
+      "trigger": "lead 13:30:52 指示：改用 qwen_video_generate 真实生成的视频抽帧作为实际生成图片，替换插画",
+      "change": "4 条 happywan 3s 视频 → ffmpeg 抽帧 → Pillow 排版 6 张 1080×1440；post v3 / claims v2 把「示意插画」改为「视频抽帧（AI 生成画面，非实拍）」；v2 插画降级为 superseded 归档。",
+      "compliance": {
+        "before": "v2 PASS",
+        "after": "v3 PASS (cmp-8def045fcfe8)"
+      },
+      "evidence": [
+        "evidence/v5/T2/video-generation-record.json",
+        "evidence/v5/T2/images-manifest.json",
+        "evidence/v5/T2/compliance/report-main.json"
+      ]
+    }
+  ],
+  "layout_qa_fix_rounds": 3,
+  "layout_qa_log": [
+    {
+      "round": 1,
+      "at": "2027-01-01T13:30:32+08:00",
+      "target": "v2 插画拼版",
+      "finding": "02-phone 手机上有深色横条；拉链拉头略抽象",
+      "fix": "修 alpha 合成；后整体被 v3 替换",
+      "status": "superseded"
+    },
+    {
+      "round": 2,
+      "at": "2027-01-01T13:46:22+08:00",
+      "target": "v3 初版六卡",
+      "finding": "尾图 D 方形抱枕不符弯月形；脚注换行、局部对比度偏低",
+      "fix": "尾图改用 A@2.4s；调 footer 换行；scrim 加深",
+      "status": "fixed"
+    },
+    {
+      "round": 3,
+      "at": "2027-01-01T13:48:54+08:00",
+      "target": "v3 修订",
+      "finding": "拼版 caption 被裁、脚注悬挂孤立句点、底部对比度不足",
+      "fix": "caption 宽度/字号调整、脚注合并、scrim alpha 提高、重拼版",
+      "status": "fixed; final QA PASS 13:49:53"
+    }
+  ],
+  "founder_annotation_rounds": 0,
+  "rework_summary": {
+    "content_revision_rounds": 2,
+    "layout_qa_fix_rounds": 3,
+    "founder_annotation_rounds": 0,
+    "total_self_revision_passes": 5
+  },
+  "roles_and_models": {
+    "executor": {
+      "name": "v5-t2-social",
+      "role": "teammate/subagent of lead; all T2 evidence produced in this session",
+      "model": "deepseek-v4.1-flash-1214",
+      "note": "model as stated in this DSH session environment"
+    },
+    "orchestrator": {
+      "name": "lead",
+      "role": "root agent, assigned task-12; model not independently observed in T2 evidence"
+    },
+    "plan_assigned_roles": [
+      {
+        "step": "s1",
+        "title": "需求拆解与事实清单",
+        "outputs": "需求拆解 + 事实/假设清单",
+        "owner_preset": "ai-steward",
+        "owner_name": "管家（AI Steward）",
+        "owner_model": "glm-5.3",
+        "owner_group": "管家",
+        "needs_wake": false,
+        "plan_state_at_snapshot": "done",
+        "started_at": "2027-01-01T06:08:11.102Z",
+        "completed_at": "2027-01-01T06:08:11.102Z",
+        "observed_executor": "v5-t2-social (this DSH subagent) — no invocation of the assigned role model was observed for T2"
+      },
+      {
+        "step": "s2",
+        "title": "标题与正文起草",
+        "outputs": "标题 + 正文 + 话题标签",
+        "owner_preset": "dc-04",
+        "owner_name": "市场经理（DC-04）",
+        "owner_model": "deepseek-v4.1-flash-1214",
+        "owner_group": "市场品牌",
+        "needs_wake": false,
+        "plan_state_at_snapshot": "done",
+        "started_at": "2027-01-01T06:08:11.371Z",
+        "completed_at": "2027-01-01T06:08:11.371Z",
+        "observed_executor": "v5-t2-social (this DSH subagent) — no invocation of the assigned role model was observed for T2"
+      },
+      {
+        "step": "s3",
+        "title": "视觉与版式制作",
+        "outputs": "封面 + 内页多图 + 可评审预览",
+        "owner_preset": "dc-04-02",
+        "owner_name": "页面设计（DC-04-02）",
+        "owner_model": "deepseek-v4.1-flash-1214",
+        "owner_group": "市场品牌",
+        "needs_wake": true,
+        "plan_state_at_snapshot": "done",
+        "started_at": "2027-01-01T06:08:11.783Z",
+        "completed_at": "2027-01-01T06:08:11.783Z",
+        "observed_executor": "v5-t2-social (this DSH subagent) — no invocation of the assigned role model was observed for T2"
+      },
+      {
+        "step": "s4",
+        "title": "合规预检与交付验收",
+        "outputs": "合规预检结论 + 验收单",
+        "owner_preset": "dc-12",
+        "owner_name": "交付验收（DC-12）",
+        "owner_model": "glm-5.3",
+        "owner_group": "交付验收",
+        "needs_wake": false,
+        "plan_state_at_snapshot": "done",
+        "started_at": "2027-01-01T06:08:12.607Z",
+        "completed_at": "2027-01-01T06:08:12.607Z",
+        "observed_executor": "v5-t2-social (this DSH subagent) — no invocation of the assigned role model was observed for T2"
+      }
+    ],
+    "plan_assignment_disclosure": "门户计划把 s1–s4 分别指派给 管家（glm-5.3）、市场经理 DC-04（deepseek-v4.1-flash-1214）、页面设计 DC-04-02（deepseek-v4.1-flash-1214）、交付验收 DC-12（glm-5.3）；这些岗位模型在本单中没有被实际调用/观测到。s1–s3 的内容与交付由 v5-t2-social 用本地工具和 qwen 工具实际完成并挂回原单；不把计划指派写成模型执行。",
+    "ai_models_observed": [
+      {
+        "model": "happywan",
+        "provider_channel": "happywan.video",
+        "tool": "qwen_video_generate",
+        "calls": 4,
+        "succeeded": 4,
+        "role": "生成 4 条 3s 竖屏视频；用于最终 6 张图（A/B/C 的 6 个抽帧）"
+      },
+      {
+        "model": "qwen3.8-flash (as reported by tool result)",
+        "provider_channel": "qwen_vision_inspect",
+        "tool": "qwen_vision_inspect",
+        "calls": 6,
+        "succeeded": 6,
+        "role": "辅助视觉 QA（不替代创始人验收）"
+      },
+      {
+        "models": [
+          "wan2.7-image-pro",
+          "wan2.7-image",
+          "qwen-image-3.0-pro",
+          "qwen-image-2.0-pro",
+          "qwen-image-2.0"
+        ],
+        "tool": "qwen_image_generate",
+        "calls": 6,
+        "succeeded": 0,
+        "role": "全部被 403/参数校验拒绝，无图片产出"
+      }
+    ],
+    "founder_side": "本单由 v5-t2-social 经门户 API 代行创建、批准计划（allow_unpriced=true）并确认唤醒 dc-04-02；均为演示操作，不是创始人验收，也未伪造签字。"
+  },
+  "calls": {
+    "image_generation": {
+      "tool": "qwen_image_generate",
+      "attempted": 6,
+      "local_validation_failures": 1,
+      "http_403": 5,
+      "api_calls": 5,
+      "succeeded": 0,
+      "images_returned": 0,
+      "files_written": 0,
+      "models_tried": [
+        "wan2.7-image-pro",
+        "wan2.7-image",
+        "qwen-image-3.0-pro",
+        "qwen-image-2.0-pro",
+        "qwen-image-2.0"
+      ],
+      "attempts": [
+        {
+          "n": 1,
+          "at": "2027-01-01T13:25:00+08:00",
+          "model": "wan2.7-image-pro",
+          "http_status": null,
+          "request_id": null,
+          "result": "local validation error BEFORE any API call: output_dir must stay inside the session workspace (E:\\dsh-workspace); got E:/ArmyWan/deliverables/v5/T2/images/raw",
+          "outcome": "local validation error BEFORE any API call: output_dir must stay inside the session workspace (E:\\dsh-workspace); got E:/ArmyWan/deliverables/v5/T2/images/raw"
+        },
+        {
+          "n": 2,
+          "at": "2027-01-01T13:25:08+08:00",
+          "model": "wan2.7-image-pro",
+          "http_status": 403,
+          "request_id": "95c7f7c0-bc39-9bbe-a820-f8bacecd66f9",
+          "result": "HTTP 403",
+          "outcome": "the image request was refused: HTTP 403: Access denied by API-Key restrictions. (request_id 95c7f7c0-bc39-9bbe-a820-f8bacecd66f9) — the API key is missing or expired, or this account is not entitled to the model; generation works with one of: qwen-image-3.0-pro, qwen-image-2.0-pro, qwen-image-2.0, wan2.7-image, wan2.7-image-pro"
+        },
+        {
+          "n": 3,
+          "at": "2027-01-01T13:25:15+08:00",
+          "model": "wan2.7-image",
+          "http_status": 403,
+          "request_id": "0fb93928-ee33-9e06-864b-1492b685163e",
+          "result": "HTTP 403",
+          "outcome": "the image request was refused: HTTP 403: Access denied by API-Key restrictions. (request_id 0fb93928-ee33-9e06-864b-1492b685163e)"
+        },
+        {
+          "n": 4,
+          "at": "2027-01-01T13:25:24+08:00",
+          "model": "qwen-image-3.0-pro",
+          "http_status": 403,
+          "request_id": "d43dbea4-4e56-9940-b7ef-4d948bda6089",
+          "result": "HTTP 403",
+          "outcome": "the image request was refused: HTTP 403: Access denied by API-Key restrictions. (request_id d43dbea4-4e56-9940-b7ef-4d948bda6089)"
+        },
+        {
+          "n": 5,
+          "at": "2027-01-01T13:25:28+08:00",
+          "model": "qwen-image-2.0-pro",
+          "http_status": 403,
+          "request_id": "f7485f8e-09da-9826-b8ad-c48f64426cb7",
+          "result": "HTTP 403",
+          "outcome": "the image request was refused: HTTP 403: Access denied by API-Key restrictions. (request_id f7485f8e-09da-9826-b8ad-c48f64426cb7)"
+        },
+        {
+          "n": 6,
+          "at": "2027-01-01T13:25:31+08:00",
+          "model": "qwen-image-2.0",
+          "http_status": 403,
+          "request_id": "93c91cf0-d926-9f68-9dc3-541efe6d8a1d",
+          "result": "HTTP 403",
+          "outcome": "the image request was refused: HTTP 403: Access denied by API-Key restrictions. (request_id 93c91cf0-d926-9f68-9dc3-541efe6d8a1d)"
+        }
+      ],
+      "evidence": "evidence/v5/T2/image-generation-attempts.json"
+    },
+    "video_generation": {
+      "tool": "qwen_video_generate",
+      "provider_channel": "happywan.video",
+      "model": "happywan",
+      "total": 4,
+      "succeeded": 4,
+      "failed": 0,
+      "total_seconds": 12,
+      "clips": [
+        {
+          "tag": "A",
+          "task_id": "aefe1f94-1b32-4222-98d4-dd63249a294a",
+          "request_id": "0557fdf2-f84a-9176-b00b-635a9cae9615",
+          "resolution": "1080P",
+          "duration_s": 3,
+          "created_at": "2027-01-01T05:33:31.602Z",
+          "file": "evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4",
+          "bytes": 8460418,
+          "sha256": "79f156176722015b21fc32ef7459192d72aced58fd052ffb3c91ec9795014310",
+          "used_in_final": true
+        },
+        {
+          "tag": "B",
+          "task_id": "303dcd96-a124-4861-9807-0b34275b0e65",
+          "request_id": "f4f92d00-9166-9438-ad3d-d2357f231943",
+          "resolution": "720P",
+          "duration_s": 3,
+          "created_at": "2027-01-01T05:35:21.810Z",
+          "file": "evidence/v5/T2/generated/clips/video_20270101_133521_1.mp4",
+          "bytes": 1672251,
+          "sha256": "4662280c9585eb730730f71b3a4ec420abef0166f95ae578b6985feed437e0f3",
+          "used_in_final": true
+        },
+        {
+          "tag": "C",
+          "task_id": "775b5bc1-80f5-4aa5-b0a9-6a6b3ab41097",
+          "request_id": "2d65c01c-ac37-964c-9001-8b35b59ca8c8",
+          "resolution": "720P",
+          "duration_s": 3,
+          "created_at": "2027-01-01T05:37:13.432Z",
+          "file": "evidence/v5/T2/generated/clips/video_20270101_133713_1.mp4",
+          "bytes": 2641625,
+          "sha256": "4748882fc47a303aadb72b5789777d9d12fc71c12cd11c13b42008594716fc5d",
+          "used_in_final": true
+        },
+        {
+          "tag": "D",
+          "task_id": "4411c2e9-4d9d-48e1-928c-b0880e5a2b01",
+          "request_id": "377b7e1a-93ca-998f-99f2-0b1ae89bac37",
+          "resolution": "720P",
+          "duration_s": 3,
+          "created_at": "2027-01-01T05:38:49.573Z",
+          "file": "evidence/v5/T2/generated/clips/video_20270101_133849_1.mp4",
+          "bytes": 2994900,
+          "sha256": "634a878d603de3afbb5107d5552e339503871c66d3f809aacb1f1d17b5dc8396",
+          "used_in_final": false
+        }
+      ],
+      "frames_extracted": 6,
+      "evidence": "evidence/v5/T2/video-generation-record.json"
+    },
+    "vision_qa": {
+      "tool": "qwen_vision_inspect",
+      "model_reported": "qwen3.8-flash",
+      "calls": 6,
+      "at": [
+        "2027-01-01T13:30:32+08:00",
+        "2027-01-01T13:41:34+08:00",
+        "2027-01-01T13:46:22+08:00",
+        "2027-01-01T13:47:33+08:00",
+        "2027-01-01T13:48:54+08:00",
+        "2027-01-01T13:49:53+08:00"
+      ],
+      "note": "Three rounds of visual QA were done with the available vision tool (model name is what the tool reported). It is an auxiliary automated check; the founder acceptance remains PENDING. 6 calls total (2 on the superseded v2 illustration set, 4 on the v3 video-frame cards). Exact call timestamps are +08:00.",
+      "evidence": "evidence/v5/T2/vision-qa.json"
+    },
+    "local_tools": [
+      "node skills/armywan-content-preflight/scripts/compliance-preflight.mjs (4 runs: main + 2 sensitivity + 1 negative control)",
+      "node evidence/v5/T2/scripts/render_layout.py ← python + Pillow + numpy (6 images + contact sheet)",
+      "ffmpeg frame extraction from 4 happywan clips",
+      "node evidence/v5/T2/scripts/*.mjs (claims verify, order builder, preview builder, portal calls)",
+      "node tools/check-v5-delivery.mjs --json (ledger check)"
+    ],
+    "portal_http": {
+      "endpoints_used": [
+        "GET /api/v5/state",
+        "POST /api/v5/orders",
+        "POST /api/v5/orders/<id>/approve-plan",
+        "POST /api/v5/legion/presets/dc-04-02/wake",
+        "GET /api/v5/orders/<id>",
+        "GET /api/v5/steward/state",
+        "node apps/steward/v5-chat.mjs deliver ..."
+      ],
+      "create": {
+        "http_status": 201,
+        "at": "2027-01-01T13:57:05+08:00"
+      },
+      "actions": [
+        {
+          "at": "2027-01-01T05:57:39.357Z",
+          "label": "approve-plan",
+          "method": "POST",
+          "url": "http://127.0.0.1:4318/api/v5/orders/V5-20270101-135705-72ce0c/approve-plan",
+          "body": {
+            "allow_unpriced": true,
+            "note": "T2 证据单（演示）：由 v5-t2-social 经门户 API 代行「批准计划与预算」，允许 s2/s3 两个未定价步骤在单笔上限 ¥20 内实报；不是创始人验收，founder acceptance 仍 PENDING。"
+          },
+          "http_status": 200
+        },
+        {
+          "at": "2027-01-01T05:57:39.374Z",
+          "label": "wake-dc-04-02",
+          "method": "POST",
+          "url": "http://127.0.0.1:4318/api/v5/legion/presets/dc-04-02/wake",
+          "body": {
+            "confirmed": true,
+            "reason": "T2 证据单 s3「视觉与版式制作」负责岗位 dc-04-02 当前休眠；由 v5-t2-social 代行演示确认唤醒（非验收）。",
+            "orderId": "V5-20270101-135705-72ce0c",
+            "order_id": "V5-20270101-135705-72ce0c"
+          },
+          "http_status": 200
+        },
+        {
+          "at": "2027-01-01T05:57:39.379Z",
+          "label": "get-order-after-approval",
+          "method": "GET",
+          "url": "http://127.0.0.1:4318/api/v5/orders/V5-20270101-135705-72ce0c",
+          "http_status": 200
+        }
+      ],
+      "artifacts_at_snapshot": 25,
+      "snapshot_status": "awaiting_acceptance",
+      "evidence": "evidence/v5/T2/portal/"
+    }
+  },
+  "cost": {
+    "status": "未确认",
+    "actual": null,
+    "actual_usd": null,
+    "actual_cny": null,
+    "currency": "USD (policy estimates only); portal budget in CNY",
+    "note": "未确认：只观测到任务 ID、视频/图片文件与工具回执，未观测到任何账单、扣费或余额变动。所有金额为 policies/budget-policy.yaml 的未确认估算区间，不是报价或实际支出。",
+    "unconfirmed_estimate": {
+      "video_path": {
+        "usd_min": 0.6,
+        "usd_max": 2.4,
+        "basis": "4 × 3s = 12s × happywan.video $0.05–0.20/s (policy cost_range_usd); UNCONFIRMED_ESTIMATE",
+        "executed": true
+      },
+      "image_path_not_executed": {
+        "usd_min": 0.12,
+        "usd_max": 0.48,
+        "basis": "6 images × qwen.image $0.02–0.08/img; planned then blocked by HTTP 403; UNCONFIRMED_ESTIMATE",
+        "executed": false
+      },
+      "auxiliary_vision_qa": {
+        "usd_min": null,
+        "usd_max": null,
+        "basis": "6 qwen_vision_inspect calls; price not found in policy; 未确认",
+        "executed": true
+      },
+      "refused_image_calls": {
+        "usd_min": null,
+        "usd_max": null,
+        "basis": "billing status unknown; 未确认",
+        "executed": false
+      }
+    },
+    "caps_policy": {
+      "per_run_usd": 3,
+      "per_day_usd": 5,
+      "comparison": "worst_case_upper_bound"
+    },
+    "portal_budget": {
+      "currency": "CNY",
+      "cap_cny": 20,
+      "status": "approved",
+      "approved": true,
+      "allow_unpriced": true,
+      "actual": {
+        "cny": null,
+        "status": "unconfirmed",
+        "note": "未确认：尚无实际账单登记",
+        "recorded_at": null,
+        "entries": 0
+      },
+      "approval_note": "T2 证据单（演示）：由 v5-t2-social 经门户 API 代行「批准计划与预算」，允许 s2/s3 两个未定价步骤在单笔上限 ¥20 内实报；不是创始人验收，founder acceptance 仍 PENDING。"
+    },
+    "free_local": [
+      "Pillow/numpy render (local)",
+      "ffmpeg frame extraction (local)",
+      "repo compliance preflight (local)",
+      "node scripts (local)",
+      "portal/steward API on 127.0.0.1 (local)"
+    ],
+    "evidence": [
+      "evidence/v5/T2/cost-estimate.json",
+      "evidence/v5/T2/video-generation-record.json",
+      "evidence/v5/T2/image-generation-attempts.json",
+      "evidence/v5/T2/portal/order-after-approval.json"
+    ]
+  },
+  "citation_coverage": {
+    "ratio": 1,
+    "coverage_ratio": 1,
+    "claims_total": 10,
+    "claims_covered": 10,
+    "hypotheses": 6,
+    "sourced_process_facts": 4,
+    "verified_external_product_facts": 0,
+    "recommendations_excluded": 13,
+    "coverage_file": "evidence/v5/T2/claims-coverage.json",
+    "note": "100% = 本文 10 条可核查事实/来源陈述全部有证据或假设标记（6 条假设 + 4 条来源）；外部商品事实核实数 = 0，不代表产品为真。13 条推荐语不进入分母。"
+  },
+  "claims": {
+    "source": "deliverables/v5/T2/copy/claims.json",
+    "revision": 2,
+    "hypotheses": [],
+    "sourced": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "H5",
+      "H6",
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ]
+  },
+  "compliance": {
+    "main": {
+      "verdict": "PASS",
+      "report_id": "cmp-8def045fcfe8",
+      "evaluated_at": "2027-01-01T05:44:41.353Z",
+      "counts": {
+        "block": 0,
+        "warn": 0,
+        "info": 1,
+        "total": 1
+      },
+      "approval": {
+        "allowed": true,
+        "decision": "APPROVED",
+        "blocked_by": [],
+        "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+      },
+      "rules_evaluated": 11,
+      "content_hash": "8def045fcfe8551dc9dc420d974bb2fbf0152eb13e7cf744d7e55b78e42f1065",
+      "findings": [
+        {
+          "finding_id": "F-01",
+          "rule_id": "AI-LABEL-PRESENT",
+          "severity": "INFO",
+          "title": "AI 生成合成内容已声明",
+          "field": "state",
+          "location": "state.ai_label_declared",
+          "message": "AI 生成合成内容已声明；请保留平台标识，不得删除、篡改、伪造或隐匿。"
+        }
+      ],
+      "report": "evidence/v5/T2/compliance/report-main.json"
+    },
+    "runs": [
+      {
+        "key": "main",
+        "label": "T2 post as-is (illustrative, non-commercial, AI-labelled)",
+        "is_post": true,
+        "exit_code": 0,
+        "verdict": "PASS",
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 1,
+          "total": 1
+        },
+        "approval": "APPROVED",
+        "finding_codes": [
+          "INFO:AI-LABEL-PRESENT"
+        ],
+        "report": "evidence/v5/T2/compliance/report-main.json"
+      },
+      {
+        "key": "sensitivity-commercial-no-adlabel",
+        "label": "sensitivity only: same copy if commercial, no ad label",
+        "is_post": false,
+        "exit_code": 0,
+        "verdict": "WARN",
+        "counts": {
+          "block": 0,
+          "warn": 1,
+          "info": 1,
+          "total": 2
+        },
+        "approval": "APPROVED_WITH_WARNINGS",
+        "finding_codes": [
+          "WARN:AD-IDENTIFIABILITY",
+          "INFO:AI-LABEL-PRESENT"
+        ],
+        "report": "evidence/v5/T2/compliance/report-sensitivity-commercial-no-adlabel.json"
+      },
+      {
+        "key": "sensitivity-commercial-adlabel",
+        "label": "sensitivity only: same copy if commercial + 广告 label in caption",
+        "is_post": false,
+        "exit_code": 0,
+        "verdict": "PASS",
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 2,
+          "total": 2
+        },
+        "approval": "APPROVED",
+        "finding_codes": [
+          "INFO:AD-LABEL-PRESENT",
+          "INFO:AI-LABEL-PRESENT"
+        ],
+        "report": "evidence/v5/T2/compliance/report-sensitivity-commercial-adlabel.json"
+      },
+      {
+        "key": "negative-control",
+        "label": "negative control (deliberately violating text; NEVER part of the post)",
+        "is_post": false,
+        "exit_code": 1,
+        "verdict": "BLOCK",
+        "counts": {
+          "block": 18,
+          "warn": 1,
+          "info": 0,
+          "total": 19
+        },
+        "approval": "BLOCKED",
+        "finding_codes": [
+          "BLOCK:AD-ABSOLUTE-TERMS",
+          "BLOCK:AD-UNVERIFIED-EFFICACY",
+          "BLOCK:AD-UNVERIFIED-EFFICACY",
+          "BLOCK:AD-ABSOLUTE-TERMS",
+          "BLOCK:AD-DISEASE-TREATMENT",
+          "BLOCK:AD-UNVERIFIED-EFFICACY",
+          "BLOCK:AD-UNVERIFIED-EFFICACY",
+          "BLOCK:AD-UNVERIFIED-EFFICACY",
+          "BLOCK:AD-UNVERIFIED-EFFICACY",
+          "BLOCK:AD-ABSOLUTE-TERMS",
+          "BLOCK:AD-DISEASE-TREATMENT",
+          "BLOCK:AD-UNVERIFIED-EFFICACY",
+          "BLOCK:AD-ABSOLUTE-TERMS",
+          "BLOCK:AD-DISEASE-TREATMENT",
+          "BLOCK:AD-UNVERIFIED-EFFICACY",
+          "BLOCK:AD-UNVERIFIED-EFFICACY",
+          "BLOCK:AD-UNVERIFIED-EFFICACY",
+          "WARN:AD-IDENTIFIABILITY",
+          "BLOCK:AI-LABEL-REQUIRED"
+        ],
+        "report": "evidence/v5/T2/compliance/report-negative-control.json"
+      }
+    ],
+    "cli": "skills/armywan-content-preflight/scripts/compliance-preflight.mjs",
+    "run_log": "evidence/v5/T2/preflight-run-log.json",
+    "negative_control": "negative-control 输入被 BLOCK（18 BLOCK / 1 WARN / 0 INFO，exit 1，BLOCKED）→ 证明规则有效",
+    "sensitivity": "commercial-no-adlabel 变体 → WARN 0/1/1 APPROVED_WITH_WARNINGS；commercial-adlabel → PASS 0/0/2。仅输入敏感性，不是发布场景。",
+    "limitations": [
+      "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+      "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+      "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+      "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+      "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+      "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+    ]
+  },
+  "images": {
+    "count": 6,
+    "size": "1080×1440 (3:4) 图文内页；contact sheet 1596×1680 (3×2)",
+    "manifest": "evidence/v5/T2/images-manifest.json",
+    "provenance": "qwen_video_generate (happywan) frames via ffmpeg + local Pillow typography overlay (evidence/v5/T2/scripts/compose_cards_from_frames.py)",
+    "is_qwen_video_generate_frame": true,
+    "is_photograph": false,
+    "per_card": [
+      {
+        "page": "cover",
+        "file": "deliverables/v5/T2/images/01-cover.jpg",
+        "sha256": "79b7d8d10696a3c98137ac6e9835ae331fbad604d4ef2292ff159710d5fd893f",
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-A-0.6s.png",
+        "raw_sha256": "ba71e4cf4163aefd5edd1c03972cdb4742964b34be162d71389b3b323fbf0194",
+        "source_clip": "evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4",
+        "source_clip_sha256": "79f156176722015b21fc32ef7459192d72aced58fd052ffb3c91ec9795014310",
+        "frame_time_s": 0.6
+      },
+      {
+        "page": "01",
+        "file": "deliverables/v5/T2/images/02-phone.jpg",
+        "sha256": "10d0af8c51f14a6b00d2fdfa2d7074a1945293a74d748bf30703bdafec406b1f",
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-B-1.5s.png",
+        "raw_sha256": "9e3037a8b162adffd425b258a980eb1d359363308a5865a06445a2e33ad7e6a2",
+        "source_clip": "evidence/v5/T2/generated/clips/video_20270101_133521_1.mp4",
+        "source_clip_sha256": "4662280c9585eb730730f71b3a4ec420abef0166f95ae578b6985feed437e0f3",
+        "frame_time_s": 1.5
+      },
+      {
+        "page": "02",
+        "file": "deliverables/v5/T2/images/03-hero.jpg",
+        "sha256": "2ac093d9aed6e68bb85e6364a3c8c6d7a47c72b8dc3fcd9efb1678e8c9b50fc4",
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-A-1.5s.png",
+        "raw_sha256": "3020240830bb2f78f4f683473c8272156a5a2c5ac65180054aca439bd6e18b6b",
+        "source_clip": "evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4",
+        "source_clip_sha256": "79f156176722015b21fc32ef7459192d72aced58fd052ffb3c91ec9795014310",
+        "frame_time_s": 1.5
+      },
+      {
+        "page": "03",
+        "file": "deliverables/v5/T2/images/04-knit.jpg",
+        "sha256": "889add538d6bda7ff99654ef0ed4e85af7fc755437e8bd620fdbfe01723ded50",
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-C-2.4s.png",
+        "raw_sha256": "4455e900219a4b01bdbb63f03ed27b09f4e2c324deaeeac8874e44aa9c1939ce",
+        "source_clip": "evidence/v5/T2/generated/clips/video_20270101_133713_1.mp4",
+        "source_clip_sha256": "4748882fc47a303aadb72b5789777d9d12fc71c12cd11c13b42008594716fc5d",
+        "frame_time_s": 2.4
+      },
+      {
+        "page": "04",
+        "file": "deliverables/v5/T2/images/05-lamp.jpg",
+        "sha256": "f70eba5bbcaab2d355b2913c97f00ae9dc1617daf0a0d3496c2c3eedf447b8cd",
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-B-0.6s.png",
+        "raw_sha256": "392c1d5f46560d589bc61cc006b192621b9f742e80eb4c6733499b82d00bdcec",
+        "source_clip": "evidence/v5/T2/generated/clips/video_20270101_133521_1.mp4",
+        "source_clip_sha256": "4662280c9585eb730730f71b3a4ec420abef0166f95ae578b6985feed437e0f3",
+        "frame_time_s": 0.6
+      },
+      {
+        "page": "05",
+        "file": "deliverables/v5/T2/images/06-closing.jpg",
+        "sha256": "0f31dbdb14d7137c1ae941c005a600eeff04bb849e48d89a5ae8de216d15703d",
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-A-2.4s.png",
+        "raw_sha256": "42bc7e4a354c0b209ac1da217cd70ce4a7598563a7b915b6b665048cacd7693f",
+        "source_clip": "evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4",
+        "source_clip_sha256": "79f156176722015b21fc32ef7459192d72aced58fd052ffb3c91ec9795014310",
+        "frame_time_s": 2.4
+      }
+    ],
+    "note": "每张图 = qwen_video_generate (happywan) 真实生成视频的一帧原始抽帧 + 本地 Pillow 排版叠加标题/说明/底栏；不是实拍，也不是 qwen_image_generate 输出。manifest 中三段 sha256 均可重算。",
+    "qwen_image_generate_403": true
+  },
+  "real_vs_synthetic": {
+    "synthetic": false,
+    "summary": "本单不是 mock：真实门户 HTTP 201 工单、真实计划审批/唤醒、真实 happywan 视频生成与抽帧、真实本地合规/声明检查、真实前后端 HTTP 读取。但产品本身是假设示例，无创始人数据包；验收 PENDING；不构成真实商品推荐，未发布。",
+    "real": [
+      "portal order V5-20270101-135705-72ce0c created via POST /api/v5/orders (HTTP 201) and read back via GET /api/v5/orders/<id> and GET /api/v5/steward/state (HTTP 200)",
+      "plan approval + wake of dc-04-02 recorded in the same portal order (WK-20270101-f767e7); order advanced to in_progress, then awaiting_acceptance after deliveries",
+      "4 qwen_video_generate happywan clips generated (task ids, local mp4 sha256 recorded); 6 frames extracted with ffmpeg",
+      "6 final 1080×1440 images + 3×2 contact sheet produced from those frames with local typography overlay; all sha256 recorded",
+      "compliance preflight run 4× via repo CLI (main PASS 0 BLOCK, 2 sensitivity variants, 1 negative control BLOCK)",
+      "claims coverage verified by repo script; vision QA 6 calls; portal API calls executed with recorded statuses"
+    ],
+    "ai_generated": [
+      "all 6 final image backgrounds are frames of AI-generated happywan videos (qwen_video_generate), overlaid with typography",
+      "the post copy is an illustrative draft produced by an AI agent; not from a real customer or founder",
+      "vision QA captions: qwen3.8-flash (auxiliary)"
+    ],
+    "hypothetical_illustrative": [
+      "product: 月光睡眠抱枕 Moonlit Hug — name, crescent shape, 55×35cm, removable washable knit cover, brass crescent charm are assumptions (H1–H4), no founder data pack",
+      "first-person experience and 4-step bedtime ritual are illustrative example story (H5–H6), not a real user testimonial",
+      "all product facts marked 「示例」「假设」; every image and caption carries AI/illustrative disclosure"
+    ],
+    "not_done": [
+      "no founder acceptance/signature (PENDING); no founder data pack existed",
+      "not published to Xiaohongshu or any platform; no account login, no ad spend, no purchase link, no commercial cooperation",
+      "no actual paid cost confirmed; no invoice/balance deducted observed",
+      "no plan-assigned role model (steward/DC-04/DC-04-02/DC-12) was actually invoked for T2; execution was v5-t2-social",
+      "no real product photography or real user testimonial"
+    ]
+  },
+  "external_actions": {
+    "published": false,
+    "platforms": [],
+    "post_urls": [],
+    "ad_spend": null,
+    "purchase_links": [],
+    "commercial_cooperation": false,
+    "note": "未发布、未投放、无购买链接、无商业合作。"
+  },
+  "dual_entry": {
+    "status": "see evidence/v5/T2/dual-entry-proof.json",
+    "proof_file": "evidence/v5/T2/dual-entry-proof.json"
+  },
+  "known_limitations": [
+    "无创始人数据包（organization/ 0 文件、knowledge/sources.yaml 仅内部资料、research brief 为合成 fixture）→ 产品名/尺寸/材质/挂饰/第一人称体验均为假设，外部商品事实核实 0 条；创始人验收 PENDING。",
+    "qwen_image_generate 5 次 HTTP 403 + 1 次本地校验错误：没有生成式图片直出；最终图是 qwen_video_generate 视频抽帧 + Pillow 文字排版，manifest 标明 is_qwen_video_generate_frame=true / is_photograph=false。",
+    "合规预检是本地规则工具（11 条规则，AI 标识等），无 OCR/图像内容识别；PASS ≠ 平台审核通过，也不验证画面内容。",
+    "实际成本未确认；估算来自 policies/budget-policy.yaml，不是报价/账单。",
+    "计划岗位模型未被实际调用（见 roles_and_models）；v5-t2-social 代行门户「批准计划/唤醒」为演示动作，不是验收签字。",
+    "T2 内容制作先于门户建单完成（草稿 13:49:53，建单 13:57:05）；门户单用于登记、挂回产出与双入口证明，故 draftMin 为负。",
+    "仅按小红书图文草稿评审；未做平台发布/账号操作；未做投放。D 片段已生成并评估但未用于最终卡片。"
+  ],
+  "artifacts": [
+    {
+      "path": "deliverables/v5/T2/copy/post.json",
+      "role": "post_copy",
+      "bytes": 4729,
+      "sha256": "1834a2e55bb6c685e02de93372ee5f53ce6dd05e2b95bee6a4afe30b4d3794aa",
+      "written_at": "2027-01-01T05:43:19.928Z"
+    },
+    {
+      "path": "deliverables/v5/T2/copy/claims.json",
+      "role": "claims",
+      "bytes": 4775,
+      "sha256": "d732e7f1584323c6ed9026e7de398d29fdccdb86d5e7212a8dc519af0163fadf",
+      "written_at": "2027-01-01T05:44:31.506Z"
+    },
+    {
+      "path": "deliverables/v5/T2/layout/preview.html",
+      "role": "html_preview",
+      "bytes": 6161902,
+      "sha256": "78907f603adb2c22bcdfd6912a1365d9dd6e51eb8d15f0db4cafbc9adb9ad9a6",
+      "written_at": "2027-01-01T06:12:08.308Z"
+    },
+    {
+      "path": "deliverables/v5/T2/layout/contact-sheet.png",
+      "role": "contact_sheet",
+      "bytes": 2338892,
+      "sha256": "fbca7aa44e8a5027b38afb77cca53e01d4d3a51604a1e4f403ff587dbb3999ac",
+      "written_at": "2027-01-01T05:49:18.228Z"
+    },
+    {
+      "path": "deliverables/v5/T2/docs/acceptance-pending.md",
+      "role": "acceptance_sheet_PENDING",
+      "bytes": 1997,
+      "sha256": "2b99106e82957c7d2caecb5dc34fb09857ab3662e4ba08fb232079442abd792c",
+      "written_at": "2027-01-01T06:07:36.283Z"
+    },
+    {
+      "path": "deliverables/v5/T2/images/01-cover.jpg",
+      "role": "image:cover",
+      "bytes": 365880,
+      "sha256": "79b7d8d10696a3c98137ac6e9835ae331fbad604d4ef2292ff159710d5fd893f",
+      "written_at": "2027-01-01T05:49:15.240Z"
+    },
+    {
+      "path": "deliverables/v5/T2/images/02-phone.jpg",
+      "role": "image:01",
+      "bytes": 256214,
+      "sha256": "10d0af8c51f14a6b00d2fdfa2d7074a1945293a74d748bf30703bdafec406b1f",
+      "written_at": "2027-01-01T05:49:15.493Z"
+    },
+    {
+      "path": "deliverables/v5/T2/images/03-hero.jpg",
+      "role": "image:02",
+      "bytes": 363284,
+      "sha256": "2ac093d9aed6e68bb85e6364a3c8c6d7a47c72b8dc3fcd9efb1678e8c9b50fc4",
+      "written_at": "2027-01-01T05:49:15.742Z"
+    },
+    {
+      "path": "deliverables/v5/T2/images/04-knit.jpg",
+      "role": "image:03",
+      "bytes": 322699,
+      "sha256": "889add538d6bda7ff99654ef0ed4e85af7fc755437e8bd620fdbfe01723ded50",
+      "written_at": "2027-01-01T05:49:15.957Z"
+    },
+    {
+      "path": "deliverables/v5/T2/images/05-lamp.jpg",
+      "role": "image:04",
+      "bytes": 247611,
+      "sha256": "f70eba5bbcaab2d355b2913c97f00ae9dc1617daf0a0d3496c2c3eedf447b8cd",
+      "written_at": "2027-01-01T05:49:16.142Z"
+    },
+    {
+      "path": "deliverables/v5/T2/images/06-closing.jpg",
+      "role": "image:05",
+      "bytes": 328340,
+      "sha256": "0f31dbdb14d7137c1ae941c005a600eeff04bb849e48d89a5ae8de216d15703d",
+      "written_at": "2027-01-01T05:49:16.364Z"
+    }
+  ],
+  "evidence_index": "evidence/v5/T2/evidence-index.md",
+  "docs": "docs/v5/T2.md",
+  "acceptance_sheet": "deliverables/v5/T2/docs/acceptance-pending.md"
+}

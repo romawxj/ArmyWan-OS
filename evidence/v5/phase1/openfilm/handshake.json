@@ -1,0 +1,103 @@
+{
+  "startedAt": "2027-01-01T05:49:00.678Z",
+  "command": "\"C:\\Program Files\\nodejs\\npx.cmd\" -y openfilm@0.6.4 mcp",
+  "cwd": "E:\\ArmyWan",
+  "probeVersion": "1.0",
+  "outcome": "ok",
+  "protocol": {
+    "requested": "2025-06-18",
+    "negotiated": "2025-06-18"
+  },
+  "serverInfo": {
+    "name": "openfilm",
+    "title": "OpenFilm",
+    "version": "0.6.4"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "instructions_bytes": 2803,
+  "instructions_sha256": "f3429862c7adacbb9027ba61ed7a64254775791e0253e620ad0d3919e5f8e56d",
+  "tools": {
+    "count": 26,
+    "names": [
+      "open",
+      "skill",
+      "list_files",
+      "read_file",
+      "write_file",
+      "edit_file",
+      "delete_file",
+      "bring_in",
+      "wait",
+      "film_look",
+      "film_render",
+      "film_export",
+      "film_history",
+      "film_track",
+      "film_captions",
+      "film_markers",
+      "cut_add",
+      "media_get",
+      "canvas_read",
+      "canvas_apply",
+      "canvas_add",
+      "canvas_save-library",
+      "sound_mix",
+      "sound_analyze",
+      "sound_repair",
+      "sound_restore"
+    ],
+    "annotations_sample": [
+      {
+        "name": "open",
+        "title": "Open a project",
+        "readOnlyHint": false
+      },
+      {
+        "name": "skill",
+        "title": "Read a skill",
+        "readOnlyHint": true
+      },
+      {
+        "name": "list_files",
+        "title": "List the project's files",
+        "readOnlyHint": true
+      }
+    ]
+  },
+  "real_tool_call": {
+    "name": "skill",
+    "arguments": {},
+    "isError": false,
+    "text_bytes": 2803,
+    "text_sha256": "f3429862c7adacbb9027ba61ed7a64254775791e0253e620ad0d3919e5f8e56d",
+    "excerpt": "# OpenFilm\n\nYou are working with a person in OpenFilm, in a folder you share. They watch what you make in Studio, its editor, and work on it there too.\n\n`openfilm open <folder>` starts Studio on a project (a new folder, named after the work, for a new one) and prints its address: open that in your built-in browser before you write anything and keep it open, so the person sees every change land. Run every command in the project's folder; `openfilm <command> --help` lists its options.\n\nFollow the listed skill instructions. Read required guides together before acting. `openfilm skill <name>…` prints them, several at once. A skill's folder is only read: copy what the work uses into the project. Make a skill they ask for in their skills folder.\n\nYou reach OpenFilm by tools, not a shell. A command written `openfilm <plugin> <action> …` is the tool `<plugin>_<action>`, its options the tool's fi"
+  },
+  "protocol_log": [
+    {
+      "id": 1,
+      "method": null,
+      "bytes": 3029
+    },
+    {
+      "id": 2,
+      "method": null,
+      "bytes": 34795
+    },
+    {
+      "id": 3,
+      "method": null,
+      "bytes": 2917
+    }
+  ],
+  "stderr_tail": "",
+  "duration_ms": 3844,
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "finishedAt": "2027-01-01T05:49:04.525Z"
+}

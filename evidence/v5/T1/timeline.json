@@ -1,0 +1,344 @@
+{
+  "schema": "armywan.t1.timeline.v1",
+  "order_id": "ORD-V5-T1-20270101-MOONLIT-HUG",
+  "timezone": "Asia/Shanghai (+08:00)",
+  "started_at": "2027-01-01T13:17:37+08:00",
+  "draft_ready_at": "2027-01-01T13:52:53+08:00",
+  "completed_at": "2027-01-01T14:17:28+08:00",
+  "elapsed": {
+    "total_min": 59.9,
+    "to_draft_min": 35.3,
+    "from_draft_to_complete_min": 24.6,
+    "manual_wait_min": 0,
+    "acceptance_wait": "NOT_STARTED_COUNTING — 交付后进入 founder G1/G2 PENDING；签字/验收等待不计入制作耗时，也未完成。"
+  },
+  "clock_note": "started_at 取自会话首条 T1 指令时间 13:17:37（system time sample）；其余事件时间取自文件 mtime / 调用日志 / manifest createdAt；少数视觉复核对齐到分钟（events 中标注）。draft_ready_at=13:52:53 为画面+Srt 首个完整可审草稿落盘时点。",
+  "phases": [
+    {
+      "id": "P0_intake",
+      "name": "接单与阅读需求",
+      "start": "2027-01-01T13:17:37+08:00",
+      "end": "2027-01-01T13:21:34+08:00",
+      "duration_min": 4
+    },
+    {
+      "id": "P1_assets",
+      "name": "工具探测 / 底片生成 / 源素材评审 / TTS 选型",
+      "start": "2027-01-01T13:21:34+08:00",
+      "end": "2027-01-01T13:34:57+08:00",
+      "duration_min": 13.4
+    },
+    {
+      "id": "P2_plan",
+      "name": "镜头库选卡与 6 分镜重定时",
+      "start": "2027-01-01T13:34:57+08:00",
+      "end": "2027-01-01T13:40:15+08:00",
+      "duration_min": 5.3
+    },
+    {
+      "id": "P3_compose",
+      "name": "帧合成器编写 / 首轮视觉评审返工 / 渲染 / 字幕",
+      "start": "2027-01-01T13:40:15+08:00",
+      "end": "2027-01-01T13:52:55+08:00",
+      "duration_min": 12.7
+    },
+    {
+      "id": "P4_qa_attempt1",
+      "name": "QA attempt-1（抽帧/双门）→ FAIL 语音覆盖",
+      "start": "2027-01-01T13:52:55+08:00",
+      "end": "2027-01-01T13:57:06+08:00",
+      "duration_min": 4.2
+    },
+    {
+      "id": "P5_fix_audio",
+      "name": "返工：pad 门控到 6 个口播窗 + 重混",
+      "start": "2027-01-01T13:57:06+08:00",
+      "end": "2027-01-01T13:58:03+08:00",
+      "duration_min": 1
+    },
+    {
+      "id": "P6_remux_qa2",
+      "name": "重封装 + QA attempt-2 → PASS + 视觉终审",
+      "start": "2027-01-01T13:58:03+08:00",
+      "end": "2027-01-01T13:59:53+08:00",
+      "duration_min": 1.8
+    },
+    {
+      "id": "P7_report",
+      "name": "QA 报告 md/html/pdf、脚本、故事板、订单证据与交付文档",
+      "start": "2027-01-01T13:59:53+08:00",
+      "end": "2027-01-01T14:17:28+08:00",
+      "duration_min": 17.6
+    }
+  ],
+  "events": [
+    {
+      "at": "2027-01-01T13:17:37+08:00",
+      "phase": "intake",
+      "event": "收到 T1 订单（team lead 对话式派单 + team task-11 rev2）；开始阅读 requirements-v5。",
+      "evidence": "会话时间戳 m00004；team_task_list task-11"
+    },
+    {
+      "at": "2027-01-01T13:21:33+08:00",
+      "phase": "intake",
+      "event": "T1 交付/证据工作目录建立。",
+      "evidence": "deliverables/v5/T1、evidence/v5/T1 目录 mtime 13:21:33"
+    },
+    {
+      "at": "2027-01-01T13:21:34+08:00",
+      "phase": "assets",
+      "event": "qwen_image_generate 第 1 次：output_dir 在会话工作区外，被本地校验拒绝（未触达 provider）。",
+      "evidence": "calls.json IMG-01"
+    },
+    {
+      "at": "2027-01-01T13:21:45+08:00",
+      "phase": "assets",
+      "event": "qwen_image_generate（wan2.7-image-pro）→ HTTP 403。",
+      "evidence": "calls.json IMG-02"
+    },
+    {
+      "at": "2027-01-01T13:22:13+08:00",
+      "phase": "assets",
+      "event": "qwen_image_generate（qwen-image-3.0-pro）→ HTTP 403。",
+      "evidence": "calls.json IMG-03"
+    },
+    {
+      "at": "2027-01-01T13:22:23+08:00",
+      "phase": "assets",
+      "event": "qwen-image-2.0-pro → HTTP 403；同时边缘 TTS 测试 test_tts.mp3（−4%，3.768 s）成功。",
+      "evidence": "calls.json IMG-04 / TTS-01；test_tts.vtt mtime"
+    },
+    {
+      "at": "2027-01-01T13:22:30+08:00",
+      "phase": "assets",
+      "event": "qwen-image-2.0 / wan2.7-image → HTTP 403；wan3.0-video → HTTP 403。",
+      "evidence": "calls.json IMG-05, VID-01"
+    },
+    {
+      "at": "2027-01-01T13:25:35+08:00",
+      "phase": "assets",
+      "event": "happywan 视频 1 成功 → video_20270101_132535_1.mp4（720P，2,803,058 B）。",
+      "evidence": "source-review/video-generation.manifest.jsonl"
+    },
+    {
+      "at": "2027-01-01T13:25:39+08:00",
+      "phase": "assets",
+      "event": "qwen-image-2.0 → HTTP 403（最后一次图片尝试；共 5 个模型被拒）。",
+      "evidence": "calls.json IMG-06"
+    },
+    {
+      "at": "2027-01-01T13:28:20+08:00",
+      "phase": "assets",
+      "event": "happywan 视频 2 成功 → video_20270101_132820_1.mp4（720P，4,258,235 B）。",
+      "evidence": "manifest.jsonl"
+    },
+    {
+      "at": "2027-01-01T13:28:28+08:00",
+      "phase": "assets",
+      "event": "happywan 视频 3 成功 → video_20270101_132828_1.mp4（1080P，10,372,904 B）。",
+      "evidence": "manifest.jsonl"
+    },
+    {
+      "at": "2027-01-01T13:28:48+08:00",
+      "phase": "assets",
+      "event": "happywan 视频 4 成功 → video_20270101_132848_1.mp4（720P，3,423,082 B）。",
+      "evidence": "manifest.jsonl"
+    },
+    {
+      "at": "2027-01-01T13:29:52+08:00",
+      "phase": "assets",
+      "event": "qwen_vision_inspect 复核 4 条底片 12 帧拼图，确定可用窗口；记录抱枕形态不一致缺陷。",
+      "evidence": "calls.json VIS-01"
+    },
+    {
+      "at": "2027-01-01T13:30:06+08:00",
+      "phase": "assets",
+      "event": "edge-tts +3%：初版 6 句（line01–06，总 19.2 s，含尾静音）→ 需缩短文案。",
+      "evidence": "calls.json TTS-02；stage audio mtimes"
+    },
+    {
+      "at": "2027-01-01T13:30:19+08:00",
+      "phase": "assets",
+      "event": "line01–06 最后一句落盘（13:30:06–13:30:19）。",
+      "evidence": "stage audio mtimes"
+    },
+    {
+      "at": "2027-01-01T13:31:05+08:00",
+      "phase": "assets",
+      "event": "edge-tts +8%：改写后 6 句（vo01–06，总 15.072 s）→ 仍偏长，弃用（文件后被覆盖）。",
+      "evidence": "calls.json TTS-03"
+    },
+    {
+      "at": "2027-01-01T13:31:24+08:00",
+      "phase": "assets",
+      "event": "edge-tts +15%：6 句（总 14.28 s）→ 确定语音段边界。",
+      "evidence": "calls.json TTS-04"
+    },
+    {
+      "at": "2027-01-01T13:31:59+08:00",
+      "phase": "assets",
+      "event": "edge-tts +5%：6 句评估更慢语速 → 总长偏长，未采用。",
+      "evidence": "calls.json TTS-05"
+    },
+    {
+      "at": "2027-01-01T13:34:43+08:00",
+      "phase": "assets",
+      "event": "edge-tts +16% 定稿 6 句成功（vo01–06，13:34:43–13:34:57，最终使用）。",
+      "evidence": "calls.json TTS-06；deliverables/v5/T1/assets/audio/vo01..06.mp3 mtime"
+    },
+    {
+      "at": "2027-01-01T13:38:00+08:00",
+      "phase": "assets",
+      "event": "qwen_vision_inspect 复核裁剪候选帧，确认各镜 source window。",
+      "evidence": "calls.json VIS-02（时间近似）"
+    },
+    {
+      "at": "2027-01-01T13:40:11+08:00",
+      "phase": "plan",
+      "event": "plan-storyboard.mjs 运行，调用 shot-library planStoryboard（autonomous）。",
+      "evidence": "build/plan-storyboard.mjs mtime"
+    },
+    {
+      "at": "2027-01-01T13:40:15+08:00",
+      "phase": "plan",
+      "event": "storyboard.plan.json 落盘：6 卡、hits 6/6、计划 15.8 s/474 帧。",
+      "evidence": "evidence/v5/T1/storyboard.plan.json"
+    },
+    {
+      "at": "2027-01-01T13:44:00+08:00",
+      "phase": "compose",
+      "event": "首轮成片静帧 qwen 视觉评审：列出 S3/S5 留白、S5 溢出、S6 标题、字幕条对比度、kicker 间距等问题。",
+      "evidence": "calls.json VIS-03（时间近似）；evidence/v5/T1/inspect/ 早期静帧"
+    },
+    {
+      "at": "2027-01-01T13:46:25+08:00",
+      "phase": "compose",
+      "event": "开始落盘修复轮静帧（still_00.10_s1 等）。",
+      "evidence": "inspect/ mtimes"
+    },
+    {
+      "at": "2027-01-01T13:50:00+08:00",
+      "phase": "compose",
+      "event": "修复后静帧复审（qwen vision）；主要问题已修复，保留小字低对比提示。",
+      "evidence": "calls.json VIS-04（时间近似）"
+    },
+    {
+      "at": "2027-01-01T13:51:49+08:00",
+      "phase": "compose",
+      "event": "t1_visual.py 终稿（帧合成器）落盘。",
+      "evidence": "build/t1_visual.py mtime"
+    },
+    {
+      "at": "2027-01-01T13:52:03+08:00",
+      "phase": "compose",
+      "event": "封面 02_cover.png（1080×1440，程序化合成）落盘。",
+      "evidence": "02_cover.png mtime"
+    },
+    {
+      "at": "2027-01-01T13:52:53+08:00",
+      "phase": "compose",
+      "event": "成片画面 T1_video_only.mp4 渲染完成（360 帧、15.0 s）+ 05_subtitles.srt 生成。",
+      "evidence": "assets/video/T1_video_only.mp4 / 05_subtitles.srt mtime；logs/render-video.log"
+    },
+    {
+      "at": "2027-01-01T13:52:55+08:00",
+      "phase": "compose",
+      "event": "05_subtitles.vtt 落盘 → 首个完整可审草稿时点（draft_ready_at）。",
+      "evidence": "05_subtitles.vtt mtime"
+    },
+    {
+      "at": "2027-01-01T13:56:14+08:00",
+      "phase": "qa1",
+      "event": "T1 QA profile qa-policy.t1.yaml 落盘：基于 policies/qa-policy.yaml，仅 allowed_resolutions 追加 1080×1920。",
+      "evidence": "qa/qa-policy.t1.yaml"
+    },
+    {
+      "at": "2027-01-01T13:56:43+08:00",
+      "phase": "qa1",
+      "event": "QA 从成片抽取 6 采样帧（1.25/3.75/6.25/8.75/11.25/13.75 s）并输出静帧。",
+      "evidence": "qa/qa-frames/；assets/frames/"
+    },
+    {
+      "at": "2027-01-01T13:57:06+08:00",
+      "phase": "qa1",
+      "event": "QA attempt-1 结论 FAIL：post_render 违规 SUBTITLE_VOICE_COVERAGE_LOW（voice_coverage 0.7261 < 硬阈值 0.9，连续 BGM 让全程被判 voiced）。",
+      "evidence": "qa/attempts/attempt-1/qa-report.json"
+    },
+    {
+      "at": "2027-01-01T13:57:29+08:00",
+      "phase": "fix",
+      "event": "纯口播测试 vo_only_test.wav：纯口播 voiced 约 10.72 s，确认问题来自连续 pad 铺底。",
+      "evidence": "build/vo_only_test.wav mtime；_probe_audio.mjs"
+    },
+    {
+      "at": "2027-01-01T13:57:55+08:00",
+      "phase": "fix",
+      "event": "修改 t1_audio.py：pad 改为只垫 6 个口播窗口（8 ms 余弦门控）。",
+      "evidence": "build/t1_audio.py mtime"
+    },
+    {
+      "at": "2027-01-01T13:58:03+08:00",
+      "phase": "fix",
+      "event": "合成 pad + 重混：bgm_pad_synthetic...wav、T1_final_mix_48k_stereo.wav（−17.0 LUFS，峰值 −2.7 dBFS）。",
+      "evidence": "build/audio-build-report.json；audio mtimes 13:58:02–03"
+    },
+    {
+      "at": "2027-01-01T13:58:12+08:00",
+      "phase": "qa2",
+      "event": "重封装成片：h264 画面 copy + final_mix → AAC 192k（ffmpeg）；mux 日志开始。",
+      "evidence": "logs/mux.log；T1_final_mix...；run-qa.mjs"
+    },
+    {
+      "at": "2027-01-01T13:58:13+08:00",
+      "phase": "qa2",
+      "event": "最终 MP4 落盘：04_T1_15s_product_short.mp4（6,843,389 B）。",
+      "evidence": "deliverables/v5/T1/04_T1_15s_product_short.mp4 mtime"
+    },
+    {
+      "at": "2027-01-01T13:58:17+08:00",
+      "phase": "qa2",
+      "event": "QA attempt-2 结论 PASS：pre_compose PASS（7/7）、post_render PASS（16/16，0 violation / 0 warning）；voice_cov 0.9979、subtitle_cov 0.9993；decision log 追加。",
+      "evidence": "qa/qa-report.json；qa/decision-log.jsonl mtime"
+    },
+    {
+      "at": "2027-01-01T13:59:53+08:00",
+      "phase": "qa2",
+      "event": "qwen_vision_inspect 终审成片 6 采样帧 → PASS（frame-3/5 小字对比度提示，非阻断）。",
+      "evidence": "calls.json VIS-05"
+    },
+    {
+      "at": "2027-01-01T14:00:18+08:00",
+      "phase": "report",
+      "event": "gen-qa-docs.mjs 写入；06_qa-report.md/.html 生成，并复制到 evidence/v5/T1/qa/。",
+      "evidence": "build/gen-qa-docs.mjs mtime；06_qa-report.md/html"
+    },
+    {
+      "at": "2027-01-01T14:00:47+08:00",
+      "phase": "report",
+      "event": "Edge headless 打印 06_qa-report.pdf（约 4 页，6 张 QA 帧内嵌）。",
+      "evidence": "06_qa-report.pdf mtime"
+    },
+    {
+      "at": "2027-01-01T14:06:56+08:00",
+      "phase": "report",
+      "event": "01_script-and-copy.md 定稿（脚本/口播/逐镜文案/依据/限制）。",
+      "evidence": "deliverables/v5/T1/01_script-and-copy.md mtime"
+    },
+    {
+      "at": "2027-01-01T14:07:11+08:00",
+      "phase": "report",
+      "event": "03_storyboard.md 定稿（6 分镜 × 镜头卡 id/用法/窗口/重定时）。",
+      "evidence": "deliverables/v5/T1/03_storyboard.md mtime"
+    },
+    {
+      "at": "2027-01-01T14:17:28+08:00",
+      "phase": "report",
+      "event": "order.json / calls.json / citations.json / timeline.json / manifest.json / index.json / founder-acceptance.json 与 docs/v5/T1.md 落盘；交付完成，进入 founder G1/G2 PENDING 验收等待。",
+      "evidence": "evidence/v5/T1/order.json 等 mtime"
+    }
+  ],
+  "manual_wait": {
+    "minutes": 0,
+    "note": "本单为自治单：制作过程中无人工确认/人工等待，没有 G1/G2 门禁阻断制作（签字仍 PENDING，未开始）。"
+  }
+}

@@ -1,0 +1,84 @@
+def shot5_overlay(lt):
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    a = eo((lt - 0.03) / 0.26)
+    TK(d, 72, 90, "05 / 数据示意  ·  HYPOTHESIS", F(SANS, 27, 600), (245, 185, 110, int(240 * a)), tracking=3.5)
+    p1 = eo((lt - 0.08) / 0.40)
+    if p1 > 0:
+        T(d, 68, 140 + (1 - p1) * 16, "睡前 30 分钟，", F(SERIF, 92, 850), (247, 238, 222, int(255 * p1)), "la")
+    p2 = eo((lt - 0.26) / 0.40)
+    if p2 > 0:
+        f = F(SERIF, 92, 850)
+        x = 68
+        y = 262 + (1 - p2) * 16
+        for seg, col in (("屏幕", (245, 185, 110)), ("拿走了多少？", (247, 238, 222))):
+            d.text((x, y), seg, font=f, fill=(col[0], col[1], col[2], int(255 * p2)), anchor="la")
+            x += d.textlength(seg, font=f)
+    # faint large 晚安 watermark in the lower field
+    wa = eo((lt - 0.6) / 0.6)
+    if wa > 0:
+        d.text((1014, 1436), "晚安", font=F(SERIF, 250, 500), fill=(247, 238, 222, int(17 * wa)), anchor="ra")
+
+    # ---- chart panel (fades in with pa)
+    pa = eo((lt - 0.22) / 0.35)
+    if pa > 0:
+        panel = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(panel)
+        x0, y0, x1, y1 = 68, 470, 1012, 1128
+        pd.rounded_rectangle([x0, y0, x1, y1], radius=38, fill=(12, 19, 34, 212), outline=(247, 238, 222, 46), width=2)
+        pd.text((104, 500), "假设基准 · 睡前 30 分钟手机使用", font=F(SANS, 31, 600), fill=(236, 224, 204, 230), anchor="la")
+        TK(pd, 976, 504, "ASSUMPTION", F(SANS, 23, 700), (245, 185, 110, 230), tracking=3, anchor="r")
+        pd.line([(104, 560), (976, 560)], fill=(247, 238, 222, 40), width=2)
+        prog = eo((lt - 0.40) / 0.62)
+        bx0, bx1 = 104, 976
+        scale = (bx1 - bx0) / 30.0
+        rows = [
+            dict(label="刷手机时", value=28, y=592, bar_y=648, col=(245, 185, 110), vcol=(250, 198, 132)),
+            dict(label="做完睡前仪式后", value=6, y=760, bar_y=816, col=(236, 224, 204), vcol=(247, 238, 222)),
+        ]
+        for r in rows:
+            pd.text((bx0, r["y"]), r["label"], font=F(SANS, 37, 600), fill=(244, 236, 222, 240), anchor="la")
+            vv = int(round(r["value"] * prog))
+            pd.text((bx1, r["y"] - 2), f"{vv} min", font=F(SANS, 42, 700), fill=(r["vcol"][0], r["vcol"][1], r["vcol"][2], 250), anchor="ra")
+            bw = r["value"] * scale * prog
+            if bw > 8:
+                pd.rounded_rectangle([bx0, r["bar_y"], bx0 + max(44, bw), r["bar_y"] + 44], radius=22, fill=(r["col"][0], r["col"][1], r["col"][2], 232))
+            pd.line([(bx0, r["bar_y"] + 46), (bx1, r["bar_y"] + 46)], fill=(247, 238, 222, 22), width=2)
+        ta = eo((lt - 0.55) / 0.4)
+        if ta > 0:
+            for mins in (0, 10, 20, 30):
+                xx = bx0 + mins * scale
+                pd.line([(xx, 884), (xx, 896)], fill=(247, 238, 222, int(90 * ta)), width=2)
+                lab = f"{mins}" if mins < 30 else "30 min"
+                pd.text((xx, 906), lab, font=F(SANS, 25, 500), fill=(236, 224, 204, int(160 * ta)), anchor="ma")
+        if pa < 1.0:
+            panel.putalpha(panel.getchannel("A").point(lambda v: int(v * pa)))
+        ov = Image.alpha_composite(ov, panel)
+        d = ImageDraw.Draw(ov)
+
+    # ---- delta chip AFTER the panel so it stays fully legible
+    da = eo((lt - 1.10) / 0.32)
+    if da > 0:
+        chip = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(chip)
+        dtxt = "少了 22 分钟，留给自己"
+        fdt = F(SANS, 38, 700)
+        dw = cd.textlength(dtxt, font=fdt)
+        cw = dw + 76
+        cx0, cy0 = 104, 968
+        cd.rounded_rectangle([cx0, cy0, cx0 + cw, cy0 + 80], radius=40, fill=(245, 185, 110, 250))
+        cd.text((cx0 + 38, cy0 + 38), dtxt, font=fdt, fill=(22, 22, 28, 255), anchor="lm")
+        if da < 1.0:
+            chip.putalpha(chip.getchannel("A").point(lambda v: int(v * da)))
+        ov = Image.alpha_composite(ov, chip)
+        d = ImageDraw.Draw(ov)
+
+    # ---- disclaimers under the panel
+    da2 = eo((lt - 0.5) / 0.4)
+    if da2 > 0:
+        T(d, W / 2, 1152, "示意数据 · 非实测、非功效证据 · 仅用于演示版式", F(SANS, 29, 600), (245, 185, 110, int(235 * da2)), "ma")
+        T(d, W / 2, 1196, "真实产品数据包缺失：数值为假设，不代表本产品或任何真实效果", F(SANS, 25, 500), (236, 224, 204, int(160 * da2)), "ma")
+        TK(d, 72, 1796, "MOONLIT HUG  /  睡前仪式提案 01  /  FIGURE 01", F(SANS, 24, 600), (200, 190, 175, int(120 * da2)), tracking=3)
+    return ov
+
+

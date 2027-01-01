@@ -1,0 +1,56 @@
+{
+  "schema": "armywan.v5.creator-skill-sample.v1",
+  "skill": "bri-chinese-typeset",
+  "role": "图文岗",
+  "purpose": "中文文案排版（只改约定内排版，不改措辞）",
+  "generated_at_utc": "2027-01-01T05:42:32.390Z",
+  "invocation_kind": "deterministic_local_sample",
+  "model_generated": false,
+  "provenance": {
+    "skill_dir": "skills/creator-selected/bri-chinese-typeset",
+    "skill_md": "skills/creator-selected/bri-chinese-typeset/SKILL.md",
+    "skill_md_sha256": "603f51df82f7e7e093b9ce68f135a840e6fc7c27feb478e5888f93d0f27ae727",
+    "source_json": {
+      "skill": "bri-chinese-typeset",
+      "workflow": "short_post",
+      "source_repo": "bridge-wang/creator-skills",
+      "source_url": "https://github.com/bridge-wang/creator-skills",
+      "source_commit": "c31a289a3d5a25944e4f61847eb081f067b5594a",
+      "license": "MIT",
+      "upstream_path": "skills/bri-chinese-typeset/SKILL.md",
+      "copied": "2027-01-01, from local clone",
+      "copied_files": "3 files (SKILL.md, agents/openai.yaml, references/structured-text.md)",
+      "screening_record": "docs/v3/skill-screening.md",
+      "trial_evidence": "evidence/v3/rq-312/short_post"
+    }
+  },
+  "checks": {
+    "cjk_latin_numeric_spacing": true,
+    "range_to_fullwidth_wave": true,
+    "plus_operator_spacing_but_keep_cpp": true,
+    "github_case_only_change": true,
+    "cpp_and_html5_names_intact": true,
+    "no_wording_rewrite": true,
+    "protected_tokens_unchanged": true,
+    "differs_from_input_in_spacing": true
+  },
+  "overall_passed": true,
+  "sample": {
+    "fixture_note": "输入是作者为样例手写的演示文案，非真实用户稿件；应用 SKILL.md 的间距/范围号/专名规则，不变更事实与措辞。",
+    "input": "用AI写稿，共12页；2-3个小时后对比，效率提升15%。支持C++与HTML5，用Github管理。",
+    "output": "用 AI 写稿，共 12 页；2～3 个小时后对比，效率提升 15%。支持 C++ 与 HTML5，用 GitHub 管理。",
+    "rules_applied": [
+      "汉字与拉丁字母/数字之间加一个半角空格（AI、12、15、HTML5 等）",
+      "数值与单位之间的空格（页、个小时）",
+      "范围号 - → ～ 且两侧不留空格（2-3个小时 → 2～3 个小时）",
+      "表示组合的 + 两侧留空格（支持C++与 → 支持 C++ 与），但保留 C++ 内部加号",
+      "只规范可确定的专名大小写：Github → GitHub",
+      "百分号紧贴数字，带符号数值整体与相邻中文分隔（15%）"
+    ],
+    "not_done": [
+      "未改写语序/措辞",
+      "未运行 LLM",
+      "未处理真实用户文件"
+    ]
+  }
+}

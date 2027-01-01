@@ -1,0 +1,49 @@
+{
+  "ledger-check": [],
+  "happywan-director": [],
+  "editing-and-sound-craft": [],
+  "dc-16-01": [],
+  "corps_": [],
+  "org/skills": [],
+  "org/knowledge": [
+    "HEAD:README.md:101:**交付物页是只读的真实交付索引，默认不指向任何外部目录。** 需显式设置 `ARMYWAN_CORPS_ORG_ROOT` 指向含 `org/knowledge/05-台账.md` 与 `org/deliverables/` 的组织仓库，并设置 `ARMYWAN_WORKTREES_ROOT` 指向待验收工作树目录（`<RQ编号>/org/deliverables/`）；未配置时页面给出提示并展示空索引，不读取旧军团路径。每位责任人的状态严格取台账，不根据文件存在与否猜测；同…",
+    "HEAD:docs/operator/portal-guide.md:35:| 交付物 | 只读实时汇总组织台账 `org/knowledge/05-台账.md`、每位责任人的主仓最终交付物及未验收工作树草稿；区分已验收通过、复核未通过待返工、待验收/进行中与台账未登记，可搜索、按状态筛选并只读预览文本/HTML/JSON 正文 |",
+    "HEAD:docs/operator/portal-guide.md:77:`GET /api/deliverables` 是只读聚合，默认不读取任何外部目录。需显式设置 `ARMYWAN_CORPS_ORG_ROOT` 指向含 `org/knowledge/05-台账.md` 与 `org/deliverables/` 的组织仓库，并设置 `ARMYWAN_WORKTREES_ROOT` 指向待验收工作树目录（`<RQ编号>/org/deliverables/`）；未配置时接口仍返回可用页面并给出告警与空索引，不…"
+  ],
+  "ARMYWAN_CORPS_ORG_ROOT": [
+    "HEAD:CHANGELOG.md:7:- The portal deliverables index no longer has hidden defaults to the old organization repository or old worktrees: set `ARMYWAN_CORPS_ORG_ROOT` / `ARMYWAN_WORKTREES_ROOT` explicitly, otherwise the page shows an empty index with a warning. P…",
+    "HEAD:README.md:101:**交付物页是只读的真实交付索引，默认不指向任何外部目录。** 需显式设置 `ARMYWAN_CORPS_ORG_ROOT` 指向含 `org/knowledge/05-台账.md` 与 `org/deliverables/` 的组织仓库，并设置 `ARMYWAN_WORKTREES_ROOT` 指向待验收工作树目录（`<RQ编号>/org/deliverables/`）；未配置时页面给出提示并展示空索引，不读取旧军团路径。每位责任人的状态严格取台账，不根据文件存在与否猜测；同…",
+    "HEAD:apps/portal/deliverables.mjs:119:  const resolvedOrgRoot = orgRoot || process.env.ARMYWAN_CORPS_ORG_ROOT || '';",
+    "HEAD:apps/portal/deliverables.mjs:155:    if (!orgExists) warnings.push(resolvedOrgRoot ? `找不到军团组织仓库：${resolvedOrgRoot}。可设置 ARMYWAN_CORPS_ORG_ROOT 指向它。` : '未配置军团组织仓库。可设置 ARMYWAN_CORPS_ORG_ROOT 指向它。');",
+    "HEAD:docs/operator/portal-guide.md:77:`GET /api/deliverables` 是只读聚合，默认不读取任何外部目录。需显式设置 `ARMYWAN_CORPS_ORG_ROOT` 指向含 `org/knowledge/05-台账.md` 与 `org/deliverables/` 的组织仓库，并设置 `ARMYWAN_WORKTREES_ROOT` 指向待验收工作树目录（`<RQ编号>/org/deliverables/`）；未配置时接口仍返回可用页面并给出告警与空索引，不…"
+  ],
+  "cm-cloud": [
+    "HEAD:evidence/v3/RQ-301/graph-benchmark.json:83:        \"file\": \"corps-archive/skills/cm-cloud-manage/references/album.md\",",
+    "HEAD:evidence/v3/RQ-301/graph-benchmark.json:88:        \"file\": \"corps-archive/skills/cm-cloud-manage/references/files.md\",",
+    "HEAD:evidence/v3/RQ-301/graph-benchmark.json:93:        \"file\": \"corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_search_skill_file.py\",",
+    "HEAD:evidence/v3/RQ-301/graph-benchmark.json:98:        \"file\": \"corps-archive/skills/cm-cloud-manage/scripts/core_operation_ledger.py\",",
+    "HEAD:evidence/v3/RQ-301/graph-benchmark.json:103:        \"file\": \"corps-archive/skills/cm-cloud-manage/scripts/validation_command_schemas.py\",",
+    "HEAD:evidence/v3/RQ-301/graph-benchmark.json:108:        \"file\": \"corps-archive/skills/cm-cloud-manage/scripts/workflow_common.py\",",
+    "HEAD:evidence/v3/RQ-301/graph-benchmark.json:113:        \"file\": \"corps-archive/skills/cm-cloud-manage/scripts/workflow_s02_files_search.py\",",
+    "HEAD:evidence/v3/RQ-301/graph-benchmark.json:118:        \"file\": \"corps-archive/skills/cm-cloud-manage/scripts/workflow_s14_files_info.py\",",
+    "HEAD:evidence/v3/RQ-301/graph-benchmark.json:123:        \"file\": \"corps-archive/skills/cm-cloud-manage/scripts/workflow_s25_share_browse.py\","
+  ],
+  "preset-": [
+    "HEAD:portal/dsh.css:140:.dsh-preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }",
+    "HEAD:portal/dsh.css:144:.dsh-preset-meta { margin: 3px 0 4px; color: var(--muted); font-size: .68rem; overflow-wrap: anywhere; }",
+    "HEAD:portal/dsh.css:145:.dsh-preset-desc { margin: 0; color: var(--ink-soft); font-size: .74rem; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }",
+    "HEAD:portal/dsh.css:158:  .dsh-media-groups, .dsh-preset-grid { grid-template-columns: 1fr; }",
+    "HEAD:portal/dsh.js:581:      ? `<div class=\"dsh-preset-grid\">${presets.map((preset) => `<article class=\"dsh-preset${preset.enabled ? '' : ' is-off'}\">",
+    "HEAD:portal/dsh.js:583:          <p class=\"dsh-preset-meta\"><code>${esc(preset.id)}</code>${preset.configId && preset.configId !== preset.id ? ` · 配置 ${esc(preset.configId)}` : ''}${Number.isFinite(preset.order) ? ` · 排序 ${esc(preset.order)}` : ''}</p>",
+    "HEAD:portal/dsh.js:584:          <p class=\"dsh-preset-desc\" title=\"${esc(preset.description || '')}\">${esc(preset.description || '（没有提供岗位说明）')}</p>",
+    "HEAD:tests/dsh-settings-portal.test.mjs:556:          id: 'preset-role-z', name: '@deepseek-ai/dsh-agent-preset',",
+    "HEAD:tests/dsh-settings-portal.test.mjs:560:          id: 'preset-role-a', name: '@deepseek-ai/dsh-agent-preset',",
+    "HEAD:tests/dsh-settings-portal.test.mjs:564:          id: 'preset-role-off', name: '@deepseek-ai/dsh-agent-preset', disabled: true,",
+    "HEAD:tests/dsh-settings-portal.test.mjs:578:    assert.deepEqual(state.presets.map((preset) => preset.id), ['preset-role-off', 'preset-role-a', 'preset-role-z']);",
+    "HEAD:tests/dsh-settings-portal.test.mjs:579:    assert.equal(state.presets.find((preset) => preset.id === 'preset-role-a').name, '第一岗位');",
+    "HEAD:tests/dsh-settings-portal.test.mjs:580:    assert.equal(state.presets.find((preset) => preset.id === 'preset-role-off').enabled, false);"
+  ],
+  "数字军团": [
+    "HEAD:index.html:405:          <h1 id=\"corps-title\">一支分工明确的数字军团，<span>和一套说“不”的规则。</span></h1>"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "mode": "graph",
+  "reason": null,
+  "symbol": "createManualWorkOrder",
+  "project": "armywan-os",
+  "results": [
+    {
+      "name": "createManualWorkOrder",
+      "qualifiedName": "armywan-os.packages.manual-delivery.createManualWorkOrder",
+      "label": "Function",
+      "file": "packages/manual-delivery/index.mjs",
+      "lines": "42-149",
+      "in": 3,
+      "out": 10,
+      "connected": [
+        "createPortalServer",
+        "tests/manual-delivery.test.mjs",
+        "tools/steward.mjs",
+        "ManualIntakeError",
+        "workOrderTimestamp",
+        "newWorkOrderId",
+        "quoted"
+      ]
+    }
+  ],
+  "fallback": null,
+  "elapsed_ms": 968.75
+}

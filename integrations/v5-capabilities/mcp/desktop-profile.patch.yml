@@ -1,0 +1,28 @@
+# Alternative when the bundle is not installed through plugin_manager:
+# append this whole top-level list block to
+#   C:\Users\<user>\.dsh\profiles\desktop\cordis.patch.yml
+# after the last existing line. Do not replace any existing entry and do not
+# edit the profile unless the founder/lead explicitly approves it.
+#
+# These are additive @deepseek-ai/dsh-mcp-manager/server rows (the same two
+# servers as mcp-servers-bundle/cordis.patch.yml). Existing jianying-mcp,
+# windows-mcp-bridge, blender-mcp and manager config.servers are untouched.
+- insert:
+    - id: armywan-v5-mcp-codebase-memory
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: codebase-memory
+        transport: stdio
+        command: 'C:/Users/<user>/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe'
+        args: []
+        cwd: 'E:/ArmyWan'
+        startupTimeoutMs: 30000
+    - id: armywan-v5-mcp-openfilm
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: openfilm
+        transport: stdio
+        command: 'C:/Program Files/nodejs/npx.cmd'
+        args: ['-y', 'openfilm@0.6.4', 'mcp']
+        cwd: 'E:/ArmyWan'
+        startupTimeoutMs: 120000

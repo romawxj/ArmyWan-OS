@@ -1,0 +1,131 @@
+{
+  "schema": "armywan.t3.verification.v1",
+  "report_id": "T3-2027-01-budget",
+  "generated_at_utc": "2027-01-01T05:42:00Z",
+  "node": "v24.5.0",
+  "platform": "win32",
+  "command": "node deliverables/v5/T3/model/verify.mjs --out evidence/v5/T3/verification-output.json",
+  "mode": {
+    "skip_report": false,
+    "skip_evidence": false
+  },
+  "pass": true,
+  "checks_total": 1525,
+  "checks_passed": 1525,
+  "categories": [
+    {
+      "name": "files",
+      "checks": 29,
+      "failed": 0
+    },
+    {
+      "name": "sources",
+      "checks": 100,
+      "failed": 0
+    },
+    {
+      "name": "facts",
+      "checks": 444,
+      "failed": 0
+    },
+    {
+      "name": "assumptions",
+      "checks": 129,
+      "failed": 0
+    },
+    {
+      "name": "unit_costs",
+      "checks": 75,
+      "failed": 0
+    },
+    {
+      "name": "monthly",
+      "checks": 168,
+      "failed": 0
+    },
+    {
+      "name": "runway",
+      "checks": 21,
+      "failed": 0
+    },
+    {
+      "name": "retake_sensitivity",
+      "checks": 87,
+      "failed": 0
+    },
+    {
+      "name": "resolution_sensitivity",
+      "checks": 26,
+      "failed": 0
+    },
+    {
+      "name": "cap",
+      "checks": 63,
+      "failed": 0
+    },
+    {
+      "name": "key_figures",
+      "checks": 70,
+      "failed": 0
+    },
+    {
+      "name": "spec",
+      "checks": 11,
+      "failed": 0
+    },
+    {
+      "name": "monte_carlo",
+      "checks": 72,
+      "failed": 0
+    },
+    {
+      "name": "csv",
+      "checks": 2,
+      "failed": 0
+    },
+    {
+      "name": "claims",
+      "checks": 161,
+      "failed": 0
+    },
+    {
+      "name": "report_anchors",
+      "checks": 38,
+      "failed": 0
+    },
+    {
+      "name": "evidence",
+      "checks": 29,
+      "failed": 0
+    }
+  ],
+  "failures": [],
+  "claims": {
+    "total": 30,
+    "claim_ids_referenced_in_report": 30,
+    "missing_in_report": 0,
+    "unknown_markers_in_report": 0,
+    "refs": {
+      "with_source": 23,
+      "with_hypothesis": 25,
+      "with_calc": 65
+    },
+    "coverage_pct": 100,
+    "sources_cited": 8,
+    "sources_total": 8,
+    "report_markers_total": 51
+  },
+  "anchors": {
+    "total": 35
+  },
+  "summary": {
+    "sources": 8,
+    "facts": 42,
+    "rules": 5,
+    "assumptions": 22,
+    "claims": 30,
+    "claims_referenced": 30,
+    "report_anchors": 35,
+    "monte_carlo_trials": 10000
+  }
+}

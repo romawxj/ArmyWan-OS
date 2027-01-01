@@ -1,0 +1,11 @@
+v5 CBM benchmark — 2027-01-01T05:34:03.115Z
+binary: codebase-memory-mcp 0.13.0 (installed real binary)
+symbol: createManualWorkOrder
+iterations: 7 (+1 warmup per arm)
+full-repo read : 1449 text files / 12144903 bytes / median 302.97 ms (min 276.11, max 366.61)
+graph-guided   : 3 files [packages/manual-delivery/index.mjs, tests/manual-delivery.test.mjs, tools/steward.mjs] / 12345 bytes / median 914.78 ms (min 876.81, max 1205.1)
+reduction      : files 99.79% / bytes 99.9%
+wall clock     : graph 3.02x the full read (slower); time is NOT a gate
+trace          : 3 callers, test caller test (armywan-os.tests.manual-delivery) in 1262.23 ms
+gates          : {"file_count_reduction_at_least_50pct":true,"graph_mode_real":true,"expected_fix_files_localized":true,"trace_has_test_caller":true,"time_faster":false}
+verdict        : Measured: graph path read 3/1449 tracked text files (99.79% fewer; 12345/12144903 bytes, 99.9% fewer). Median wall clock: graph 914.78 ms vs full-repo read 302.97 ms (graph 3.02x slower; time is not a gate).

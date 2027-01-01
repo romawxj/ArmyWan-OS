@@ -1,0 +1,36 @@
+{
+  "status": 201,
+  "saved_at": "2027-01-01T05:58:11.307Z",
+  "order_id": "V5-20270101-135811-4ea0b5",
+  "order": {
+    "id": "V5-20270101-135811-4ea0b5",
+    "title": "差旅报销与发票对账（管家入口演示单）",
+    "source": "chat",
+    "display": {
+      "source_label": "管家对话",
+      "family_label": "经营财务",
+      "status_label": "待你批准计划与预算"
+    },
+    "status": "awaiting_plan_approval",
+    "task_family": "finance",
+    "task_family_label": "经营财务",
+    "views": {
+      "order_id": "V5-20270101-135811-4ea0b5",
+      "same_order_id": true,
+      "same_store": true,
+      "portal": "/#task/V5-20270101-135811-4ea0b5",
+      "steward": "/steward#V5-20270101-135811-4ea0b5",
+      "portal_api": "/api/v5/orders/V5-20270101-135811-4ea0b5",
+      "steward_api": "/api/v5/steward/state"
+    }
+  },
+  "views": {
+    "order_id": "V5-20270101-135811-4ea0b5",
+    "same_order_id": true,
+    "same_store": true,
+    "portal": "/#task/V5-20270101-135811-4ea0b5",
+    "steward": "/steward#V5-20270101-135811-4ea0b5",
+    "portal_api": "/api/v5/orders/V5-20270101-135811-4ea0b5",
+    "steward_api": "/api/v5/steward/state"
+  }
+}

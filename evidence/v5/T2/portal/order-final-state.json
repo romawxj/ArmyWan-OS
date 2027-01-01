@@ -1,0 +1,1312 @@
+{
+  "ok": true,
+  "order": {
+    "schema": "armywan.v5.work-order.v1",
+    "id": "V5-20270101-135705-72ce0c",
+    "short_code": "72ce0c",
+    "source": "portal",
+    "created_at": "2027-01-01T05:57:05.094Z",
+    "updated_at": "2027-01-01T06:13:48.840Z",
+    "closed_at": null,
+    "status": "awaiting_acceptance",
+    "title": "睡前关机仪式｜把手机放远，抱一会儿",
+    "intent": "做一组小红书图文种草：主题「睡前关机仪式」，给睡前爱刷手机的人一个放下手机的温柔理由。示例产品：月光睡眠抱枕 Moonlit Hug（无创始人数据包，产品名称/55×35cm/可拆洗针织外套/弯月形小挂饰均为假设示例，全文显著标注）。需要：标题、正文、封面图、5 张内页多图排版、合规预检无 BLOCK、可评审 HTML 预览与 PNG 拼版。只用示例假设，不写功效，不发布。",
+    "task_family": "content",
+    "task_family_label": "内容生产",
+    "family_detected": false,
+    "fields": [
+      {
+        "key": "founder_acceptance",
+        "label": "创始人验收",
+        "value": "PENDING（未验收；不代签）"
+      },
+      {
+        "key": "founder_data_pack",
+        "label": "创始人数据包",
+        "value": "无（未提供创始人数据包）；产品名称/尺寸/材质/挂饰均为假设示例"
+      },
+      {
+        "key": "constraints",
+        "label": "约束 / 口径",
+        "value": "只用示例假设；不写功效；不发布；合规预检无 BLOCK；产品事实显著标注为假设"
+      },
+      {
+        "key": "deliverable",
+        "label": "期望交付",
+        "value": "标题、正文、封面图、5 张内页多图排版、可评审 HTML 预览、PNG 拼版"
+      },
+      {
+        "key": "product",
+        "label": "产品 / 对象",
+        "value": "月光睡眠抱枕 Moonlit Hug（假设示例，非真实商品）"
+      },
+      {
+        "key": "platform",
+        "label": "平台 / 渠道",
+        "value": "小红书图文（不发布）"
+      }
+    ],
+    "plan": {
+      "template": "content.graphic",
+      "generated_at": "2027-01-01T05:57:05.094Z",
+      "generated_by": "steward-desk (规则计划，v5 Phase 2)",
+      "basis": "任务族「内容生产」· 模板 content.graphic · 4 步；审批前可看全部步骤与验收标准",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "需求拆解与事实清单",
+          "purpose": "把一句话目标拆成受众、场景、必须遵守的口径，列出不能编造的事实清单。",
+          "outputs": "需求拆解 + 事实/假设清单",
+          "owner_preset": "ai-steward",
+          "owner_name": "管家（AI Steward）",
+          "owner_group": "管家",
+          "owner_model": "glm-5.3",
+          "variant": null,
+          "mcp": [],
+          "on_duty_now": true,
+          "needs_wake": false,
+          "estimate": {
+            "pricing": "local",
+            "basis": "管家本地整理，无外部调用",
+            "min_cny": 0,
+            "max_cny": 0,
+            "calls": "0 次外部调用"
+          },
+          "state": "done",
+          "started_at": "2027-01-01T06:08:11.102Z",
+          "completed_at": "2027-01-01T06:08:11.102Z",
+          "deliverable_ids": [
+            "AR-1-9137cb5c",
+            "AR-1-f963f126"
+          ],
+          "deliverable_version": 1,
+          "eta_minutes": {
+            "min": 4,
+            "max": 8
+          },
+          "note": null
+        },
+        {
+          "id": "s2",
+          "title": "标题与正文起草",
+          "purpose": "按平台语气起草标题、正文与话题标签。",
+          "outputs": "标题 + 正文 + 话题标签",
+          "owner_preset": "dc-04",
+          "owner_name": "市场经理（DC-04）",
+          "owner_group": "市场品牌",
+          "owner_model": "deepseek-v4.1-flash-1214",
+          "variant": null,
+          "mcp": [],
+          "on_duty_now": true,
+          "needs_wake": false,
+          "estimate": {
+            "pricing": "unregistered",
+            "basis": "文本模型调用，价目未登记",
+            "min_cny": null,
+            "max_cny": null,
+            "calls": "≥1 次模型调用（次数待执行时登记）"
+          },
+          "state": "done",
+          "started_at": "2027-01-01T06:08:11.371Z",
+          "completed_at": "2027-01-01T06:08:11.371Z",
+          "deliverable_ids": [
+            "AR-1-c61a5fdc",
+            "AR-1-dadb7aaf",
+            "AR-1-676691da"
+          ],
+          "deliverable_version": 1,
+          "eta_minutes": {
+            "min": 12,
+            "max": 25
+          },
+          "note": null
+        },
+        {
+          "id": "s3",
+          "title": "视觉与版式制作",
+          "purpose": "封面 + 内页多图排版，输出可评审预览与拼版图。",
+          "outputs": "封面 + 内页多图 + 可评审预览",
+          "owner_preset": "dc-04-02",
+          "owner_name": "页面设计（DC-04-02）",
+          "owner_group": "市场品牌",
+          "owner_model": "deepseek-v4.1-flash-1214",
+          "variant": "graphic",
+          "mcp": [],
+          "on_duty_now": true,
+          "needs_wake": true,
+          "estimate": {
+            "pricing": "unregistered",
+            "basis": "图像/排版模型调用，价目未登记",
+            "min_cny": null,
+            "max_cny": null,
+            "calls": "≥1 次模型调用（次数待执行时登记）"
+          },
+          "state": "done",
+          "started_at": "2027-01-01T06:08:11.783Z",
+          "completed_at": "2027-01-01T06:08:11.783Z",
+          "deliverable_ids": [
+            "AR-1-010be81c",
+            "AR-1-93e56596",
+            "AR-1-5b07ffc4",
+            "AR-1-65ea2a70",
+            "AR-1-18260830",
+            "AR-1-c1e5a7ba",
+            "AR-1-c8eb8423",
+            "AR-1-045fa4e1",
+            "AR-1-d5f418ec",
+            "AR-1-5ac579e1",
+            "AR-1-2b8426e7"
+          ],
+          "deliverable_version": 1,
+          "eta_minutes": {
+            "min": 12,
+            "max": 25
+          },
+          "note": null
+        },
+        {
+          "id": "s4",
+          "title": "合规预检与交付验收",
+          "purpose": "按 armywan-content-preflight 做 BLOCK/WARN 预检，核对事实标注与验收清单。",
+          "outputs": "合规预检结论 + 验收单",
+          "owner_preset": "dc-12",
+          "owner_name": "交付验收（DC-12）",
+          "owner_group": "交付验收",
+          "owner_model": "glm-5.3",
+          "variant": null,
+          "mcp": [],
+          "on_duty_now": true,
+          "needs_wake": false,
+          "estimate": {
+            "pricing": "local",
+            "basis": "本地规则预检与验收，无外部调用",
+            "min_cny": 0,
+            "max_cny": 0,
+            "calls": "0 次外部调用"
+          },
+          "state": "done",
+          "started_at": "2027-01-01T06:08:12.607Z",
+          "completed_at": "2027-01-01T06:08:12.607Z",
+          "deliverable_ids": [
+            "AR-1-0235c643",
+            "AR-1-049c9283",
+            "AR-1-1f55024b",
+            "AR-1-6b35cbb9",
+            "AR-1-573f745f",
+            "AR-1-b0d4904a",
+            "AR-1-43e4dd3f",
+            "AR-1-40dd2332",
+            "AR-1-d079250a"
+          ],
+          "deliverable_version": 1,
+          "eta_minutes": {
+            "min": 4,
+            "max": 8
+          },
+          "note": null
+        }
+      ],
+      "eta": {
+        "min_minutes": 32,
+        "max_minutes": 66,
+        "basis": "按步骤类型粗估，不是承诺；实际用时在验收后记录"
+      },
+      "approved": true,
+      "approved_at": "2027-01-01T05:57:39.344Z",
+      "approved_by": "founder"
+    },
+    "budget": {
+      "currency": "CNY",
+      "cap_cny": 20,
+      "estimate": {
+        "known_min_cny": 0,
+        "known_max_cny": 0,
+        "unpriced_steps": [
+          "s2",
+          "s3"
+        ],
+        "unpriced_count": 2,
+        "pricing": "partial",
+        "basis": "登记价 × 调用次数；未登记价目不计入估算，须先批准再执行（不许先花后报）"
+      },
+      "approved": true,
+      "approval": {
+        "by": "founder",
+        "at": "2027-01-01T05:57:39.344Z",
+        "cap_cny": 20,
+        "allow_unpriced": true,
+        "allow_over_cap": false,
+        "note": "T2 证据单（演示）：由 v5-t2-social 经门户 API 代行「批准计划与预算」，允许 s2/s3 两个未定价步骤在单笔上限 ¥20 内实报；不是创始人验收，founder acceptance 仍 PENDING。"
+      },
+      "actual": {
+        "cny": null,
+        "status": "unconfirmed",
+        "note": "未确认：尚无实际账单登记",
+        "recorded_at": null,
+        "entries": 0
+      },
+      "frozen": false,
+      "status": "approved",
+      "reason": "已批准：2 个未定价步骤按单笔上限 ¥20 内实报",
+      "requested_at": "2027-01-01T05:57:05.094Z"
+    },
+    "approvals": [
+      {
+        "id": "AP-82ad3d",
+        "type": "plan_budget",
+        "status": "approved",
+        "title": "批准计划与预算",
+        "requested_at": "2027-01-01T05:57:05.094Z",
+        "requested_by": "steward",
+        "decided_at": "2027-01-01T05:57:39.344Z",
+        "decided_by": "founder",
+        "detail": {
+          "budget_status": "awaiting_approval",
+          "unpriced_count": 2,
+          "known_max_cny": 0,
+          "cap_cny": 20,
+          "wake_needed": [
+            {
+              "preset_id": "dc-04-02",
+              "preset_name": "页面设计（DC-04-02）",
+              "for_step": "s3",
+              "step_title": "视觉与版式制作"
+            }
+          ]
+        },
+        "decided_note": "T2 证据单（演示）：由 v5-t2-social 经门户 API 代行「批准计划与预算」，允许 s2/s3 两个未定价步骤在单笔上限 ¥20 内实报；不是创始人验收，founder acceptance 仍 PENDING。",
+        "decision": {
+          "allow_unpriced": true,
+          "allow_over_cap": false,
+          "cap_cny": 20
+        }
+      }
+    ],
+    "wake_needed": [
+      {
+        "preset_id": "dc-04-02",
+        "preset_name": "页面设计（DC-04-02）",
+        "for_step": "s3",
+        "step_title": "视觉与版式制作"
+      }
+    ],
+    "blockers": [
+      {
+        "id": "BL-7270e2",
+        "type": "wake",
+        "preset_id": "dc-04-02",
+        "preset_name": "页面设计（DC-04-02）",
+        "what": "「页面设计（DC-04-02）」(dc-04-02) 在休眠，需你确认唤醒后才能执行「视觉与版式制作」",
+        "owner": "founder",
+        "since": "2027-01-01T05:57:39.344Z",
+        "resolved": true,
+        "step_id": "s3",
+        "action": {
+          "type": "wake",
+          "preset_id": "dc-04-02",
+          "label": "去军团唤醒",
+          "href": "#legion"
+        },
+        "resolved_at": "2027-01-01T05:57:39.364Z",
+        "resolved_by": "founder",
+        "resolution": "founder 已确认唤醒并记台账"
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "AR-1-9137cb5c",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s1",
+        "step_title": "需求拆解与事实清单",
+        "title": "T2 需求拆解 + 事实/假设清单 + 数据包缺口",
+        "kind": "markdown",
+        "file_name": "01-brief-and-fact-list.md",
+        "stored_name": "AR-1-9137cb5c.md",
+        "size_bytes": 4914,
+        "sha256": "67ebbfad4e8b3a6780c94f33d5d93391f09cbb78ac7a3def9173b465b890fbc5",
+        "note": "lead 原始需求逐字保留；H1–H6 假设与 S1–S4 来源型声明；无创始人数据包。",
+        "uploaded_at": "2027-01-01T06:08:11.102Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-9137cb5c/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-9137cb5c/raw?download=1"
+      },
+      {
+        "id": "AR-1-f963f126",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s1",
+        "step_title": "需求拆解与事实清单",
+        "title": "数据包缺口核查（无创始人数据包）",
+        "kind": "json",
+        "file_name": "data-pack-gap.json",
+        "stored_name": "AR-1-f963f126.json",
+        "size_bytes": 3079,
+        "sha256": "531dae68d6ba8bedbe0e1296d3e591d6131f080076315ff0f526d675571bd994",
+        "note": "organization/ 0 文件；仅内部资料；research brief 为合成 fixture。",
+        "uploaded_at": "2027-01-01T06:08:11.237Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-f963f126/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-f963f126/raw?download=1"
+      },
+      {
+        "id": "AR-1-c61a5fdc",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s2",
+        "step_title": "标题与正文起草",
+        "title": "小红书图文文案 v3（标题/正文/配文/话题标签）",
+        "kind": "json",
+        "file_name": "post.json",
+        "stored_name": "AR-1-c61a5fdc.json",
+        "size_bytes": 4729,
+        "sha256": "1834a2e55bb6c685e02de93372ee5f53ce6dd05e2b95bee6a4afe30b4d3794aa",
+        "note": "post.json revision 3；示例草稿，全文标注假设与 AI 画面。",
+        "uploaded_at": "2027-01-01T06:08:11.371Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-c61a5fdc/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-c61a5fdc/raw?download=1"
+      },
+      {
+        "id": "AR-1-dadb7aaf",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s2",
+        "step_title": "标题与正文起草",
+        "title": "声明与引用清单 v2（H1–H6 假设 / S1–S4 来源）",
+        "kind": "json",
+        "file_name": "claims.json",
+        "stored_name": "AR-1-dadb7aaf.json",
+        "size_bytes": 4775,
+        "sha256": "d732e7f1584323c6ed9026e7de398d29fdccdb86d5e7212a8dc519af0163fadf",
+        "note": "claims.json：6 假设 + 4 来源型 + 13 条不进入分母的推荐语。",
+        "uploaded_at": "2027-01-01T06:08:11.518Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-dadb7aaf/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-dadb7aaf/raw?download=1"
+      },
+      {
+        "id": "AR-1-676691da",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s2",
+        "step_title": "标题与正文起草",
+        "title": "引用覆盖核对结果（10/10 = 100%）",
+        "kind": "json",
+        "file_name": "claims-coverage.json",
+        "stored_name": "AR-1-676691da.json",
+        "size_bytes": 4095,
+        "sha256": "b4115d8afea0016b42c26fab80baf34f043dccfcb6e3fbe275787891cfb53200",
+        "note": "verify-claims.mjs 实跑：ok=true，coverage_ratio=1，外部商品事实核实 0 条。",
+        "uploaded_at": "2027-01-01T06:08:11.693Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-676691da/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-676691da/raw?download=1"
+      },
+      {
+        "id": "AR-1-010be81c",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "01 封面 · 睡前关机仪式（1080×1440）",
+        "kind": "image",
+        "file_name": "01-cover.jpg",
+        "stored_name": "AR-1-010be81c.jpg",
+        "size_bytes": 365880,
+        "sha256": "79b7d8d10696a3c98137ac6e9835ae331fbad604d4ef2292ff159710d5fd893f",
+        "note": "happywan 视频 A @0.6s 抽帧 + Pillow 文字排版；AI 生成画面（非实拍）。",
+        "uploaded_at": "2027-01-01T06:08:11.783Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-010be81c/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-010be81c/raw?download=1"
+      },
+      {
+        "id": "AR-1-93e56596",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "02 手机放远一点（1080×1440）",
+        "kind": "image",
+        "file_name": "02-phone.jpg",
+        "stored_name": "AR-1-93e56596.jpg",
+        "size_bytes": 256214,
+        "sha256": "10d0af8c51f14a6b00d2fdfa2d7074a1945293a74d748bf30703bdafec406b1f",
+        "note": "happywan 视频 B @1.5s 抽帧 + Pillow 文字排版；AI 生成画面（非实拍）。",
+        "uploaded_at": "2027-01-01T06:08:11.886Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-93e56596/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-93e56596/raw?download=1"
+      },
+      {
+        "id": "AR-1-5b07ffc4",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "03 抱起这只“月亮”（1080×1440）",
+        "kind": "image",
+        "file_name": "03-hero.jpg",
+        "stored_name": "AR-1-5b07ffc4.jpg",
+        "size_bytes": 363284,
+        "sha256": "2ac093d9aed6e68bb85e6364a3c8c6d7a47c72b8dc3fcd9efb1678e8c9b50fc4",
+        "note": "happywan 视频 A @1.5s 抽帧 + Pillow 文字排版；产品信息为假设。",
+        "uploaded_at": "2027-01-01T06:08:11.995Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-5b07ffc4/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-5b07ffc4/raw?download=1"
+      },
+      {
+        "id": "AR-1-65ea2a70",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "04 针织细节（1080×1440）",
+        "kind": "image",
+        "file_name": "04-knit.jpg",
+        "stored_name": "AR-1-65ea2a70.jpg",
+        "size_bytes": 322699,
+        "sha256": "889add538d6bda7ff99654ef0ed4e85af7fc755437e8bd620fdbfe01723ded50",
+        "note": "happywan 视频 C @2.4s 抽帧 + Pillow 文字排版；可拆洗等为假设。",
+        "uploaded_at": "2027-01-01T06:08:12.104Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-65ea2a70/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-65ea2a70/raw?download=1"
+      },
+      {
+        "id": "AR-1-18260830",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "05 关大灯，留一盏小夜灯（1080×1440）",
+        "kind": "image",
+        "file_name": "05-lamp.jpg",
+        "stored_name": "AR-1-18260830.jpg",
+        "size_bytes": 247611,
+        "sha256": "f70eba5bbcaab2d355b2913c97f00ae9dc1617daf0a0d3496c2c3eedf447b8cd",
+        "note": "happywan 视频 B @0.6s 抽帧 + Pillow 文字排版；AI 生成画面（非实拍）。",
+        "uploaded_at": "2027-01-01T06:08:12.230Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-18260830/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-18260830/raw?download=1"
+      },
+      {
+        "id": "AR-1-c1e5a7ba",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "06 收尾：今晚给自己一个“关机”理由（1080×1440）",
+        "kind": "image",
+        "file_name": "06-closing.jpg",
+        "stored_name": "AR-1-c1e5a7ba.jpg",
+        "size_bytes": 328340,
+        "sha256": "0f31dbdb14d7137c1ae941c005a600eeff04bb849e48d89a5ae8de216d15703d",
+        "note": "happywan 视频 A @2.4s 抽帧 + Pillow 文字排版；不承诺功效、未发布声明。",
+        "uploaded_at": "2027-01-01T06:08:12.333Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-c1e5a7ba/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-c1e5a7ba/raw?download=1"
+      },
+      {
+        "id": "AR-1-c8eb8423",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "六图拼版 contact sheet（3×2，1596×1680）",
+        "kind": "image",
+        "file_name": "contact-sheet.png",
+        "stored_name": "AR-1-c8eb8423.png",
+        "size_bytes": 2338892,
+        "sha256": "fbca7aa44e8a5027b38afb77cca53e01d4d3a51604a1e4f403ff587dbb3999ac",
+        "note": "6 张图按封面→01→02→03→04→05 顺序拼版；底部带声明。",
+        "uploaded_at": "2027-01-01T06:08:12.428Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-c8eb8423/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-c8eb8423/raw?download=1"
+      },
+      {
+        "id": "AR-1-045fa4e1",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "图像来源清单（raw frame/clip/final sha256）",
+        "kind": "json",
+        "file_name": "images-manifest.json",
+        "stored_name": "AR-1-045fa4e1.json",
+        "size_bytes": 15524,
+        "sha256": "5f08274b5216f0e727742156a42808465a720995df955d1cc2e2f41d67fefb32",
+        "note": "每张 card 三段 sha256（成品 / raw frame / 源 clip），is_qwen_video_generate_frame=true。",
+        "uploaded_at": "2027-01-01T06:08:12.515Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-045fa4e1/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-045fa4e1/raw?download=1"
+      },
+      {
+        "id": "AR-1-0235c643",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s4",
+        "step_title": "合规预检与交付验收",
+        "title": "合规预检报告（PASS · 0 BLOCK / 0 WARN / 1 INFO）",
+        "kind": "json",
+        "file_name": "report-main.json",
+        "stored_name": "AR-1-0235c643.json",
+        "size_bytes": 6291,
+        "sha256": "1905941ebad90c346115acbfa0191553d3f9b00c4bb8f70056c46e41166df30c",
+        "note": "repo compliance-preflight.mjs 实跑；report cmp-8def045fcfe8；content_hash 8def045f…",
+        "uploaded_at": "2027-01-01T06:08:12.607Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-0235c643/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-0235c643/raw?download=1"
+      },
+      {
+        "id": "AR-1-049c9283",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s4",
+        "step_title": "合规预检与交付验收",
+        "title": "验收单（PENDING，未签字）",
+        "kind": "markdown",
+        "file_name": "acceptance-pending.md",
+        "stored_name": "AR-1-049c9283.md",
+        "size_bytes": 1997,
+        "sha256": "2b99106e82957c7d2caecb5dc34fb09857ab3662e4ba08fb232079442abd792c",
+        "note": "创始人验收 PENDING；signer=null / signature=null / signed_at=null；无数据包。",
+        "uploaded_at": "2027-01-01T06:08:12.720Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-049c9283/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-049c9283/raw?download=1"
+      },
+      {
+        "id": "AR-1-d5f418ec",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "可评审 HTML 预览（自包含，内联 CSS + base64 图）",
+        "kind": "html",
+        "file_name": "preview.html",
+        "stored_name": "AR-1-d5f418ec.html",
+        "size_bytes": 6161902,
+        "sha256": "78907f603adb2c22bcdfd6912a1365d9dd6e51eb8d15f0db4cafbc9adb9ad9a6",
+        "note": "6 图切换 + 全文 + claims + 合规 + 生成链路 + 双入口 + PENDING 验收。",
+        "uploaded_at": "2027-01-01T06:13:47.479Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-d5f418ec/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-d5f418ec/raw?download=1"
+      },
+      {
+        "id": "AR-1-5ac579e1",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "生成链路记录：4 条 happywan 视频 / 12s",
+        "kind": "json",
+        "file_name": "video-generation-record.json",
+        "stored_name": "AR-1-5ac579e1.json",
+        "size_bytes": 9789,
+        "sha256": "9f1448fed9afbea04290687addfc83c91c6b89a5177e5e9b8f1aae9e98e2a611",
+        "note": "4 条 qwen_video_generate 任务、文件、sha256、抽帧映射；D 未用。",
+        "uploaded_at": "2027-01-01T06:13:47.636Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-5ac579e1/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-5ac579e1/raw?download=1"
+      },
+      {
+        "id": "AR-1-2b8426e7",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s3",
+        "step_title": "视觉与版式制作",
+        "title": "qwen_image_generate 尝试记录（0 产出）",
+        "kind": "json",
+        "file_name": "image-generation-attempts.json",
+        "stored_name": "AR-1-2b8426e7.json",
+        "size_bytes": 4720,
+        "sha256": "ef22cd0ae8b67a7818a9eb85a7ff8fd1cbd6f06ed5036227cc788b8039aa6a6c",
+        "note": "6 次尝试：5×HTTP 403 + 1×本地参数校验失败；0 图产出。",
+        "uploaded_at": "2027-01-01T06:13:47.767Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-2b8426e7/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-2b8426e7/raw?download=1"
+      },
+      {
+        "id": "AR-1-1f55024b",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s4",
+        "step_title": "合规预检与交付验收",
+        "title": "合规预检运行日志（4 runs）",
+        "kind": "json",
+        "file_name": "preflight-run-log.json",
+        "stored_name": "AR-1-1f55024b.json",
+        "size_bytes": 4236,
+        "sha256": "eaff642594938093cd860f1e0511f6a4132d64b3901cb4643ec51a7127ee8d61",
+        "note": "主输入 PASS；2 个敏感性变体；阴性对照 BLOCK 18/1/0 exit1。",
+        "uploaded_at": "2027-01-01T06:13:47.895Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-1f55024b/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-1f55024b/raw?download=1"
+      },
+      {
+        "id": "AR-1-6b35cbb9",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s4",
+        "step_title": "合规预检与交付验收",
+        "title": "视觉 QA 记录（6 次 qwen_vision_inspect）",
+        "kind": "json",
+        "file_name": "vision-qa.json",
+        "stored_name": "AR-1-6b35cbb9.json",
+        "size_bytes": 3763,
+        "sha256": "57dbac19f84770a20aa6b17429c93763181df4fcb1e2f645a3c502cfe4b0929c",
+        "note": "辅助视觉检查；终检 PASS；不替代创始人验收。",
+        "uploaded_at": "2027-01-01T06:13:48.019Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-6b35cbb9/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-6b35cbb9/raw?download=1"
+      },
+      {
+        "id": "AR-1-573f745f",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s4",
+        "step_title": "合规预检与交付验收",
+        "title": "成本估算（实际未确认）",
+        "kind": "json",
+        "file_name": "cost-estimate.json",
+        "stored_name": "AR-1-573f745f.json",
+        "size_bytes": 4935,
+        "sha256": "4fc08696267b4c187fafe3c7917b4586ce468da83bc33664c770ee1be93c0acb",
+        "note": "actual=未确认；视频路径估算 USD 0.60–2.40 UNCONFIRMED_ESTIMATE。",
+        "uploaded_at": "2027-01-01T06:13:48.398Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-573f745f/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-573f745f/raw?download=1"
+      },
+      {
+        "id": "AR-1-b0d4904a",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s4",
+        "step_title": "合规预检与交付验收",
+        "title": "订单记录 order.json（source=portal）",
+        "kind": "json",
+        "file_name": "order.json",
+        "stored_name": "AR-1-b0d4904a.json",
+        "size_bytes": 54814,
+        "sha256": "fef5a967c3c14fbacab7a8dc920db79ce706c0f35934e7dea9d9a2783a0acedf",
+        "note": "同一 order_id；时间线、模型/角色、calls、成本未确认、rework=2、引用覆盖 100%。",
+        "uploaded_at": "2027-01-01T06:13:48.517Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-b0d4904a/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-b0d4904a/raw?download=1"
+      },
+      {
+        "id": "AR-1-43e4dd3f",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s4",
+        "step_title": "合规预检与交付验收",
+        "title": "同单双入口证明 dual-entry-proof.json",
+        "kind": "json",
+        "file_name": "dual-entry-proof.json",
+        "stored_name": "AR-1-43e4dd3f.json",
+        "size_bytes": 2534,
+        "sha256": "560b2d0598d509b5a00b7a174b0c82777e973d05333b4a9eb52eb0182ba2b55a",
+        "note": "同一 order_id 经 /api/v5/orders/<id> 与 /api/v5/steward/state 两入口 HTTP 200 读取。",
+        "uploaded_at": "2027-01-01T06:13:48.611Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-43e4dd3f/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-43e4dd3f/raw?download=1"
+      },
+      {
+        "id": "AR-1-40dd2332",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s4",
+        "step_title": "合规预检与交付验收",
+        "title": "证据索引 evidence-index.md",
+        "kind": "markdown",
+        "file_name": "evidence-index.md",
+        "stored_name": "AR-1-40dd2332.md",
+        "size_bytes": 31502,
+        "sha256": "18960e45889176995c4da4ddd125c8a5530f56fe793295577aa61eb41d8d7be1",
+        "note": "T2 全部证据文件、哈希、复算命令与真实/示例边界。",
+        "uploaded_at": "2027-01-01T06:13:48.724Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-40dd2332/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-40dd2332/raw?download=1"
+      },
+      {
+        "id": "AR-1-d079250a",
+        "order_id": "V5-20270101-135705-72ce0c",
+        "version": 1,
+        "step_id": "s4",
+        "step_title": "合规预检与交付验收",
+        "title": "T2 交付说明 docs/v5/T2.md",
+        "kind": "markdown",
+        "file_name": "T2.md",
+        "stored_name": "AR-1-d079250a.md",
+        "size_bytes": 23781,
+        "sha256": "a03ad57c3c72b9f8bf75dc4c033ec84c9140a19c9ef264bf7016528f424bd1e6",
+        "note": "任务结果、合规、双入口、成本/模型、真实 vs 示例、PENDING 验收、复算步骤。",
+        "uploaded_at": "2027-01-01T06:13:48.837Z",
+        "uploaded_by": "steward",
+        "url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-d079250a/raw",
+        "download_url": "/api/v5/orders/V5-20270101-135705-72ce0c/artifacts/AR-1-d079250a/raw?download=1"
+      }
+    ],
+    "review": {
+      "round": 1,
+      "status": "open",
+      "opened_at": "2027-01-01T06:08:11.102Z",
+      "updated_at": "2027-01-01T06:13:48.837Z",
+      "annotations": [],
+      "versions": [
+        {
+          "n": 1,
+          "at": "2027-01-01T06:08:11.102Z",
+          "note": "v1 · T2 doc",
+          "artifact_ids": [
+            "AR-1-9137cb5c",
+            "AR-1-f963f126",
+            "AR-1-c61a5fdc",
+            "AR-1-dadb7aaf",
+            "AR-1-676691da",
+            "AR-1-010be81c",
+            "AR-1-93e56596",
+            "AR-1-5b07ffc4",
+            "AR-1-65ea2a70",
+            "AR-1-18260830",
+            "AR-1-c1e5a7ba",
+            "AR-1-c8eb8423",
+            "AR-1-045fa4e1",
+            "AR-1-0235c643",
+            "AR-1-049c9283",
+            "AR-1-d5f418ec",
+            "AR-1-5ac579e1",
+            "AR-1-2b8426e7",
+            "AR-1-1f55024b",
+            "AR-1-6b35cbb9",
+            "AR-1-573f745f",
+            "AR-1-b0d4904a",
+            "AR-1-43e4dd3f",
+            "AR-1-40dd2332",
+            "AR-1-d079250a"
+          ],
+          "included_annotation_ids": []
+        }
+      ],
+      "accepted": null
+    },
+    "current_version": 1,
+    "timing": {
+      "created_at": "2027-01-01T05:57:05.094Z",
+      "approved_at": "2027-01-01T05:57:39.344Z",
+      "first_delivery_at": "2027-01-01T06:08:11.102Z",
+      "accepted_at": null,
+      "plan_minutes": {
+        "min": 32,
+        "max": 66
+      },
+      "actual_minutes": null
+    },
+    "activity": [
+      {
+        "at": "2027-01-01T05:57:05.096Z",
+        "actor": "founder",
+        "type": "order.created",
+        "text": "门户工作台 创建工单：睡前关机仪式｜把手机放远，抱一会儿（任务族：内容生产）",
+        "data": {
+          "source": "portal"
+        }
+      },
+      {
+        "at": "2027-01-01T05:57:05.096Z",
+        "actor": "steward",
+        "type": "plan.generated",
+        "text": "管家拟了 4 步计划，粗估 32–66 分钟；预算冻结待批。"
+      },
+      {
+        "at": "2027-01-01T05:57:05.096Z",
+        "actor": "steward",
+        "type": "wake.needed",
+        "text": "页面设计（DC-04-02）（dc-04-02） 当前休眠；批准计划后需你确认唤醒。"
+      },
+      {
+        "at": "2027-01-01T05:57:39.344Z",
+        "actor": "founder",
+        "type": "plan.approved",
+        "text": "你批准了计划与预算（单笔上限 ¥20，含 2 个未定价步骤按上限内实报）。",
+        "data": {
+          "allow_unpriced": true,
+          "allow_over_cap": false
+        }
+      },
+      {
+        "at": "2027-01-01T05:57:39.345Z",
+        "actor": "system",
+        "type": "wake.awaiting",
+        "text": "计划已批准，但还有休眠岗位未唤醒；唤醒后自动继续。"
+      },
+      {
+        "at": "2027-01-01T05:57:39.365Z",
+        "actor": "founder",
+        "type": "legion.woken",
+        "text": "你确认唤醒「页面设计（DC-04-02）」(dc-04-02)：T2 证据单 s3「视觉与版式制作」负责岗位 dc-04-02 当前休眠；由 v5-t2-social 代行演示确认唤醒（非验收）。（台账 WK-20270101-f767e7）。",
+        "data": {
+          "ledger_id": "WK-20270101-f767e7",
+          "preset_id": "dc-04-02"
+        }
+      },
+      {
+        "at": "2027-01-01T05:57:39.365Z",
+        "actor": "system",
+        "type": "order.started",
+        "text": "休眠岗位已唤醒，管家继续执行。"
+      },
+      {
+        "at": "2027-01-01T06:08:11.105Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s1「T2 需求拆解 + 事实/假设清单 + 数据包缺口」→ v1（01-brief-and-fact-list.md，4914 字节）。",
+        "data": {
+          "artifact_id": "AR-1-9137cb5c",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:11.241Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s1「数据包缺口核查（无创始人数据包）」→ v1（data-pack-gap.json，3079 字节）。",
+        "data": {
+          "artifact_id": "AR-1-f963f126",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:11.375Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s2「小红书图文文案 v3（标题/正文/配文/话题标签）」→ v1（post.json，4729 字节）。",
+        "data": {
+          "artifact_id": "AR-1-c61a5fdc",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:11.521Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s2「声明与引用清单 v2（H1–H6 假设 / S1–S4 来源）」→ v1（claims.json，4775 字节）。",
+        "data": {
+          "artifact_id": "AR-1-dadb7aaf",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:11.695Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s2「引用覆盖核对结果（10/10 = 100%）」→ v1（claims-coverage.json，4095 字节）。",
+        "data": {
+          "artifact_id": "AR-1-676691da",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:11.787Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「01 封面 · 睡前关机仪式（1080×1440）」→ v1（01-cover.jpg，365880 字节）。",
+        "data": {
+          "artifact_id": "AR-1-010be81c",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:11.888Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「02 手机放远一点（1080×1440）」→ v1（02-phone.jpg，256214 字节）。",
+        "data": {
+          "artifact_id": "AR-1-93e56596",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:11.999Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「03 抱起这只“月亮”（1080×1440）」→ v1（03-hero.jpg，363284 字节）。",
+        "data": {
+          "artifact_id": "AR-1-5b07ffc4",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:12.109Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「04 针织细节（1080×1440）」→ v1（04-knit.jpg，322699 字节）。",
+        "data": {
+          "artifact_id": "AR-1-65ea2a70",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:12.235Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「05 关大灯，留一盏小夜灯（1080×1440）」→ v1（05-lamp.jpg，247611 字节）。",
+        "data": {
+          "artifact_id": "AR-1-18260830",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:12.336Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「06 收尾：今晚给自己一个“关机”理由（1080×1440）」→ v1（06-closing.jpg，328340 字节）。",
+        "data": {
+          "artifact_id": "AR-1-c1e5a7ba",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:12.435Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「六图拼版 contact sheet（3×2，1596×1680）」→ v1（contact-sheet.png，2338892 字节）。",
+        "data": {
+          "artifact_id": "AR-1-c8eb8423",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:12.518Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「图像来源清单（raw frame/clip/final sha256）」→ v1（images-manifest.json，15524 字节）。",
+        "data": {
+          "artifact_id": "AR-1-045fa4e1",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:12.611Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「合规预检报告（PASS · 0 BLOCK / 0 WARN / 1 INFO）」→ v1（report-main.json，6291 字节）。",
+        "data": {
+          "artifact_id": "AR-1-0235c643",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:12.611Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:12.723Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「验收单（PENDING，未签字）」→ v1（acceptance-pending.md，1997 字节）。",
+        "data": {
+          "artifact_id": "AR-1-049c9283",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:08:12.723Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:47.491Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「可评审 HTML 预览（自包含，内联 CSS + base64 图）」→ v1（preview.html，6161902 字节）。",
+        "data": {
+          "artifact_id": "AR-1-d5f418ec",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:47.491Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:47.640Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「生成链路记录：4 条 happywan 视频 / 12s」→ v1（video-generation-record.json，9789 字节）。",
+        "data": {
+          "artifact_id": "AR-1-5ac579e1",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:47.640Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:47.771Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s3「qwen_image_generate 尝试记录（0 产出）」→ v1（image-generation-attempts.json，4720 字节）。",
+        "data": {
+          "artifact_id": "AR-1-2b8426e7",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:47.771Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:47.898Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「合规预检运行日志（4 runs）」→ v1（preflight-run-log.json，4236 字节）。",
+        "data": {
+          "artifact_id": "AR-1-1f55024b",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:47.898Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.022Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「视觉 QA 记录（6 次 qwen_vision_inspect）」→ v1（vision-qa.json，3763 字节）。",
+        "data": {
+          "artifact_id": "AR-1-6b35cbb9",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.023Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.402Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「成本估算（实际未确认）」→ v1（cost-estimate.json，4935 字节）。",
+        "data": {
+          "artifact_id": "AR-1-573f745f",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.402Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.521Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「订单记录 order.json（source=portal）」→ v1（order.json，54814 字节）。",
+        "data": {
+          "artifact_id": "AR-1-b0d4904a",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.521Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.615Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「同单双入口证明 dual-entry-proof.json」→ v1（dual-entry-proof.json，2534 字节）。",
+        "data": {
+          "artifact_id": "AR-1-43e4dd3f",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.615Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.727Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「证据索引 evidence-index.md」→ v1（evidence-index.md，31502 字节）。",
+        "data": {
+          "artifact_id": "AR-1-40dd2332",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.727Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.840Z",
+        "actor": "steward",
+        "type": "artifact.delivered",
+        "text": "管家交付 s4「T2 交付说明 docs/v5/T2.md」→ v1（T2.md，23781 字节）。",
+        "data": {
+          "artifact_id": "AR-1-d079250a",
+          "version": 1,
+          "included_annotations": []
+        }
+      },
+      {
+        "at": "2027-01-01T06:13:48.840Z",
+        "actor": "system",
+        "type": "version.ready",
+        "text": "v1 已就绪，等待你验收。",
+        "data": {
+          "version": 1
+        }
+      }
+    ],
+    "delivery_note": null,
+    "cost_entries": [],
+    "source_detail": {
+      "created_via": "POST /api/v5/orders",
+      "entrance": "门户工作台首页一句话工作台"
+    },
+    "display": {
+      "source_label": "门户工作台",
+      "family_label": "内容生产",
+      "status_label": "待你验收"
+    },
+    "next_action": {
+      "owner": "founder",
+      "label": "验收 v1",
+      "href": "#task/V5-20270101-135705-72ce0c",
+      "hint": "看交付物 / 留批注，满意后点验收；有批注则管家修订 v2"
+    },
+    "available_actions": {
+      "approve_plan": false,
+      "annotate": true,
+      "accept": true,
+      "resolve_budget": false,
+      "unblock": false,
+      "record_cost": true
+    },
+    "views": {
+      "order_id": "V5-20270101-135705-72ce0c",
+      "same_order_id": true,
+      "same_store": true,
+      "portal": "/#task/V5-20270101-135705-72ce0c",
+      "steward": "/steward#V5-20270101-135705-72ce0c",
+      "portal_api": "/api/v5/orders/V5-20270101-135705-72ce0c",
+      "steward_api": "/api/v5/steward/state"
+    },
+    "counts": {
+      "steps_done": 4,
+      "steps_total": 4,
+      "artifacts": 25,
+      "open_annotations": 0,
+      "annotations": 0,
+      "wake_needed": []
+    }
+  },
+  "views": {
+    "order_id": "V5-20270101-135705-72ce0c",
+    "same_order_id": true,
+    "same_store": true,
+    "portal": "/#task/V5-20270101-135705-72ce0c",
+    "steward": "/steward#V5-20270101-135705-72ce0c",
+    "portal_api": "/api/v5/orders/V5-20270101-135705-72ce0c",
+    "steward_api": "/api/v5/steward/state"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "platform": "xiaohongshu",
+  "content": {
+    "title": "三天改善睡眠｜全网第一助眠神器",
+    "script": [
+      "这款枕头能治疗失眠，助眠效果最佳，一次见效。",
+      "睡不着就买它，改善睡眠质量，缓解焦虑。"
+    ],
+    "subtitles": [
+      "全网第一｜治疗失眠｜一次见效"
+    ],
+    "cover_copy": "全网第一助眠神器 治疗失眠",
+    "caption": "无效退款，无副作用。"
+  },
+  "state": {
+    "ai_generated": true,
+    "ai_label_declared": false,
+    "commercial": true,
+    "ad_label_present": false
+  }
+}

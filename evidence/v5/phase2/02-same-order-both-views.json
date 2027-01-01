@@ -1,0 +1,44 @@
+{
+  "checked_at": "2027-01-01T05:58:11.297Z",
+  "order_id": "V5-20270101-135811-5ea228",
+  "same_store": {
+    "steward_store": {
+      "dir": "var/v5",
+      "orders_glob": "var/v5/orders/V5-*.json",
+      "shared_with_portal": true
+    },
+    "portal_orders_endpoint": "/api/v5/orders",
+    "steward_state_endpoint": "/api/v5/steward/state"
+  },
+  "portal_view": {
+    "url": "http://127.0.0.1:4318/#task/V5-20270101-135811-5ea228",
+    "api": "/api/v5/orders/V5-20270101-135811-5ea228",
+    "id": "V5-20270101-135811-5ea228",
+    "source": "portal",
+    "status": "awaiting_plan_approval",
+    "task_family": "content"
+  },
+  "steward_view": {
+    "url": "http://127.0.0.1:4318/steward#V5-20270101-135811-5ea228",
+    "api": "/api/v5/steward/state",
+    "id": "V5-20270101-135811-5ea228",
+    "source": "portal",
+    "status": "awaiting_plan_approval",
+    "title": "周末慢启动｜小红书图文种草（双入口演示单）",
+    "views": {
+      "order_id": "V5-20270101-135811-5ea228",
+      "same_order_id": true,
+      "same_store": true,
+      "portal": "/#task/V5-20270101-135811-5ea228",
+      "steward": "/steward#V5-20270101-135811-5ea228",
+      "portal_api": "/api/v5/orders/V5-20270101-135811-5ea228",
+      "steward_api": "/api/v5/steward/state"
+    }
+  },
+  "checks": {
+    "same_order_id": true,
+    "in_portal_api": true,
+    "in_steward_list": true,
+    "source_matches": true
+  }
+}

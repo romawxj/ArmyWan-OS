@@ -1,0 +1,48 @@
+{
+  "schema": "armywan.v5.t2.final-readback.v1",
+  "captured_at": "2027-01-01T06:14:17.382Z",
+  "order_id": "V5-20270101-135705-72ce0c",
+  "portal_http": 200,
+  "steward_http": 200,
+  "portal": {
+    "status": "awaiting_acceptance",
+    "current_version": 1,
+    "artifacts_count": 25,
+    "updated_at": "2027-01-01T06:13:48.840Z",
+    "delivered_at": "2027-01-01T06:08:11.102Z",
+    "budget_status": "approved",
+    "budget_actual": {
+      "cny": null,
+      "status": "unconfirmed",
+      "note": "未确认：尚无实际账单登记",
+      "recorded_at": null,
+      "entries": 0
+    }
+  },
+  "steward": {
+    "status": "awaiting_acceptance",
+    "current_version": 1,
+    "artifacts_count": 25,
+    "updated_at": "2027-01-01T06:13:48.840Z"
+  },
+  "same_order_id": true,
+  "artifact_ids": [
+    "AR-1-0235c643",
+    "AR-1-049c9283",
+    "AR-1-d5f418ec",
+    "AR-1-5ac579e1",
+    "AR-1-2b8426e7",
+    "AR-1-1f55024b",
+    "AR-1-6b35cbb9",
+    "AR-1-573f745f",
+    "AR-1-b0d4904a",
+    "AR-1-43e4dd3f",
+    "AR-1-40dd2332",
+    "AR-1-d079250a"
+  ],
+  "files": [
+    "evidence/v5/T2/portal/order-final-state.json",
+    "evidence/v5/T2/portal/steward-state-final.json"
+  ],
+  "note": "batch2 后最终读回（真实 GET 200）。artifacts = batch1 15 + batch2 10 = 25。创始人验收仍 PENDING；未调用 accept。"
+}

@@ -115,6 +115,9 @@
   }
   function handleRoute() {
     const hash = window.location.hash.replace(/^#/, '');
+    // v5 Phase 2: task desk / task / legion / settings / delivery live in portal/v5.js.
+    // Legacy routes (home, config, corps, dsh, deliverables, assets, guide) fall through untouched.
+    if (window.ArmyWanV5 && window.ArmyWanV5.route(window.location.hash)) return;
     const route = ROUTES.includes(hash) ? hash : 'home';
     app.view = route;
     document.querySelectorAll('[data-view]').forEach((view) => {

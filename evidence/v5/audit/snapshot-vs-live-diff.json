@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2027-01-01T05:16:50.616Z",
+  "oldTopRows": 12,
+  "newTopRows": 11,
+  "oldInsertIds": [
+    "dsh-qwen-image-generate",
+    "preset-ai-steward",
+    "preset-digital-worker",
+    "preset-dc-01",
+    "preset-dc-02",
+    "preset-dc-03",
+    "preset-dc-04",
+    "preset-dc-05",
+    "preset-dc-06",
+    "preset-dc-07",
+    "preset-dc-08",
+    "preset-dc-09",
+    "preset-dc-10",
+    "preset-dc-12",
+    "preset-dc-13",
+    "preset-dc-14",
+    "preset-dc-15",
+    "preset-dc-16",
+    "preset-dc-17",
+    "preset-dc-01-01",
+    "preset-dc-02-01",
+    "preset-dc-02-02",
+    "preset-dc-04-01",
+    "preset-dc-04-02",
+    "preset-dc-06-01",
+    "preset-dc-06-02",
+    "preset-dc-06-03",
+    "preset-dc-06-04",
+    "preset-dc-10-01",
+    "preset-dc-10-02",
+    "preset-dc-10-03",
+    "preset-dc-11",
+    "preset-dc-16-01",
+    "preset-dc-16-02",
+    "preset-dc-16-03",
+    "preset-dc-16-04"
+  ],
+  "newInsertIds": [
+    "dsh-qwen-image-generate"
+  ],
+  "rowDiffs": [
+    {
+      "id": "windows-mcp-bridge",
+      "kind": "changed",
+      "oldKeys": [
+        "id",
+        "disabled",
+        "config"
+      ],
+      "newKeys": [
+        "id",
+        "disabled",
+        "config"
+      ],
+      "oldDisabled": false,
+      "newDisabled": false,
+      "configEqual": false,
+      "oldConfigKeys": [
+        "serverName",
+        "transport",
+        "command",
+        "args",
+        "toolCallTimeoutMs",
+        "failOnStartupError",
+        "reconnect",
+        "env"
+      ],
+      "newConfigKeys": [
+        "serverName",
+        "transport",
+        "command",
+        "args",
+        "toolCallTimeoutMs",
+        "failOnStartupError",
+        "reconnect",
+        "env"
+      ]
+    },
+    {
+      "id": "better-sidebar",
+      "kind": "only-old"
+    }
+  ],
+  "qwenImage": {
+    "onlyNewKeys": [
+      "defaultVisionModel",
+      "visionApiKeyEnv",
+      "visionTimeoutMs"
+    ],
+    "onlyOldKeys": []
+  },
+  "oldUiSettings": {
+    "id": "ui-settings",
+    "config": {
+      "enabled": false
+    }
+  },
+  "newUiSettings": {
+    "id": "ui-settings",
+    "config": {
+      "enabled": false
+    }
+  }
+}

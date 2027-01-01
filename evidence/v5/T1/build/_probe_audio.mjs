@@ -1,0 +1,10 @@
+﻿import fs from 'node:fs';
+import { analyzeAudio, evaluateSubtitleCoverage, loadQaPolicy } from 'file:///E:/ArmyWan/packages/qa/index.mjs';
+const { policy, meta } = loadQaPolicy({ root: 'E:/ArmyWan', policyPath: 'evidence/v5/T1/qa/qa-policy.t1.yaml' });
+const cues = JSON.parse(fs.readFileSync('E:/ArmyWan/deliverables/v5/T1/assets/audio/narration_timeline.json','utf8')).cues.map(c=>({cue_id:c.cue_id,start_s:c.start_s,end_s:c.end_s,text:c.text}));
+const path = process.argv[2];
+const m = analyzeAudio(path, { durationS: 15, policy, timeoutMs: 60000 });
+console.log('voiced_intervals:', JSON.stringify(m.voiced_intervals));
+console.log('voiced_total_s:', m.voiced_total_s, 'voiced_ratio:', m.voiced_ratio, 'mean:', m.mean_volume_dbfs, 'I:', m.integrated_lufs, 'TP:', m.true_peak_dbfs);
+const sub = evaluateSubtitleCoverage({ cues, voiceIntervals: m.voiced_intervals, durationS: 15, policy, policyMeta: meta });
+console.log('COVERAGE', JSON.stringify(sub.metrics), '| violations', sub.violations.map(v=>v.code), '| warnings', sub.warnings.map(v=>v.code));

@@ -1,0 +1,207 @@
+{
+  "schema": "armywan.v5.creator-skill-sample.v1",
+  "skill": "bri-video-srt",
+  "role": "剪辑/字幕岗",
+  "purpose": "口播粗剪、删重说与 SRT 交付",
+  "generated_at_utc": "2027-01-01T05:42:32.396Z",
+  "invocation_kind": "deterministic_local_sample",
+  "model_generated": false,
+  "provenance": {
+    "skill_dir": "skills/creator-selected/bri-video-srt",
+    "skill_md": "skills/creator-selected/bri-video-srt/SKILL.md",
+    "skill_md_sha256": "1dda1dffba2678cba229983131382cf2359c6e95a97059898c647a33db890fc5",
+    "source_json": {
+      "skill": "bri-video-srt",
+      "workflow": "subtitle_calibration",
+      "source_repo": "bridge-wang/creator-skills",
+      "source_url": "https://github.com/bridge-wang/creator-skills",
+      "source_commit": "c31a289a3d5a25944e4f61847eb081f067b5594a",
+      "license": "MIT",
+      "upstream_path": "skills/bri-video-srt/SKILL.md",
+      "copied": "2027-01-01, from local clone",
+      "copied_files": "41 files (SKILL.md, scripts, references, tests)",
+      "screening_record": "docs/v3/skill-screening.md",
+      "trial_evidence": "evidence/v3/rq-312/subtitle_calibration"
+    }
+  },
+  "checks": {
+    "three_synthetic_cues": true,
+    "gaps_trimmed_to_profile_target_not_below": true,
+    "srt_well_formed": true,
+    "blockers_recorded": true,
+    "no_fake_media_success_claim": true,
+    "profile_from_repo": true
+  },
+  "overall_passed": true,
+  "sample": {
+    "fixture_note": "合成文本/示意时间轴，不是对真实音频的转写、粗剪或验证过的 SRT。未抽 WAV、未运行 Whisper、未导入/剪出视频、未做整片试听或联系表检查。",
+    "mode": "short_video",
+    "pacing_profile": {
+      "source": "skills/creator-selected/bri-video-srt/references/pacing-profiles.json",
+      "max_pause_seconds": 0.3079690000000057,
+      "head_pad_seconds": 0.17,
+      "tail_pad_seconds": 0.37,
+      "reference_label": "用户手剪短视频示例 2026-09-20"
+    },
+    "input": {
+      "media": null,
+      "transcript_source": "synthetic fixture transcript",
+      "raw_cues": [
+        {
+          "start": 0,
+          "end": 1.5,
+          "text": "侧睡的时候，"
+        },
+        {
+          "start": 2.4,
+          "end": 3.9,
+          "text": "脖子总是悬着。"
+        },
+        {
+          "start": 5,
+          "end": 6.6,
+          "text": "这只枕头，先看高度。"
+        }
+      ]
+    },
+    "computed_trim": [
+      {
+        "start": 0,
+        "end": 1.5,
+        "text": "侧睡的时候，",
+        "out_start": 0,
+        "out_end": 1.5,
+        "removed_gap_seconds": 0
+      },
+      {
+        "start": 2.4,
+        "end": 3.9,
+        "text": "脖子总是悬着。",
+        "out_start": 1.808,
+        "out_end": 3.308,
+        "removed_gap_seconds": 0.592
+      },
+      {
+        "start": 5,
+        "end": 6.6,
+        "text": "这只枕头，先看高度。",
+        "out_start": 3.616,
+        "out_end": 5.216,
+        "removed_gap_seconds": 0.792
+      }
+    ],
+    "sample_srt": "1\n00:00:00,000 --> 00:00:01,500\n侧睡的时候，\n\n2\n00:00:01,808 --> 00:00:03,308\n脖子总是悬着。\n\n3\n00:00:03,616 --> 00:00:05,216\n这只枕头，先看高度。\n",
+    "delivery_contract": {
+      "video": "review/<basename>/<basename>.rough-cut.mp4",
+      "srt": "review/<basename>/<basename>.rough-cut.srt",
+      "cutlist": "review/<basename>/<basename>.rough-cut.cutlist.json",
+      "expected_for_real_run": true,
+      "produced_here": false
+    },
+    "real_checks_required_before_delivery": [
+      "Create isolated sub-agent for full-transcript semantic review",
+      "Verify candidates against original audio/picture; actual cutlist and boundary validation",
+      "Listen/QA final cutlist audio preview; full decode and A/V sync checks",
+      "Re-transcribe exported video for subtitle re-anchoring; choose either rough-cut SRT or final locked-timeline SRT per task"
+    ],
+    "blockers": [
+      "No user media provided; no ASR was run.",
+      "Skill canonical whisper path /opt/homebrew/bin/whisper-cli is macOS-specific; missing on this Windows host.",
+      "Whisper model path C:\\Users\\<user>\\Models\\whisper\\ggml-large-v3-turbo.bin missing on this host.",
+      "whisper-cli --version: ENOENT",
+      "Python 3.12.4 (`py -3.12`) and FFmpeg 9.0.2 ARE present on this host; the blockers are the missing Whisper CLI/model and absent real media, not Python/FFmpeg."
+    ],
+    "environment_probe": [
+      {
+        "command": "python --version",
+        "ran": true,
+        "available": false,
+        "exit_code": 9009,
+        "error": null,
+        "first_line": null
+      },
+      {
+        "command": "python3 --version",
+        "ran": true,
+        "available": false,
+        "exit_code": 9009,
+        "error": null,
+        "first_line": null
+      },
+      {
+        "command": "py --version",
+        "ran": true,
+        "available": true,
+        "exit_code": 0,
+        "error": null,
+        "first_line": "Python 3.13.5"
+      },
+      {
+        "command": "py -3.12 --version",
+        "ran": true,
+        "available": true,
+        "exit_code": 0,
+        "error": null,
+        "first_line": "Python 3.12.4"
+      },
+      {
+        "command": "py -c import PIL; print('PIL', PIL.__version__)",
+        "ran": true,
+        "available": false,
+        "exit_code": 1,
+        "error": null,
+        "first_line": "Traceback (most recent call last):"
+      },
+      {
+        "command": "py -c import numpy; print('numpy', numpy.__version__)",
+        "ran": true,
+        "available": false,
+        "exit_code": 1,
+        "error": null,
+        "first_line": "Traceback (most recent call last):"
+      },
+      {
+        "command": "ffmpeg -version",
+        "ran": true,
+        "available": true,
+        "exit_code": 0,
+        "error": null,
+        "first_line": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+      },
+      {
+        "command": "ffprobe -version",
+        "ran": true,
+        "available": true,
+        "exit_code": 0,
+        "error": null,
+        "first_line": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+      },
+      {
+        "command": "whisper-cli --version",
+        "ran": false,
+        "available": false,
+        "exit_code": null,
+        "error": "ENOENT",
+        "first_line": null
+      },
+      {
+        "command": "C:\\Users\\<user>\\.local\\bin\\uv.exe --version",
+        "ran": true,
+        "available": true,
+        "exit_code": 0,
+        "error": null,
+        "first_line": "uv 0.13.0 (4ecd0eff2 2026-10-09 x86_64-pc-windows-msvc)"
+      },
+      {
+        "command": "swift --version",
+        "ran": false,
+        "available": false,
+        "exit_code": null,
+        "error": "ENOENT",
+        "first_line": null
+      }
+    ],
+    "real_media_processed": false,
+    "whisper_run": false
+  }
+}

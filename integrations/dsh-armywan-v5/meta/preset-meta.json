@@ -1,0 +1,1091 @@
+{
+  "schema": "armywan.preset-meta.v1",
+  "generated_by": "integrations/dsh-armywan-v5/scripts/build_meta.cjs",
+  "sources": [
+    "docs/v5/audit.json",
+    "roles/roles.yaml",
+    "docs/v5/requirements-v5.md"
+  ],
+  "provider": "qwen-token-plan-cn",
+  "model_policy": {
+    "provider": "qwen-token-plan-cn",
+    "source": "docs/v5/requirements-v5.md#5.2 + docs/v5/audit.json presets[].suggestedModel",
+    "rules": [
+      {
+        "rule": "glm-5.3",
+        "ids": [
+          "ai-steward",
+          "dc-12",
+          "dc-16-01"
+        ],
+        "why": "管家/验收/编导：拆单判稿定分镜，错了整单返工"
+      },
+      {
+        "rule": "qwen3.8-flash",
+        "ids": [
+          "dc-13",
+          "dc-14",
+          "dc-15",
+          "dc-17",
+          "dc-16-02"
+        ],
+        "why": "看图岗；qwen3.8-flash 是 live profile 中唯一支持图片输入的模型"
+      },
+      {
+        "rule": "deepseek-v4.1-flash-1214",
+        "ids": [
+          "*"
+        ],
+        "why": "其余批量文本/校验岗（含 DC-16-04、DC-06-04）走快档"
+      }
+    ]
+  },
+  "on_duty": [
+    "ai-steward",
+    "dc-02",
+    "dc-04",
+    "dc-12",
+    "dc-16",
+    "dc-16-01",
+    "dc-16-02",
+    "dc-16-03",
+    "dc-16-04",
+    "dc-01-01"
+  ],
+  "role_fill_decision": {
+    "digital-worker": "analyst",
+    "dc-01": "analyst",
+    "dc-09": "analyst",
+    "dc-10": "analyst",
+    "dc-10-01": "analyst",
+    "dc-10-02": "analyst",
+    "dc-10-03": "analyst"
+  },
+  "profile_fill_decision": {
+    "digital-worker": "researcher",
+    "dc-01": "researcher",
+    "dc-05": "screenwriter",
+    "dc-08": "screenwriter"
+  },
+  "presets": [
+    {
+      "id": "ai-steward",
+      "presetId": "preset-ai-steward",
+      "legacy_name": "管家",
+      "legacy_order": 0,
+      "role": "steward",
+      "profile": "roles/profiles/steward.md",
+      "profile_id": "steward",
+      "worker_pool": [
+        "research-worker",
+        "text-worker",
+        "review-worker",
+        "image-worker",
+        "video-worker",
+        "audio-worker",
+        "report-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "glm-5.3"
+      },
+      "duty": "on-duty",
+      "group": "管家",
+      "board": "dispatcher",
+      "skills": [
+        "skills/pipelines/director"
+      ],
+      "skill_names": [
+        "director"
+      ],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "digital-worker",
+      "presetId": "preset-digital-worker",
+      "legacy_name": "数字员工",
+      "legacy_order": 7,
+      "role": "analyst",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "通用",
+      "board": "generalist",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": true,
+      "profile_filled_from_audit_blank": true
+    },
+    {
+      "id": "dc-01",
+      "presetId": "preset-dc-01",
+      "legacy_name": "人力（DC-01）",
+      "legacy_order": 20,
+      "role": "analyst",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "人力与行政",
+      "board": "people",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": true,
+      "profile_filled_from_audit_blank": true
+    },
+    {
+      "id": "dc-02",
+      "presetId": "preset-dc-02",
+      "legacy_name": "产品经理（DC-02）",
+      "legacy_order": 21,
+      "role": "analyst",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "on-duty",
+      "group": "产品",
+      "board": "product",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-03",
+      "presetId": "preset-dc-03",
+      "legacy_name": "财务经理（DC-03）",
+      "legacy_order": 22,
+      "role": "auditor",
+      "profile": "roles/profiles/accountant.md",
+      "profile_id": "accountant",
+      "worker_pool": [
+        "review-worker",
+        "report-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "财务",
+      "board": "finance",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-04",
+      "presetId": "preset-dc-04",
+      "legacy_name": "市场经理（DC-04）",
+      "legacy_order": 23,
+      "role": "researcher",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "on-duty",
+      "group": "市场品牌",
+      "board": "marketing",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-05",
+      "presetId": "preset-dc-05",
+      "legacy_name": "销售经理（DC-05）",
+      "legacy_order": 24,
+      "role": "copywriter",
+      "profile": "roles/profiles/screenwriter.md",
+      "profile_id": "screenwriter",
+      "worker_pool": [
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "销售",
+      "board": "sales",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": true
+    },
+    {
+      "id": "dc-06",
+      "presetId": "preset-dc-06",
+      "legacy_name": "电商运营经理（DC-06）",
+      "legacy_order": 25,
+      "role": "analyst",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "电商",
+      "board": "ecommerce",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-07",
+      "presetId": "preset-dc-07",
+      "legacy_name": "供应链经理（DC-07）",
+      "legacy_order": 26,
+      "role": "analyst",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "供应链",
+      "board": "supply",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-08",
+      "presetId": "preset-dc-08",
+      "legacy_name": "售后经理（DC-08）",
+      "legacy_order": 27,
+      "role": "copywriter",
+      "profile": "roles/profiles/screenwriter.md",
+      "profile_id": "screenwriter",
+      "worker_pool": [
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "售后",
+      "board": "service",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": true
+    },
+    {
+      "id": "dc-09",
+      "presetId": "preset-dc-09",
+      "legacy_name": "硬件研发经理（DC-09）",
+      "legacy_order": 28,
+      "role": "analyst",
+      "profile": "roles/profiles/engineer.md",
+      "profile_id": "engineer",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "硬件研发",
+      "board": "hardware",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": true,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-10",
+      "presetId": "preset-dc-10",
+      "legacy_name": "研发经理（DC-10）",
+      "legacy_order": 29,
+      "role": "analyst",
+      "profile": "roles/profiles/engineer.md",
+      "profile_id": "engineer",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "研发",
+      "board": "engineering",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [
+        "codebase-memory"
+      ],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": true,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-12",
+      "presetId": "preset-dc-12",
+      "legacy_name": "交付验收（DC-12）",
+      "legacy_order": 31,
+      "role": "auditor",
+      "profile": "roles/profiles/qa.md",
+      "profile_id": "qa",
+      "worker_pool": [
+        "review-worker",
+        "report-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "glm-5.3"
+      },
+      "duty": "on-duty",
+      "group": "交付验收",
+      "board": "acceptance",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-13",
+      "presetId": "preset-dc-13",
+      "legacy_name": "设计经理（DC-13）",
+      "legacy_order": 32,
+      "role": "producer",
+      "profile": "roles/profiles/producer.md",
+      "profile_id": "producer",
+      "worker_pool": [
+        "image-worker",
+        "video-worker",
+        "audio-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "qwen3.8-flash"
+      },
+      "duty": "sleeping",
+      "group": "设计",
+      "board": "design",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-14",
+      "presetId": "preset-dc-14",
+      "legacy_name": "图像生成（DC-14）",
+      "legacy_order": 33,
+      "role": "producer",
+      "profile": "roles/profiles/producer.md",
+      "profile_id": "producer",
+      "worker_pool": [
+        "image-worker",
+        "video-worker",
+        "audio-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "qwen3.8-flash"
+      },
+      "duty": "sleeping",
+      "group": "图像生成",
+      "board": "image",
+      "skills": [
+        "skills/creator-selected/bri-cover-generate"
+      ],
+      "skill_names": [
+        "bri-cover-generate"
+      ],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-15",
+      "presetId": "preset-dc-15",
+      "legacy_name": "版式设计（DC-15）",
+      "legacy_order": 34,
+      "role": "producer",
+      "profile": "roles/profiles/producer.md",
+      "profile_id": "producer",
+      "worker_pool": [
+        "image-worker",
+        "video-worker",
+        "audio-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "qwen3.8-flash"
+      },
+      "duty": "sleeping",
+      "group": "版式设计",
+      "board": "layout",
+      "skills": [
+        "skills/creator-selected/bri-cover-generate",
+        "skills/creator-selected/bri-chinese-typeset"
+      ],
+      "skill_names": [
+        "bri-cover-generate",
+        "bri-chinese-typeset"
+      ],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-16",
+      "presetId": "preset-dc-16",
+      "legacy_name": "视频制作经理（DC-16）",
+      "legacy_order": 35,
+      "role": "producer",
+      "profile": "roles/profiles/producer.md",
+      "profile_id": "producer",
+      "worker_pool": [
+        "image-worker",
+        "video-worker",
+        "audio-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "on-duty",
+      "group": "视频制作",
+      "board": "video",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [
+        "jianying"
+      ],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-17",
+      "presetId": "preset-dc-17",
+      "legacy_name": "款式设计（DC-17）",
+      "legacy_order": 36,
+      "role": "producer",
+      "profile": "roles/profiles/producer.md",
+      "profile_id": "producer",
+      "worker_pool": [
+        "image-worker",
+        "video-worker",
+        "audio-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "qwen3.8-flash"
+      },
+      "duty": "sleeping",
+      "group": "款式设计",
+      "board": "style",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-01-01",
+      "presetId": "preset-dc-01-01",
+      "legacy_name": "体验评审（DC-01-01）",
+      "legacy_order": 40,
+      "role": "auditor",
+      "profile": "roles/profiles/qa.md",
+      "profile_id": "qa",
+      "worker_pool": [
+        "review-worker",
+        "report-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "on-duty",
+      "group": "体验评审",
+      "board": "review",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-02-01",
+      "presetId": "preset-dc-02-01",
+      "legacy_name": "戒指产品策划（DC-02-01）",
+      "legacy_order": 41,
+      "role": "analyst",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "产品",
+      "board": "product",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-02-02",
+      "presetId": "preset-dc-02-02",
+      "legacy_name": "手串产品策划（DC-02-02）",
+      "legacy_order": 42,
+      "role": "analyst",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "产品",
+      "board": "product",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-04-01",
+      "presetId": "preset-dc-04-01",
+      "legacy_name": "竞品调研（DC-04-01）",
+      "legacy_order": 43,
+      "role": "researcher",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "市场品牌",
+      "board": "research",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [
+        "agent-reach"
+      ],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-04-02",
+      "presetId": "preset-dc-04-02",
+      "legacy_name": "页面设计（DC-04-02）",
+      "legacy_order": 44,
+      "role": "producer",
+      "profile": "roles/profiles/producer.md",
+      "profile_id": "producer",
+      "worker_pool": [
+        "image-worker",
+        "video-worker",
+        "audio-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "市场品牌",
+      "board": "page-design",
+      "skills": [
+        "skills/creator-selected/bri-chinese-typeset"
+      ],
+      "skill_names": [
+        "bri-chinese-typeset"
+      ],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-06-01",
+      "presetId": "preset-dc-06-01",
+      "legacy_name": "店铺运营（DC-06-01）",
+      "legacy_order": 45,
+      "role": "analyst",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "电商",
+      "board": "ecommerce",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-06-02",
+      "presetId": "preset-dc-06-02",
+      "legacy_name": "内容排期（DC-06-02）",
+      "legacy_order": 46,
+      "role": "copywriter",
+      "profile": "roles/profiles/screenwriter.md",
+      "profile_id": "screenwriter",
+      "worker_pool": [
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "电商",
+      "board": "content-ops",
+      "skills": [
+        "skills/creator-selected/viral-remake"
+      ],
+      "skill_names": [
+        "viral-remake"
+      ],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-06-03",
+      "presetId": "preset-dc-06-03",
+      "legacy_name": "大促运营（DC-06-03）",
+      "legacy_order": 47,
+      "role": "analyst",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "电商",
+      "board": "campaign",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-06-04",
+      "presetId": "preset-dc-06-04",
+      "legacy_name": "差评归因（DC-06-04）",
+      "legacy_order": 48,
+      "role": "analyst",
+      "profile": "roles/profiles/researcher.md",
+      "profile_id": "researcher",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "电商",
+      "board": "qa",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-10-01",
+      "presetId": "preset-dc-10-01",
+      "legacy_name": "权限管理（DC-10-01）",
+      "legacy_order": 49,
+      "role": "analyst",
+      "profile": "roles/profiles/engineer.md",
+      "profile_id": "engineer",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "研发",
+      "board": "security",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [
+        "codebase-memory"
+      ],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": true,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-10-02",
+      "presetId": "preset-dc-10-02",
+      "legacy_name": "平台执行（DC-10-02）",
+      "legacy_order": 50,
+      "role": "analyst",
+      "profile": "roles/profiles/engineer.md",
+      "profile_id": "engineer",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "研发",
+      "board": "platform",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [
+        "codebase-memory"
+      ],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": true,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-10-03",
+      "presetId": "preset-dc-10-03",
+      "legacy_name": "页面开发（DC-10-03）",
+      "legacy_order": 51,
+      "role": "analyst",
+      "profile": "roles/profiles/engineer.md",
+      "profile_id": "engineer",
+      "worker_pool": [
+        "research-worker",
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "研发",
+      "board": "frontend",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [
+        "codebase-memory"
+      ],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": true,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-11",
+      "presetId": "preset-dc-11",
+      "legacy_name": "演示设计（DC-11）",
+      "legacy_order": 52,
+      "role": "producer",
+      "profile": "roles/profiles/producer.md",
+      "profile_id": "producer",
+      "worker_pool": [
+        "image-worker",
+        "video-worker",
+        "audio-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "sleeping",
+      "group": "演示设计",
+      "board": "deck",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-16-01",
+      "presetId": "preset-dc-16-01",
+      "legacy_name": "视频编导（DC-16-01）",
+      "legacy_order": 53,
+      "role": "copywriter",
+      "profile": "roles/profiles/screenwriter.md",
+      "profile_id": "screenwriter",
+      "worker_pool": [
+        "text-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "glm-5.3"
+      },
+      "duty": "on-duty",
+      "group": "视频制作",
+      "board": "director",
+      "skills": [
+        "skills/creator-selected/hook-3s-script",
+        "skills/pipelines/shot-library",
+        "skills/pipelines/director"
+      ],
+      "skill_names": [
+        "hook-3s-script",
+        "shot-library",
+        "director"
+      ],
+      "mcp": [
+        "jianying"
+      ],
+      "mcp_planned": [
+        "openfilm"
+      ],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-16-02",
+      "presetId": "preset-dc-16-02",
+      "legacy_name": "视觉制作（DC-16-02）",
+      "legacy_order": 54,
+      "role": "producer",
+      "profile": "roles/profiles/producer.md",
+      "profile_id": "producer",
+      "worker_pool": [
+        "image-worker",
+        "video-worker",
+        "audio-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "qwen3.8-flash"
+      },
+      "duty": "on-duty",
+      "group": "视频制作",
+      "board": "visual",
+      "skills": [
+        "skills/creator-selected/bri-cover-generate",
+        "skills/pipelines/shot-library"
+      ],
+      "skill_names": [
+        "bri-cover-generate",
+        "shot-library"
+      ],
+      "mcp": [
+        "jianying"
+      ],
+      "mcp_planned": [
+        "openfilm"
+      ],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-16-03",
+      "presetId": "preset-dc-16-03",
+      "legacy_name": "声音字幕（DC-16-03）",
+      "legacy_order": 55,
+      "role": "producer",
+      "profile": "roles/profiles/producer.md",
+      "profile_id": "producer",
+      "worker_pool": [
+        "image-worker",
+        "video-worker",
+        "audio-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "on-duty",
+      "group": "视频制作",
+      "board": "audio",
+      "skills": [
+        "skills/creator-selected/bri-video-srt"
+      ],
+      "skill_names": [
+        "bri-video-srt"
+      ],
+      "mcp": [
+        "jianying"
+      ],
+      "mcp_planned": [],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    },
+    {
+      "id": "dc-16-04",
+      "presetId": "preset-dc-16-04",
+      "legacy_name": "成片质检（DC-16-04）",
+      "legacy_order": 56,
+      "role": "auditor",
+      "profile": "roles/profiles/qa.md",
+      "profile_id": "qa",
+      "worker_pool": [
+        "review-worker",
+        "report-worker"
+      ],
+      "model": {
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214"
+      },
+      "duty": "on-duty",
+      "group": "视频制作",
+      "board": "qa",
+      "skills": [],
+      "skill_names": [],
+      "mcp": [
+        "jianying"
+      ],
+      "mcp_planned": [
+        "openfilm"
+      ],
+      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "role_filled_from_audit_blank": false,
+      "profile_filled_from_audit_blank": false
+    }
+  ]
+}

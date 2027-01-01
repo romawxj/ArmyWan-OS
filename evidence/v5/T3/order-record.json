@@ -1,0 +1,181 @@
+{
+  "schema": "armywan.v5.order.v1",
+  "order_id": "T3-2027-01-budget",
+  "report_id": "T3-2027-01-budget",
+  "task_family": "non_content_complex_task (T3)",
+  "chosen_type": "budget_model",
+  "chosen_type_label": "T3 非内容复杂任务 — 预算测算（可复算模型 + 真实来源）",
+  "topic": "ArmyWan v5 的 AI 短视频生产月度预算与路线选择：30 条/月、15 秒竖屏基线下的 API 逐条计价 vs Runway 订阅 credits 优化，含重生成敏感性、候选上限压力测试与 10,000 次蒙特卡洛。",
+  "source_channel": "agent_team（v5 lead 通过 Agent Teams 派单；非 Portal、非创始人直接建单）",
+  "initiation": {
+    "initiated_by": "v5 lead（Agent Teams 派单，shared task task-13）",
+    "assignee": "v5-t3-order（teammate，独立子代理）",
+    "owned_write_scope": [
+      "deliverables/v5/T3/**",
+      "evidence/v5/T3/**",
+      "docs/v5/T3.md"
+    ],
+    "portal_or_chat": "chat-style delegation (agent team); not a Portal submission",
+    "task_board_ref": "task-13"
+  },
+  "original_words": [
+    "T3 | 非内容复杂任务（创始人任选：调研报告 / 预算测算 / 小改代码 三选一） | 与任务匹配的可用成品 + 依据 | 结论可复算/可复现，引用带真实来源，代码任务附测试结果",
+    "每单记录：发起方式、发布时间、完成时间、人工等待、参与岗位与模型、调用次数、费用、回炉次数、引用覆盖率。3 单全过且第 10 节指标达标才宣布\"可干活\"，第 1 单过只算\"可试用\"；任一单合成冒充真实整批退回。",
+    "Produce a genuinely complex T3 non-content deliverable with independently reproducible evidence. Recommended: a real budget/pricing calculation or a real research report with genuine public URLs fetched via web_search/web_fetch and saved metadata (URL, fetch time, content hash, citations), or a small code task with tests.",
+    "Ensure every claim cited, hypotheses marked, numbers recomputable via script and output. Create full order record (source chosen, original words, plan/timeline, roles/models observed truthfully, calls, cost 未确认 if unknown, rework count, citation coverage), artifact(s), verification command, evidence JSON, and founder acceptance PENDING (never forge)."
+  ],
+  "original_words_provenance": "前两条逐字引自 docs/v5/requirements-v5.md:207 与 :209（T3 要求与每单记录要求，表格分隔符保留）；后两条逐字引自 v5 lead 给 v5-t3-order 的派单消息（m00002）。没有可得的创始人直接口语原话，未编造。",
+  "assumptions_and_hypotheses": {
+    "count": 22,
+    "path": "deliverables/v5/T3/model/assumptions.json",
+    "note": "全部 22 条标 hypothesis=true；r=0.5、token 数、图数、工时分、候选 cap 等均未经试点或创始人确认，报告显著标注并给出校准方法。"
+  },
+  "timeline": {
+    "started_local": "2027-01-01T13:17:00+08:00",
+    "first_evidence_file_local": "2027-01-01T13:18:29+08:00",
+    "reviewable_draft_local": "2027-01-01T13:37:43+08:00",
+    "completed_local": "2027-01-01T13:42:00+08:00",
+    "timezone": "Asia/Shanghai (UTC+08:00)",
+    "start_precision": "会话开始约值（系统时间上下文 13:17）；首个落盘证据 13:18:29 精确。",
+    "human_wait": "0（全程未向创始人提问或等待回复；创始人验收 PENDING 不计入交付耗时）",
+    "elapsed_to_reviewable_draft_minutes_approx": 21,
+    "elapsed_to_final_minutes_approx": 25
+  },
+  "roles_and_models": {
+    "executor": {
+      "agent": "v5-t3-order",
+      "role": "T3 owner / researcher / modeller / verifier author",
+      "model": "deepseek-v4.1-flash-1214",
+      "model_source": "subagent system context（'You are a coding agent powered by deepseek-v4.1-flash-1214'）；未用其他模型"
+    },
+    "collaborators": [
+      {
+        "agent": "lead",
+        "role": "派单、范围/验收标准；未参与写文件",
+        "model": "未观察（不声明）"
+      },
+      {
+        "agent": "v5-ledger",
+        "role": "task-15 交付台账/校验器作者；13:32 询问 T3 evidence 路径与字段；非验收签字人",
+        "model": "未观察（不声明）"
+      }
+    ],
+    "subagents_spawned": 0,
+    "paid_api_models_called": 0,
+    "note": "未调用任何付费文本/图像/视频 API；预算报告中的模型单价是公开列表价，不是本单的模型调用账单。"
+  },
+  "calls": {
+    "paid_model_api_calls": 0,
+    "external_source_page_requests": "13 个初始探测快照（含 308/403/JS 空页等失败尝试）+ 8 个最终来源页面；成功保留官方页 8 个，均 HTTP 200",
+    "web_search_attempts": "1（返回 402，未用其结果作任何引用）",
+    "local_script_runs": "多次开发运行：calculate.mjs 3+、verify.mjs 6+、node --test 3；最终一次结果见 verification",
+    "agent_llm_turns": "未单独计量（会话/工具调用未在本单内计数；不虚报）",
+    "note": "“调用次数”按两类如实拆分：真实付费 API=0；外部页码请求与本地脚本运行仅供取证。"
+  },
+  "cost": {
+    "status": "未确认",
+    "actual_usd": null,
+    "invoice": null,
+    "budget_reported": false,
+    "note": "没有真实账单；§8 硬规则要求『拿不到真实账单只写未确认』。报告中的 $138.25/月 等是基于公开列表价与假设的测算，不是本单实际花费，也不是已批准预算。本单未调用付费 API，实际外部现金成本预计为 $0，但未取得账单故费用字段仍为 未确认。",
+    "forward_estimate_reference": "deliverables/v5/T3/report.md §4–§7（hypothesis-driven scenario, NOT actual cost）"
+  },
+  "rework_count": 3,
+  "rework_log": [
+    {
+      "round": 1,
+      "trigger": "model self-run / verify_v1",
+      "issues": [
+        "calculate.mjs Math.min(...values) 栈溢出（>100k 样本）→ 改循环",
+        "Runway max_r_by_max_plans 阈值公式多减 1 → 修正",
+        "verify 首跑路径/schema/逗号数值/mc 字段位置错误"
+      ],
+      "resolution": "模型与验证脚本修正后重跑；输出数值不变（栈溢出为统计函数实现问题；阈值修正使输出与报告一致）"
+    },
+    {
+      "round": 2,
+      "trigger": "claims/report 首验",
+      "issues": [
+        "verify.mjs source ref H map/fallback 指针 bug（S1→idx['1']、A[ref] 对 H12=0 误判、mc fallback found 未重置）",
+        "测试同样 S 引用与 fallback bug",
+        "报告缺 $114.65 / $70.75 锚点；cap 表混入未计算的 r=0 列已删"
+      ],
+      "resolution": "修 verify/test/claims/report 后：verify 除 evidence 外全绿，tests 23/23 pass"
+    },
+    {
+      "round": 3,
+      "trigger": "evidence package 全量验收",
+      "issues": [
+        "assumptions H15 rationale 写 r≤1.08 与实算 1.13 不一致 → 改文案",
+        "evidence 缺 order/timeline/founder-confirmation/docs → 补齐",
+        "核验本单所有引用与报告锚点"
+      ],
+      "resolution": "补齐 evidence 与 docs；最终 verify 全绿（见 verification）"
+    }
+  ],
+  "citation_coverage": {
+    "claims_total": 30,
+    "claims_referenced_in_report": 30,
+    "missing_in_report": 0,
+    "unknown_markers_in_report": 0,
+    "coverage_pct": 100,
+    "source_citations_in_claims": 23,
+    "hypothesis_citations_in_claims": 25,
+    "calc_citations_in_claims": 65,
+    "sources_cited": 8,
+    "sources_total": 8,
+    "report_markers_total": 51,
+    "method": "model/verify.mjs 的 claims 检查：每条 claim 的 evidence 必须解析到 sources.json（S→source_index）、assumptions.json（H→值存在）或 outputs/budget.json / monte-carlo.json 的 calc 指针；每条 claim 必须出现在 report.md；8/8 来源至少被 1 条 claim 引用。",
+    "note": "覆盖率 100% 指『报告结论句 100% 带来源/假设/计算证据』；外部 8 个页面的事实有 quote+regex；假设均标 hypothesis，未把未核实当事实。"
+  },
+  "verification": {
+    "command": "node deliverables/v5/T3/model/verify.mjs --out evidence/v5/T3/verification-output.json",
+    "result": "PASS",
+    "checks_passed": 1525,
+    "checks_total": 1525,
+    "tests_command": "node --test deliverables/v5/T3/model/test.mjs",
+    "tests_result": "23 pass / 0 fail (node:test)",
+    "output_path": "evidence/v5/T3/verification-output.json",
+    "generated_at_utc": "2027-01-01T05:42:00Z",
+    "independence": "verify.mjs 不 import calculate.mjs；独立重算文本归一化、SHA-256、42 条 fact 的 regex 抽取、全部预算表、同一 seed 蒙特卡洛、CSV、claims 与报告锚点。",
+    "note": "此时间/计数与 evidence/v5/T3/verification-output.json 同一次运行一致；证据索引在其后生成。"
+  },
+  "artifacts": {
+    "report": "deliverables/v5/T3/report.md",
+    "model": [
+      "deliverables/v5/T3/model/calculate.mjs",
+      "deliverables/v5/T3/model/verify.mjs",
+      "deliverables/v5/T3/model/test.mjs"
+    ],
+    "inputs": [
+      "deliverables/v5/T3/model/sources.json",
+      "deliverables/v5/T3/model/pricing-inputs.json",
+      "deliverables/v5/T3/model/assumptions.json",
+      "deliverables/v5/T3/model/claims.json"
+    ],
+    "outputs": [
+      "deliverables/v5/T3/outputs/budget.json",
+      "deliverables/v5/T3/outputs/monte-carlo.json",
+      "deliverables/v5/T3/outputs/sensitivity-retake.csv",
+      "deliverables/v5/T3/outputs/sensitivity-resolution.csv"
+    ],
+    "sources_snapshots": "deliverables/v5/T3/model/sources/（8 html + 8 txt）与 evidence/v5/T3/sources/（副本）",
+    "docs": "docs/v5/T3.md",
+    "evidence_index": "evidence/v5/T3/README.md（JSON 索引）"
+  },
+  "founder_acceptance": {
+    "status": "PENDING",
+    "record_path": "evidence/v5/T3/founder-acceptance.json",
+    "signature": null,
+    "accepted_at": null,
+    "note": "未签字、未代签。等待创始人本人验收；3 单全过且第 10 节指标达标前不得宣布可干活。"
+  },
+  "overall_status": "ready_for_founder_review (not accepted; cost 未确认)",
+  "known_limits": [
+    "所有需求参数为假设；最大不确定项 r=0.5 未经试点观测（H04/H17）。",
+    "价格仅对 2027-01-01 快照负责；CapCut 为 SGD 未换算；Gemini 仅对照。",
+    "Runway 年付按『月价×12』年化，未计资金时间价值/退款差异；多份订阅叠购按 H18 假设。",
+    "本单无真实账单，费用字段=未确认；无创始人签字=PENDING。",
+    "外部 13 个探测快照中部分失败（308/403/JS 空页/超时）；失败者未被引用，仅 8 个 200 页面进入证据。"
+  ]
+}

@@ -1,0 +1,9 @@
+[2027-01-01T05:43:07.264Z] drill start out=E:\ArmyWan\evidence\v5\phase1\director kill_stage=compose
+[2027-01-01T05:43:07.267Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v5\phase1\director\clean --fresh --auto-approve
+[2027-01-01T05:43:08.174Z] clean worker exit=0 status=complete
+[2027-01-01T05:43:08.484Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v5\phase1\director\recovery\killed --fresh --auto-approve --kill-stage compose
+[2027-01-01T05:43:09.091Z] kill worker exit=86 code=KILLED_AT_STAGE stage=compose
+[2027-01-01T05:43:09.109Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v5\phase1\director\recovery\killed --resume --auto-approve
+[2027-01-01T05:43:09.862Z] resume worker exit=0 status=complete
+[2027-01-01T05:43:09.990Z] drill verdict=PASS clean_head=46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3 resumed_head=46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3 files=29 diffs=0
+[2027-01-01T05:43:09.990Z] report: E:\ArmyWan\evidence\v5\phase1\director\drill-report.json

@@ -1,0 +1,143 @@
+{
+  "schema": "armywan.t2.deliveries-log.v1",
+  "batch": 1,
+  "recorded_at": "2027-01-01T06:08:12.741Z",
+  "order_id": "V5-20270101-135705-72ce0c",
+  "deliveries": [
+    {
+      "step": "s1",
+      "title": "T2 需求拆解 + 事实/假设清单 + 数据包缺口",
+      "file": "deliverables/v5/T2/docs/01-brief-and-fact-list.md",
+      "kind": "markdown",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-9137cb5c · v1 · markdown · T2 需求拆解 + 事实/假设清单 + 数据包缺口（4914 字节，sha256 67ebbfad4e8b…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s1",
+      "title": "数据包缺口核查（无创始人数据包）",
+      "file": "evidence/v5/T2/data-pack-gap.json",
+      "kind": "json",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-f963f126 · v1 · json · 数据包缺口核查（无创始人数据包）（3079 字节，sha256 531dae68d6ba…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s2",
+      "title": "小红书图文文案 v3（标题/正文/配文/话题标签）",
+      "file": "deliverables/v5/T2/copy/post.json",
+      "kind": "json",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-c61a5fdc · v1 · json · 小红书图文文案 v3（标题/正文/配文/话题标签）（4729 字节，sha256 1834a2e55bb6…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s2",
+      "title": "声明与引用清单 v2（H1–H6 假设 / S1–S4 来源）",
+      "file": "deliverables/v5/T2/copy/claims.json",
+      "kind": "json",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-dadb7aaf · v1 · json · 声明与引用清单 v2（H1–H6 假设 / S1–S4 来源）（4775 字节，sha256 d732e7f15843…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s2",
+      "title": "引用覆盖核对结果（10/10 = 100%）",
+      "file": "evidence/v5/T2/claims-coverage.json",
+      "kind": "json",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-676691da · v1 · json · 引用覆盖核对结果（10/10 = 100%）（4095 字节，sha256 b4115d8afea0…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s3",
+      "title": "01 封面 · 睡前关机仪式（1080×1440）",
+      "file": "deliverables/v5/T2/images/01-cover.jpg",
+      "kind": "image",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-010be81c · v1 · image · 01 封面 · 睡前关机仪式（1080×1440）（365880 字节，sha256 79b7d8d10696…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s3",
+      "title": "02 手机放远一点（1080×1440）",
+      "file": "deliverables/v5/T2/images/02-phone.jpg",
+      "kind": "image",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-93e56596 · v1 · image · 02 手机放远一点（1080×1440）（256214 字节，sha256 10d0af8c51f1…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s3",
+      "title": "03 抱起这只“月亮”（1080×1440）",
+      "file": "deliverables/v5/T2/images/03-hero.jpg",
+      "kind": "image",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-5b07ffc4 · v1 · image · 03 抱起这只“月亮”（1080×1440）（363284 字节，sha256 2ac093d9aed6…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s3",
+      "title": "04 针织细节（1080×1440）",
+      "file": "deliverables/v5/T2/images/04-knit.jpg",
+      "kind": "image",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-65ea2a70 · v1 · image · 04 针织细节（1080×1440）（322699 字节，sha256 889add538d6b…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s3",
+      "title": "05 关大灯，留一盏小夜灯（1080×1440）",
+      "file": "deliverables/v5/T2/images/05-lamp.jpg",
+      "kind": "image",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-18260830 · v1 · image · 05 关大灯，留一盏小夜灯（1080×1440）（247611 字节，sha256 f70eba5bbcaa…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s3",
+      "title": "06 收尾：今晚给自己一个“关机”理由（1080×1440）",
+      "file": "deliverables/v5/T2/images/06-closing.jpg",
+      "kind": "image",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-c1e5a7ba · v1 · image · 06 收尾：今晚给自己一个“关机”理由（1080×1440）（328340 字节，sha256 0f31dbdb14d7…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s3",
+      "title": "六图拼版 contact sheet（3×2，1596×1680）",
+      "file": "deliverables/v5/T2/layout/contact-sheet.png",
+      "kind": "image",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-c8eb8423 · v1 · image · 六图拼版 contact sheet（3×2，1596×1680）（2338892 字节，sha256 fbca7aa44e8a…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s3",
+      "title": "图像来源清单（raw frame/clip/final sha256）",
+      "file": "evidence/v5/T2/images-manifest.json",
+      "kind": "json",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-045fa4e1 · v1 · json · 图像来源清单（raw frame/clip/final sha256）（15524 字节，sha256 5f08274b5216…）\n  工单 V5-20270101-135705-72ce0c 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s4",
+      "title": "合规预检报告（PASS · 0 BLOCK / 0 WARN / 1 INFO）",
+      "file": "evidence/v5/T2/compliance/report-main.json",
+      "kind": "json",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-0235c643 · v1 · json · 合规预检报告（PASS · 0 BLOCK / 0 WARN / 1 INFO）（6291 字节，sha256 1905941ebad9…）\n  工单 V5-20270101-135705-72ce0c 现在：待你验收 · 下一步（founder）：验收 v1\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    },
+    {
+      "step": "s4",
+      "title": "验收单（PENDING，未签字）",
+      "file": "deliverables/v5/T2/docs/acceptance-pending.md",
+      "kind": "markdown",
+      "exit_code": 0,
+      "stdout": "✓ 已交付：AR-1-049c9283 · v1 · markdown · 验收单（PENDING，未签字）（1997 字节，sha256 2b99106e8295…）\n  工单 V5-20270101-135705-72ce0c 现在：待你验收 · 下一步（founder）：验收 v1\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+      "stderr": ""
+    }
+  ]
+}

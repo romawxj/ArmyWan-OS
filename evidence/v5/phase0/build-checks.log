@@ -1,0 +1,4 @@
+== build_presets --check == 
+{"ok":true,"check":"fresh","patch_sha256":"5c422f50f990e195fa5778fd807ef5a1936798e9d55b2981809010fb31174a1a","presets":35}
+== build_roster --check == 
+{"ok":true,"check":"fresh (mapping byte-equal; roster has 35 rows)","preset_count":35}

@@ -1,0 +1,118 @@
+{
+  "schema": "armywan.v5.phase0.live-mount.v1",
+  "generated_at": "2027-01-01T14:54:00+08:00",
+  "task": "task-8",
+  "status": "installed_config_discovered_headless_runtime_smoked",
+  "summary": "Bundle @armywan/dsh-armywan-v5 5.0.0-phase0.1 was installed into the live DSH profile by the lead (plugin_manager install_bundle, application=applied, warnings=[]). Read-only host Config discovery lists 40 @deepseek-ai/dsh-agent-preset entries = 5 built-ins + all 35 rebuilt presets, every one status=schema. A separate headless DSH SDK profile (sdk-preset, launching the same repo bundle via --patch) ran all 35 presets one-shot: 35/35 mounted with the requested preset, selected the audited provider/model, exposed the expected available-skills catalog, and completed a reply. This does NOT verify a desktop-profile restart, MCP handshakes, Qwen image/video calls, or real deliverable quality; see runtime-smoke.json.",
+  "bundle": {
+    "name": "@armywan/dsh-armywan-v5",
+    "version": "5.0.0-phase0.1",
+    "source_target": "E:/ArmyWan/integrations/dsh-armywan-v5",
+    "install_call": "plugin_manager {action:\"install_bundle\", target:\"E:/ArmyWan/integrations/dsh-armywan-v5\"}",
+    "application": "applied",
+    "packageResult": { "exit": 0 },
+    "warnings": [],
+    "installed_path": "C:/Users/<user>/.dsh/profiles/desktop/node_modules/@armywan/dsh-armywan-v5",
+    "installed_at_local_observed": "2027-01-01T14:09:30+08:00",
+    "installed_files": {
+      "cordis.patch.yml": {
+        "bytes": 1196431,
+        "sha256": "5c422f50f990e195fa5778fd807ef5a1936798e9d55b2981809010fb31174a1a",
+        "same_as_source": true
+      },
+      "presets.js": {
+        "bytes": 1116710,
+        "sha256": "bd9e960a11fba01171b3ce7dfd7d6e23c13c94abcdb5fc38f0c9ba2acddbf01b",
+        "same_as_source": true
+      },
+      "model-router.js": {
+        "bytes": 2711,
+        "sha256": "f58d0776802b6013bee38164e31db27b35e03a35e7919413f3af8b3050461058",
+        "same_as_source": true
+      }
+    }
+  },
+  "profile": {
+    "path": "C:/Users/<user>/.dsh/profiles/desktop",
+    "package_json_dependency": "@armywan/dsh-armywan-v5",
+    "dsh_profile_bundles_contains": "@armywan/dsh-armywan-v5",
+    "dsh_profile_bundles_tail": ["@armywan/dsh-v5-mcp-servers", "@armywan/dsh-armywan-v5"],
+    "user_cordis_patch_yml": {
+      "path": "C:/Users/<user>/.dsh/profiles/desktop/cordis.patch.yml",
+      "bytes": 7504,
+      "preset_rows": 0,
+      "armywan_router_refs": 0,
+      "note": "Preset rows come only from the installed bundle patch; the user patch was not edited for presets."
+    },
+    "ui_settings": {
+      "enabled": false,
+      "changed_by_phase0": false,
+      "note": "Still disabled:true as in the pre-task profile patch (audit D4). Owned by portal/lead; this task did not touch it."
+    }
+  },
+  "config_discovery": {
+    "observed_at": "2027-01-01T14:11:37+08:00",
+    "how": "host cordis_inspect read-only call",
+    "provider": "Config",
+    "method": "listConfigs",
+    "input": { "name": "@deepseek-ai/dsh-agent-preset", "limit": 100 },
+    "total": 40,
+    "nextOffset": null,
+    "built_in": {
+      "count": 5,
+      "patchIds": ["preset-standard", "preset-chat", "preset-ptc", "preset-minimal", "preset-cordis"]
+    },
+    "armywan": {
+      "count": 35,
+      "all_status_schema": true,
+      "entry_id_pattern": "include:preset-<preset id>",
+      "patchIds": [
+        "preset-ai-steward", "preset-digital-worker", "preset-dc-01", "preset-dc-02", "preset-dc-03",
+        "preset-dc-04", "preset-dc-05", "preset-dc-06", "preset-dc-07", "preset-dc-08",
+        "preset-dc-09", "preset-dc-10", "preset-dc-12", "preset-dc-13", "preset-dc-14",
+        "preset-dc-15", "preset-dc-16", "preset-dc-17", "preset-dc-01-01", "preset-dc-02-01",
+        "preset-dc-02-02", "preset-dc-04-01", "preset-dc-04-02", "preset-dc-06-01", "preset-dc-06-02",
+        "preset-dc-06-03", "preset-dc-06-04", "preset-dc-10-01", "preset-dc-10-02", "preset-dc-10-03",
+        "preset-dc-11", "preset-dc-16-01", "preset-dc-16-02", "preset-dc-16-03", "preset-dc-16-04"
+      ]
+    },
+    "note": "A first attempt with provider=\"@deepseek-ai/dsh-agent-preset\" failed (provider not registered); the working host provider is Config with the plugin package passed as name. Lead reported the same total (40) from its own call; this entry is my own read-only observation."
+  },
+  "runtime_verification": {
+    "bundle_installed": true,
+    "config_entries_discovered": true,
+    "session_mounted_with_preset": true,
+    "per_preset_model_selection_observed": true,
+    "skill_filesystem_listing_observed": true,
+    "mcp_handshake_observed": false,
+    "qwen_image_video_real_call_observed": false,
+    "dsh_restarted": false,
+    "note": "The three true runtime flags were observed in 35/35 one-shot DSH SDK headless sessions on profile sdk-preset (see runtime-smoke.json + records/). They do not claim a desktop-profile restart or GUI session. MCP handshake was not tested (no MCP bundle loaded in sdk-preset), Qwen image/video was not called, and dsh_restarted is false."
+  },
+  "runtime_smoke": {
+    "evidence": "evidence/v5/phase0/runtime-smoke.json",
+    "records_dir": "evidence/v5/phase0/runtime-smoke/records",
+    "method": "DSH SDK headless profile sdk-preset; repo bundle via --patch + launch-only provider overlay + per-preset overlay; one-shot session/prompt",
+    "attempted": 35,
+    "passed": 35,
+    "failed": 0,
+    "session_mounted_with_preset": 35,
+    "model_selection_matches": 35,
+    "skill_catalog_matches": 35,
+    "model_selection_counts": {
+      "qwen-token-plan-cn/glm-5.3": 3,
+      "qwen-token-plan-cn/deepseek-v4.1-flash-1214": 27,
+      "qwen-token-plan-cn/qwen3.8-flash": 5
+    },
+    "scope": "35 one-turn awareness smoke sessions: no tools invoked, no deliverable produced, no quality assessment. Verification is in headless sdk-preset, not the desktop profile. MCP handshake and Qwen media calls remain unverified.",
+    "qa_caveats": "Model self-reports are unreliable: dc-01/dc-16-04 named archived motion-graphics-packaging (not in catalog), dc-13/dc-17 called generic diagnose-windows-sandbox-acl an ArmyWan-exclusive skill, dc-16 quoted preset prose as a skill, dc-04-02 contradicted its own catalog. Actual <available_skills> is the source of truth; see runtime-smoke.json.qa_caveats.",
+    "residual_static_finding": "motion-graphics-packaging remains 7 times in generated presets.js prose (it is unmounted). Old-skill-name cleanup is therefore incomplete; reported as an open gap."
+  },
+  "evidence": {
+    "lead_install_report": "Lead message: application applied; package @armywan/dsh-armywan-v5@5.0.0-phase0.1; packageResult exit 0; warnings []; dependency + dsh.profile.bundles entry; Config total 40; ui-settings unchanged.",
+    "own_filesystem_read": "C:/Users/<user>/.dsh/profiles/desktop/package.json, cordis.patch.yml, node_modules/@armywan/dsh-armywan-v5/{package.json,cordis.patch.yml,presets.js} (2027-01-01 14:12 local)",
+    "own_cordis_inspect": "tool call m02163 (host Config.listConfigs) listed all 40 entries, total 40",
+    "build_checks": "evidence/v5/phase0/build-checks.log",
+    "tests": "evidence/v5/phase0/node-test.log (12 pass / 0 fail)"
+  }
+}

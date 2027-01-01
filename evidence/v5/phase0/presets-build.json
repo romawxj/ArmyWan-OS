@@ -1,0 +1,202 @@
+{
+  "schema": "armywan.v5.phase0.presets-build.v1",
+  "generated_at": "2027-01-01T14:14:00+08:00",
+  "task": "task-8 / requirements-v5 §4.3, §4.4, §5.1, §5.2, §6",
+  "status": "static_pass_live_installed_runtime_unverified",
+  "commands": {
+    "rebuild_legacy_source": "node integrations/dsh-armywan-v5/scripts/rebuild_legacy_presets.cjs",
+    "build_patch": "node integrations/dsh-armywan-v5/scripts/build_presets.cjs",
+    "build_roster_and_mapping": "node integrations/dsh-armywan-v5/scripts/build_roster.cjs",
+    "check": "node integrations/dsh-armywan-v5/scripts/build_presets.cjs --check",
+    "test": "node --test tests/v5-presets.test.mjs"
+  },
+  "pipeline": [
+    "git show e6cb164:corps-archive/plugins/dsh-digital-corps/presets.js (read-only legacy source)",
+    "scripts/rebuild_legacy_presets.cjs -> integrations/dsh-armywan-v5/presets.js (deterministic transforms; no hand edits)",
+    "scripts/build_meta.cjs -> meta/preset-meta.json (roster/model/skill meta)",
+    "scripts/build_presets.cjs -> cordis.patch.yml (35 insert rows; wrapper groups; router file URLs) + meta/preset-build-report.json + roster.json + roles/mapping.md",
+    "scripts/build_roster.cjs -> roster.json, roles/mapping.md (byte-equal to generated; --check)"
+  ],
+  "source": {
+    "legacy_commit": "e6cb164",
+    "legacy_path": "corps-archive/plugins/dsh-digital-corps/presets.js",
+    "legacy_presets": 35,
+    "legacy_sha256": "3221eccb90ceceea234b8339e5446f4ddd3c86e558a221b155463a76b961c533",
+    "snapshot_used_as_source": false,
+    "audit": "docs/v5/audit.json + evidence/v5/audit/deviation-table.md"
+  },
+  "outputs": {
+    "presets.js": {
+      "path": "E:/ArmyWan/integrations/dsh-armywan-v5/presets.js",
+      "bytes": 1116710,
+      "sha256": "bd9e960a11fba01171b3ce7dfd7d6e23c13c94abcdb5fc38f0c9ba2acddbf01b",
+      "note": "regenerated from e6cb164 source by script; not the old file copied"
+    },
+    "cordis.patch.yml": {
+      "path": "E:/ArmyWan/integrations/dsh-armywan-v5/cordis.patch.yml",
+      "bytes": 1196431,
+      "sha256": "5c422f50f990e195fa5778fd807ef5a1936798e9d55b2981809010fb31174a1a",
+      "hand_edited": false,
+      "generated_by": "scripts/build_presets.cjs"
+    },
+    "roster.json": {
+      "path": "E:/ArmyWan/integrations/dsh-armywan-v5/roster.json",
+      "bytes": 38782,
+      "sha256": "f069c0b273dfbb2345fc836dd933f9b119584199be073eafa65d8887a6947426"
+    },
+    "roles/mapping.md": {
+      "path": "E:/ArmyWan/roles/mapping.md",
+      "bytes": 14269,
+      "sha256": "15d1b696ea813d5ee41bc5a56b5ed2e037d02bc6a1a8a90b9a4c911a38e1a1c6"
+    },
+    "model-router.js": {
+      "path": "E:/ArmyWan/integrations/dsh-armywan-v5/model-router.js",
+      "bytes": 2711,
+      "sha256": "f58d0776802b6013bee38164e31db27b35e03a35e7919413f3af8b3050461058"
+    },
+    "director-bridge/SKILL.md": {
+      "path": "E:/ArmyWan/integrations/dsh-armywan-v5/skills/director-pipeline/SKILL.md",
+      "bytes": 3460,
+      "sha256": "db59ff26d3381f798e6d1b20fc1b385c5bba5927e4dab3103a90f7a1c80f8b9c"
+    },
+    "package.json": {
+      "path": "E:/ArmyWan/integrations/dsh-armywan-v5/package.json",
+      "bytes": 989,
+      "sha256": "8210944951324b50b1a54fec4162c6ff01b54689d5a10815897dd1d9380f2b90"
+    }
+  },
+  "counts": {
+    "presets": 35,
+    "patch_rows": 35,
+    "wrapper_groups": 35,
+    "model_router_rows": 35,
+    "model_binding_provider": "qwen-token-plan-cn",
+    "model_counts": {
+      "glm-5.3": 3,
+      "deepseek-v4.1-flash-1214": 27,
+      "qwen3.8-flash": 5
+    },
+    "on_duty": 10,
+    "sleeping": 25,
+    "presets_with_custom_skill_dirs": 8,
+    "custom_skill_mount_dirs": 12,
+    "unique_skill_dirs": 7,
+    "skills_mounted": 7,
+    "removed_local_plugin_rows": 3,
+    "removed_bundle_duplicate_rows": 10,
+    "mcp_actual_presets": 5,
+    "mcp_planned_presets": 8
+  },
+  "cleanup": {
+    "before": { "staleRoots": 149, "qwenStopOrders": 156, "localToolClaims": 206, "oldSkillRefs": 659 },
+    "after": { "staleRoots": 0, "qwenStopOrders": 0, "localToolClaims": 0, "oldSkillRefs": 0 },
+    "stale_roots": "E:/<旧军团根>\\ArmyWan -> E:/ArmyWan; E:\\移动云盘\\交付物 -> E:/ArmyWan/deliverables; <CORPS_HOME> -> E:/ArmyWan; old org/skills + org/knowledge labels archived",
+    "removed_local_rows": [
+      { "preset": "ai-steward", "row_id": "corps-dispatch", "name": "@local/dsh-digital-corps" },
+      { "preset": "dc-12", "row_id": "corps-review", "name": "@local/dsh-digital-corps" },
+      { "preset": "dc-01-01", "row_id": "corps-pxf", "name": "@local/dsh-digital-corps" }
+    ],
+    "removed_bundle_duplicate_rows": "5 presets (dc-16, dc-16-01..04) x 2 rows (mcp-client jianying + jianying-mcp-skill); reuse installed dsh-jianying-mcp bundle patch (audit D12)",
+    "qwen_decision": {
+      "requirement": "requirements-v5 §5.1: since 2026-12-26 benefits confirmed -> delete all stop orders and record the confirmation basis",
+      "basis": "live profile cordis.patch.yml lines 55-95: founder decision comment 2026-12-26 (\"480P 可以用，默认 480P\", 720P/1080P by founder instruction, no 360P tier) + '2026-12-26 已确认'",
+      "removed_stop_orders": 156,
+      "remaining_stop_orders": 0,
+      "edits": "removed all 停用/待批 exemptions and the 360P '首轮档位须先获批' line; DC-14/DC-16 capability paragraphs and 5 trial-approved lines aligned to default 480P",
+      "caveat_open": "audit D7: QWEN_HAPPYWAN_API_KEY not present in .credentials.yaml refs / process env at audit time; no real harmless Qwen image/video call was made in Phase 0. This is a prose contradiction cleanup on the documented founder decision, not runtime proof that credentials work. D7 remains OPEN and must be verified before claiming image/video readiness."
+    }
+  },
+  "model_binding": {
+    "requirement": "requirements-v5 §5.2: steward / DC-12 / DC-16-01 -> glm-5.3; DC-13/14/15/17 + DC-16-02 -> qwen3.8-flash; other 27 -> deepseek-v4.1-flash-1214; provider qwen-token-plan-cn",
+    "mechanism": "one scoped ESM plugin row (armywan-model-router, absolute file URL to model-router.js) in every preset's plugin group; on scoped agent/created, agent.model.select({provider, model}); no fallback; recorded selection no-op",
+    "why_file_url": "DSH loader's inserted-path -> file URL conversion does not rewrite plugin names nested inside preset config.plugins; agent-preset registry resolves preset plugin specifiers against the registry ctx.baseUrl (DSH install, not profile node_modules). Absolute file URL avoids relying on package resolution from the wrong base.",
+    "runtime_verified": false,
+    "registry_sync": {
+      "status": "blocked_by_upstream_schema",
+      "registry_path": "integrations/dsh-settings/model-registry.yaml",
+      "edited": false,
+      "reason": "assigned_roles is schema-locked to exactly 7 legacy role keys with const models (producer=happywan); adding v5 bindings or changing models breaks schemas/v3/workforce-assigned-roles.schema.json and tests/workforce.test.mjs",
+      "binding_surface": "roster.json rows[].model + presets.js + cordis.patch.yml + roles/mapping.md",
+      "evidence": "evidence/v5/phase0/registry-sync.json"
+    }
+  },
+  "skills": {
+    "mount_mechanism": "@deepseek-ai/dsh-skill-filesystem row (id skill-filesystem) with customSkillDirs = absolute real dirs, includeDefaultRoots:false; tool-skill row remains",
+    "unique_mounts": [
+      "E:/ArmyWan/skills/creator-selected/bri-cover-generate",
+      "E:/ArmyWan/skills/creator-selected/bri-chinese-typeset",
+      "E:/ArmyWan/skills/creator-selected/bri-video-srt",
+      "E:/ArmyWan/skills/creator-selected/hook-3s-script",
+      "E:/ArmyWan/skills/creator-selected/viral-remake",
+      "E:/ArmyWan/skills/pipelines/shot-library",
+      "E:/ArmyWan/integrations/dsh-armywan-v5/skills/director-pipeline"
+    ],
+    "director_bridge": "repo skills/pipelines/director/*.md have no YAML frontmatter and no SKILL.md, so a skill-filesystem root cannot discover them; bundle adds skills/director-pipeline/SKILL.md (valid name/description frontmatter) that points to the real 7 stage docs. Mounted for ai-steward and dc-16-01.",
+    "shots_by_preset": {
+      "ai-steward": ["director"],
+      "dc-14": ["bri-cover-generate"],
+      "dc-15": ["bri-cover-generate", "bri-chinese-typeset"],
+      "dc-04-02": ["bri-chinese-typeset"],
+      "dc-06-02": ["viral-remake"],
+      "dc-16-01": ["hook-3s-script", "shot-library", "director"],
+      "dc-16-02": ["bri-cover-generate", "shot-library"],
+      "dc-16-03": ["bri-video-srt"]
+    }
+  },
+  "mcp": {
+    "actual": {
+      "jianying": {
+        "presets": ["dc-16", "dc-16-01", "dc-16-02", "dc-16-03", "dc-16-04"],
+        "provided_by": "installed bundle dsh-jianying-mcp (global patch rows jianying-mcp + jianying-mcp-skill); duplicate per-preset rows removed from rebuilt presets.js (audit D12)",
+        "handshake_verified": false
+      }
+    },
+    "planned_unmounted": {
+      "openfilm": ["dc-16-01", "dc-16-02", "dc-16-04"],
+      "codebase-memory": ["dc-10", "dc-10-01", "dc-10-02", "dc-10-03"],
+      "agent-reach": ["dc-04-01"]
+    },
+    "note": "planned servers are annotated in roster.mcp_planned only; no preset claims them as mounted"
+  },
+  "duty": {
+    "on_duty": ["ai-steward", "dc-02", "dc-04", "dc-12", "dc-16", "dc-16-01", "dc-16-02", "dc-16-03", "dc-16-04", "dc-01-01"],
+    "sleeping": 25,
+    "source": "requirements-v5 §4.4 + portal DEFAULT_ON_DUTY; audit onDutyCandidate had 9 (missing dc-16), dc-16 added per portal default list"
+  },
+  "mapping": {
+    "file": "E:/ArmyWan/roles/mapping.md",
+    "rows": 35,
+    "columns": ["preset id", "name", "duty", "contract role", "profile", "model", "worker pool", "mounted skills", "mounted MCP", "planned MCP"],
+    "audit_blank_fill_decisions": {
+      "digital-worker": { "role": "analyst", "profile": "roles/profiles/researcher.md" },
+      "dc-01": { "role": "analyst", "profile": "roles/profiles/researcher.md" },
+      "dc-05": { "profile": "roles/profiles/screenwriter.md" },
+      "dc-08": { "profile": "roles/profiles/screenwriter.md" },
+      "dc-09": { "role": "analyst", "profile": "roles/profiles/engineer.md" },
+      "dc-10": { "role": "analyst", "profile": "roles/profiles/engineer.md" },
+      "dc-10-01": { "role": "analyst", "profile": "roles/profiles/engineer.md" },
+      "dc-10-02": { "role": "analyst", "profile": "roles/profiles/engineer.md" },
+      "dc-10-03": { "role": "analyst", "profile": "roles/profiles/engineer.md" }
+    },
+    "role_counts": { "steward": 1, "analyst": 15, "auditor": 4, "researcher": 2, "copywriter": 4, "producer": 9, "reviewer": 0, "publisher": 0 },
+    "worker_pool_rule": "worker_pool = roles.yaml[role].allowed_pools; every row audited"
+  },
+  "verification": {
+    "test_command": "node --test tests/v5-presets.test.mjs",
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "log": "evidence/v5/phase0/node-test.log",
+    "build_checks": "evidence/v5/phase0/build-checks.log",
+    "live_mount": "evidence/v5/phase0/live-mount.json"
+  },
+  "related_evidence": [
+    "evidence/v5/phase0/presets-rebuild.json",
+    "evidence/v5/phase0/build-checks.log",
+    "evidence/v5/phase0/node-test.log",
+    "evidence/v5/phase0/registry-sync.json",
+    "evidence/v5/phase0/live-mount.json",
+    "evidence/v5/phase0/static-verification.json"
+  ],
+  "docs": "docs/v5/phase0.md"
+}

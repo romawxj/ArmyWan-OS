@@ -1,0 +1,57 @@
+{
+  "at": "2027-01-01T05:57:52.402Z",
+  "error": "Error: LIVE E2E ASSERTION FAILED: founder delivery layer includes the accepted order\n    at assert (file:///E:/ArmyWan/evidence/v5/phase2/run-live-e2e.mjs:29:19)\n    at main (file:///E:/ArmyWan/evidence/v5/phase2/run-live-e2e.mjs:254:3)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)",
+  "extra": null,
+  "steps": [
+    {
+      "at": "2027-01-01T05:57:51.705Z",
+      "name": "state",
+      "families": 9,
+      "existing_orders": 1
+    },
+    {
+      "at": "2027-01-01T05:57:51.735Z",
+      "name": "portal-order-created",
+      "id": "V5-20270101-135751-5c397b",
+      "source": "portal",
+      "task_family": "content",
+      "status": "awaiting_plan_approval"
+    },
+    {
+      "at": "2027-01-01T05:57:51.764Z",
+      "name": "same-order-visible-in-steward",
+      "id": "V5-20270101-135751-5c397b",
+      "same_order_id": true
+    },
+    {
+      "at": "2027-01-01T05:57:51.789Z",
+      "name": "chat-order-created-and-visible-in-portal",
+      "chat_order_id": "V5-20270101-135751-c72428",
+      "total_orders": 3
+    },
+    {
+      "at": "2027-01-01T05:57:51.806Z",
+      "name": "plan-approved",
+      "status": "in_progress",
+      "wakes": 0
+    },
+    {
+      "at": "2027-01-01T05:57:52.257Z",
+      "name": "delivered-v1",
+      "artifacts": 4,
+      "current_version": 1,
+      "status": "awaiting_acceptance"
+    },
+    {
+      "at": "2027-01-01T05:57:52.382Z",
+      "name": "annotate-v2",
+      "current_version": 2,
+      "annotation_state": "included"
+    },
+    {
+      "at": "2027-01-01T05:57:52.395Z",
+      "name": "accepted-v2",
+      "status": "completed"
+    }
+  ]
+}

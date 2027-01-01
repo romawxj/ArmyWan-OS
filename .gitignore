@@ -1,6 +1,12 @@
 node_modules/
 backups/
-evidence/
+# Local evidence stays out of Git except the disclosed, privacy-scanned v3/v5
+# proof bundles. Two v5 binaries above the 5 MB source-set gate stay local;
+# their hashes and manifests are tracked so a clone can still audit them.
+evidence/*
+!evidence/v5/
+evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4
+evidence/v5/T2/layout-qa/preview.pdf
 # Delivery archives stay local; only the reviewed final report/manifest/checksum
 # are tracked so a clean clone can evaluate the final contract.
 deliverables/*

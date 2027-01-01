@@ -17,6 +17,7 @@
     "steward": "node tools/steward.mjs",
     "check:baseline": "node scripts/check-merge-baseline.mjs",
     "check:legacy": "node scripts/check-legacy-paths.mjs",
+    "v5:check": "node tools/check-v5-delivery.mjs",
     "graph:query": "node tools/codebase-memory.mjs query",
     "graph:trace": "node tools/codebase-memory.mjs trace",
     "graph:index": "node tools/codebase-memory.mjs index",

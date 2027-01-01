@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "saved_at": "2027-01-01T05:58:11.816Z",
+  "order_id": "V5-20270101-135811-5ea228",
+  "annotation": {
+    "id": "AN-c6dded",
+    "at": "2027-01-01T05:58:11.807Z",
+    "author": "founder",
+    "artifact_id": "AR-1-eeb71280",
+    "artifact_title": "标题与正文起草（v1）",
+    "target_label": "v1 · 标题与正文起草（v1）",
+    "quote": "睡前 30 分钟，把手机放远一点，抱一会儿",
+    "note": "第二段请补一个具体使用场景，再说清楚这句的取舍。",
+    "state": "open",
+    "included_in_version": null,
+    "created_on_version": 1
+  },
+  "status_after": "changes_requested",
+  "counts": {
+    "steps_done": 4,
+    "steps_total": 4,
+    "artifacts": 4,
+    "open_annotations": 1,
+    "annotations": 1,
+    "wake_needed": []
+  },
+  "next_action": {
+    "owner": "steward",
+    "label": "管家按批注修订 v2",
+    "hint": "已留 1 条批注，等待管家按批注修订并提交新版本"
+  }
+}

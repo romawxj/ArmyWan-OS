@@ -1,0 +1,74 @@
+{
+  "checked_at": "2027-01-01T05:58:11.329Z",
+  "counts": {
+    "portal_orders_api": 5,
+    "steward_state_orders": 5
+  },
+  "orders": [
+    {
+      "id": "V5-20270101-135811-4ea0b5",
+      "title": "差旅报销与发票对账（管家入口演示单）",
+      "source": "chat",
+      "source_label": "管家对话",
+      "status": "awaiting_plan_approval",
+      "task_family": "finance",
+      "portal_url": "/#task/V5-20270101-135811-4ea0b5",
+      "steward_url": "/steward#V5-20270101-135811-4ea0b5",
+      "in_portal": true,
+      "in_steward": true
+    },
+    {
+      "id": "V5-20270101-135811-5ea228",
+      "title": "周末慢启动｜小红书图文种草（双入口演示单）",
+      "source": "portal",
+      "source_label": "门户工作台",
+      "status": "awaiting_plan_approval",
+      "task_family": "content",
+      "portal_url": "/#task/V5-20270101-135811-5ea228",
+      "steward_url": "/steward#V5-20270101-135811-5ea228",
+      "in_portal": true,
+      "in_steward": true
+    },
+    {
+      "id": "V5-20270101-135751-5c397b",
+      "title": "周末慢启动｜小红书图文种草（双入口演示单）",
+      "source": "portal",
+      "source_label": "门户工作台",
+      "status": "completed",
+      "task_family": "content",
+      "portal_url": "/#task/V5-20270101-135751-5c397b",
+      "steward_url": "/steward#V5-20270101-135751-5c397b",
+      "in_portal": true,
+      "in_steward": true
+    },
+    {
+      "id": "V5-20270101-135751-c72428",
+      "title": "差旅报销与发票对账（管家入口演示单）",
+      "source": "chat",
+      "source_label": "管家对话",
+      "status": "awaiting_plan_approval",
+      "task_family": "finance",
+      "portal_url": "/#task/V5-20270101-135751-c72428",
+      "steward_url": "/steward#V5-20270101-135751-c72428",
+      "in_portal": true,
+      "in_steward": true
+    },
+    {
+      "id": "V5-20270101-135705-72ce0c",
+      "title": "睡前关机仪式｜把手机放远，抱一会儿",
+      "source": "portal",
+      "source_label": "门户工作台",
+      "status": "in_progress",
+      "task_family": "content",
+      "portal_url": "/#task/V5-20270101-135705-72ce0c",
+      "steward_url": "/steward#V5-20270101-135705-72ce0c",
+      "in_portal": true,
+      "in_steward": true
+    }
+  ],
+  "checks": {
+    "both_in_portal": true,
+    "both_in_steward": true,
+    "shared_store": true
+  }
+}

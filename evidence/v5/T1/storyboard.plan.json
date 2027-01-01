@@ -1,0 +1,1083 @@
+{
+  "schema": "armywan.shot-storyboard.v1",
+  "generated_by": "packages/shot-library planStoryboard(library, idea, {mode:\"autonomous\"})",
+  "idea": "月光睡眠抱枕 Moonlit Hug：给熬夜刷手机的人，一个放下手机、抱一会儿的夜间仪式。15 秒竖屏产品短视频（假设产品草案，真实产品数据包缺失）。",
+  "mode": "autonomous",
+  "mode_label": "自主自由创作",
+  "decision_authority": "agent",
+  "status": "ready",
+  "production_allowed": true,
+  "storyboard_shots": 6,
+  "all_library_hits": true,
+  "library_hits": "6/6",
+  "self_created_shots": 0,
+  "total_seconds": 15.8,
+  "total_frames": 474,
+  "timing_note": "六镜建议时长合计 15.8s / 474f（30fps），可在设计 spec 里按总时长等比伸缩。",
+  "shots": [
+    {
+      "index": 1,
+      "purpose": "开场钩子",
+      "content_type": "hook-open",
+      "content_type_label": "开场钩子",
+      "energy_target": 0.2,
+      "energy": {
+        "raw": "低（起步位，为后续镜头留爬升空间）",
+        "level": "low",
+        "score": 0.2,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "proposed_seconds": 3,
+      "proposed_frames": 90,
+      "note": "0–3s 先定调，把品牌或主张钉住，给后面的功能段留爬升空间",
+      "card": "brand-ink-open",
+      "style_key": "brand-ink-open",
+      "decision": "library",
+      "library_file": "skills/pipelines/shot-library/shots/opening/brand-ink-open.md",
+      "sample_url": "./media/brand-ink-open.mp4?v=1790980736778",
+      "reference_paths": [
+        "demos/typography/brand-ink-open/BrandInkOpen.tsx"
+      ]
+    },
+    {
+      "index": 2,
+      "purpose": "产品特写",
+      "content_type": "product-hero",
+      "content_type_label": "产品特写",
+      "energy_target": 0.55,
+      "energy": {
+        "raw": "中（质感最高的一镜，节奏慢而稳）",
+        "level": "mid",
+        "score": 0.55,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "proposed_seconds": 2.4,
+      "proposed_frames": 72,
+      "note": "主角产品第一次清晰、体面地亮相",
+      "card": "spotlight-hero-card",
+      "style_key": "spotlight-hero-card",
+      "decision": "library",
+      "library_file": "skills/pipelines/shot-library/shots/opening/spotlight-hero-card.md",
+      "sample_url": "./media/spotlight-hero-card.mp4?v=1790980736873",
+      "reference_paths": [
+        "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx"
+      ]
+    },
+    {
+      "index": 3,
+      "purpose": "卖点字幕卡（呼吸位）",
+      "content_type": "selling-point-caption",
+      "content_type_label": "卖点字幕卡",
+      "energy_target": 0.2,
+      "energy": {
+        "raw": "低（呼吸位，隔开两段高能镜头）",
+        "level": "low",
+        "score": 0.2,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "proposed_seconds": 1.8,
+      "proposed_frames": 54,
+      "note": "低能量字卡呼吸位：一句卖点落地，约 50–55f，全片 2–4 次",
+      "card": "paper-title-card",
+      "style_key": "paper-title-card",
+      "decision": "library",
+      "library_file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+      "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+      "reference_paths": [
+        "demos/typography/paper-title-card/PaperTitleCard.tsx"
+      ]
+    },
+    {
+      "index": 4,
+      "purpose": "功能演示",
+      "content_type": "feature-demo",
+      "content_type_label": "功能演示",
+      "energy_target": 0.75,
+      "energy": {
+        "raw": "中（发牌高能段之后的从容一拍）",
+        "level": "mid",
+        "score": 0.55,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "proposed_seconds": 3,
+      "proposed_frames": 90,
+      "note": "真实 UI 操作把卖点演出来：输入 → 响应 → 点击",
+      "card": "type-and-filter",
+      "style_key": "type-and-filter",
+      "decision": "library",
+      "library_file": "skills/pipelines/shot-library/shots/interaction/type-and-filter.md",
+      "sample_url": "./media/type-and-filter.mp4?v=1790980736894",
+      "reference_paths": [
+        "demos/interaction/type-and-filter/TypeAndFilter.tsx"
+      ]
+    },
+    {
+      "index": 5,
+      "purpose": "数据佐证",
+      "content_type": "data-proof",
+      "content_type_label": "数据佐证",
+      "energy_target": 0.9,
+      "energy": {
+        "raw": "中高（数据即剧情）",
+        "level": "mid_high",
+        "score": 0.75,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "proposed_seconds": 2.4,
+      "proposed_frames": 72,
+      "note": "一个硬指标把可信度推高，图表先长出来再下结论",
+      "card": "chart-live-moves",
+      "style_key": "oscilloscope-stream",
+      "decision": "library",
+      "library_file": "skills/pipelines/shot-library/shots/data/chart-live-moves.md",
+      "sample_url": "./media/oscilloscope-stream.mp4?v=1790980736785",
+      "reference_paths": [
+        "demos/data/chart-live-moves/AxisRescaleShockV2.tsx",
+        "demos/data/chart-live-moves/OscilloscopeStreamV2.tsx",
+        "demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx"
+      ]
+    },
+    {
+      "index": 6,
+      "purpose": "结尾行动卡",
+      "content_type": "ending-cta",
+      "content_type_label": "结尾行动卡",
+      "energy_target": 1,
+      "energy": {
+        "raw": "峰值（全片最高点）",
+        "level": "peak",
+        "score": 1,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "proposed_seconds": 3.2,
+      "proposed_frames": 96,
+      "note": "峰值收束 + 品牌/行动词；落版字标 hold ≥ 1s（30f）",
+      "card": "outro-group-photo-launch",
+      "style_key": "outro-group-photo-launch",
+      "decision": "library",
+      "library_file": "skills/pipelines/shot-library/shots/outro/outro-group-photo-launch.md",
+      "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839",
+      "reference_paths": [
+        "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+      ]
+    }
+  ],
+  "library_sources": [
+    {
+      "shot": 1,
+      "purpose": "开场钩子",
+      "card": "brand-ink-open",
+      "file": "skills/pipelines/shot-library/shots/opening/brand-ink-open.md",
+      "reference_paths": [
+        "demos/typography/brand-ink-open/BrandInkOpen.tsx"
+      ],
+      "style_key": "brand-ink-open",
+      "sample_url": "./media/brand-ink-open.mp4?v=1790980736778",
+      "energy": {
+        "raw": "低（起步位，为后续镜头留爬升空间）",
+        "level": "low",
+        "score": 0.2,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    },
+    {
+      "shot": 2,
+      "purpose": "产品特写",
+      "card": "spotlight-hero-card",
+      "file": "skills/pipelines/shot-library/shots/opening/spotlight-hero-card.md",
+      "reference_paths": [
+        "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx"
+      ],
+      "style_key": "spotlight-hero-card",
+      "sample_url": "./media/spotlight-hero-card.mp4?v=1790980736873",
+      "energy": {
+        "raw": "中（质感最高的一镜，节奏慢而稳）",
+        "level": "mid",
+        "score": 0.55,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    },
+    {
+      "shot": 3,
+      "purpose": "卖点字幕卡（呼吸位）",
+      "card": "paper-title-card",
+      "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+      "reference_paths": [
+        "demos/typography/paper-title-card/PaperTitleCard.tsx"
+      ],
+      "style_key": "paper-title-card",
+      "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+      "energy": {
+        "raw": "低（呼吸位，隔开两段高能镜头）",
+        "level": "low",
+        "score": 0.2,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    },
+    {
+      "shot": 4,
+      "purpose": "功能演示",
+      "card": "type-and-filter",
+      "file": "skills/pipelines/shot-library/shots/interaction/type-and-filter.md",
+      "reference_paths": [
+        "demos/interaction/type-and-filter/TypeAndFilter.tsx"
+      ],
+      "style_key": "type-and-filter",
+      "sample_url": "./media/type-and-filter.mp4?v=1790980736894",
+      "energy": {
+        "raw": "中（发牌高能段之后的从容一拍）",
+        "level": "mid",
+        "score": 0.55,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    },
+    {
+      "shot": 5,
+      "purpose": "数据佐证",
+      "card": "chart-live-moves",
+      "file": "skills/pipelines/shot-library/shots/data/chart-live-moves.md",
+      "reference_paths": [
+        "demos/data/chart-live-moves/AxisRescaleShockV2.tsx",
+        "demos/data/chart-live-moves/OscilloscopeStreamV2.tsx",
+        "demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx"
+      ],
+      "style_key": "oscilloscope-stream",
+      "sample_url": "./media/oscilloscope-stream.mp4?v=1790980736785",
+      "energy": {
+        "raw": "中高（数据即剧情）",
+        "level": "mid_high",
+        "score": 0.75,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    },
+    {
+      "shot": 6,
+      "purpose": "结尾行动卡",
+      "card": "outro-group-photo-launch",
+      "file": "skills/pipelines/shot-library/shots/outro/outro-group-photo-launch.md",
+      "reference_paths": [
+        "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+      ],
+      "style_key": "outro-group-photo-launch",
+      "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839",
+      "energy": {
+        "raw": "峰值（全片最高点）",
+        "level": "peak",
+        "score": 1,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    }
+  ],
+  "energy_curve": {
+    "schema": "armywan.shot-energy-curve.v1",
+    "points": [
+      {
+        "index": 1,
+        "shot": "开场钩子",
+        "card": "brand-ink-open",
+        "level": "low",
+        "bin": "low",
+        "score": 0.2,
+        "shape": null,
+        "curve": null,
+        "raw": "低（起步位，为后续镜头留爬升空间）",
+        "variant_key": null
+      },
+      {
+        "index": 2,
+        "shot": "产品特写",
+        "card": "spotlight-hero-card",
+        "level": "mid",
+        "bin": "mid",
+        "score": 0.55,
+        "shape": null,
+        "curve": null,
+        "raw": "中（质感最高的一镜，节奏慢而稳）",
+        "variant_key": null
+      },
+      {
+        "index": 3,
+        "shot": "卖点字幕卡（呼吸位）",
+        "card": "paper-title-card",
+        "level": "low",
+        "bin": "low",
+        "score": 0.2,
+        "shape": null,
+        "curve": null,
+        "raw": "低（呼吸位，隔开两段高能镜头）",
+        "variant_key": null
+      },
+      {
+        "index": 4,
+        "shot": "功能演示",
+        "card": "type-and-filter",
+        "level": "mid",
+        "bin": "mid",
+        "score": 0.55,
+        "shape": null,
+        "curve": null,
+        "raw": "中（发牌高能段之后的从容一拍）",
+        "variant_key": null
+      },
+      {
+        "index": 5,
+        "shot": "数据佐证",
+        "card": "chart-live-moves",
+        "level": "mid_high",
+        "bin": "mid_high",
+        "score": 0.75,
+        "shape": null,
+        "curve": null,
+        "raw": "中高（数据即剧情）",
+        "variant_key": null
+      },
+      {
+        "index": 6,
+        "shot": "结尾行动卡",
+        "card": "outro-group-photo-launch",
+        "level": "peak",
+        "bin": "peak",
+        "score": 1,
+        "shape": null,
+        "curve": null,
+        "raw": "峰值（全片最高点）",
+        "variant_key": null
+      }
+    ],
+    "levels": [
+      "low",
+      "mid",
+      "low",
+      "mid",
+      "mid_high",
+      "peak"
+    ],
+    "shape": "low→mid→low→mid→mid_high→peak",
+    "start": {
+      "index": 1,
+      "card": "brand-ink-open",
+      "score": 0.2,
+      "bin": "low"
+    },
+    "peak": {
+      "index": 6,
+      "card": "outro-group-photo-launch",
+      "score": 1,
+      "bin": "peak"
+    },
+    "end": {
+      "index": 6,
+      "card": "outro-group-photo-launch",
+      "score": 1,
+      "bin": "peak"
+    },
+    "breathing_slots": [
+      3
+    ],
+    "passes": {
+      "opens_low": true,
+      "climax_high": true,
+      "closes_at_peak": true,
+      "breathing_between_peaks": true
+    },
+    "hold_budget": {
+      "wordmark_hold_frames_min": 30,
+      "batch_finish_hold_frames_min": 15,
+      "opening_subject_action_frames_min": 90
+    },
+    "reference_arc": {
+      "source": "skills/pipelines/shot-library/sequences/promo-energy-arc.md",
+      "segments": [
+        {
+          "id": "brand-open",
+          "label": "品牌开场",
+          "share": "8–12%",
+          "energy": "低",
+          "card": "brand-ink-open"
+        },
+        {
+          "id": "single-hero",
+          "label": "单主角立传",
+          "share": "12–15%",
+          "energy": "中",
+          "card": "spotlight-hero-card"
+        },
+        {
+          "id": "feature-climb",
+          "label": "功能爬升段",
+          "share": "55–65%",
+          "energy": "中高 ⇄ 低交替",
+          "cards": [
+            "deck-deal-flyin",
+            "type-and-filter",
+            "list-stack-press",
+            "row-embed",
+            "document-typewriter-reveal"
+          ]
+        },
+        {
+          "id": "launch-finale",
+          "label": "发布会收场",
+          "share": "13–16%",
+          "energy": "峰值",
+          "card": "outro-group-photo-launch"
+        }
+      ],
+      "breathing_rule": "每 1–2 个功能镜头插 1 张字卡，约 50–55f（~1.8s），全片 2–4 张"
+    }
+  },
+  "decision_log": [
+    {
+      "shot": 1,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 hook-open（开场钩子）：开场 0–3 秒抓住注意力，把品牌或主张先钉在屏幕上；能量低，给后面的爬升留空间。",
+      "data": {
+        "content_type": "hook-open",
+        "label": "开场钩子",
+        "input": "hook-open"
+      }
+    },
+    {
+      "shot": 1,
+      "step": "mode-gate",
+      "decision": "autonomous",
+      "detail": "自主自由创作：自主自由创作：Agent 按 pipeline 阶段 0–3 自行决策并记录，不逐阶段等待用户确认，然后连续进入阶段 4–7；没有合适卡可新写，但必须在设计 spec 说明范围与验证风险。",
+      "data": {
+        "mode": "autonomous",
+        "authority": "agent",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 1,
+      "step": "candidate-scan",
+      "decision": "library-candidates",
+      "detail": "按内容类型 hook-open 扫描 5 张候选卡：可用 5 张。",
+      "data": {
+        "content_type": "hook-open",
+        "considered": 5,
+        "eligible": [
+          {
+            "card": "brand-ink-open",
+            "role": "preferred",
+            "score": 100,
+            "style_key": "brand-ink-open"
+          },
+          {
+            "card": "stroke-segment-build",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "stroke-segment-build"
+          },
+          {
+            "card": "letterspace-materialize",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "letterspace-materialize"
+          },
+          {
+            "card": "type-entrance-moves",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "letter-drop-physics"
+          },
+          {
+            "card": "text-as-mask",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "text-as-mask"
+          }
+        ],
+        "excluded": [],
+        "used": []
+      }
+    },
+    {
+      "shot": 1,
+      "step": "selection",
+      "decision": "library",
+      "detail": "选卡 brand-ink-open（style brand-ink-open，能量 低（起步位，为后续镜头留爬升空间））；首选卡：墨线描画 + 字标压印，低能量品牌开场，Ink Press 模板第 1 行锚点。",
+      "data": {
+        "card": "brand-ink-open",
+        "category": "opening",
+        "style_key": "brand-ink-open",
+        "role": "preferred",
+        "score": 100,
+        "energy": {
+          "raw": "低（起步位，为后续镜头留爬升空间）",
+          "level": "low",
+          "score": 0.2,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "energy_target": null,
+        "already_used": false
+      }
+    },
+    {
+      "shot": 2,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 product-hero（产品特写）：主角产品第一次清晰、体面地亮相：给足可读性，镜头的荣誉归产品。",
+      "data": {
+        "content_type": "product-hero",
+        "label": "产品特写",
+        "input": "product-hero"
+      }
+    },
+    {
+      "shot": 2,
+      "step": "mode-gate",
+      "decision": "autonomous",
+      "detail": "自主自由创作：自主自由创作：Agent 按 pipeline 阶段 0–3 自行决策并记录，不逐阶段等待用户确认，然后连续进入阶段 4–7；没有合适卡可新写，但必须在设计 spec 说明范围与验证风险。",
+      "data": {
+        "mode": "autonomous",
+        "authority": "agent",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 2,
+      "step": "candidate-scan",
+      "decision": "library-candidates",
+      "detail": "按内容类型 product-hero 扫描 5 张候选卡：可用 5 张；本片已用 brand-ink-open（重复主角扣分）。",
+      "data": {
+        "content_type": "product-hero",
+        "considered": 5,
+        "eligible": [
+          {
+            "card": "spotlight-hero-card",
+            "role": "preferred",
+            "score": 100,
+            "style_key": "spotlight-hero-card"
+          },
+          {
+            "card": "product-card-progressive-assemble",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "product-card-progressive-assemble"
+          },
+          {
+            "card": "graze-face-tour",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "graze-face-tour"
+          },
+          {
+            "card": "steep-tilt-glide",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "steep-tilt-glide"
+          },
+          {
+            "card": "card-stack",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "card-stack"
+          }
+        ],
+        "excluded": [],
+        "used": [
+          "brand-ink-open"
+        ]
+      }
+    },
+    {
+      "shot": 2,
+      "step": "selection",
+      "decision": "library",
+      "detail": "选卡 spotlight-hero-card（style spotlight-hero-card，能量 中（质感最高的一镜，节奏慢而稳））；首选卡：聚光主角卡：暗场里一盏光把产品托出来，中能量，Ink Press 模板第 1 行锚点。",
+      "data": {
+        "card": "spotlight-hero-card",
+        "category": "opening",
+        "style_key": "spotlight-hero-card",
+        "role": "preferred",
+        "score": 100,
+        "energy": {
+          "raw": "中（质感最高的一镜，节奏慢而稳）",
+          "level": "mid",
+          "score": 0.55,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "energy_target": null,
+        "already_used": false
+      }
+    },
+    {
+      "shot": 3,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 selling-point-caption（卖点字幕卡）：把一句卖点钉进观众脑子里；低能量呼吸位，或自带时间性的短字幕卡。",
+      "data": {
+        "content_type": "selling-point-caption",
+        "label": "卖点字幕卡",
+        "input": "selling-point-caption"
+      }
+    },
+    {
+      "shot": 3,
+      "step": "mode-gate",
+      "decision": "autonomous",
+      "detail": "自主自由创作：自主自由创作：Agent 按 pipeline 阶段 0–3 自行决策并记录，不逐阶段等待用户确认，然后连续进入阶段 4–7；没有合适卡可新写，但必须在设计 spec 说明范围与验证风险。",
+      "data": {
+        "mode": "autonomous",
+        "authority": "agent",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 3,
+      "step": "candidate-scan",
+      "decision": "library-candidates",
+      "detail": "按内容类型 selling-point-caption 扫描 6 张候选卡：可用 6 张；本片已用 brand-ink-open、spotlight-hero-card（重复主角扣分）。",
+      "data": {
+        "content_type": "selling-point-caption",
+        "considered": 6,
+        "eligible": [
+          {
+            "card": "paper-title-card",
+            "role": "preferred",
+            "score": 100,
+            "style_key": "paper-title-card"
+          },
+          {
+            "card": "typewriter-moves",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "error-retype"
+          },
+          {
+            "card": "marker-underline-title",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "marker-underline-title"
+          },
+          {
+            "card": "outline-word-fill",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "outline-word-fill"
+          },
+          {
+            "card": "vertical-word-roll-blur-cycle",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "vertical-word-roll-blur-cycle"
+          },
+          {
+            "card": "gradient-word-sweep",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "gradient-word-sweep"
+          }
+        ],
+        "excluded": [],
+        "used": [
+          "brand-ink-open",
+          "spotlight-hero-card"
+        ]
+      }
+    },
+    {
+      "shot": 3,
+      "step": "selection",
+      "decision": "library",
+      "detail": "选卡 paper-title-card（style paper-title-card，能量 低（呼吸位，隔开两段高能镜头））；首选卡：纸墨字卡，约 1.8s/55f、低能量，Ink Press 模板字卡（①–④）锚点，功能段之间的呼吸位。",
+      "data": {
+        "card": "paper-title-card",
+        "category": "typography",
+        "style_key": "paper-title-card",
+        "role": "preferred",
+        "score": 100,
+        "energy": {
+          "raw": "低（呼吸位，隔开两段高能镜头）",
+          "level": "low",
+          "score": 0.2,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "energy_target": null,
+        "already_used": false
+      }
+    },
+    {
+      "shot": 4,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 feature-demo（功能演示）：让观众\"跟着做一遍\"：看清输入、界面怎么响应、点了哪里；节奏要像人手，不能像脚本。",
+      "data": {
+        "content_type": "feature-demo",
+        "label": "功能演示",
+        "input": "feature-demo"
+      }
+    },
+    {
+      "shot": 4,
+      "step": "mode-gate",
+      "decision": "autonomous",
+      "detail": "自主自由创作：自主自由创作：Agent 按 pipeline 阶段 0–3 自行决策并记录，不逐阶段等待用户确认，然后连续进入阶段 4–7；没有合适卡可新写，但必须在设计 spec 说明范围与验证风险。",
+      "data": {
+        "mode": "autonomous",
+        "authority": "agent",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 4,
+      "step": "candidate-scan",
+      "decision": "library-candidates",
+      "detail": "按内容类型 feature-demo 扫描 5 张候选卡：可用 5 张；本片已用 brand-ink-open、spotlight-hero-card、paper-title-card（重复主角扣分）。",
+      "data": {
+        "content_type": "feature-demo",
+        "considered": 5,
+        "eligible": [
+          {
+            "card": "type-and-filter",
+            "role": "preferred",
+            "score": 100,
+            "style_key": "type-and-filter"
+          },
+          {
+            "card": "autolayout-gap-dial",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "autolayout-gap-dial"
+          },
+          {
+            "card": "picker-carousel-feature-cycle",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "picker-carousel-feature-cycle"
+          },
+          {
+            "card": "collab-cursor-moves",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "cast-ensemble"
+          },
+          {
+            "card": "voice-waveform-live",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "voice-waveform-live"
+          }
+        ],
+        "excluded": [],
+        "used": [
+          "brand-ink-open",
+          "spotlight-hero-card",
+          "paper-title-card"
+        ]
+      }
+    },
+    {
+      "shot": 4,
+      "step": "selection",
+      "decision": "library",
+      "detail": "选卡 type-and-filter（style type-and-filter，能量 中（发牌高能段之后的从容一拍））；首选卡：真实 UI 上打字搜索→网格收敛→点击穿透进详情（约 2.5s、中能量），Ink Press 第 3 行锚点。",
+      "data": {
+        "card": "type-and-filter",
+        "category": "interaction",
+        "style_key": "type-and-filter",
+        "role": "preferred",
+        "score": 100,
+        "energy": {
+          "raw": "中（发牌高能段之后的从容一拍）",
+          "level": "mid",
+          "score": 0.55,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "energy_target": null,
+        "already_used": false
+      }
+    },
+    {
+      "shot": 5,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 data-proof（数据佐证）：用一张会动的图表/仪表把可信度推高：先让数字长出来，再让结论落下来。",
+      "data": {
+        "content_type": "data-proof",
+        "label": "数据佐证",
+        "input": "data-proof"
+      }
+    },
+    {
+      "shot": 5,
+      "step": "mode-gate",
+      "decision": "autonomous",
+      "detail": "自主自由创作：自主自由创作：Agent 按 pipeline 阶段 0–3 自行决策并记录，不逐阶段等待用户确认，然后连续进入阶段 4–7；没有合适卡可新写，但必须在设计 spec 说明范围与验证风险。",
+      "data": {
+        "mode": "autonomous",
+        "authority": "agent",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 5,
+      "step": "candidate-scan",
+      "decision": "library-candidates",
+      "detail": "按内容类型 data-proof 扫描 5 张候选卡：可用 5 张；本片已用 brand-ink-open、spotlight-hero-card、paper-title-card、type-and-filter（重复主角扣分）。",
+      "data": {
+        "content_type": "data-proof",
+        "considered": 5,
+        "eligible": [
+          {
+            "card": "chart-live-moves",
+            "role": "preferred",
+            "score": 100,
+            "style_key": "oscilloscope-stream"
+          },
+          {
+            "card": "gauge-readout-moves",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "needle-sweep-selftest"
+          },
+          {
+            "card": "value-stagger-gradient",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "value-stagger-gradient"
+          },
+          {
+            "card": "timeline-travel",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "timeline-travel"
+          },
+          {
+            "card": "before-after-slider-scrub",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "before-after-slider-scrub"
+          }
+        ],
+        "excluded": [],
+        "used": [
+          "brand-ink-open",
+          "spotlight-hero-card",
+          "paper-title-card",
+          "type-and-filter"
+        ]
+      }
+    },
+    {
+      "shot": 5,
+      "step": "selection",
+      "decision": "library",
+      "detail": "选卡 chart-live-moves（style oscilloscope-stream，能量 中高（数据即剧情））；首选卡：图表实时生长/重排（约 6.4s、中高），示波器流式曲线最适合数据佐证。",
+      "data": {
+        "card": "chart-live-moves",
+        "category": "data",
+        "style_key": "oscilloscope-stream",
+        "role": "preferred",
+        "score": 100,
+        "energy": {
+          "raw": "中高（数据即剧情）",
+          "level": "mid_high",
+          "score": 0.75,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "energy_target": null,
+        "already_used": false
+      }
+    },
+    {
+      "shot": 6,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 ending-cta（结尾行动卡）：最后 3–5 秒把全片收到一个峰值：品牌落版 + 一句行动词，字标 hold 足够久。",
+      "data": {
+        "content_type": "ending-cta",
+        "label": "结尾行动卡",
+        "input": "ending-cta"
+      }
+    },
+    {
+      "shot": 6,
+      "step": "mode-gate",
+      "decision": "autonomous",
+      "detail": "自主自由创作：自主自由创作：Agent 按 pipeline 阶段 0–3 自行决策并记录，不逐阶段等待用户确认，然后连续进入阶段 4–7；没有合适卡可新写，但必须在设计 spec 说明范围与验证风险。",
+      "data": {
+        "mode": "autonomous",
+        "authority": "agent",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 6,
+      "step": "candidate-scan",
+      "decision": "library-candidates",
+      "detail": "按内容类型 ending-cta 扫描 6 张候选卡：可用 6 张；本片已用 brand-ink-open、spotlight-hero-card、paper-title-card、type-and-filter、chart-live-moves（重复主角扣分）。",
+      "data": {
+        "content_type": "ending-cta",
+        "considered": 6,
+        "eligible": [
+          {
+            "card": "outro-group-photo-launch",
+            "role": "preferred",
+            "score": 100,
+            "style_key": "outro-group-photo-launch"
+          },
+          {
+            "card": "logo-shrink-wordmark-lockup",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "logo-shrink-wordmark-lockup"
+          },
+          {
+            "card": "ui-to-brand-morph",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "icon-flip-bloom"
+          },
+          {
+            "card": "ui-strip-away-outro",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "ui-strip-away-outro"
+          },
+          {
+            "card": "grain-dissolve",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "grain-dissolve"
+          },
+          {
+            "card": "neon-triple-marquee",
+            "role": "alternative",
+            "score": 72,
+            "style_key": "neon-triple-marquee"
+          }
+        ],
+        "excluded": [],
+        "used": [
+          "brand-ink-open",
+          "spotlight-hero-card",
+          "paper-title-card",
+          "type-and-filter",
+          "chart-live-moves"
+        ]
+      }
+    },
+    {
+      "shot": 6,
+      "step": "selection",
+      "decision": "library",
+      "detail": "选卡 outro-group-photo-launch（style outro-group-photo-launch，能量 峰值（全片最高点））；首选卡：元素合影组装 → 铅印字标砸落（4.8s、峰值），Ink Press 第 10 行锚点。",
+      "data": {
+        "card": "outro-group-photo-launch",
+        "category": "outro",
+        "style_key": "outro-group-photo-launch",
+        "role": "preferred",
+        "score": 100,
+        "energy": {
+          "raw": "峰值（全片最高点）",
+          "level": "peak",
+          "score": 1,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "energy_target": null,
+        "already_used": false
+      }
+    }
+  ],
+  "generated_at": "2027-01-01T05:40:15.638Z",
+  "t1_adaptation_note": "卡片由 shot-library 真实选出（6/6 命中）。T1 在 15.0s 约束下把每镜建议时长等比/微调到 2.5/2.0/2.25/2.5/2.75/3.0s；落地为 1080x1920@24fps 实拍感 AI 生成素材 + 程序化动效字/图表，未逐帧复刻卡片参考实现（见 deliverables/v5/T1/03_storyboard.md 的用法与偏差）。"
+}

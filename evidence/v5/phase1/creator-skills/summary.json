@@ -1,0 +1,64 @@
+{
+  "schema": "armywan.v5.creator-skills-summary.v1",
+  "generated_at_utc": "2027-01-01T05:42:32.397Z",
+  "invocation_kind": "deterministic_local_sample",
+  "model_generated": false,
+  "note": "All five outputs are deterministic fixtures following each SKILL.md contract; none is an LLM completion. Only the two heavy-output skills (cover images, SRT from real audio) are blocked for real execution on this Windows host.",
+  "skills": [
+    {
+      "id": "hook-3s-script",
+      "role": "编剧岗",
+      "purpose": "3 秒钩子脚本（台词＋画面＋花字，多版 A/B）",
+      "module": "skills/creator-selected/hook-3s-script/SKILL.md",
+      "sample_file": "evidence/v5/phase1/creator-skills/hook-3s-script/sample.json",
+      "sample_sha256": "5b82836ebb3fc83037ae67ddf6560df0757611dd15d80a315fff8bbf977fb240",
+      "overall_passed": true,
+      "real_model_or_media_output": false,
+      "execution_classification": "deterministic_local_sample"
+    },
+    {
+      "id": "viral-remake",
+      "role": "编剧岗（结构复刻）",
+      "purpose": "8 维拆解 + 5-beat 节拍 + 3 个复刻角度 + storyboard",
+      "module": "skills/creator-selected/viral-remake/SKILL.md",
+      "sample_file": "evidence/v5/phase1/creator-skills/viral-remake/sample.json",
+      "sample_sha256": "34ddcd263713b285c2bb89d7715f245fcf38c7bd8e4d558ae9abfd6525723dff",
+      "overall_passed": true,
+      "real_model_or_media_output": false,
+      "execution_classification": "deterministic_local_sample"
+    },
+    {
+      "id": "bri-chinese-typeset",
+      "role": "图文岗",
+      "purpose": "中文文案排版（只改约定内排版，不改措辞）",
+      "module": "skills/creator-selected/bri-chinese-typeset/SKILL.md",
+      "sample_file": "evidence/v5/phase1/creator-skills/bri-chinese-typeset/sample.json",
+      "sample_sha256": "01c86318fa0a283e5d90d9bcdf83e77488d1e78aec170d33ab98b97455b3357a",
+      "overall_passed": true,
+      "real_model_or_media_output": false,
+      "execution_classification": "deterministic_local_sample"
+    },
+    {
+      "id": "bri-cover-generate",
+      "role": "图文岗",
+      "purpose": "视频封面四比例成品（观点输出型/实操型）",
+      "module": "skills/creator-selected/bri-cover-generate/SKILL.md",
+      "sample_file": "evidence/v5/phase1/creator-skills/bri-cover-generate/sample.json",
+      "sample_sha256": "2c4e45e73fcf6bdc7eea102c0a1c166b6a3596bb0ccd2bc1865ba13b86029adf",
+      "overall_passed": true,
+      "real_model_or_media_output": false,
+      "execution_classification": "deterministic_local_sample_with_runtime_blocker"
+    },
+    {
+      "id": "bri-video-srt",
+      "role": "剪辑/字幕岗",
+      "purpose": "口播粗剪、删重说与 SRT 交付",
+      "module": "skills/creator-selected/bri-video-srt/SKILL.md",
+      "sample_file": "evidence/v5/phase1/creator-skills/bri-video-srt/sample.json",
+      "sample_sha256": "684e32596c1ffdfa439c8b9aaa3d653372937371a55dd9c899dd410d0a687eb7",
+      "overall_passed": true,
+      "real_model_or_media_output": false,
+      "execution_classification": "deterministic_local_sample_with_runtime_blocker"
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+# ArmyWan-OS v3 — RQ-304 dual QA gate policy.
+# Every numeric threshold, allowed value, return-stage mapping and renderer
+# registry entry used by packages/qa is read from this file. Code carries no
+# threshold constants of its own; change the policy, not the implementation.
+schema: armywan.qa-policy.v1
+version: 1
+id: armywan-qa-policy-v1
+description: >-
+  Deterministic thresholds for the pre-compose structural gate and the
+  post-render media gate (ffprobe + extracted frames + audio/loudness +
+  subtitle/voice coverage). A deliverable with a violated hard threshold is
+  FAIL and is auto-returned to the named pipeline stage; a deliverable that
+  passes all hard thresholds but has at least one soft warning is
+  CONDITIONAL_PASS; otherwise PASS.
+
+verdicts:
+  pass: PASS
+  conditional: CONDITIONAL_PASS
+  fail: FAIL
+
+# The seven director pipeline stages (RQ-303). A FAIL ticket may only name one
+# of these stages; the earliest stage referenced by a failure is the rework
+# target.
+stages:
+  - research
+  - proposal
+  - script
+  - scene_plan
+  - assets
+  - compose
+  - qa
+
+pre_compose:
+  min_shots: 3
+  shot_duration_s:
+    min: 0.8
+    max: 8.0
+  total_duration_s:
+    min: 3.0
+    max: 60.0
+  require_unique_shot_ids: true
+  # When the caller passes assetRoot, every shot.asset_ref must resolve to a
+  # real file inside that root (no path traversal).
+  verify_asset_files: true
+  renderer_registry:
+    - id: local-ffmpeg
+      kind: local_ffmpeg
+      status: registered
+      entry: packages/qa/fixture-media.mjs
+    - id: jianying-draft-exporter
+      kind: structure_only
+      status: registered
+      entry: packages/refine/jianying.mjs
+  required_delivery_fields:
+    - report_html
+    - report_pdf
+    - report_md
+    - raw_media
+    - manifest
+    - index
+  # Failure code -> pipeline stage the QA gate sends the work order back to.
+  return_stage_by_code:
+    SHOTS_TOO_FEW: scene_plan
+    SHOT_ID_MISSING: scene_plan
+    SHOT_ID_DUPLICATE: scene_plan
+    SHOT_DURATION_OUT_OF_RANGE: scene_plan
+    TOTAL_DURATION_OUT_OF_RANGE: scene_plan
+    ASSET_REF_MISSING: assets
+    ASSET_FILE_MISSING: assets
+    RENDERER_UNREGISTERED: proposal
+    DELIVERY_FIELD_MISSING: compose
+
+post_render:
+  ffmpeg_timeout_ms: 60000
+  return_stage_by_code:
+    FFPROBE_FAILED: compose
+    VIDEO_STREAM_MISSING: compose
+    VIDEO_STREAM_UNREADABLE: compose
+    AUDIO_STREAM_MISSING: compose
+    VIDEO_RESOLUTION_MISMATCH: compose
+    VIDEO_FPS_MISMATCH: compose
+    VIDEO_DURATION_MISMATCH: compose
+    AUDIO_SAMPLE_RATE_LOW: compose
+    AUDIO_DURATION_SHORT: compose
+    AUDIO_SILENT: compose
+    AUDIO_MOSTLY_SILENT: compose
+    AUDIO_ANALYSIS_FAILED: compose
+    AUDIO_LOUDNESS_UNREADABLE: compose
+    AUDIO_LOUDNESS_OUT_OF_RANGE: compose
+    AUDIO_CLIPPING: compose
+    FRAME_EXTRACTION_FAILED: compose
+    BLACK_FRAME: compose
+    FRAME_CORRUPT: compose
+    SUBTITLE_MISSING: compose
+    SUBTITLE_CUE_INVALID: compose
+    SUBTITLE_CUE_TOO_LONG: compose
+    SUBTITLE_OUT_OF_RANGE: compose
+    SUBTITLE_TEXT_EMPTY: compose
+    SUBTITLE_VOICE_COVERAGE_LOW: compose
+    SUBTITLE_NOT_VOICED: compose
+  video:
+    # Local preview profile: 320x180 @ 24 fps. Widen the allowed lists for a
+    # delivery profile change; the gate rejects anything not listed here.
+    allowed_resolutions:
+      - width: 320
+        height: 180
+      - width: 1080
+        height: 1920
+    allowed_fps:
+      - 24
+    fps_tolerance: 0.05
+    duration_tolerance_s: 0.35
+    fallback_target:
+      width: 320
+      height: 180
+      fps: 24
+      duration_s: 4.0
+  frames:
+    sample_count: 6
+    jpeg_quality: 4
+    black_luma_max: 18
+    corrupt_luma_std_min: 8
+    corrupt_edge_energy_min: 0.4
+    corrupt_color_buckets_min: 16
+    max_black_frames: 0
+    max_corrupt_frames: 0
+  audio:
+    sample_rate_min: 16000
+    min_duration_ratio: 0.95
+    silence_mean_volume_dbfs: -55
+    silence_noise_db: -45
+    silence_min_duration_s: 0.2
+    min_voiced_ratio: 0.5
+    loudness:
+      target_min_lufs: -24.0
+      target_max_lufs: -12.0
+      conditional_tolerance_lu: 3.0
+      true_peak_max_dbfs: -1.0
+      true_peak_conditional_max_dbfs: 0.0
+  subtitles:
+    min_cues: 1
+    max_cue_duration_s: 8.0
+    out_of_range_tolerance_s: 0.25
+    target_voice_coverage_min: 0.98
+    hard_voice_coverage_min: 0.90
+    target_subtitle_coverage_min: 0.98
+    hard_subtitle_coverage_min: 0.90
+
+# Explanatory notes recorded in reports/evidence. Not read as thresholds.
+notes:
+  - verdict_precedence: "any hard violation => FAIL; else any soft warning => CONDITIONAL_PASS; else PASS"
+  - frames: "sample_count >= 5, evenly centred timestamps over the measured video duration"
+  - black_frame: "mean luma (0-255, BT.709 weights) <= frames.black_luma_max"
+  - frame_corrupt: "not black, and luma std < corrupt_luma_std_min OR edge energy < corrupt_edge_energy_min OR unique 15-bit colour buckets < corrupt_color_buckets_min"
+  - audio_silence: "mean volume <= audio.silence_mean_volume_dbfs OR voiced ratio < audio.min_voiced_ratio; voiced intervals are derived from ffmpeg silencedetect"
+  - loudness: "integrated LUFS inside [target_min_lufs, target_max_lufs] is PASS; within conditional_tolerance_lu outside that range is a soft warning; further out is FAIL"
+  - subtitle_coverage: "intersection of subtitle cue intervals and detected voiced intervals divided by total voice duration (and by total subtitle duration); below hard_* is FAIL, below target_* is a soft warning"

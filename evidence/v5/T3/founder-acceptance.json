@@ -1,0 +1,24 @@
+{
+  "schema": "armywan.v5.t3.founder-acceptance.v1",
+  "order_id": "T3-2027-01-budget",
+  "status": "PENDING",
+  "required_approver": "founder（创始人本人）",
+  "approver_role": "founder",
+  "accepted_at": null,
+  "signature": null,
+  "decision": null,
+  "note": "创始人尚未查看/签字。本文件只登记待验收事项；signature 与 accepted_at 必须由创始人在真实验收时填写，任何代理不得代签或回填。",
+  "what_founder_is_accepting": [
+    "T3 类型为预算测算（budget_model），产物为 report.md + 可复算模型/输出；不是实际采购或付款授权。",
+    "预算基准与推荐：30 条/月、r=0.5 下 API 经济 720P 为 $4.61/条、$138.25/月；Runway 年付 $152.33/月；1080P 高配 $276.13/月。",
+    "22 条假设（assumptions.json）尚未经试点校准；r=0.5、token 数、图数、人工时薪等需创始人/财务确认。",
+    "候选上限 $200/月、$6.50/条只是报告提议（H14/H15），创始人尚未设定数字上限；若认可/否决请明确写入 decision。",
+    "费用状态为 未确认（无真实账单）；本单未调用任何付费模型 API。"
+  ],
+  "how_to_sign": "由创始人本人在验收对话/工单中明确 PASS/FAIL 及意见；签名与时间写入本文件对应字段后，由独立校验脚本读取。",
+  "checks": {
+    "signature_present": false,
+    "accepted_at_present": false,
+    "forged": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "status": 200,
+  "saved_at": "2027-01-01T05:58:11.930Z",
+  "order_id": "V5-20270101-135811-5ea228",
+  "status_after": "completed",
+  "accepted": {
+    "version": 2,
+    "by": "founder",
+    "at": "2027-01-01T05:58:11.923Z",
+    "note": "v2 可以，按这个版本交付。",
+    "artifact_ids": [
+      "AR-2-f080ef6d"
+    ]
+  },
+  "current_version": 2,
+  "next_action": {
+    "owner": "none",
+    "label": "已完成 · 已验收",
+    "hint": "验收版本 v2"
+  },
+  "activity_tail": [
+    {
+      "at": "2027-01-01T05:58:11.899Z",
+      "actor": "system",
+      "type": "annotations.included",
+      "text": "1 条批注已在 v2 中回应，等待你重新验收。",
+      "data": {
+        "ids": [
+          "AN-c6dded"
+        ]
+      }
+    },
+    {
+      "at": "2027-01-01T05:58:11.899Z",
+      "actor": "system",
+      "type": "version.ready",
+      "text": "v2 已就绪，等待你验收（批注已修订）。",
+      "data": {
+        "version": 2
+      }
+    },
+    {
+      "at": "2027-01-01T05:58:11.923Z",
+      "actor": "founder",
+      "type": "version.accepted",
+      "text": "你验收通过了 v2：v2 可以，按这个版本交付。。",
+      "data": {
+        "version": 2
+      }
+    },
+    {
+      "at": "2027-01-01T05:58:11.923Z",
+      "actor": "system",
+      "type": "order.completed",
+      "text": "工单完成并归档：交付物、批注修订记录、成本与验收单都在同一张单里。"
+    }
+  ]
+}

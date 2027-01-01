@@ -1,0 +1,102 @@
+{
+  "ok": true,
+  "ran_at": "2027-01-01T05:58:11.974Z",
+  "base": "http://127.0.0.1:4318",
+  "portal_order": {
+    "id": "V5-20270101-135811-5ea228",
+    "title": "周末慢启动｜小红书图文种草（双入口演示单）",
+    "source": "portal",
+    "status": "completed",
+    "current_version": 2,
+    "urls": {
+      "portal": "http://127.0.0.1:4318/#task/V5-20270101-135811-5ea228",
+      "steward": "http://127.0.0.1:4318/steward#V5-20270101-135811-5ea228",
+      "order_api": "http://127.0.0.1:4318/api/v5/orders/V5-20270101-135811-5ea228"
+    }
+  },
+  "chat_order": {
+    "id": "V5-20270101-135811-4ea0b5",
+    "title": "差旅报销与发票对账（管家入口演示单）",
+    "source": "chat",
+    "status": "awaiting_plan_approval",
+    "urls": {
+      "portal": "http://127.0.0.1:4318/#task/V5-20270101-135811-4ea0b5",
+      "steward": "http://127.0.0.1:4318/steward#V5-20270101-135811-4ea0b5"
+    }
+  },
+  "steps": [
+    {
+      "at": "2027-01-01T05:58:11.260Z",
+      "name": "state",
+      "families": 9,
+      "existing_orders": 3
+    },
+    {
+      "at": "2027-01-01T05:58:11.279Z",
+      "name": "portal-order-created",
+      "id": "V5-20270101-135811-5ea228",
+      "source": "portal",
+      "task_family": "content",
+      "status": "awaiting_plan_approval"
+    },
+    {
+      "at": "2027-01-01T05:58:11.297Z",
+      "name": "same-order-visible-in-steward",
+      "id": "V5-20270101-135811-5ea228",
+      "same_order_id": true
+    },
+    {
+      "at": "2027-01-01T05:58:11.329Z",
+      "name": "chat-order-created-and-visible-in-portal",
+      "chat_order_id": "V5-20270101-135811-4ea0b5",
+      "total_orders": 5
+    },
+    {
+      "at": "2027-01-01T05:58:11.348Z",
+      "name": "plan-approved",
+      "status": "in_progress",
+      "wakes": 0
+    },
+    {
+      "at": "2027-01-01T05:58:11.805Z",
+      "name": "delivered-v1",
+      "artifacts": 4,
+      "current_version": 1,
+      "status": "awaiting_acceptance"
+    },
+    {
+      "at": "2027-01-01T05:58:11.920Z",
+      "name": "annotate-v2",
+      "current_version": 2,
+      "annotation_state": "included"
+    },
+    {
+      "at": "2027-01-01T05:58:11.931Z",
+      "name": "accepted-v2",
+      "status": "completed"
+    },
+    {
+      "at": "2027-01-01T05:58:11.937Z",
+      "name": "delivery-layers",
+      "founder_count": 2,
+      "founder_files": 4
+    }
+  ],
+  "evidence_files": [
+    "00-initial-state.json",
+    "01-portal-create.request.json",
+    "01-portal-create.response.json",
+    "02-same-order-both-views.json",
+    "03-steward-create.response.json",
+    "04-both-entrances-one-store.json",
+    "05-approve-plan.response.json",
+    "05b-wake.response.json",
+    "06-deliver-v1.response.json",
+    "07-annotate.response.json",
+    "08-deliver-v2.response.json",
+    "09-accept.response.json",
+    "10-delivery-layers.json",
+    "11-final-state.json",
+    "live-e2e-FAILED.json"
+  ]
+}

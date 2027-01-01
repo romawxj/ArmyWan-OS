@@ -1,0 +1,23 @@
+# Alternative shape: edit the manager's `config.servers` map directly.
+# README rule: a profile cordis.patch entry for `mcp-manager` REPLACES the
+# complete `servers` map, so include every server you want managed here.
+# Prefer the server-row insert in desktop-profile.patch.yml or the bundle: this
+# direct map is only safe when no inherited/other managed servers exist.
+# Append to C:\Users\<user>\.dsh\profiles\desktop\cordis.patch.yml.
+- id: mcp-manager
+  config:
+    servers:
+      codebase-memory:
+        transport: stdio
+        command: 'C:/Users/<user>/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe'
+        args: []
+        cwd: 'E:/ArmyWan'
+        enabled: true
+        startupTimeoutMs: 30000
+      openfilm:
+        transport: stdio
+        command: 'C:/Program Files/nodejs/npx.cmd'
+        args: ['-y', 'openfilm@0.6.4', 'mcp']
+        cwd: 'E:/ArmyWan'
+        enabled: true
+        startupTimeoutMs: 120000

@@ -1,0 +1,192 @@
+{
+  "schema": "armywan.v5.creator-skill-sample.v1",
+  "skill": "hook-3s-script",
+  "role": "编剧岗",
+  "purpose": "3 秒钩子脚本（台词＋画面＋花字，多版 A/B）",
+  "generated_at_utc": "2027-01-01T05:42:32.383Z",
+  "invocation_kind": "deterministic_local_sample",
+  "model_generated": false,
+  "provenance": {
+    "skill_dir": "skills/creator-selected/hook-3s-script",
+    "skill_md": "skills/creator-selected/hook-3s-script/SKILL.md",
+    "skill_md_sha256": "0cc314f7eb72ea853a2ce9981d566a49acb765e90d6e2677aa2add1f1b225ec9",
+    "source_json": {
+      "skill": "hook-3s-script",
+      "workflow": "title",
+      "source_repo": "xianyu110/ecommerce-video-skills",
+      "source_url": "https://github.com/xianyu110/ecommerce-video-skills",
+      "source_commit": "ade4c5914f9278a071c15f9a1f8da12cc6ce8181",
+      "license": "MIT",
+      "upstream_path": "skills/hook-3s-script/SKILL.md",
+      "copied": "2027-01-01, from local clone",
+      "copied_files": "1 file (SKILL.md)",
+      "screening_record": "docs/v3/skill-screening.md",
+      "trial_evidence": "evidence/v3/rq-312/title"
+    }
+  },
+  "checks": {
+    "eight_hooks_with_distinct_types": true,
+    "all_lines_le_18": true,
+    "all_titles_le_10": true,
+    "no_forbidden_terms": true,
+    "top3_present": true,
+    "first_frames_are_concrete": true
+  },
+  "overall_passed": true,
+  "sample": {
+    "fixture_note": "演示商品为虚构的“侧睡护颈枕（演示用）”；没有用户提供的真实商品事实、实测数据或销量，因此文案只描述痛点/观看角度，不写效果数字。不能当作真实商品广告直接投放。",
+    "inputs": {
+      "product": "侧睡护颈枕（演示用，非真实商品）",
+      "audience_scene": "侧睡到半夜、肩颈被压醒的人",
+      "confirmed_selling_points": [],
+      "platform_language": "抖音 / 中文"
+    },
+    "hooks": [
+      {
+        "id": 1,
+        "type": "痛点提问",
+        "line": "侧睡到半夜，脖子是不是悬空了？",
+        "first_frame": "侧睡视角：枕头与颈部之间悬空处特写",
+        "title": "脖子悬空了？",
+        "char_counts": {
+          "line": 15,
+          "title": 6
+        },
+        "checks": {
+          "line_le_18_chars": true,
+          "title_le_10_chars": true,
+          "no_absolute_or_unprovable_terms": true
+        }
+      },
+      {
+        "id": 2,
+        "type": "反差",
+        "line": "看着是枕头，其实先看你怎么睡",
+        "first_frame": "普通枕头旁，一只手把枕头转向侧面",
+        "title": "枕头不是越软越好",
+        "char_counts": {
+          "line": 14,
+          "title": 8
+        },
+        "checks": {
+          "line_le_18_chars": true,
+          "title_le_10_chars": true,
+          "no_absolute_or_unprovable_terms": true
+        }
+      },
+      {
+        "id": 3,
+        "type": "结果先行",
+        "line": "先看这个侧面，再决定枕头买多高",
+        "first_frame": "镜头先贴住侧睡时颈部与枕面的贴合线",
+        "title": "先看侧面",
+        "char_counts": {
+          "line": 15,
+          "title": 4
+        },
+        "checks": {
+          "line_le_18_chars": true,
+          "title_le_10_chars": true,
+          "no_absolute_or_unprovable_terms": true
+        }
+      },
+      {
+        "id": 4,
+        "type": "场景代入",
+        "line": "凌晨三点侧身，肩膀被压醒的时候",
+        "first_frame": "夜里翻身，手按肩颈的暗场画面",
+        "title": "侧睡肩膀疼？",
+        "char_counts": {
+          "line": 15,
+          "title": 6
+        },
+        "checks": {
+          "line_le_18_chars": true,
+          "title_le_10_chars": true,
+          "no_absolute_or_unprovable_terms": true
+        }
+      },
+      {
+        "id": 5,
+        "type": "错误示范",
+        "line": "别再硬塞高枕头了，侧睡先看这里",
+        "first_frame": "两只手把过高的枕头垫到颈后",
+        "title": "高枕不等于护颈",
+        "char_counts": {
+          "line": 15,
+          "title": 7
+        },
+        "checks": {
+          "line_le_18_chars": true,
+          "title_le_10_chars": true,
+          "no_absolute_or_unprovable_terms": true
+        }
+      },
+      {
+        "id": 6,
+        "type": "对比",
+        "line": "左边高枕，右边这只，侧睡差在哪？",
+        "first_frame": "同一侧睡剪影并排，左右不同高度枕头",
+        "title": "同一个人，左右对比",
+        "char_counts": {
+          "line": 16,
+          "title": 9
+        },
+        "checks": {
+          "line_le_18_chars": true,
+          "title_le_10_chars": true,
+          "no_absolute_or_unprovable_terms": true
+        }
+      },
+      {
+        "id": 7,
+        "type": "悬念",
+        "line": "选枕头只看软硬？侧睡的人漏了一点",
+        "first_frame": "手按压枕面后，镜头推到侧睡贴合处",
+        "title": "侧睡漏了哪一点",
+        "char_counts": {
+          "line": 16,
+          "title": 7
+        },
+        "checks": {
+          "line_le_18_chars": true,
+          "title_le_10_chars": true,
+          "no_absolute_or_unprovable_terms": true
+        }
+      },
+      {
+        "id": 8,
+        "type": "第一人称安利",
+        "line": "我换了三只枕头，侧睡才找到这个角度",
+        "first_frame": "三只枕头排开，手把中间那只转向镜头",
+        "title": "换到第三只才懂",
+        "char_counts": {
+          "line": 17,
+          "title": 7
+        },
+        "checks": {
+          "line_le_18_chars": true,
+          "title_le_10_chars": true,
+          "no_absolute_or_unprovable_terms": true
+        }
+      }
+    ],
+    "recommended_top3": [
+      {
+        "rank": 1,
+        "id": 1,
+        "why": "痛点提问＋第一帧直接拍侧睡悬空处，问题可一眼看见，不依赖产品参数。"
+      },
+      {
+        "rank": 2,
+        "id": 7,
+        "why": "悬念式重新框定“只看软硬不够”，给知识解释留空间，适合图文/口播延展。"
+      },
+      {
+        "rank": 3,
+        "id": 6,
+        "why": "对比是可实拍的视觉证明；不点名竞品，只做左右同人对比。"
+      }
+    ]
+  }
+}

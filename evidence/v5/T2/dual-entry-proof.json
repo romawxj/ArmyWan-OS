@@ -1,0 +1,66 @@
+{
+  "schema": "armywan.v5.t2.dual-entry-proof.v1",
+  "order_id": "V5-20270101-135705-72ce0c",
+  "verified_at": "2027-01-01T06:09:09.938Z",
+  "same_order_id": true,
+  "same_store": true,
+  "both_http_200": true,
+  "portal": {
+    "entry": "portal",
+    "view_path": "/#task/V5-20270101-135705-72ce0c",
+    "ui_url": "http://127.0.0.1:4318/#task/V5-20270101-135705-72ce0c",
+    "api_url": "http://127.0.0.1:4318/api/v5/orders/V5-20270101-135705-72ce0c",
+    "http_status": 200,
+    "order_id": "V5-20270101-135705-72ce0c",
+    "title": "睡前关机仪式｜把手机放远，抱一会儿",
+    "status": "awaiting_acceptance",
+    "source": "portal",
+    "artifacts_count": 15,
+    "current_version": 1,
+    "updated_at": "2027-01-01T06:08:12.723Z",
+    "captured_at": "2027-01-01T06:09:09.834Z",
+    "response_file": "evidence/v5/T2/portal/portal-view-response.json"
+  },
+  "steward": {
+    "entry": "steward",
+    "view_path": "/steward#V5-20270101-135705-72ce0c",
+    "ui_url": "http://127.0.0.1:4318/steward#V5-20270101-135705-72ce0c",
+    "api_url": "http://127.0.0.1:4318/api/v5/steward/state",
+    "http_status": 200,
+    "order_id": "V5-20270101-135705-72ce0c",
+    "title": "睡前关机仪式｜把手机放远，抱一会儿",
+    "status": "awaiting_acceptance",
+    "source": "portal",
+    "artifacts_count": 15,
+    "current_version": 1,
+    "updated_at": "2027-01-01T06:08:12.723Z",
+    "captured_at": "2027-01-01T06:09:09.919Z",
+    "response_file": "evidence/v5/T2/portal/steward-view-response.json",
+    "found_in": "steward.orders[]",
+    "orders_count": 5
+  },
+  "checks": {
+    "portal_http_200": true,
+    "steward_http_200": true,
+    "same_order_id_in_both_entries": true,
+    "same_title": true,
+    "same_status": true,
+    "same_artifact_count": true,
+    "same_updated_at": true
+  },
+  "summary": {
+    "same_order_id": true,
+    "portal_http_status": 200,
+    "steward_http_status": 200,
+    "portal_status": "awaiting_acceptance",
+    "steward_status": "awaiting_acceptance",
+    "artifacts_count": 15,
+    "captured_at": "2027-01-01T06:09:09.938Z"
+  },
+  "note": "两入口由同一 v5-store 读取同一订单文件 var/v5/orders/<id>.json；上面 HTTP 200 与响应原文均来自本机 127.0.0.1:4318 的实际 GET（原始响应已另存）。门户 UI 的 #task/<id> 视图与管家 /steward#<id> 读取同一 order_id。",
+  "evidence": [
+    "evidence/v5/T2/portal/portal-view-response.json",
+    "evidence/v5/T2/portal/steward-view-response.json",
+    "evidence/v5/T2/portal/order-id.txt"
+  ]
+}

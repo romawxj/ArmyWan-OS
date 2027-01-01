@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2027-01-01T06:08:12.808Z",
+  "order_id": "V5-20270101-135705-72ce0c",
+  "portal_get": {
+    "url": "http://127.0.0.1:4318/api/v5/orders/V5-20270101-135705-72ce0c",
+    "http_status": 200
+  },
+  "steward_get": {
+    "url": "http://127.0.0.1:4318/api/v5/steward/state",
+    "http_status": 200,
+    "orders_count": 5
+  }
+}

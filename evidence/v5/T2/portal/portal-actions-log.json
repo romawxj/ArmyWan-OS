@@ -1,0 +1,37 @@
+{
+  "order_id": "V5-20270101-135705-72ce0c",
+  "operator_disclosure": "Portal create/approve/wake calls executed by v5-t2-social for the T2 evidence order; not a founder acceptance signature.",
+  "actions": [
+    {
+      "at": "2027-01-01T05:57:39.357Z",
+      "label": "approve-plan",
+      "method": "POST",
+      "url": "http://127.0.0.1:4318/api/v5/orders/V5-20270101-135705-72ce0c/approve-plan",
+      "body": {
+        "allow_unpriced": true,
+        "note": "T2 证据单（演示）：由 v5-t2-social 经门户 API 代行「批准计划与预算」，允许 s2/s3 两个未定价步骤在单笔上限 ¥20 内实报；不是创始人验收，founder acceptance 仍 PENDING。"
+      },
+      "http_status": 200
+    },
+    {
+      "at": "2027-01-01T05:57:39.374Z",
+      "label": "wake-dc-04-02",
+      "method": "POST",
+      "url": "http://127.0.0.1:4318/api/v5/legion/presets/dc-04-02/wake",
+      "body": {
+        "confirmed": true,
+        "reason": "T2 证据单 s3「视觉与版式制作」负责岗位 dc-04-02 当前休眠；由 v5-t2-social 代行演示确认唤醒（非验收）。",
+        "orderId": "V5-20270101-135705-72ce0c",
+        "order_id": "V5-20270101-135705-72ce0c"
+      },
+      "http_status": 200
+    },
+    {
+      "at": "2027-01-01T05:57:39.379Z",
+      "label": "get-order-after-approval",
+      "method": "GET",
+      "url": "http://127.0.0.1:4318/api/v5/orders/V5-20270101-135705-72ce0c",
+      "http_status": 200
+    }
+  ]
+}

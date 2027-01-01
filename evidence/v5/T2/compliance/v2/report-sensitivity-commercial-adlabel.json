@@ -1,0 +1,125 @@
+{
+  "schema": "armywan.compliance-preflight-report.v1",
+  "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+  "staging_only": true,
+  "report_id": "cmp-e0e64723c16d",
+  "evaluated_at": "2027-01-01T05:27:42.255Z",
+  "policy": {
+    "id": "armywan-compliance-rules-v1",
+    "version": 1,
+    "reviewed_at": "2027-01-01"
+  },
+  "platform": "xiaohongshu",
+  "platform_profile": {
+    "label": "小红书",
+    "group": "domestic",
+    "ai_label_procedure_verified": false,
+    "ai_label_procedure": null,
+    "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+  },
+  "inputs": {
+    "ai_generated": true,
+    "ai_label_declared": true,
+    "commercial": true,
+    "ad_label_present": true
+  },
+  "content": {
+    "title": "睡前关机仪式｜把手机放远，抱一会儿",
+    "script": [
+      "〔示例设定〕睡前总想再刷五分钟，一抬眼已经半夜。后来我给自己定了个小规则：睡前十分钟，把手机屏幕朝下放到够不着的地方，抱起一只“月亮”，发会儿呆。",
+      "🌙 我为什么选它（以下产品信息均为待核实假设）",
+      "· 月光睡眠抱枕 Moonlit Hug，一只圆滚滚的睡前抱枕〔假设H1〕",
+      "· 55×35cm，刚好能抱个满怀〔假设H2〕",
+      "· 针织外套可以拆洗，日常好打理〔假设H3〕",
+      "· 弯月形小挂饰挂在枕角，像一个“该关机了”的小提醒〔假设H4〕",
+      "🛏 我的睡前关机仪式（个人草案，不是功效承诺）",
+      "1️⃣ 手机放到够不着的地方，打开勿扰",
+      "2️⃣ 关掉大灯，只留一盏床头灯",
+      "3️⃣ 抱起枕头，发会儿呆，不做别的",
+      "4️⃣ 困了就把枕头放好，关灯",
+      "它不承诺任何功效，只是给“该放下手机了”一个看得见的信号。",
+      "📌 示例草稿说明：本文为 ArmyWan-OS v5 T2 内部验收示例。产品「月光睡眠抱枕 Moonlit Hug」为假设示例，名称、尺寸、材质及可拆洗均为未核实假设（H1–H4），不是真实商品，也没有价格与售后信息；本文由 AI 辅助生成（示例草稿），配图为本地程序化绘制的版式示意插画，非实拍，也不是 qwen 图像模型输出；无商业合作、无购买链接，未对外发布，请勿当作真实商品推荐。",
+      "#睡前仪式 #卧室好物 #晚安 #图文种草 #示例草稿"
+    ],
+    "subtitles": [
+      "01｜手机放远一点，开勿扰\n把屏幕朝下，世界安静一半\nAI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）",
+      "02｜抱起这只“月亮”\n月光睡眠抱枕 Moonlit Hug〔假设H1〕\nAI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）",
+      "03｜针织外套，可拆洗〔假设H3〕\n55×35cm，抱个满怀〔假设H2〕\nAI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）",
+      "04｜关大灯，留一盏小夜灯\n抱一会儿，发会儿呆，不刷了\nAI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）",
+      "05｜今晚，给自己一个“关机”理由\n不承诺任何功效 · 未发布 · AI 生成（示例草稿）· 示意插画（非实拍）"
+    ],
+    "cover_copy": "睡前关机仪式\n把手机放远一点，抱一会儿\nAI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）",
+    "caption": "睡前关机仪式｜把手机放远一点，抱一会儿。AI 生成示例草稿：产品信息为假设，配图为本地程序化示意插画（非实拍），未对外发布，不构成购买建议。（广告）"
+  },
+  "verdict": "PASS",
+  "counts": {
+    "block": 0,
+    "warn": 0,
+    "info": 2,
+    "total": 2
+  },
+  "findings": [
+    {
+      "finding_id": "F-01",
+      "rule_id": "AD-LABEL-PRESENT",
+      "title": "商业推广已标注“广告”",
+      "category": "ad_law",
+      "severity": "INFO",
+      "platform": "xiaohongshu",
+      "field": "state",
+      "location": "state.ad_label_present",
+      "matched_text": null,
+      "message": "商业合作/带货内容已声明添加“广告”标识；请保持标识显著可识别，不得删除或弱化。",
+      "remediation": "保持现状；发布前复核标识在标题/文案首屏可见。",
+      "auto_rewritable": false,
+      "source": {
+        "document": "中华人民共和国广告法",
+        "issuer": "全国人民代表大会常务委员会",
+        "locator": "第十四条",
+        "official_url": "https://www.npc.gov.cn/",
+        "fetched_at": "2027-01-01",
+        "verification": "secondary_excerpt_confirmed"
+      },
+      "evidence": "commercial=true, ad_label_present=true"
+    },
+    {
+      "finding_id": "F-02",
+      "rule_id": "AI-LABEL-PRESENT",
+      "title": "AI 生成合成内容已声明",
+      "category": "ai_labeling",
+      "severity": "INFO",
+      "platform": "xiaohongshu",
+      "field": "state",
+      "location": "state.ai_label_declared",
+      "matched_text": null,
+      "message": "AI 生成合成内容已声明；请保留平台标识，不得删除、篡改、伪造或隐匿。",
+      "remediation": "保持声明；发布前复核平台标识仍在且未被遮挡。",
+      "auto_rewritable": false,
+      "source": {
+        "document": "人工智能生成合成内容标识办法",
+        "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+        "locator": "第七条",
+        "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+        "fetched_at": "2027-01-01",
+        "verification": "official_notice_reference"
+      },
+      "evidence": "ai_generated=true, ai_label_declared=true"
+    }
+  ],
+  "approval": {
+    "allowed": true,
+    "decision": "APPROVED",
+    "blocked_by": [],
+    "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+  },
+  "rules_evaluated": 11,
+  "content_hash": "e0e64723c16d46aaa93a0a49faec764eb8c59da944e7b54a9125e57a5fc1b54a",
+  "limitations": [
+    "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+    "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+    "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+    "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+    "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+    "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+  ]
+}

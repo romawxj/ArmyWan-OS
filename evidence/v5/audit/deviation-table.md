@@ -1,0 +1,13 @@
+| D1 | 35 个 preset-* 行缺失 | 35 行（insert） | 0 行 | 以 e6cb164:corps-archive/plugins/dsh-digital-corps/presets.js 为生成源重建；不要用旧快照的 cordis.patch.yml 直接覆盖 |
+| D2 | preset-dc-01-01 内容差异 | 14 插件（缺 @local/dsh-digital-corps） | 0 行；源 presets.js 为 15 插件（含 corps-pxf） | 以源 presets.js 为准；快照只有 463 实例，源 464 实例 |
+| D3 | @local/dsh-digital-corps 插件缺失 | 3 个挂载（ai-steward、dc-12、dc-01-01）；快照只含 2 处 | local-plugins/ 与 node_modules 均无该包 | 二选一：把插件从源重生成后正式安装进 live，或从 3 预设移除该挂载并同步删除 32 预设计 138 条 corps_* 未挂载声明 |
+| D4 | ui-settings 关闭 | config.enabled=false | config.enabled=false | 非本次删除造成。Phase0 由创始人确认是保留关闭（在 Portal/指南写恢复路径）还是恢复启用；不要静默改 |
+| D5 | better-sidebar 行消失但 bundle 仍在 | row better-sidebar（guideRows:10 等）；bundles 含 dsh-better-sidebar | 22 bundles 含 dsh-better-sidebar，但 patch 无该行 | 确认是否依赖 bundle 默认值；若旧行为需要，由 profiles 重新生成并加回，不要照抄旧快照整块 |
+| D6 | Qwen 图像/视频插件 | 启用；缺 vision 三键 | 插入 dsh-qwen-image-generate，启用；defaultModel wan2.7-image-pro、默认视频 happywan 480P；新增 defaultVisionModel=qwen3.8-flash、visionApiKeyEnv=QWEN_TOKEN_PLAN_CN_API_KEY、visionTimeoutMs=120000 | 保留 live 新三键为准；旧快照配置已过时。另见 D7 |
+| D7 | QWEN_HAPPYWAN_API_KEY 引用未找到凭据名 | 旧 profile 也配 QWEN_HAPPYWAN_API_KEY（插件缺 vision 键） | 凭证文件 .credentials.yaml refs 仅 ANTHROPIC_API_KEY、QWEN_TOKEN_PLAN_API_KEY、QWEN_API_KEY、QWEN_TOKEN_PLAN_CN_API_KEY（4 个）；无 QWEN_HAPPYWAN_API_KEY；当前进程环境也无该变量 | 静态证据显示图像/视频 key 名可能无来源；Phase0 必须用真实无害调用验证（或由创始人确认权益/密钥）；不要打印密钥值 |
+| D8 | llm-pi-ai / 默认模型 | qwen-token-plan-cn 3 模型；默认 deepseek-v4.1-flash-1214 | 相同 | 保留；§5.2 的管家/DC-12/DC-16-01→glm-5.3 等绑定尚未写入预设，需在 presets.js 生成源里改后再重建 |
+| D9 | windows-mcp-bridge 配置差异 | disabled:false；config 与 live 不同 | disabled:false（覆盖 bundle 默认 disabled:true）；command=...windows-mcp.exe serve --exclude-tools App,PowerShell,FileSystem；telemetry off | 保留 live 行，不用旧快照覆盖；MCP 共 3 个 serverName=blender/jianying/windows |
+| D10 | MCP 实况只有静态注册 | 无 digital-corps/CBM/Agent-Reach/OpenFilm MCP | 3 个 MCP 注册：blender、jianying、windows；无 codebase-memory / Agent-Reach / OpenFilm | 连接是否成功、工具是否可调用本次未测试；Phase0 逐台握手并记录 |
+| D11 | 旧备份仍在本机 | — | backups/layout-20261228/ 5 个文件：cordis.patch.yml 954,571 B、presets.js 976,820 B（35 预设、33 POSTS、旧绝对路径 E:/<旧军团根>/ArmyWan、无 corps-pxf）、dispatch.js、scripts__build_presets.cjs、worktree.js | 备份不是权威源且含旧根路径；Phase0 决定清理/隔离，不能被 DSH 意外加载 |
+| D12 | 旧 MCP 与已装 bundle 冲突 | dc-16 家族 5 个预设在 presets.js 自带 mcp-client（serverName=jianying，旧 @capcut/jianying-mcp 启动路径） | 已启用 dsh-jianying-mcp bundle（serverName=jianying，command 为 js 计算） | 重建时删除旧 mcp-client 片段，复用已装 bundle 的 jianying MCP，避免重名 |
+| D13 | archive 无军团档案 | e6cb164 archive/ 不存在；corps-archive 在仓库根 | HEAD archive/ 仅 README.md+catalog.json（catalog 为空）；e6cb164 的 59 技能/3 插件/6 快照已删除 | v5 新档案库当前为空，旧物只在 git 历史；不要宣称 archive 可安装 |

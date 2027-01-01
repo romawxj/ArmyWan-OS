@@ -1,0 +1,83 @@
+{
+  "saved_at": "2027-01-01T05:58:11.973Z",
+  "orders": [
+    {
+      "id": "V5-20270101-135811-5ea228",
+      "title": "周末慢启动｜小红书图文种草（双入口演示单）",
+      "source": "portal",
+      "status": "completed",
+      "task_family": "content",
+      "current_version": 2,
+      "portal_url": "/#task/V5-20270101-135811-5ea228",
+      "steward_url": "/steward#V5-20270101-135811-5ea228"
+    },
+    {
+      "id": "V5-20270101-135811-4ea0b5",
+      "title": "差旅报销与发票对账（管家入口演示单）",
+      "source": "chat",
+      "status": "awaiting_plan_approval",
+      "task_family": "finance",
+      "current_version": 0,
+      "portal_url": "/#task/V5-20270101-135811-4ea0b5",
+      "steward_url": "/steward#V5-20270101-135811-4ea0b5"
+    },
+    {
+      "id": "V5-20270101-135751-5c397b",
+      "title": "周末慢启动｜小红书图文种草（双入口演示单）",
+      "source": "portal",
+      "status": "completed",
+      "task_family": "content",
+      "current_version": 2,
+      "portal_url": "/#task/V5-20270101-135751-5c397b",
+      "steward_url": "/steward#V5-20270101-135751-5c397b"
+    },
+    {
+      "id": "V5-20270101-135751-c72428",
+      "title": "差旅报销与发票对账（管家入口演示单）",
+      "source": "chat",
+      "status": "awaiting_plan_approval",
+      "task_family": "finance",
+      "current_version": 0,
+      "portal_url": "/#task/V5-20270101-135751-c72428",
+      "steward_url": "/steward#V5-20270101-135751-c72428"
+    },
+    {
+      "id": "V5-20270101-135705-72ce0c",
+      "title": "睡前关机仪式｜把手机放远，抱一会儿",
+      "source": "portal",
+      "status": "in_progress",
+      "task_family": "content",
+      "current_version": 0,
+      "portal_url": "/#task/V5-20270101-135705-72ce0c",
+      "steward_url": "/steward#V5-20270101-135705-72ce0c"
+    }
+  ],
+  "steward_counts": {
+    "total": 5,
+    "awaiting_plan_approval": 2,
+    "awaiting_wake": 0,
+    "in_progress": 1,
+    "blocked": 0,
+    "awaiting_acceptance": 0,
+    "changes_requested": 0,
+    "completed": 2,
+    "cancelled": 0,
+    "plan_rejected": 0
+  },
+  "checks": {
+    "portal_order_completed": true,
+    "chat_order_present_in_portal": true,
+    "same_ids_in_both_views": true,
+    "sources": {
+      "portal": [
+        "V5-20270101-135811-5ea228",
+        "V5-20270101-135751-5c397b",
+        "V5-20270101-135705-72ce0c"
+      ],
+      "chat": [
+        "V5-20270101-135811-4ea0b5",
+        "V5-20270101-135751-c72428"
+      ]
+    }
+  }
+}

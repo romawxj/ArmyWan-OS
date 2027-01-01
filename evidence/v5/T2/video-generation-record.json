@@ -1,0 +1,188 @@
+{
+  "schema": "armywan.t2.video-generation-record.v1",
+  "recorded_at": "2027-01-01T05:50:09.966Z",
+  "tool": "qwen_video_generate",
+  "provider_channel": "happywan.video",
+  "model": "happywan",
+  "calls": {
+    "total": 4,
+    "succeeded": 4,
+    "failed": 0
+  },
+  "parameters": {
+    "resolution": "mixed (A 1080P; B/C/D 720P)",
+    "ratio": "9:16",
+    "duration_s": 3
+  },
+  "why_video": "qwen_image_generate returned HTTP 403 for all 5 allowed image models (evidence/v5/T2/image-generation-attempts.json). Team lead directed at 2027-01-01T13:30:52+08:00 (m00310) to pivot to qwen_video_generate, proven on this host by T1, and to extract frames with ffmpeg as real model-output stills for the cover + 5 inner cards. This is a real model generation path, not hand-made/mock imagery; the image-model 403 stays recorded.",
+  "manifest_source": "evidence/v5/T2/generated/clips/qwen-video-manifest.jsonl",
+  "frame_selection": "Clip A@0.6s → 01-cover (pillow + phone + lamp all in frame); A@1.5s → 03-hero (crescent + charm); A@2.4s → 06-closing (clear crescent silhouette + phone + charm; chosen after vision QA said clip D showed a square cushion); B@1.5s → 02-phone; B@0.6s → 05-lamp; C@2.4s → 04-knit. Clip D was generated (task 4411c2e9…) and its frames evaluated, but it is NOT used in the final six cards — the pillow read as a square cushion, so the closing card was switched to A@2.4s (vision QA 13:47). Unused evaluation frames remain under generated/frames and are not referenced by deliverables.",
+  "manifest_note": "Verbatim copy of E:/dsh-workspace/v5-t2-assets/clips/.manifest.jsonl as written by the qwen_video_generate tool; the original path is kept in source_original_path.",
+  "clips": [
+    {
+      "tag": "A",
+      "label": "A (01-cover, 03-hero, 06-closing)",
+      "file": "evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4",
+      "sha256": "79f156176722015b21fc32ef7459192d72aced58fd052ffb3c91ec9795014310",
+      "bytes": 8460418,
+      "task_id": "aefe1f94-1b32-4222-98d4-dd63249a294a",
+      "request_id": "0557fdf2-f84a-9176-b00b-635a9cae9615",
+      "model": "happywan",
+      "kind": "video",
+      "resolution": "1080P",
+      "ratio": "9:16",
+      "duration_s": 3,
+      "rendered_ratio": "9:16",
+      "created_at": "2027-01-01T05:33:31.602Z",
+      "source_original_path": "E:\\dsh-workspace\\v5-t2-assets\\clips\\video_20270101_133331_1.mp4",
+      "prompt": "Vertical 9:16 premium product still-life, night. A plump cream-colored ribbed-knit crescent moon pillow with a small brass crescent charm at one corner rests on a rumpled midnight-blue linen bed. A dark smartphone lies face down on the warm oak bedside table beside it, and a small amber bedside lamp casts a soft warm halo. Slow cinematic push-in, gentle light sweep, luxury calm mood, realistic knit texture, film grain. No people, no text, no logos, no watermark."
+    },
+    {
+      "tag": "B",
+      "label": "B (02-phone, 05-lamp)",
+      "file": "evidence/v5/T2/generated/clips/video_20270101_133521_1.mp4",
+      "sha256": "4662280c9585eb730730f71b3a4ec420abef0166f95ae578b6985feed437e0f3",
+      "bytes": 1672251,
+      "task_id": "303dcd96-a124-4861-9807-0b34275b0e65",
+      "request_id": "f4f92d00-9166-9438-ad3d-d2357f231943",
+      "model": "happywan",
+      "kind": "video",
+      "resolution": "720P",
+      "ratio": "9:16",
+      "duration_s": 3,
+      "rendered_ratio": "9:16",
+      "created_at": "2027-01-01T05:35:21.810Z",
+      "source_original_path": "E:\\dsh-workspace\\v5-t2-assets\\clips\\video_20270101_133521_1.mp4",
+      "prompt": "Vertical 9:16 close-up lifestyle shot, midnight bedroom. A dark smartphone lies face down on a warm oak bedside table next to a softly glowing amber night lamp; in the soft-focus background, a plump cream ribbed-knit pillow rests on deep navy linen bedding. Slow lateral camera drift, shallow depth of field, warm amber glow against cool midnight blue shadows, quiet bedtime mood, realistic, film grain. No people, no text, no logos, no watermark."
+    },
+    {
+      "tag": "C",
+      "label": "C (04-knit)",
+      "file": "evidence/v5/T2/generated/clips/video_20270101_133713_1.mp4",
+      "sha256": "4748882fc47a303aadb72b5789777d9d12fc71c12cd11c13b42008594716fc5d",
+      "bytes": 2641625,
+      "task_id": "775b5bc1-80f5-4aa5-b0a9-6a6b3ab41097",
+      "request_id": "2d65c01c-ac37-964c-9001-8b35b59ca8c8",
+      "model": "happywan",
+      "kind": "video",
+      "resolution": "720P",
+      "ratio": "9:16",
+      "duration_s": 3,
+      "rendered_ratio": "9:16",
+      "created_at": "2027-01-01T05:37:13.432Z",
+      "source_original_path": "E:\\dsh-workspace\\v5-t2-assets\\clips\\video_20270101_133713_1.mp4",
+      "prompt": "Vertical 9:16 macro product detail, night. Extreme close-up of a plump cream-colored chunky ribbed-knit pillow cover: soft yarn loops, and a slim brass zipper running along one seam with a small crescent-shaped pull. Warm amber lamp light rakes across the texture, deep navy blue background bokeh. Slow graceful camera glide along the zipper, shallow depth of field, tactile, luxurious, realistic, film grain. No people, no text, no logos, no watermark."
+    },
+    {
+      "tag": "D",
+      "label": "D (generated + evaluated; not used in final cards)",
+      "file": "evidence/v5/T2/generated/clips/video_20270101_133849_1.mp4",
+      "sha256": "634a878d603de3afbb5107d5552e339503871c66d3f809aacb1f1d17b5dc8396",
+      "bytes": 2994900,
+      "task_id": "4411c2e9-4d9d-48e1-928c-b0880e5a2b01",
+      "request_id": "377b7e1a-93ca-998f-99f2-0b1ae89bac37",
+      "model": "happywan",
+      "kind": "video",
+      "resolution": "720P",
+      "ratio": "9:16",
+      "duration_s": 3,
+      "rendered_ratio": "9:16",
+      "created_at": "2027-01-01T05:38:49.573Z",
+      "source_original_path": "E:\\dsh-workspace\\v5-t2-assets\\clips\\video_20270101_133849_1.mp4",
+      "prompt": "Vertical 9:16 cinematic still-life, midnight bedroom. A small warm amber bedside lamp glows on a wooden nightstand beside a window; beyond the glass, a deep midnight-blue night sky with a slim crescent moon and scattered stars. The bed holds a plump cream ribbed-knit pillow with a small brass crescent charm. Slow pull-back, warm lamp glow mixing with cool moonlight, peaceful, quiet, film grain, realistic. No people, no text, no logos, no watermark."
+    }
+  ],
+  "frames": [
+    {
+      "tag": "A",
+      "raw_frame": "evidence/v5/T2/generated/frames/raw-A-0.6s.png",
+      "time_s": 0.6,
+      "used_in": "01-cover.jpg",
+      "sha256": "ba71e4cf4163aefd5edd1c03972cdb4742964b34be162d71389b3b323fbf0194",
+      "bytes": 1785511,
+      "vector": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "tag": "A",
+      "raw_frame": "evidence/v5/T2/generated/frames/raw-A-1.5s.png",
+      "time_s": 1.5,
+      "used_in": "03-hero.jpg",
+      "sha256": "3020240830bb2f78f4f683473c8272156a5a2c5ac65180054aca439bd6e18b6b",
+      "bytes": 1882581,
+      "vector": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "tag": "A",
+      "raw_frame": "evidence/v5/T2/generated/frames/raw-A-2.4s.png",
+      "time_s": 2.4,
+      "used_in": "06-closing.jpg",
+      "sha256": "42bc7e4a354c0b209ac1da217cd70ce4a7598563a7b915b6b665048cacd7693f",
+      "bytes": 1890874,
+      "vector": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "tag": "B",
+      "raw_frame": "evidence/v5/T2/generated/frames/raw-B-0.6s.png",
+      "time_s": 0.6,
+      "used_in": "05-lamp.jpg",
+      "sha256": "392c1d5f46560d589bc61cc006b192621b9f742e80eb4c6733499b82d00bdcec",
+      "bytes": 549590,
+      "vector": [
+        720,
+        1280
+      ]
+    },
+    {
+      "tag": "B",
+      "raw_frame": "evidence/v5/T2/generated/frames/raw-B-1.5s.png",
+      "time_s": 1.5,
+      "used_in": "02-phone.jpg",
+      "sha256": "9e3037a8b162adffd425b258a980eb1d359363308a5865a06445a2e33ad7e6a2",
+      "bytes": 575019,
+      "vector": [
+        720,
+        1280
+      ]
+    },
+    {
+      "tag": "C",
+      "raw_frame": "evidence/v5/T2/generated/frames/raw-C-2.4s.png",
+      "time_s": 2.4,
+      "used_in": "04-knit.jpg",
+      "sha256": "4455e900219a4b01bdbb63f03ed27b09f4e2c324deaeeac8874e44aa9c1939ce",
+      "bytes": 789085,
+      "vector": [
+        720,
+        1280
+      ]
+    }
+  ],
+  "frames_extracted_with": "ffmpeg (Gyan.FFmpeg 9.0.2-full_build) -ss <t> -i <clip> -frames:v 1; see frames[].raw_frame. Cards then cropped to 3:4 and overlaid with post.json text by evidence/v5/T2/scripts/compose_cards_from_frames.py (vision-QA revisions: top-scrim alpha raised on bright-knit cards, footer wrapped at · boundaries).",
+  "provenance_statement": "Final T2 cards = real happywan 3s 9:16 clips → ffmpeg frame → Pillow crop (3:4, 1080×1440) + Pillow typography overlay. Scene pixels are AI-generated video frames, NOT photographs and NOT qwen_image_generate output. The overlaid text, layout and the illustrative product facts are authored for this v5 T2 acceptance example.",
+  "disclosure_on_image": "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍",
+  "cost": {
+    "pricing_status": "UNCONFIRMED_ESTIMATE",
+    "basis": "policies/budget-policy.yaml happywan.video 预留估算区间 $0.05–$0.20/second, 5s≈$0.25–1.00",
+    "total_seconds": 12,
+    "estimate_usd": {
+      "min": 0.6,
+      "max": 2.4
+    },
+    "caps": {
+      "per_run_usd": 3,
+      "per_day_usd": 5
+    },
+    "cap_check": "0.60–2.40 <= 3.00 per_run and <= 5.00 per_day (no other same-day paid commitments observed; no budget ledger exists)",
+    "actual_billing": "未确认（工具未返回账单/单价回执；仅返回 taskId/clip 文件）"
+  },
+  "supersedes": "evidence/v5/T2/archive/v2-local-illustrations/ (v2 Pillow illustrations, no longer referenced by deliverables)"
+}

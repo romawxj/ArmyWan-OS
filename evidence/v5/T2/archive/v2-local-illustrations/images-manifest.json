@@ -1,0 +1,110 @@
+{
+  "schema": "armywan.t2.images-manifest.v1",
+  "generated_at": "2027-01-01T13:30:51+08:00",
+  "generator": "local Pillow/numpy programmatic layout illustrations (evidence/v5/T2/scripts/render_layout.py)",
+  "is_qwen_output": false,
+  "is_photograph": false,
+  "why_not_qwen": "qwen_image_generate returned HTTP 403 API-Key restrictions for all 5 allowed models (see image-generation-attempts.json)",
+  "disclosure": "AI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）",
+  "post_source": "deliverables/v5/T2/copy/post.json",
+  "images": [
+    {
+      "file": "deliverables/v5/T2/images/01-cover.jpg",
+      "page": "cover",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 315503,
+      "sha256": "484c44f461470aa2ca05608e74d5465d7d325a043253754739b6afe17b77e176",
+      "type": "cover",
+      "rendered_lines": [
+        "睡前关机仪式",
+        "把手机放远一点，抱一会儿",
+        "AI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）"
+      ],
+      "headline_split": [
+        "把手机放远一点，",
+        "抱一会儿"
+      ]
+    },
+    {
+      "file": "deliverables/v5/T2/images/02-phone.jpg",
+      "page": "01",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 236953,
+      "sha256": "0bf6940f7fab0a05b95773e948b6a157374be66379f35cc06802be5aeaebae6f",
+      "type": "inner",
+      "rendered_lines": [
+        "01｜手机放远一点，开勿扰",
+        "把屏幕朝下，世界安静一半",
+        "AI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）"
+      ]
+    },
+    {
+      "file": "deliverables/v5/T2/images/03-hero.jpg",
+      "page": "02",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 311817,
+      "sha256": "5087c9618fb52debc85b9eff30f7d39b5cff5953aa2d00ced21eb099de568080",
+      "type": "inner",
+      "rendered_lines": [
+        "02｜抱起这只“月亮”",
+        "月光睡眠抱枕 Moonlit Hug〔假设H1〕",
+        "AI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）"
+      ]
+    },
+    {
+      "file": "deliverables/v5/T2/images/04-knit.jpg",
+      "page": "03",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 304533,
+      "sha256": "4300254e143531cf398641345ddfea38e25ad2925159810742d3cafbceaaac51",
+      "type": "inner",
+      "rendered_lines": [
+        "03｜针织外套，可拆洗〔假设H3〕",
+        "55×35cm，抱个满怀〔假设H2〕",
+        "AI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）"
+      ]
+    },
+    {
+      "file": "deliverables/v5/T2/images/05-lamp.jpg",
+      "page": "04",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 246787,
+      "sha256": "89ec70ff9d5bc73cdfeebafae18a5d20e1a32b8464992a1b5579715d3a8aba22",
+      "type": "inner",
+      "rendered_lines": [
+        "04｜关大灯，留一盏小夜灯",
+        "抱一会儿，发会儿呆，不刷了",
+        "AI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）"
+      ]
+    },
+    {
+      "file": "deliverables/v5/T2/images/06-window.jpg",
+      "page": "05",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 237377,
+      "sha256": "6e92c0b25303bf9083a19dd651744ecd991e08a4926e428ce6b9b828e9d511aa",
+      "type": "inner",
+      "rendered_lines": [
+        "05｜今晚，给自己一个“关机”理由",
+        "不承诺任何功效 · 未发布 · AI 生成（示例草稿）· 示意插画（非实拍）"
+      ]
+    }
+  ],
+  "contact_sheet": {
+    "file": "deliverables/v5/T2/layout/contact-sheet.png",
+    "width": 1596,
+    "height": 1674,
+    "bytes": 1606002,
+    "sha256": "6b102c3d0e7793396f6401d741eecae0e570e1a3a5d5e4c10e22073b4b3ff10b"
+  },
+  "text_integrity": {
+    "rule": "Every rendered string comes from post.json cover_copy / subtitles (the exact strings passed to compliance preflight); only line breaks and the ｜ separator were used as layout devices.",
+    "normalization": "strip whitespace and '｜' from both sides before compare"
+  }
+}

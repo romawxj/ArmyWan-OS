@@ -1,0 +1,104 @@
+{
+  "generated_at_utc": "2027-01-01T05:42:32.378Z",
+  "platform": "win32",
+  "node": "v24.5.0",
+  "probes": [
+    {
+      "command": "python --version",
+      "ran": true,
+      "available": false,
+      "exit_code": 9009,
+      "error": null,
+      "first_line": null
+    },
+    {
+      "command": "python3 --version",
+      "ran": true,
+      "available": false,
+      "exit_code": 9009,
+      "error": null,
+      "first_line": null
+    },
+    {
+      "command": "py --version",
+      "ran": true,
+      "available": true,
+      "exit_code": 0,
+      "error": null,
+      "first_line": "Python 3.13.5"
+    },
+    {
+      "command": "py -3.12 --version",
+      "ran": true,
+      "available": true,
+      "exit_code": 0,
+      "error": null,
+      "first_line": "Python 3.12.4"
+    },
+    {
+      "command": "py -c import PIL; print('PIL', PIL.__version__)",
+      "ran": true,
+      "available": false,
+      "exit_code": 1,
+      "error": null,
+      "first_line": "Traceback (most recent call last):"
+    },
+    {
+      "command": "py -c import numpy; print('numpy', numpy.__version__)",
+      "ran": true,
+      "available": false,
+      "exit_code": 1,
+      "error": null,
+      "first_line": "Traceback (most recent call last):"
+    },
+    {
+      "command": "ffmpeg -version",
+      "ran": true,
+      "available": true,
+      "exit_code": 0,
+      "error": null,
+      "first_line": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+    },
+    {
+      "command": "ffprobe -version",
+      "ran": true,
+      "available": true,
+      "exit_code": 0,
+      "error": null,
+      "first_line": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+    },
+    {
+      "command": "whisper-cli --version",
+      "ran": false,
+      "available": false,
+      "exit_code": null,
+      "error": "ENOENT",
+      "first_line": null
+    },
+    {
+      "command": "C:\\Users\\<user>\\.local\\bin\\uv.exe --version",
+      "ran": true,
+      "available": true,
+      "exit_code": 0,
+      "error": null,
+      "first_line": "uv 0.13.0 (4ecd0eff2 2026-10-09 x86_64-pc-windows-msvc)"
+    },
+    {
+      "command": "swift --version",
+      "ran": false,
+      "available": false,
+      "exit_code": null,
+      "error": "ENOENT",
+      "first_line": null
+    }
+  ],
+  "whisper_expected_path": "/opt/homebrew/bin/whisper-cli",
+  "whisper_expected_exists": false,
+  "whisper_model_expected": "C:\\Users\\<user>\\Models\\whisper\\ggml-large-v3-turbo.bin",
+  "whisper_model_expected_exists": false,
+  "cover_macos_requirements": [
+    "Swift",
+    "Apple Vision"
+  ],
+  "cover_macos_requirements_present_on_windows": false
+}

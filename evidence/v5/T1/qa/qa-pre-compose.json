@@ -1,0 +1,112 @@
+{
+  "schema": "armywan.qa-pre-compose-result.v1",
+  "quest": "RQ-304",
+  "gate": "pre_compose",
+  "deliverable_id": "T1-V5-20270101-MOONLIT-HUG-DRAFT",
+  "title": "T1 · 15 秒产品短视频《月光睡眠抱枕》假设草案 DRAFT",
+  "input_sha256": "6b1512accbb61d7e43c3fe5b0a286e49a2d1c1f7b5f65614e0ffd42fd5ef6bbd",
+  "conclusion": "PASS",
+  "render_blocked": false,
+  "checks": [
+    {
+      "id": "min_shots",
+      "status": "PASS",
+      "measured": {
+        "shots": 6
+      },
+      "limit": {
+        "min_shots": 3
+      }
+    },
+    {
+      "id": "shot_ids",
+      "status": "PASS",
+      "measured": {
+        "unique_shot_ids": 6,
+        "duplicate_ids": []
+      }
+    },
+    {
+      "id": "shot_durations",
+      "status": "PASS",
+      "measured": {
+        "valid_durations": 6
+      },
+      "limit": {
+        "min_s": 0.8,
+        "max_s": 8
+      }
+    },
+    {
+      "id": "total_duration",
+      "status": "PASS",
+      "measured": {
+        "total_duration_s": 15
+      },
+      "limit": {
+        "min_s": 3,
+        "max_s": 60
+      }
+    },
+    {
+      "id": "asset_references",
+      "status": "PASS",
+      "measured": {
+        "shots_with_asset_check": 6,
+        "asset_root_verified": true
+      }
+    },
+    {
+      "id": "renderer_registered",
+      "status": "PASS",
+      "measured": {
+        "renderer_id": "local-ffmpeg",
+        "registry_entry_kind": "local_ffmpeg"
+      }
+    },
+    {
+      "id": "delivery_fields",
+      "status": "PASS",
+      "measured": {
+        "missing": [],
+        "required": [
+          "report_html",
+          "report_pdf",
+          "report_md",
+          "raw_media",
+          "manifest",
+          "index"
+        ]
+      }
+    }
+  ],
+  "violations": [],
+  "limits": {
+    "min_shots": 3,
+    "shot_duration_s": {
+      "min": 0.8,
+      "max": 8
+    },
+    "total_duration_s": {
+      "min": 3,
+      "max": 60
+    },
+    "required_delivery_fields": [
+      "report_html",
+      "report_pdf",
+      "report_md",
+      "raw_media",
+      "manifest",
+      "index"
+    ]
+  },
+  "policy": {
+    "path": "qa/qa-policy.t1.yaml",
+    "sha256": "a14d7446adb7fd02bae4f01dbd2ef430de629a9ba5df8aa3b00741a8a7d6475a",
+    "version": 1,
+    "schema": "armywan.qa-policy.v1",
+    "id": "armywan-qa-policy-v1"
+  },
+  "checked_at": "2027-01-01T05:58:13.445Z",
+  "elapsed_ms": 2.61
+}

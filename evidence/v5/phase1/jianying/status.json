@@ -1,0 +1,79 @@
+{
+  "schema": "armywan.v5.jianying-status.v1",
+  "captured_at": "2027-01-01T14:09:42+08:00",
+  "evidence_kind": "observed_install_state_and_real_mcp_status_probe",
+  "repo": {
+    "registered_as": "INT-JIANYING-MCP (status not_called in the staging registry at capture time)",
+    "registration_evidence": [
+      "integrations/integrations-registry.yaml",
+      "packages/refine/jianying.mjs",
+      "schemas/v3/refine-jianying-export.schema.json",
+      "policies/refine-policy.yaml"
+    ]
+  },
+  "live_dsh_profile": {
+    "profile": "C:/Users/<user>/.dsh/profiles/desktop",
+    "dependency": "dsh-jianying-mcp",
+    "version": "0.1.5",
+    "listed_in_profile_bundles": true,
+    "mcp_tools_exposed_in_session": true,
+    "note": "The plugin is mounted in the live profile; this is a mount observation, not proof of a working editor action."
+  },
+  "local_installation": {
+    "running_process": {
+      "name": "JianyingProTray.exe",
+      "pid": 23884,
+      "executable_path": "D:/Program Files/JianyingPro/12.1.0.15067/JianyingProTray.exe"
+    },
+    "directories_under_D_Program_Files_JianyingPro": [
+      "11.9.7.14887",
+      "12.0.0.15020",
+      "12.1.0.15056",
+      "12.1.0.15067"
+    ]
+  },
+  "real_status_probe": {
+    "tool": "mcp__jianying__get_jianying_state",
+    "arguments": { "kind": "editor" },
+    "outcome": "error",
+    "error": {
+      "ok": false,
+      "installation": {
+        "status": "runtime_incompatible",
+        "application": "C:\\Users\\<user>\\AppData\\Local\\JianyingPro\\Apps\\11.9.7.14887\\JianyingPro.exe",
+        "contents": "C:\\Users\\<user>\\AppData\\Local\\JianyingPro\\Apps\\11.9.7.14887",
+        "version": "11.9.7.14887",
+        "fingerprint": "C:\\Users\\<user>\\AppData\\Local\\JianyingPro\\Apps\\11.9.7.14887\\JianyingPro.exe:438552:1797818971403.3193",
+        "source": "unknown",
+        "platform": "win32",
+        "arch": "x64",
+        "channel": "jianyingpro_doubao2hub",
+        "packageVersion": "11.9.7.14887",
+        "installationRequiredConfirmation": false,
+        "updateRequiredConfirmation": true
+      },
+      "userGuidance": {
+        "code": "runtime_incompatible",
+        "message": "已安装剪映，但该版本缺少 Hub Agent Host，请更新剪映。",
+        "action": "按返回的安装引导页地址继续安装流程。用户明确同意后调用 install_jianying，使用 get_jianying_installation 跟进；完成后继续原请求。",
+        "retryable": false
+      }
+    }
+  },
+  "verdict": {
+    "repo_registered": true,
+    "dsh_mounted": true,
+    "real_invocation": false,
+    "status": "blocked_runtime_incompatible",
+    "summary": "The JianYing MCP plugin is present in the live DSH profile and its state tool responds, but the client version it resolves is reported runtime_incompatible (missing Hub Agent Host). No real project, edit or export was performed. Updating/reinstalling JianYing requires explicit user confirmation and was not done by this workstream."
+  },
+  "blockers": [
+    "MCP get_jianying_state returns installation.status=runtime_incompatible for C:/Users/<user>/AppData/Local/JianyingPro/Apps/11.9.7.14887; userGuidance says the installed version lacks Hub Agent Host and must be updated.",
+    "A newer install (12.1.0.15067 under D:/Program Files/JianyingPro) has a running tray process, but the MCP tool still resolves the 11.9.7.14887 AppData application; this mismatch was not resolved or modified by this workstream."
+  ],
+  "not_attempted": [
+    "No client update or install was run (requires the user's explicit choice/confirmation).",
+    "No JianYing project was opened, edited, exported or previewed.",
+    "No credentials were read or stored."
+  ]
+}

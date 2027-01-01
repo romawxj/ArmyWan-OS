@@ -1,0 +1,276 @@
+{
+  "schema": "armywan.evidence-index.v5",
+  "order_id": "ORD-V5-T1-20270101-MOONLIT-HUG",
+  "deliverable_id": "T1-V5-20270101-MOONLIT-HUG-DRAFT",
+  "tier": "T1",
+  "title": "T1 · 15 秒产品短视频《月光睡眠抱枕》— 假设草案证据索引",
+  "status": "DRAFT_PENDING_FOUNDER_ACCEPTANCE",
+  "generated_at": "2027-01-01T14:17:28+08:00",
+  "quick_status": {
+    "deliverables_complete": true,
+    "playable_mp4": true,
+    "duration_s": 15,
+    "resolution": "1080x1920",
+    "fps": 24,
+    "audio_and_subtitles_aligned": true,
+    "qa": "PASS (attempt 2; attempt 1 FAIL kept as rework evidence)",
+    "source": "chat",
+    "cost": "未确认",
+    "callCount": 47,
+    "reworkCount": 1,
+    "citation_coverage": {
+      "ratio": 1,
+      "covered": 34,
+      "total": 34
+    },
+    "real_vs_synthetic": "AI-synthesized draft (happywan clips + edge-tts voice + numpy pad + Pillow layout); cover procedurally composed; real tool execution & real QA gates",
+    "product_data": "MISSING → all product claims HYPOTHESIS",
+    "founder_G1": "PENDING",
+    "founder_G2": "PENDING",
+    "can_publish": false
+  },
+  "read_order": [
+    "deliverables/v5/T1/README.md — 先读：交付包导航 + DRAFT 警示 + 限制",
+    "deliverables/v5/T1/01_script-and-copy.md — 口播稿与逐镜文案",
+    "deliverables/v5/T1/03_storyboard.md — 六分镜 × 镜头库卡 id/用法",
+    "deliverables/v5/T1/04_T1_15s_product_short.mp4 — 成片（15.0 s，带音轨与烧录字幕）",
+    "deliverables/v5/T1/06_qa-report.md / .html / .pdf — 双门 QA 报告",
+    "docs/v5/T1.md — T1 交付说明与验收对照",
+    "evidence/v5/T1/order.json — 订单全量元数据",
+    "evidence/v5/T1/calls.json — 47 次观测调用（22 条记录）与费用未确认",
+    "evidence/v5/T1/citations.json — 34/34 引用覆盖（hypothesis/sourced/process）",
+    "evidence/v5/T1/timeline.json — 时间线（13:17:37 开始 → 草稿 13:52:53 → 完成）",
+    "evidence/v5/T1/founder-acceptance.json — G1/G2 PENDING 占位（无签名）",
+    "evidence/v5/T1/manifest.json — 全量 sha256 清单"
+  ],
+  "deliverables": [
+    {
+      "name": "README.md",
+      "role": "交付包导航 + 重要声明",
+      "path": "deliverables/v5/T1/README.md"
+    },
+    {
+      "name": "01_script-and-copy.md",
+      "role": "口播稿、逐镜画面文案、声明与限制",
+      "path": "deliverables/v5/T1/01_script-and-copy.md"
+    },
+    {
+      "name": "02_cover.png",
+      "role": "3:4 封面 1080×1440（程序化合成自 hero 底片帧）",
+      "path": "deliverables/v5/T1/02_cover.png"
+    },
+    {
+      "name": "03_storyboard.md",
+      "role": "六分镜故事板（镜头库卡 id / usage / 裁剪窗口 / 重定时）",
+      "path": "deliverables/v5/T1/03_storyboard.md"
+    },
+    {
+      "name": "04_T1_15s_product_short.mp4",
+      "role": "成片 15.0 s / 1080×1920 / 24fps / H.264+AAC 48k；烧录字幕+音轨",
+      "path": "deliverables/v5/T1/04_T1_15s_product_short.mp4"
+    },
+    {
+      "name": "05_subtitles.srt",
+      "role": "外挂 SRT（6 cue，与成片/口播对齐）",
+      "path": "deliverables/v5/T1/05_subtitles.srt"
+    },
+    {
+      "name": "05_subtitles.vtt",
+      "role": "WebVTT 同内容",
+      "path": "deliverables/v5/T1/05_subtitles.vtt"
+    },
+    {
+      "name": "06_qa-report.md",
+      "role": "QA 双门报告（可读文本）",
+      "path": "deliverables/v5/T1/06_qa-report.md"
+    },
+    {
+      "name": "06_qa-report.html",
+      "role": "QA 双门报告（HTML，内嵌 6 帧 base64）",
+      "path": "deliverables/v5/T1/06_qa-report.html"
+    },
+    {
+      "name": "06_qa-report.pdf",
+      "role": "QA 双门报告（PDF 打印版）",
+      "path": "deliverables/v5/T1/06_qa-report.pdf"
+    },
+    {
+      "name": "06_qa-report.json",
+      "role": "QA 双门报告（机器可读）",
+      "path": "deliverables/v5/T1/06_qa-report.json"
+    },
+    {
+      "name": "assets/frames/shot-01..06_*.jpg + contact-sheet.jpg",
+      "role": "成片采样静帧（QA 帧）与拼图；六分镜预览",
+      "path": "deliverables/v5/T1/assets/frames/"
+    },
+    {
+      "name": "assets/clips/*.mp4 (4)",
+      "role": "happywan 生成的原始底片（AI 合成示意）",
+      "path": "deliverables/v5/T1/assets/clips/"
+    },
+    {
+      "name": "assets/audio/vo01..06.mp3 + bgm_pad_synthetic_48k_stereo.wav + T1_final_mix_48k_stereo.wav + narration_timeline.json",
+      "role": "合成口播、合成 pad、最终混音、旁白时间线",
+      "path": "deliverables/v5/T1/assets/audio/"
+    },
+    {
+      "name": "assets/video/T1_video_only.mp4",
+      "role": "无声画面（raw_media，渲染产物）",
+      "path": "deliverables/v5/T1/assets/video/T1_video_only.mp4"
+    }
+  ],
+  "evidence": [
+    {
+      "name": "order.json",
+      "role": "订单主记录：source/original words/timeline/roles/models/calls/cost/rework/citation/QA/pending",
+      "path": "evidence/v5/T1/order.json"
+    },
+    {
+      "name": "manifest.json",
+      "role": "全量文件 sha256/bytes 清单",
+      "path": "evidence/v5/T1/manifest.json"
+    },
+    {
+      "name": "calls.json",
+      "role": "47 次观测调用（22 条记录）：图像 6、视频 5、视觉 5、TTS 31；cost 未确认",
+      "path": "evidence/v5/T1/calls.json"
+    },
+    {
+      "name": "provider-calls.json",
+      "role": "calls.json 同内容别名（便于按 provider-calls 命名查找）",
+      "path": "evidence/v5/T1/provider-calls.json"
+    },
+    {
+      "name": "citations.json",
+      "role": "34 条主张/断言登记：hypothesis 16 / sourced 10 / process 8；coverage 34/34",
+      "path": "evidence/v5/T1/citations.json"
+    },
+    {
+      "name": "timeline.json",
+      "role": "事件时间线（文件 mtime / 调用日志）与阶段耗时",
+      "path": "evidence/v5/T1/timeline.json"
+    },
+    {
+      "name": "storyboard.plan.json",
+      "role": "planStoryboard 原始选卡输出（6 卡，hits 6/6，15.8s→重定时）",
+      "path": "evidence/v5/T1/storyboard.plan.json"
+    },
+    {
+      "name": "founder-acceptance.json",
+      "role": "G1/G2 签字 PENDING 占位（无签名）；创始人验收人 roma wan",
+      "path": "evidence/v5/T1/founder-acceptance.json"
+    },
+    {
+      "name": "qa/qa-report.json",
+      "role": "QA 双门最终报告（PASS, attempt 2）",
+      "path": "evidence/v5/T1/qa/qa-report.json"
+    },
+    {
+      "name": "qa/qa-pre-compose.json",
+      "role": "第一门 pre-compose 原始报告（PASS）",
+      "path": "evidence/v5/T1/qa/qa-pre-compose.json"
+    },
+    {
+      "name": "qa/qa-post-render.json",
+      "role": "第二门 post-render 原始报告（PASS；帧/音轨/字幕指标）",
+      "path": "evidence/v5/T1/qa/qa-post-render.json"
+    },
+    {
+      "name": "qa/attempts/attempt-1/*",
+      "role": "attempt-1 FAIL 原始证据（SUBTITLE_VOICE_COVERAGE_LOW 0.7261）+ 6 帧",
+      "path": "evidence/v5/T1/qa/attempts/attempt-1/"
+    },
+    {
+      "name": "qa/qa-frames/frame-01..06.jpg",
+      "role": "成片 QA 采样帧 1.25/3.75/6.25/8.75/11.25/13.75 s",
+      "path": "evidence/v5/T1/qa/qa-frames/"
+    },
+    {
+      "name": "qa/qa-policy.t1.yaml",
+      "role": "T1 交付 QA profile（仅加 1080×1920 允许分辨率；其余阈值同 policies/qa-policy.yaml）",
+      "path": "evidence/v5/T1/qa/qa-policy.t1.yaml"
+    },
+    {
+      "name": "qa/qa-plan.json",
+      "role": "送入 QA 的 T1 计划（6 镜/重定时/交付字段）",
+      "path": "evidence/v5/T1/qa/qa-plan.json"
+    },
+    {
+      "name": "qa/decision-log.jsonl",
+      "role": "QA 决策日志（attempt 1 & 2 追加）",
+      "path": "evidence/v5/T1/qa/decision-log.jsonl"
+    },
+    {
+      "name": "qa/qa-report.md / .html",
+      "role": "QA 报告副本（evidence）",
+      "path": "evidence/v5/T1/qa/"
+    },
+    {
+      "name": "source-review/video-generation.manifest.jsonl",
+      "role": "happywan 4 条成功视频的原始生成清单（taskId/requestId/prompt/bytes）",
+      "path": "evidence/v5/T1/source-review/video-generation.manifest.jsonl"
+    },
+    {
+      "name": "source-review/source-clips-contact-sheet.jpg",
+      "role": "4 条底片 12 帧源素材复核拼图",
+      "path": "evidence/v5/T1/source-review/source-clips-contact-sheet.jpg"
+    },
+    {
+      "name": "build/t1_visual.py",
+      "role": "确定性帧合成器（Pillow+numpy）：6 镜、封面、字幕、声明文字",
+      "path": "evidence/v5/T1/build/t1_visual.py"
+    },
+    {
+      "name": "build/t1_audio.py + audio-build-report.json",
+      "role": "口播裁剪/放置、合成 pad、混音与测量报告",
+      "path": "evidence/v5/T1/build/"
+    },
+    {
+      "name": "build/plan-storyboard.mjs",
+      "role": "调用 shot-library planStoryboard 的脚本",
+      "path": "evidence/v5/T1/build/plan-storyboard.mjs"
+    },
+    {
+      "name": "build/run-qa.mjs",
+      "role": "调用 packages/qa 双门的 T1 QA runner",
+      "path": "evidence/v5/T1/build/run-qa.mjs"
+    },
+    {
+      "name": "build/gen-qa-docs.mjs",
+      "role": "生成 QA md/html 报告",
+      "path": "evidence/v5/T1/build/gen-qa-docs.mjs"
+    },
+    {
+      "name": "build/write-order-evidence.mjs",
+      "role": "生成本订单全部证据 JSON 的脚本",
+      "path": "evidence/v5/T1/build/write-order-evidence.mjs"
+    },
+    {
+      "name": "inspect/still_*.jpg",
+      "role": "视觉评审用静帧（含首轮问题稿与修复稿）",
+      "path": "evidence/v5/T1/inspect/"
+    },
+    {
+      "name": "logs/render-video.log + mux.log",
+      "role": "渲染与封装日志",
+      "path": "evidence/v5/T1/logs/"
+    }
+  ],
+  "pitfalls_to_read_first": [
+    "这是 DRAFT / HYPOTHESIS：真实产品数据包缺失，产品名、卖点、场景、数字全为假设示意。",
+    "G1/G2 创始人签字 PENDING（无签名）；不可对外发布、不可宣称已验收。",
+    "TTS 为合成语音；4 条底片为 AI 合成示意且抱枕形态不一致（S2 方形 vs S4/S6 月牙）。",
+    "封面不是 Qwen 图片模型输出（全部 403）；为 happywan 帧 + 程序化排版。",
+    "QA PASS 是技术/版式/字幕/音轨对齐结果，不是事实/功效/合规结论。",
+    "费用未确认；未做真人试听/真实投放/平台合规预检。"
+  ],
+  "self_hashes": {
+    "manifest.json": "d719a6746a8af7de0aad9dc399057c90647b45069497e94de21cb9257ae61d82"
+  },
+  "counts": {
+    "deliverables_files": 33,
+    "evidence_files": 65,
+    "total_files": 100
+  }
+}

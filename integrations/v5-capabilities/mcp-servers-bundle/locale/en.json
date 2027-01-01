@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ArmyWan v5 MCP servers",
+    "description": "Adds two read-oriented MCP servers to the shared MCP manager: codebase-memory (pinned local 0.13.0 binary, graph index of E:\\ArmyWan) and OpenFilm (pinned npx openfilm@0.6.4 mcp). Disable this bundle to remove both rows; no existing MCP server is replaced. It exposes the servers' tools to agents but starts no render, no index refresh and no paid model call on its own."
+  }
+}

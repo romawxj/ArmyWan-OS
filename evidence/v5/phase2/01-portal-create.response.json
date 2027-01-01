@@ -1,0 +1,195 @@
+{
+  "status": 201,
+  "saved_at": "2027-01-01T05:58:11.279Z",
+  "order_id": "V5-20270101-135811-5ea228",
+  "order": {
+    "id": "V5-20270101-135811-5ea228",
+    "title": "周末慢启动｜小红书图文种草（双入口演示单）",
+    "source": "portal",
+    "display": {
+      "source_label": "门户工作台",
+      "family_label": "内容生产",
+      "status_label": "待你批准计划与预算"
+    },
+    "task_family": "content",
+    "task_family_label": "内容生产",
+    "status": "awaiting_plan_approval",
+    "current_version": 0,
+    "intent": "做一组小红书图文种草：主题「周末慢启动」，把「先晒太阳再开手机」讲清楚；交付标题、正文、封面图与 5 张内页排版，并做合规预检。",
+    "fields": [
+      {
+        "key": "platform",
+        "label": "平台 / 渠道",
+        "value": "小红书"
+      },
+      {
+        "key": "product",
+        "label": "产品 / 对象",
+        "value": "晨光计时杯（示例）"
+      },
+      {
+        "key": "deliverable",
+        "label": "期望交付",
+        "value": "标题 + 正文 + 封面图 + 5 张内页排版 + 合规预检"
+      }
+    ],
+    "plan": {
+      "template": "content.graphic",
+      "generated_at": "2027-01-01T05:58:11.270Z",
+      "generated_by": "steward-desk (规则计划，v5 Phase 2)",
+      "basis": "任务族「内容生产」· 模板 content.graphic · 4 步；审批前可看全部步骤与验收标准",
+      "steps": [
+        {
+          "id": "s1",
+          "title": "需求拆解与事实清单",
+          "purpose": "把一句话目标拆成受众、场景、必须遵守的口径，列出不能编造的事实清单。",
+          "outputs": "需求拆解 + 事实/假设清单",
+          "owner_preset": "ai-steward",
+          "owner_name": "管家（AI Steward）",
+          "owner_group": "管家",
+          "owner_model": "glm-5.3",
+          "variant": null,
+          "mcp": [],
+          "on_duty_now": true,
+          "needs_wake": false,
+          "estimate": {
+            "pricing": "local",
+            "basis": "管家本地整理，无外部调用",
+            "min_cny": 0,
+            "max_cny": 0,
+            "calls": "0 次外部调用"
+          },
+          "state": "pending",
+          "started_at": null,
+          "completed_at": null,
+          "deliverable_ids": [],
+          "deliverable_version": null,
+          "eta_minutes": {
+            "min": 4,
+            "max": 8
+          },
+          "note": null
+        },
+        {
+          "id": "s2",
+          "title": "标题与正文起草",
+          "purpose": "按平台语气起草标题、正文与话题标签。",
+          "outputs": "标题 + 正文 + 话题标签",
+          "owner_preset": "dc-04",
+          "owner_name": "市场经理（DC-04）",
+          "owner_group": "市场品牌",
+          "owner_model": "deepseek-v4.1-flash-1214",
+          "variant": null,
+          "mcp": [],
+          "on_duty_now": true,
+          "needs_wake": false,
+          "estimate": {
+            "pricing": "unregistered",
+            "basis": "文本模型调用，价目未登记",
+            "min_cny": null,
+            "max_cny": null,
+            "calls": "≥1 次模型调用（次数待执行时登记）"
+          },
+          "state": "pending",
+          "started_at": null,
+          "completed_at": null,
+          "deliverable_ids": [],
+          "deliverable_version": null,
+          "eta_minutes": {
+            "min": 12,
+            "max": 25
+          },
+          "note": null
+        },
+        {
+          "id": "s3",
+          "title": "视觉与版式制作",
+          "purpose": "封面 + 内页多图排版，输出可评审预览与拼版图。",
+          "outputs": "封面 + 内页多图 + 可评审预览",
+          "owner_preset": "dc-04-02",
+          "owner_name": "页面设计（DC-04-02）",
+          "owner_group": "市场品牌",
+          "owner_model": "deepseek-v4.1-flash-1214",
+          "variant": "graphic",
+          "mcp": [],
+          "on_duty_now": true,
+          "needs_wake": false,
+          "estimate": {
+            "pricing": "unregistered",
+            "basis": "图像/排版模型调用，价目未登记",
+            "min_cny": null,
+            "max_cny": null,
+            "calls": "≥1 次模型调用（次数待执行时登记）"
+          },
+          "state": "pending",
+          "started_at": null,
+          "completed_at": null,
+          "deliverable_ids": [],
+          "deliverable_version": null,
+          "eta_minutes": {
+            "min": 12,
+            "max": 25
+          },
+          "note": null
+        },
+        {
+          "id": "s4",
+          "title": "合规预检与交付验收",
+          "purpose": "按 armywan-content-preflight 做 BLOCK/WARN 预检，核对事实标注与验收清单。",
+          "outputs": "合规预检结论 + 验收单",
+          "owner_preset": "dc-12",
+          "owner_name": "交付验收（DC-12）",
+          "owner_group": "交付验收",
+          "owner_model": "glm-5.3",
+          "variant": null,
+          "mcp": [],
+          "on_duty_now": true,
+          "needs_wake": false,
+          "estimate": {
+            "pricing": "local",
+            "basis": "本地规则预检与验收，无外部调用",
+            "min_cny": 0,
+            "max_cny": 0,
+            "calls": "0 次外部调用"
+          },
+          "state": "pending",
+          "started_at": null,
+          "completed_at": null,
+          "deliverable_ids": [],
+          "deliverable_version": null,
+          "eta_minutes": {
+            "min": 4,
+            "max": 8
+          },
+          "note": null
+        }
+      ],
+      "eta": {
+        "min_minutes": 32,
+        "max_minutes": 66,
+        "basis": "按步骤类型粗估，不是承诺；实际用时在验收后记录"
+      },
+      "approved": false,
+      "approved_at": null,
+      "approved_by": null
+    },
+    "views": {
+      "order_id": "V5-20270101-135811-5ea228",
+      "same_order_id": true,
+      "same_store": true,
+      "portal": "/#task/V5-20270101-135811-5ea228",
+      "steward": "/steward#V5-20270101-135811-5ea228",
+      "portal_api": "/api/v5/orders/V5-20270101-135811-5ea228",
+      "steward_api": "/api/v5/steward/state"
+    }
+  },
+  "views": {
+    "order_id": "V5-20270101-135811-5ea228",
+    "same_order_id": true,
+    "same_store": true,
+    "portal": "/#task/V5-20270101-135811-5ea228",
+    "steward": "/steward#V5-20270101-135811-5ea228",
+    "portal_api": "/api/v5/orders/V5-20270101-135811-5ea228",
+    "steward_api": "/api/v5/steward/state"
+  }
+}

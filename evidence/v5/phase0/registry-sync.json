@@ -1,0 +1,44 @@
+{
+  "schema": "armywan.v5.registry-sync.v1",
+  "generated_at": "2027-01-01T14:03:00+08:00",
+  "task": "task-8 / requirements-v5 §5.2: model-registry.yaml assigned_roles sync",
+  "status": "blocked_by_upstream_schema",
+  "checked": {
+    "registry": "integrations/dsh-settings/model-registry.yaml",
+    "schema": "schemas/v3/workforce-assigned-roles.schema.json",
+    "workforce_tests": "tests/workforce.test.mjs",
+    "write_scope": "integrations/dsh-settings/model-registry.yaml (only assigned_roles sync)"
+  },
+  "legacy_role_entries_untouched": 7,
+  "legacy_role_keys": ["steward", "engineer", "researcher", "screenwriter", "producer", "qa", "accountant"],
+  "legacy_assigned_roles_models": {
+    "steward": "deepseek-v4.1-flash-1214",
+    "engineer": "deepseek-v4.1-flash-1214",
+    "researcher": "deepseek-v4.1-flash-1214",
+    "screenwriter": "deepseek-v4.1-flash-1214",
+    "producer": "happywan",
+    "qa": "deepseek-v4.1-flash-1214",
+    "accountant": "deepseek-v4.1-flash-1214"
+  },
+  "v5_bindings_count": 35,
+  "v5_model_counts": {
+    "qwen-token-plan-cn/glm-5.3": 3,
+    "qwen-token-plan-cn/deepseek-v4.1-flash-1214": 27,
+    "qwen-token-plan-cn/qwen3.8-flash": 5
+  },
+  "binding_surface": "integrations/dsh-armywan-v5/roster.json",
+  "binding_artifacts": [
+    "integrations/dsh-armywan-v5/presets.js (armywan:model-router placeholder per preset, §5.2 provider/model)",
+    "integrations/dsh-armywan-v5/cordis.patch.yml (armywan-model-router row per preset, file URL resolved by build)",
+    "integrations/dsh-armywan-v5/roster.json (rows[].model = {provider, model}, 35 rows)",
+    "roles/mapping.md (35-row table includes bound model)"
+  ],
+  "why_not_edited": [
+    "schemas/v3/workforce-assigned-roles.schema.json sets assigned_roles.additionalProperties=false and requires exactly the 7 legacy keys; adding v5 preset keys or a sibling field inside assigned_roles fails schema validation.",
+    "The same schema pins per-role model via const (steward/engineer/researcher/screenwriter/qa/accountant = deepseek-v4.1-flash-1214, producer = happywan); setting steward.model=glm-5.3 or producer.model=qwen3.8-flash breaks the const.",
+    "model-registry.yaml `models` only registers deepseek-v4.1-flash-1214 and happywan (runtime_verified); glm-5.3 and qwen3.8-flash are not registered there. Workforce validation rejects assigned roles whose model is unregistered/unverified; producer also requires media category.",
+    "tests/workforce.test.mjs asserts validation.errors deepEqual [] and counts.assigned_roles === 7 against the current registry; any in-place assigned_roles edit within my write scope (only assigned_roles sync, not models[]/schema/tests) would break the existing green suite."
+  ],
+  "what_was_done": "Kept integrations/dsh-settings/model-registry.yaml byte-identical to its pre-task state; tracked all 35 §5.2 per-preset bindings in the v5 preset artifacts above; added test asserting the registry legacy contract is untouched and this evidence stays consistent with roster.model_counts.",
+  "follow_up": "Registry owner / lead: widen model-registry.yaml models[] (register glm-5.3 + qwen3.8-flash under qwen-token-plan-cn with runtime verification), then either relax the workforce schema for a v5 preset binding section or add a separate v5 file; after that update this evidence and add a sync test. Until then do NOT call model-registry.assigned_roles a v5 binding source."
+}

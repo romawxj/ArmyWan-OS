@@ -1,0 +1,19 @@
+{
+  "schema": "armywan.v5.openfilm-dsh-mcp-probe.v1",
+  "captured_at": "2027-01-01T14:10:09+08:00",
+  "evidence_kind": "real_dsh_mounted_mcp_tool_call",
+  "context": "After the team lead installed @armywan/dsh-v5-mcp-servers into the live desktop profile, the DSH session exposed the OpenFilm MCP server (26 tools). A harmless read-only tool call was made without opening or modifying a film project.",
+  "tool_calls": [
+    {
+      "tool": "mcp__openfilm__list_files",
+      "arguments": {},
+      "outcome": "error",
+      "error_text": "No project is open yet: `open` one first."
+    }
+  ],
+  "notes": [
+    "The expected 'no project open' error confirms the DSH-mounted server is reachable and answering; it is not an OpenFilm project or edit.",
+    "Successful protocol initialization + 26-tool discovery + instructions/skill read are recorded in evidence/v5/phase1/openfilm/handshake.json.",
+    "No video, project edit, export or paid media action was performed."
+  ]
+}

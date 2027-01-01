@@ -1,0 +1,40 @@
+{
+  "schema": "armywan.v5.phase0.static-verification.v1",
+  "generated_at": "2027-01-01T14:14:30+08:00",
+  "task": "task-8",
+  "status": "all_static_checks_pass_runtime_open",
+  "test": {
+    "command": "node --test tests/v5-presets.test.mjs",
+    "exit_code": 0,
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "duration_ms": 1217.8542,
+    "log": "evidence/v5/phase0/node-test.log"
+  },
+  "checks": [
+    { "id": "package-manifest", "status": "pass", "detail": "package.json name=@armywan/dsh-armywan-v5, version=5.0.0-phase0.1, dsh.bundle.patch=./cordis.patch.yml, exports present, files exist" },
+    { "id": "35-real-presets", "status": "pass", "detail": "35 presets; ids/order/name/description match legacy e6cb164 presets.js and docs/v5/audit.json; steward migration note in persona prefix" },
+    { "id": "patch-byte-fresh", "status": "pass", "detail": "build_presets.cjs --check ok:true fresh; cordis.patch.yml sha256=5c422f50f990e195fa5778fd807ef5a1936798e9d55b2981809010fb31174a1a bytes=1196431 deterministic" },
+    { "id": "cleanup-negative-scan", "status": "pass", "detail": "0 @local plugin rows; 0 stale roots (E:/<旧军团根>, E:/移动云盘, <CORPS_HOME>, old org/skills); 0 Qwen stop-order sentences; 0 dead skill paths; 0 corps_* tool claims" },
+    { "id": "model-binding-35", "status": "pass", "detail": "every preset has exactly one model-router row (file URL to bundle model-router.js) with audited provider/model; 3 glm-5.3 + 5 qwen3.8-flash + 27 deepseek-v4.1-flash-1214; provider qwen-token-plan-cn" },
+    { "id": "model-router-unit-behaviour", "status": "pass", "detail": "apply() selects provider/model on agent/created; missing config stays idle; select errors are caught; no fallback model; named exports name/inject/apply" },
+    { "id": "skill-mounts-real", "status": "pass", "detail": "7 real dirs with valid SKILL.md (name+description) exist; 8 presets with customSkillDirs exactly equal roster.skill_mounts; includeDefaultRoots:false; director bridge lists 7 existing stage docs" },
+    { "id": "mcp-d12", "status": "pass", "detail": "rebuilt presets carry 0 mcp-client rows and 0 providerName=jianying-mcp skill rows; installed dsh-jianying-mcp bundle patch defines both global rows; planned MCPs (openfilm/codebase-memory/agent-reach) are not wired and only in mcp_planned" },
+    { "id": "roster-consistency", "status": "pass", "detail": "35 rows; 10 on-duty / 25 sleeping; roles/profiles/pools/models/skills/mcp equal meta/audit/roles.yaml; every role/profile/pool valid" },
+    { "id": "portal-contract", "status": "pass", "detail": "apps/portal/v5-model.mjs presetsFromRoster(roster) accepted -> 35 presets, 10 duty" },
+    { "id": "mapping-doc", "status": "pass", "detail": "roles/mapping.md has 35 complete rows and matches generated roster; build_roster --check passes" },
+    { "id": "registry-contract", "status": "pass", "detail": "integrations/dsh-settings/model-registry.yaml assigned_roles left byte-identical to legacy (schema-locked 7 keys); v5 bindings tracked in roster/presets; see registry-sync.json (blocked_by_upstream_schema)" },
+    { "id": "build-roster-fresh", "status": "pass", "detail": "build_roster.cjs --check: fresh (mapping byte-equal; roster has 35 rows), preset_count 35" },
+    { "id": "live-install-and-config-discovery", "status": "pass", "detail": "lead plugin_manager install_bundle applied; installed files byte-equal to source; host Config.listConfigs @deepseek-ai/dsh-agent-preset total=40 (5 built-in + 35 armywan), all status=schema; see live-mount.json" }
+  ],
+  "not_verified": [
+    { "id": "session-mounted-with-preset", "detail": "No agent session was created on one of the new presets during Phase 0 (lead to smoke-test)." },
+    { "id": "model-router-live", "detail": "agent.model.select per-preset at runtime not observed; only static + unit test of apply()." },
+    { "id": "skill-filesystem-live-listing", "detail": "mounted skill dirs not listed in a live session." },
+    { "id": "mcp-handshake", "detail": "jianying MCP connection/tools not handshaken in this task; openfilm/codebase-memory/agent-reach not installed." },
+    { "id": "qwen-image-video-real-call", "detail": "audit D7 remains open: no real harmless call; credential reference name unverified." },
+    { "id": "registry-sync", "detail": "blocked by schema/const models; not edited." },
+    { "id": "domain-tools", "detail": "corps-dispatch / corps-review / corps-pxf @local plugin not rebuilt or installed; prose claims removed. Steward/reviewer/PXF dispatch capability is a Phase 1 gap." }
+  ]
+}

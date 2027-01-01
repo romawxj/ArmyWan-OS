@@ -1,0 +1,373 @@
+{
+  "commit": "e6cb164",
+  "generatedAt": "2027-01-01T05:15:28.352Z",
+  "corpsArchive": {
+    "totalFiles": 378,
+    "totalBytes": 7010458,
+    "groups": {
+      "skills/cm-cloud-manage": {
+        "files": 176,
+        "bytes": 1936193
+      },
+      "plugins/dsh-digital-corps": {
+        "files": 43,
+        "bytes": 2792428
+      },
+      "plugins/dsh-qwen-image-generate": {
+        "files": 40,
+        "bytes": 349810
+      },
+      "skills/excel-auto-zh": {
+        "files": 14,
+        "bytes": 116043
+      },
+      "skills/jianying-create": {
+        "files": 9,
+        "bytes": 218552
+      },
+      "plugins/dsh-blender-mcp": {
+        "files": 8,
+        "bytes": 10639
+      },
+      "profile-snapshot": {
+        "files": 6,
+        "bytes": 1169352
+      },
+      "skills/app-privacy-compliance": {
+        "files": 5,
+        "bytes": 26613
+      },
+      "skills/contract-review-max": {
+        "files": 5,
+        "bytes": 31537
+      },
+      "skills/inventory-supply-chain-alert-guoyiyi-ecom": {
+        "files": 5,
+        "bytes": 5568
+      },
+      "skills/data-report-automation": {
+        "files": 4,
+        "bytes": 9721
+      },
+      "skills/api-contract-diff-reviewer": {
+        "files": 3,
+        "bytes": 2767
+      },
+      "skills/franchise-plan": {
+        "files": 3,
+        "bytes": 7416
+      },
+      "skills/incident-timeline-writer": {
+        "files": 3,
+        "bytes": 2321
+      },
+      "skills/kg-pricing-strategy": {
+        "files": 3,
+        "bytes": 12845
+      },
+      "skills/quotekit": {
+        "files": 2,
+        "bytes": 8915
+      },
+      "README.md": {
+        "files": 1,
+        "bytes": 3358
+      },
+      "catalog.json": {
+        "files": 1,
+        "bytes": 43477
+      },
+      "skills/agent-organization-expert": {
+        "files": 1,
+        "bytes": 9066
+      },
+      "skills/ai-comic-production": {
+        "files": 1,
+        "bytes": 4904
+      },
+      "skills/ai-response-structure-g": {
+        "files": 1,
+        "bytes": 1687
+      },
+      "skills/blender-3d-production": {
+        "files": 1,
+        "bytes": 7065
+      },
+      "skills/character-visual-design": {
+        "files": 1,
+        "bytes": 4183
+      },
+      "skills/cm-cloud": {
+        "files": 1,
+        "bytes": 5702
+      },
+      "skills/come-up-with-a-business-idea": {
+        "files": 1,
+        "bytes": 14397
+      },
+      "skills/comprehensive-web-application-development-with-security-and-performance-optimization": {
+        "files": 1,
+        "bytes": 2384
+      },
+      "skills/cross-platform-3d-app-development-master": {
+        "files": 1,
+        "bytes": 1977
+      },
+      "skills/documentation-update-automation": {
+        "files": 1,
+        "bytes": 7433
+      },
+      "skills/dsh-upgrade-recovery": {
+        "files": 1,
+        "bytes": 9216
+      },
+      "skills/dual-review": {
+        "files": 1,
+        "bytes": 5314
+      },
+      "skills/editing-and-sound-craft": {
+        "files": 1,
+        "bytes": 5752
+      },
+      "skills/editing-improving-texts": {
+        "files": 1,
+        "bytes": 1246
+      },
+      "skills/explain-like-i-am-8": {
+        "files": 1,
+        "bytes": 1043
+      },
+      "skills/founder-reply": {
+        "files": 1,
+        "bytes": 3276
+      },
+      "skills/happywan-director": {
+        "files": 1,
+        "bytes": 20734
+      },
+      "skills/implementation-workflow": {
+        "files": 1,
+        "bytes": 6094
+      },
+      "skills/incoming-message-decipherer": {
+        "files": 1,
+        "bytes": 2073
+      },
+      "skills/karpathy-guidelines": {
+        "files": 1,
+        "bytes": 3114
+      },
+      "skills/language-editor": {
+        "files": 1,
+        "bytes": 1183
+      },
+      "skills/ledger-check": {
+        "files": 1,
+        "bytes": 5521
+      },
+      "skills/ledger-entry": {
+        "files": 1,
+        "bytes": 4843
+      },
+      "skills/material-sourcing-and-rights": {
+        "files": 1,
+        "bytes": 11002
+      },
+      "skills/motion-graphics-packaging": {
+        "files": 1,
+        "bytes": 25235
+      },
+      "skills/org-intel": {
+        "files": 1,
+        "bytes": 4422
+      },
+      "skills/outgoing-message-proofreader": {
+        "files": 1,
+        "bytes": 2252
+      },
+      "skills/photography-cinematography": {
+        "files": 1,
+        "bytes": 3917
+      },
+      "skills/post-implementation-audit": {
+        "files": 1,
+        "bytes": 7755
+      },
+      "skills/product-visual-design": {
+        "files": 1,
+        "bytes": 3684
+      },
+      "skills/professional-multilingual-email-writer": {
+        "files": 1,
+        "bytes": 1884
+      },
+      "skills/project-evaluation-for-production-decision": {
+        "files": 1,
+        "bytes": 1980
+      },
+      "skills/requirement-analysis-and-planning-agent": {
+        "files": 1,
+        "bytes": 1799
+      },
+      "skills/sales-and-marketing-strategy": {
+        "files": 1,
+        "bytes": 1235
+      },
+      "skills/sculta-3d-prototyping": {
+        "files": 1,
+        "bytes": 6903
+      },
+      "skills/second-opinion": {
+        "files": 1,
+        "bytes": 1370
+      },
+      "skills/seo-fundamentals": {
+        "files": 1,
+        "bytes": 4283
+      },
+      "skills/sniper-precision-debugging-skill": {
+        "files": 1,
+        "bytes": 2479
+      },
+      "skills/social-account-profile": {
+        "files": 1,
+        "bytes": 4506
+      },
+      "skills/social-browser-operations": {
+        "files": 1,
+        "bytes": 8350
+      },
+      "skills/social-content-learning": {
+        "files": 1,
+        "bytes": 5409
+      },
+      "skills/social-content-preflight": {
+        "files": 1,
+        "bytes": 5442
+      },
+      "skills/social-media-post-analyzer": {
+        "files": 1,
+        "bytes": 2669
+      },
+      "skills/social-topic-evaluation": {
+        "files": 1,
+        "bytes": 4374
+      },
+      "skills/ticket-to-pr": {
+        "files": 1,
+        "bytes": 1608
+      },
+      "skills/video-production-routing": {
+        "files": 1,
+        "bytes": 18083
+      },
+      "skills/web-application-testing-skill": {
+        "files": 1,
+        "bytes": 4055
+      }
+    }
+  },
+  "skills": {
+    "count": 59,
+    "names": [
+      "agent-organization-expert",
+      "ai-comic-production",
+      "ai-response-structure-g",
+      "api-contract-diff-reviewer",
+      "app-privacy-compliance",
+      "blender-3d-production",
+      "character-visual-design",
+      "cm-cloud",
+      "cm-cloud-manage",
+      "come-up-with-a-business-idea",
+      "comprehensive-web-application-development-with-security-and-performance-optimization",
+      "contract-review-max",
+      "cross-platform-3d-app-development-master",
+      "data-report-automation",
+      "documentation-update-automation",
+      "dsh-upgrade-recovery",
+      "dual-review",
+      "editing-and-sound-craft",
+      "editing-improving-texts",
+      "excel-auto-zh",
+      "explain-like-i-am-8",
+      "founder-reply",
+      "franchise-plan",
+      "happywan-director",
+      "implementation-workflow",
+      "incident-timeline-writer",
+      "incoming-message-decipherer",
+      "inventory-supply-chain-alert-guoyiyi-ecom",
+      "jianying-create",
+      "karpathy-guidelines",
+      "kg-pricing-strategy",
+      "language-editor",
+      "ledger-check",
+      "ledger-entry",
+      "material-sourcing-and-rights",
+      "motion-graphics-packaging",
+      "org-intel",
+      "outgoing-message-proofreader",
+      "photography-cinematography",
+      "post-implementation-audit",
+      "product-visual-design",
+      "professional-multilingual-email-writer",
+      "project-evaluation-for-production-decision",
+      "quotekit",
+      "requirement-analysis-and-planning-agent",
+      "sales-and-marketing-strategy",
+      "sculta-3d-prototyping",
+      "second-opinion",
+      "seo-fundamentals",
+      "sniper-precision-debugging-skill",
+      "social-account-profile",
+      "social-browser-operations",
+      "social-content-learning",
+      "social-content-preflight",
+      "social-media-post-analyzer",
+      "social-topic-evaluation",
+      "ticket-to-pr",
+      "video-production-routing",
+      "web-application-testing-skill"
+    ]
+  },
+  "catalogSummary": {
+    "skills": 59,
+    "plugins": 3,
+    "files": 370,
+    "unique_files": 370,
+    "bytes": 5856676,
+    "profileSnapshot": {
+      "files": 6,
+      "bytes": 1170353
+    }
+  },
+  "catalogSkills": {
+    "count": 59,
+    "sample": [
+      {
+        "id": "agent-organization-expert",
+        "name": "agent-organization-expert",
+        "bytes": 9066
+      },
+      {
+        "id": "ai-comic-production",
+        "name": "ai-comic-production",
+        "bytes": 4960
+      }
+    ]
+  },
+  "readmeHead": "# 军团本地档案\n\n这里把原先散落在本机的军团 Skill 与本地开发插件收进仓库，随 Git 一起备份，并由 ArmyWan 本地控制台的 **军团档案 / DSH 设置** 页展示实时本机清单、归档差异与安装入口。普通 Skill 和路径完整的插件可以直接复制安装；依赖本机开发目录的插件会明确标出限制，不把源码快照冒充可移植安装包。\n\n## 内容\n\n- 59 个 Skill 快照，位于 `skills/<id>/`；每个目录保留原 `SKILL.md` 及其随附脚本、参考资料和素材。`catalog.json` 保留名称、说明、来源、来源链接及文件统计；来源为第三方时按原元数据标注，不是军团原创。\n- 3 个本地开发插件快照：`dsh-blender-mcp`、`dsh-digital-corps`、`dsh-qwen-image-generate`。它们来自本机开发目录，保留各自的 `package.json`、源码、测试和既有许可证文件。\n- `catalog.json` 是本页与安装 API 使用的索引。它不包含 API Key、Cookie、OAuth 令牌、账号凭据或对话记录。\n\n归档快照已去除本机旧根路径：源码、提示词与 Skill 文档里出现的 `<CORPS_HOME>` 是 ArmyWan 开发仓库根目录的占位符，不是实际可执行路径。`dsh-digital-corps` 当前有 12 个文件含该占位符（包括已经生成的 `cordis.patch.yml`、`presets.js` 及其脚本），只设置 `DSH_CORPS_HOME` **不会**让这些字面量自动恢复。控制台因此把含占位符的插件标为“不可一键安装”，安装 API 也会返回 409 且不改动 profile。请从原开发目录安装，或先以真实路径重新生成不含占位符的快照。普通 Skill 安装不依赖这个占位符。\n\n归档只备份插件源码，不包含开发根目录的 `org/` 知识库、提示词、会话、运行数据、第三方依赖安装结果或真实凭据。因此它是代码备份和版本对照，不是可移植的完整运行环境；第三方 npm 包也不由本页代装。文件内容和 `catalog.json` 已按脱敏后的内容重新计算校验值。\n\n这不是对全部第三方内容的独立安全审计。归档里的脚本与插件会以本机用户权限运行；安装前请查看对应源码与许可证，不要把“已备份”当成“已审核/已执行”。\n\n## 查看与一键安装\n\n```powershell\nnpm.cmd start\n```\n\n浏览器打开 `http://127.0.0.1:4318/`，从 **军团档案** 或 **模型与工具 → Skill / 插件** 查看。未安装的 Skill 会标为「Git 归档 · 可安装」，点击后会复制到本机 `~/.dsh/skills/<id>`；新会话或重启 DSH 后可用。插件按 DSH profile 的已登记包状态显示，只有本机未登记、没有残留且全部文件不含 `<CORPS_HOME>` 时才会显示「从 Git 归档一键安装」。安装前会在 profile 的自动备份目录保存 `package.json`；不覆盖已安装的 live 版本，也不会用较旧的 live 文件反向覆盖归档。归档来自开发源，可能比本机已装 live 版本新；页面只展示一致/有差异，不会自动更新 live 插件。\n\n## 重建索引",
+  "historySearch": {
+    "gitLogChangedOrgs": "",
+    "matchingObjects": [],
+    "matchingObjectsCount": 0
+  },
+  "headArchive": {
+    "files": [
+      "archive/README.md",
+      "archive/catalog.json"
+    ],
+    "e6cb164ArchiveFiles": []
+  }
+}

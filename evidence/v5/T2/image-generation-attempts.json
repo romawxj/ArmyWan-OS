@@ -1,0 +1,99 @@
+{
+  "schema": "armywan.t2.image-generation-attempts.v1",
+  "recorded_at": "2027-01-01T13:26:56+08:00",
+  "tools": ["qwen_image_generate", "qwen_image_list"],
+  "outcome": "BLOCKED: every allowed qwen image model was refused with HTTP 403 API-Key restrictions. 0 images returned, 0 files written.",
+  "attempts": [
+    {
+      "n": 1,
+      "at": "2027-01-01T13:25:00+08:00",
+      "tool": "qwen_image_generate",
+      "model": "wan2.7-image-pro",
+      "size": "1080*1440",
+      "prompts": 6,
+      "result": "local validation error BEFORE any API call: output_dir must stay inside the session workspace (E:\\dsh-workspace); got E:/ArmyWan/deliverables/v5/T2/images/raw",
+      "api_request_id": null
+    },
+    {
+      "n": 2,
+      "at": "2027-01-01T13:25:08+08:00",
+      "tool": "qwen_image_generate",
+      "model": "wan2.7-image-pro",
+      "size": "1080*1440",
+      "prompts": 6,
+      "output_dir": "qwen-images-t2 (inside session workspace E:\\dsh-workspace)",
+      "result": "HTTP 403",
+      "error": "the image request was refused: HTTP 403: Access denied by API-Key restrictions. (request_id 95c7f7c0-bc39-9bbe-a820-f8bacecd66f9) — the API key is missing or expired, or this account is not entitled to the model; generation works with one of: qwen-image-3.0-pro, qwen-image-2.0-pro, qwen-image-2.0, wan2.7-image, wan2.7-image-pro",
+      "api_request_id": "95c7f7c0-bc39-9bbe-a820-f8bacecd66f9"
+    },
+    {
+      "n": 3,
+      "at": "2027-01-01T13:25:15+08:00",
+      "tool": "qwen_image_generate",
+      "model": "wan2.7-image",
+      "size": "1080*1440",
+      "prompts": 6,
+      "result": "HTTP 403",
+      "error": "the image request was refused: HTTP 403: Access denied by API-Key restrictions. (request_id 0fb93928-ee33-9e06-864b-1492b685163e)",
+      "api_request_id": "0fb93928-ee33-9e06-864b-1492b685163e"
+    },
+    {
+      "n": 4,
+      "at": "2027-01-01T13:25:24+08:00",
+      "tool": "qwen_image_generate",
+      "model": "qwen-image-3.0-pro",
+      "size": "1080*1440",
+      "prompts": 6,
+      "result": "HTTP 403",
+      "error": "the image request was refused: HTTP 403: Access denied by API-Key restrictions. (request_id d43dbea4-4e56-9940-b7ef-4d948bda6089)",
+      "api_request_id": "d43dbea4-4e56-9940-b7ef-4d948bda6089"
+    },
+    {
+      "n": 5,
+      "at": "2027-01-01T13:25:28+08:00",
+      "tool": "qwen_image_generate",
+      "model": "qwen-image-2.0-pro",
+      "size": "1080*1440",
+      "prompts": 1,
+      "purpose": "single-image probe after 403 on 3 models",
+      "result": "HTTP 403",
+      "error": "the image request was refused: HTTP 403: Access denied by API-Key restrictions. (request_id f7485f8e-09da-9826-b8ad-c48f64426cb7)",
+      "api_request_id": "f7485f8e-09da-9826-b8ad-c48f64426cb7"
+    },
+    {
+      "n": 6,
+      "at": "2027-01-01T13:25:31+08:00",
+      "tool": "qwen_image_generate",
+      "model": "qwen-image-2.0",
+      "size": "1080*1440",
+      "prompts": 1,
+      "purpose": "last allowed model probe",
+      "result": "HTTP 403",
+      "error": "the image request was refused: HTTP 403: Access denied by API-Key restrictions. (request_id 93c91cf0-d926-9f68-9dc3-541efe6d8a1d)",
+      "api_request_id": "93c91cf0-d926-9f68-9dc3-541efe6d8a1d"
+    }
+  ],
+  "models_tried": ["wan2.7-image-pro", "wan2.7-image", "qwen-image-3.0-pro", "qwen-image-2.0-pro", "qwen-image-2.0"],
+  "models_refused": 5,
+  "api_calls": 5,
+  "successful_generations": 0,
+  "images_returned": 0,
+  "files_written_by_qwen": 0,
+  "qwen_image_list_check": {
+    "at": "2027-01-01T13:26:03+08:00",
+    "output_dir": "qwen-images-t2",
+    "total": 0,
+    "note": "directory did not exist afterwards; no manifest was produced by the failed calls"
+  },
+  "cost": {
+    "actual": "未确认",
+    "note": "No billing receipt was returned; no image was delivered. Whether refused 403 requests are billed is unknown and is NOT counted as spend. planned estimate was $0.12–$0.48 for 6 images at the policy's UNCONFIRMED_ESTIMATE range.",
+    "estimated_calls_charged_usd": "未确认"
+  },
+  "fallback": {
+    "chosen": "local free channel: programmatic 3:4 editorial layout illustrations drawn locally with Pillow/numpy (policy capabilities.image.generate free_channels: local.render / local.asset), NOT qwen outputs, NOT photographs",
+    "disclosure_in_post": "AI 生成（示例草稿）· 产品信息为假设 · 示意插画（非实拍）; body note explains 本地程序化绘制, 非 qwen 图像模型输出",
+    "budget_channel": "local.render / local.asset — local_free, $0 external cost",
+    "copy_revision": "v1 -> v2: replaced 配图由 AI 生成 / AI 生成配图 wording with truthful AI-generated example-draft + programmatic illustration disclosure"
+  }
+}

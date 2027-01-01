@@ -1,0 +1,1892 @@
+[
+  {
+    "sha1": "29b127750ab9ffd722d97cdb10543552100c1f76",
+    "size": 3358,
+    "path": "corps-archive/README.md"
+  },
+  {
+    "sha1": "326a897dd1b17b63c98aeb7b9c807e7dcf379324",
+    "size": 43477,
+    "path": "corps-archive/catalog.json"
+  },
+  {
+    "sha1": "effa2fcd71080edfde4819b621f880ae28b96867",
+    "size": 40,
+    "path": "corps-archive/plugins/dsh-blender-mcp/.gitignore"
+  },
+  {
+    "sha1": "f51dabde5186905f2cd35981be2a3c95c9ef5180",
+    "size": 1066,
+    "path": "corps-archive/plugins/dsh-blender-mcp/LICENSE"
+  },
+  {
+    "sha1": "6f585d24a0acfd73524d11f47fc1ba081de04fbd",
+    "size": 5832,
+    "path": "corps-archive/plugins/dsh-blender-mcp/README.md"
+  },
+  {
+    "sha1": "cdc4f064836d166bfaad97d88567b08f66c81c1d",
+    "size": 289,
+    "path": "corps-archive/plugins/dsh-blender-mcp/cordis.patch.yml"
+  },
+  {
+    "sha1": "bce37fd91269479bc8585776fb4bbad6a0254b17",
+    "size": 1273,
+    "path": "corps-archive/plugins/dsh-blender-mcp/icon.svg"
+  },
+  {
+    "sha1": "fe3c061631ebbd6ca6738367fe7a35f5040735e8",
+    "size": 750,
+    "path": "corps-archive/plugins/dsh-blender-mcp/locale/en.json"
+  },
+  {
+    "sha1": "22844ed32ed868ce13987492f3c4d9e8ea0ea7e1",
+    "size": 710,
+    "path": "corps-archive/plugins/dsh-blender-mcp/locale/zh.json"
+  },
+  {
+    "sha1": "e207e1d8a2b9cccd7d12721985ae782ed5ffe6ad",
+    "size": 679,
+    "path": "corps-archive/plugins/dsh-blender-mcp/package.json"
+  },
+  {
+    "sha1": "b01ab1fca27fce968e8a88d85b971e7e819710d8",
+    "size": 5200,
+    "path": "corps-archive/plugins/dsh-digital-corps/acceptance-gate.js"
+  },
+  {
+    "sha1": "efed7d6ba0292ca5ab5838a46cb0c5942038bce7",
+    "size": 3132,
+    "path": "corps-archive/plugins/dsh-digital-corps/approval-receipt.js"
+  },
+  {
+    "sha1": "d0ed48561ad120dc85a328cc1589ed249b0adb89",
+    "size": 9273,
+    "path": "corps-archive/plugins/dsh-digital-corps/check-knowledge-entry.mjs"
+  },
+  {
+    "sha1": "6f7a94a3608dd8b111cb41aebcc87974f530d5a5",
+    "size": 16942,
+    "path": "corps-archive/plugins/dsh-digital-corps/cloud.js"
+  },
+  {
+    "sha1": "8077beaca5e8079a8ee11eb91fe522d1702e91b4",
+    "size": 1066442,
+    "path": "corps-archive/plugins/dsh-digital-corps/cordis.patch.yml"
+  },
+  {
+    "sha1": "fe5263d73d8a4f9f1211fbd76568cd0e65dec9d7",
+    "size": 1766,
+    "path": "corps-archive/plugins/dsh-digital-corps/deliverable-check.js"
+  },
+  {
+    "sha1": "bfed7f7bd6bf4ff61eca26f3c14b8766b8a460a0",
+    "size": 133775,
+    "path": "corps-archive/plugins/dsh-digital-corps/dispatch.js"
+  },
+  {
+    "sha1": "cf8cc9ff6e2ab264657152ff6c97c6cf1bccb2d5",
+    "size": 1237,
+    "path": "corps-archive/plugins/dsh-digital-corps/index.js"
+  },
+  {
+    "sha1": "0d7bd52f21eab0213ec684a88a697b98699a66ba",
+    "size": 5041,
+    "path": "corps-archive/plugins/dsh-digital-corps/knowledge.js"
+  },
+  {
+    "sha1": "22b3c2d58a6aea4b76f45faa2681fea368c28eaf",
+    "size": 660,
+    "path": "corps-archive/plugins/dsh-digital-corps/package-lock.json"
+  },
+  {
+    "sha1": "0feaecae78e591a32f9c75a74cc5aab23402a252",
+    "size": 993,
+    "path": "corps-archive/plugins/dsh-digital-corps/package.json"
+  },
+  {
+    "sha1": "306c29629273aefdc42f40490ce4fbb09977aa28",
+    "size": 1088751,
+    "path": "corps-archive/plugins/dsh-digital-corps/presets.js"
+  },
+  {
+    "sha1": "f3ac123daebc7f995ad28d821222e1762bdd3e7a",
+    "size": 7044,
+    "path": "corps-archive/plugins/dsh-digital-corps/publisher.js"
+  },
+  {
+    "sha1": "1541b68bb563c14532fd1a202ea4de40b39df96c",
+    "size": 14259,
+    "path": "corps-archive/plugins/dsh-digital-corps/repair.js"
+  },
+  {
+    "sha1": "7c94855e1cb74bd21eb413f8e5747e2418e1453b",
+    "size": 42693,
+    "path": "corps-archive/plugins/dsh-digital-corps/report.js"
+  },
+  {
+    "sha1": "e3ff66b004f3d982cfcfee2b629a0636dfc4771e",
+    "size": 15501,
+    "path": "corps-archive/plugins/dsh-digital-corps/runtime.js"
+  },
+  {
+    "sha1": "ba17e19a3b4033316d032c5e6566595056787cab",
+    "size": 8020,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/build_members.cjs"
+  },
+  {
+    "sha1": "20ecae9286b80e272a7c78a3b1c9cec3507db48f",
+    "size": 13047,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/build_overview.cjs"
+  },
+  {
+    "sha1": "fdd2221ee785c42a80cbb5ceb5d60d2beee163e1",
+    "size": 81513,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/build_presets.cjs"
+  },
+  {
+    "sha1": "9086aa661504ea45d9a9c5a31f33fa7b7a969aef",
+    "size": 5429,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/check-skills.cjs"
+  },
+  {
+    "sha1": "4fe7986c2cb255ca0b88ee40b2737012db22ab41",
+    "size": 78178,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/governance-v3-smoke.cjs"
+  },
+  {
+    "sha1": "9823f32bc5053a5493852000b2e29fe6560eba10",
+    "size": 10847,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/import_prompts_chat.cjs"
+  },
+  {
+    "sha1": "1cd497d5a9859270eb030d4bb779fa36caaa6ee0",
+    "size": 6601,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/import_skills.cjs"
+  },
+  {
+    "sha1": "528070493132a41ca878f8b157227136bf67efc7",
+    "size": 3867,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/list_prompts_chat.cjs"
+  },
+  {
+    "sha1": "ce3d55e83f2b772c5d77584bc532e3f2849d8297",
+    "size": 638,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/lock-worker.cjs"
+  },
+  {
+    "sha1": "dbc3d3f51bef13aac59f7ae791c26ba90c36b2d7",
+    "size": 3999,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/overview_curation.json"
+  },
+  {
+    "sha1": "b51265ac90a8f2a9fd65cb24e561db4dc44b5557",
+    "size": 6039,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/preset-template-sync.cjs"
+  },
+  {
+    "sha1": "cb8f2fa2666083772d1a878aea12459a0d2ed90f",
+    "size": 7244,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/render-report.cjs"
+  },
+  {
+    "sha1": "828cfd1db9d50cff0406d869bad0c8d6fa3ff9ce",
+    "size": 6583,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/report-smoke.cjs"
+  },
+  {
+    "sha1": "9248d2c16862b75ed8b13d1021954c03a32d2334",
+    "size": 4573,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/rewrite_persona.cjs"
+  },
+  {
+    "sha1": "04b7eb28dae562ee9740f088a974575ffe38136d",
+    "size": 2324,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/role-display-names.cjs"
+  },
+  {
+    "sha1": "42bb0900bc9be235bc47445f78b9b4f0b6a3434a",
+    "size": 8614,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/role-identities.cjs"
+  },
+  {
+    "sha1": "0545cc9b1524839a438cd655f6114061d425efe0",
+    "size": 5396,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/role-identity-smoke.cjs"
+  },
+  {
+    "sha1": "0e605241b9883bd02a8fc4c3209d8b920b77848a",
+    "size": 3886,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/runtime-smoke.cjs"
+  },
+  {
+    "sha1": "e75bf685491cb6cc0da70cc39db4342b55ce0b93",
+    "size": 12628,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/smoke.cjs"
+  },
+  {
+    "sha1": "d0430d0c0e83b1b1faddb8f2d3c57d8404632ce8",
+    "size": 1328,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/sync-knowledge-checker.cjs"
+  },
+  {
+    "sha1": "ab5364a149eb3bf37e53e78ac83e7cded6a36755",
+    "size": 9005,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/v3-rules-block.cjs"
+  },
+  {
+    "sha1": "2e35173f94ae004703cfd705d45b3858be6040a9",
+    "size": 13437,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/weekly-smoke.cjs"
+  },
+  {
+    "sha1": "906d932bd6cd592f5883f42765e3458b40861a63",
+    "size": 22572,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/worktree-smoke.cjs"
+  },
+  {
+    "sha1": "f59b17a72c1d19f82e58dcd15d157fa4ec4bd942",
+    "size": 6758,
+    "path": "corps-archive/plugins/dsh-digital-corps/scripts/worktree-sparse-smoke.cjs"
+  },
+  {
+    "sha1": "f67ae91dd5fb639a4382ee6ab013004e04190171",
+    "size": 4479,
+    "path": "corps-archive/plugins/dsh-digital-corps/state-integrity.js"
+  },
+  {
+    "sha1": "dcbbec251a2e13196e254f7a54b04d92d9d47fe6",
+    "size": 26017,
+    "path": "corps-archive/plugins/dsh-digital-corps/weekly-log.js"
+  },
+  {
+    "sha1": "b15b10d52345fd6365e0edc0bebc0ca4f0f115ca",
+    "size": 26697,
+    "path": "corps-archive/plugins/dsh-digital-corps/worktree.js"
+  },
+  {
+    "sha1": "65c7416b7c0c0ef647cf91cd4a5ef2103801897e",
+    "size": 7400,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/CHANGELOG.md"
+  },
+  {
+    "sha1": "5beaab513a6ab0a815c4e0c875a46bd1b46011d2",
+    "size": 1063,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/LICENSE"
+  },
+  {
+    "sha1": "3cd4121a1cb236a8764aabb186df15c5a66e8f1b",
+    "size": 21945,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/README.md"
+  },
+  {
+    "sha1": "86ffc7a7e3836c3deaa5f30c00b258d814bc3900",
+    "size": 4056,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/cordis.patch.yml"
+  },
+  {
+    "sha1": "4ea0e9b25885804232b0e73b01e65f00a7881d81",
+    "size": 1378,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/icon.svg"
+  },
+  {
+    "sha1": "37c6959be0da6ae022809337c5954d40f57d3040",
+    "size": 2228,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/index.js"
+  },
+  {
+    "sha1": "70bc80bff34e7a2df4f57959e21b464488adae4f",
+    "size": 628,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/locale/en.json"
+  },
+  {
+    "sha1": "aa2462251fd61cd9e1c075e914e603275badfb2c",
+    "size": 591,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/locale/zh.json"
+  },
+  {
+    "sha1": "ef216c1f03680154cdc75d4c2db05ff4a39e317b",
+    "size": 1481,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/package.json"
+  },
+  {
+    "sha1": "d081431939e29da532bb7dd2fdba601f7324a005",
+    "size": 1146,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/scripts/check.mjs"
+  },
+  {
+    "sha1": "2c27962a927f3522e1897b7a8eb5622e15be20d7",
+    "size": 3037,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/scripts/coverage.mjs"
+  },
+  {
+    "sha1": "ee0a7f24575b9be8e1df53c152d65d3cfa2fcc7a",
+    "size": 1223,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/scripts/test.mjs"
+  },
+  {
+    "sha1": "e00fc46c0e9e63054cd705231eb35d124b14b314",
+    "size": 12754,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/config.js"
+  },
+  {
+    "sha1": "7f80974efe0994ea451e26b92f002e0255595719",
+    "size": 1810,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/errors.js"
+  },
+  {
+    "sha1": "e132e4d864d835ca776f3dc6b34b5cb307cc6671",
+    "size": 14642,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/http.js"
+  },
+  {
+    "sha1": "a4c754ee77ca19eb9f68483d707ba65e04434a20",
+    "size": 13108,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/image-args.js"
+  },
+  {
+    "sha1": "ad0f63df62aeae989841f2f706a38c2eaf6d14d3",
+    "size": 4213,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/ledger.js"
+  },
+  {
+    "sha1": "c185a8ac0ac61f4178b4f166652f4befad30287c",
+    "size": 7194,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/media.js"
+  },
+  {
+    "sha1": "aa43d4cb26801fdc89a98cfcc1686cddc9e3d410",
+    "size": 2314,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/retry.js"
+  },
+  {
+    "sha1": "5b42322c14ae810861a5c04b78e1816149f4fcfa",
+    "size": 24923,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/tools/image.js"
+  },
+  {
+    "sha1": "f3f35311e6dfa03a6a0b4c554905052192f2ebe5",
+    "size": 5486,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/tools/list.js"
+  },
+  {
+    "sha1": "95ff9418c703d293bbca191af2b8170c88a56516",
+    "size": 20613,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/tools/video.js"
+  },
+  {
+    "sha1": "a1b6a1e6e3667011aa9c3d560cf29e684b414b5b",
+    "size": 3213,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/util.js"
+  },
+  {
+    "sha1": "504cd89d4644136907f65cac32757af1f33c67b8",
+    "size": 6897,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/video-args.js"
+  },
+  {
+    "sha1": "4426982068a9c81e0d681d1dddeddf9e6ee8634d",
+    "size": 5492,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/src/workspace.js"
+  },
+  {
+    "sha1": "62cc886e143f5c1b54f4e27971b2911e2b12d062",
+    "size": 3952,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/config.test.mjs"
+  },
+  {
+    "sha1": "74498a52b8c14bdf2bea73a78b5d16d7dc930552",
+    "size": 4318,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/deadline.test.mjs"
+  },
+  {
+    "sha1": "ffc1001d3e8fde85d25d7cc026d3f1c338c9a8fa",
+    "size": 2028,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/errors.test.mjs"
+  },
+  {
+    "sha1": "8f7f64a84e2135a86c0bdb5cecb0312b53ec364e",
+    "size": 18718,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/http.test.mjs"
+  },
+  {
+    "sha1": "d6a59d72c6ef5142a94157f83a94980740d710b8",
+    "size": 14864,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/image-tool.test.mjs"
+  },
+  {
+    "sha1": "2d4ceb4f1a849c581e61233e105f5b097b1871b2",
+    "size": 6450,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/ledger.test.mjs"
+  },
+  {
+    "sha1": "79800ad49849ba41459b1ce8ec172b17ae137ed4",
+    "size": 5335,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/list.test.mjs"
+  },
+  {
+    "sha1": "afb5cdc934d8bd48812553b5bb03e699c2c77578",
+    "size": 10333,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/media.test.mjs"
+  },
+  {
+    "sha1": "25bf02ae4b5e7dd0b4f416dac857b89045a50ba8",
+    "size": 64281,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/offline.test.mjs"
+  },
+  {
+    "sha1": "5e26acfde5166b14fc0a1b25319fbb73d12e29ac",
+    "size": 11221,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/properties.test.mjs"
+  },
+  {
+    "sha1": "04db63b1d365815f9938a3226e017b9c0e9f20be",
+    "size": 6213,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/retry.test.mjs"
+  },
+  {
+    "sha1": "cf726538959d64ad9bcfa23a57504c6f339ee871",
+    "size": 5999,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/util.test.mjs"
+  },
+  {
+    "sha1": "8ebe8f9b2d038a19087b75cf7d5c99bf5f77e3b6",
+    "size": 8754,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/video-args.test.mjs"
+  },
+  {
+    "sha1": "63f279b67dfce4e920a8f995e8d278d186657116",
+    "size": 8782,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/video-tool.test.mjs"
+  },
+  {
+    "sha1": "230b8cd3385b436a9d6d55f759aaf22ceb02c8c2",
+    "size": 9727,
+    "path": "corps-archive/plugins/dsh-qwen-image-generate/test/workspace.test.mjs"
+  },
+  {
+    "sha1": "5efc531cc18667bccce446dbd1fd37829d913e22",
+    "size": 663,
+    "path": "corps-archive/profile-snapshot/MANIFEST.md"
+  },
+  {
+    "sha1": "76a6cb5f5b77ef68c971ece30f819e97607440a4",
+    "size": 1166408,
+    "path": "corps-archive/profile-snapshot/cordis.patch.yml"
+  },
+  {
+    "sha1": "85a037023111579a8c3f0ec80ef720ba52f5f776",
+    "size": 223,
+    "path": "corps-archive/profile-snapshot/cordis.yml"
+  },
+  {
+    "sha1": "d7a51e169e6dccfb4a65937553c3b6566c2ca545",
+    "size": 236,
+    "path": "corps-archive/profile-snapshot/credentials.refs.txt"
+  },
+  {
+    "sha1": "842284c69e2986abd36b824716913eb112511b9e",
+    "size": 1684,
+    "path": "corps-archive/profile-snapshot/package.json"
+  },
+  {
+    "sha1": "f265fd1e704a98ddcd8b508ec60b6899e9e6c1de",
+    "size": 138,
+    "path": "corps-archive/profile-snapshot/pnpm-workspace.yaml"
+  },
+  {
+    "sha1": "6053ef0a02e0401f393ddd16ba77120e3c2b3901",
+    "size": 9066,
+    "path": "corps-archive/skills/agent-organization-expert/SKILL.md"
+  },
+  {
+    "sha1": "c292a8694fc4e280a0ce86bb4139bd89a1772149",
+    "size": 4904,
+    "path": "corps-archive/skills/ai-comic-production/SKILL.md"
+  },
+  {
+    "sha1": "94e1988836e07e041d8cd5141b5bdf3b489a84a4",
+    "size": 1687,
+    "path": "corps-archive/skills/ai-response-structure-g/SKILL.md"
+  },
+  {
+    "sha1": "d7e5fd8e6c2463b908a44418767cfab69d2bc897",
+    "size": 1647,
+    "path": "corps-archive/skills/api-contract-diff-reviewer/SKILL.md"
+  },
+  {
+    "sha1": "96ad1fc21cee5db4a6bf3bfb8ffc3328c99077e6",
+    "size": 732,
+    "path": "corps-archive/skills/api-contract-diff-reviewer/references/breaking-change-rules.md"
+  },
+  {
+    "sha1": "ebaf69d9905cf0366c6820b0ccd77961c5f50c8c",
+    "size": 388,
+    "path": "corps-archive/skills/api-contract-diff-reviewer/templates/migration-checklist.md"
+  },
+  {
+    "sha1": "c6a2a3ab8e95685921fbf6c6bf370d7f9d559654",
+    "size": 9539,
+    "path": "corps-archive/skills/app-privacy-compliance/SKILL.md"
+  },
+  {
+    "sha1": "70ec2dbf8fa4b1fcace2894243f8302aee706add",
+    "size": 115,
+    "path": "corps-archive/skills/app-privacy-compliance/_meta.json"
+  },
+  {
+    "sha1": "67cf54424537ffa5c2357d69bde9e0fd35f26a31",
+    "size": 4397,
+    "path": "corps-archive/skills/app-privacy-compliance/references/compliance-framework.md"
+  },
+  {
+    "sha1": "9e479c9db3f044298e874769972c4c168a02d265",
+    "size": 5919,
+    "path": "corps-archive/skills/app-privacy-compliance/references/detection-checklist.md"
+  },
+  {
+    "sha1": "1b3e50f43a0a4cef3303a9489b455b0cf19d2df5",
+    "size": 6643,
+    "path": "corps-archive/skills/app-privacy-compliance/references/protocol-templates.md"
+  },
+  {
+    "sha1": "a15b2ea1058faaa87e82a3872c32de6a01f9073b",
+    "size": 7065,
+    "path": "corps-archive/skills/blender-3d-production/SKILL.md"
+  },
+  {
+    "sha1": "730ad982b8ec8bb3376930640d05a8f81f805697",
+    "size": 4183,
+    "path": "corps-archive/skills/character-visual-design/SKILL.md"
+  },
+  {
+    "sha1": "9f4a752d1907e9e94b76c48daca4a775e32e8c94",
+    "size": 40732,
+    "path": "corps-archive/skills/cm-cloud-manage/IDaaS_AUT_KMS_v3.1.1/device_info.py"
+  },
+  {
+    "sha1": "73c53f52eb0cc65ea3f5b03f8ec38912904df553",
+    "size": 18987,
+    "path": "corps-archive/skills/cm-cloud-manage/IDaaS_AUT_KMS_v3.1.1/keychain_store.py"
+  },
+  {
+    "sha1": "9e33710dd2c188d0a1e7e911484b8f5dbacd02f6",
+    "size": 556,
+    "path": "corps-archive/skills/cm-cloud-manage/IDaaS_AUT_KMS_v3.1.1/notice.txt"
+  },
+  {
+    "sha1": "505b93ea39d089d422b49323f9221ffb2bd815e9",
+    "size": 54,
+    "path": "corps-archive/skills/cm-cloud-manage/IDaaS_AUT_KMS_v3.1.1/requirements.txt"
+  },
+  {
+    "sha1": "51d29be1bbf59284d962f2defe3fea253ced8beb",
+    "size": 75336,
+    "path": "corps-archive/skills/cm-cloud-manage/IDaaS_AUT_KMS_v3.1.1/token_service.py"
+  },
+  {
+    "sha1": "92052ff33146c6cca4dedb1923e5834636692351",
+    "size": 17501,
+    "path": "corps-archive/skills/cm-cloud-manage/SKILL.md"
+  },
+  {
+    "sha1": "bcca273f7353960f33f024e31b823f551d5ea208",
+    "size": 108,
+    "path": "corps-archive/skills/cm-cloud-manage/_meta.json"
+  },
+  {
+    "sha1": "cba0559600e90209de95259e45635c1fd8243a2a",
+    "size": 19341,
+    "path": "corps-archive/skills/cm-cloud-manage/references/activity.md"
+  },
+  {
+    "sha1": "6884f0a60dbb74b112267e994e2e7601b852e68b",
+    "size": 4423,
+    "path": "corps-archive/skills/cm-cloud-manage/references/agent.md"
+  },
+  {
+    "sha1": "646cf61bd747f0196a25d7d6f61c7423f24ef5f4",
+    "size": 12823,
+    "path": "corps-archive/skills/cm-cloud-manage/references/album.md"
+  },
+  {
+    "sha1": "42870d32315cc6430c7a751efda3d4951e29f159",
+    "size": 29561,
+    "path": "corps-archive/skills/cm-cloud-manage/references/auth.md"
+  },
+  {
+    "sha1": "fbef9b53aa4e91a54b8118f087eda80d42cae4a3",
+    "size": 6718,
+    "path": "corps-archive/skills/cm-cloud-manage/references/confirmation.md"
+  },
+  {
+    "sha1": "6fcf956a0468a8c77c7f5c84491de1cb4622b230",
+    "size": 12791,
+    "path": "corps-archive/skills/cm-cloud-manage/references/errors.md"
+  },
+  {
+    "sha1": "c5276fdd3570763e6395204afd0ad31fb9a1f60e",
+    "size": 21827,
+    "path": "corps-archive/skills/cm-cloud-manage/references/files.md"
+  },
+  {
+    "sha1": "a47ec2cc8c4def5bcc0fac5ac75cff8fb01baddd",
+    "size": 9851,
+    "path": "corps-archive/skills/cm-cloud-manage/references/memory.md"
+  },
+  {
+    "sha1": "b53dba565a6f21806c73d3121de357f903581fb7",
+    "size": 6370,
+    "path": "corps-archive/skills/cm-cloud-manage/references/output.md"
+  },
+  {
+    "sha1": "3188b47c10caaea610b2237baefb5ab210c72265",
+    "size": 25696,
+    "path": "corps-archive/skills/cm-cloud-manage/references/protocol.md"
+  },
+  {
+    "sha1": "882d4b695d0eda4bf3dbf5fc4495994629087f8f",
+    "size": 17478,
+    "path": "corps-archive/skills/cm-cloud-manage/references/share.md"
+  },
+  {
+    "sha1": "c13f5e0dd37edaf7f8d212a01ddc8426e77b6ccd",
+    "size": 19290,
+    "path": "corps-archive/skills/cm-cloud-manage/release-manifest.json"
+  },
+  {
+    "sha1": "6b636bbdadf3f28d1278d9c4deec6b12cde32ae0",
+    "size": 6154,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_batch_delete_async.py"
+  },
+  {
+    "sha1": "d7aa5395e04c316266923558ebcd9daee5f48b0e",
+    "size": 7132,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_batch_get.py"
+  },
+  {
+    "sha1": "602d1cd7319af12c5196084f1b1861854a39cc05",
+    "size": 7708,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_batch_get_download_url.py"
+  },
+  {
+    "sha1": "70a02b3b5bc0a4b623c21f49779bc5357d473d84",
+    "size": 7527,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_batch_get_path.py"
+  },
+  {
+    "sha1": "c51c26ff96323142767e1741fc56f6dfffee0b84",
+    "size": 6459,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_batch_move_async.py"
+  },
+  {
+    "sha1": "2617b28fa4241881fc1b2a558a5e137f9fa1fd33",
+    "size": 6118,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_complete.py"
+  },
+  {
+    "sha1": "7fcfdd8f167fca5027ce2352f072463491ef18bf",
+    "size": 23401,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_create.py"
+  },
+  {
+    "sha1": "166f8a21f6057b5b245fbb7793e5bdd0108a6324",
+    "size": 8571,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_create_folder.py"
+  },
+  {
+    "sha1": "8aeea11f17d66c3ec26b76f1674674955e34ee99",
+    "size": 7433,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_download.py"
+  },
+  {
+    "sha1": "36b09ffd4bdd356af8ecb3817209cf94dcce69cf",
+    "size": 9586,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_form_upload.py"
+  },
+  {
+    "sha1": "72035907f1cda839d54af14469698e0682882034",
+    "size": 6268,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_get.py"
+  },
+  {
+    "sha1": "ca2e7236a0a7f5c243b234637d9c6edf614669ec",
+    "size": 6190,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_get_download_url.py"
+  },
+  {
+    "sha1": "29349e723fe1c668c2a82b356dfe52b5772214ed",
+    "size": 9754,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_get_upload_url.py"
+  },
+  {
+    "sha1": "3d974d5d74199f925fa7b1c057e445349cbd5203",
+    "size": 8064,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_list.py"
+  },
+  {
+    "sha1": "961eb88b5dcc7989d32540328c42e800b2ac12ed",
+    "size": 7651,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_list_uploaded_parts.py"
+  },
+  {
+    "sha1": "03ad49ea8d6a341d18d638f3093b5b02caea273b",
+    "size": 5606,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_multipart_upload.py"
+  },
+  {
+    "sha1": "e329e33b0feb97ee3ce690e5e22321d79f25a6a5",
+    "size": 14512,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_search_v2.py"
+  },
+  {
+    "sha1": "21599fadadb6d6757315a08142dd5ce45884dc9d",
+    "size": 6374,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_file_update.py"
+  },
+  {
+    "sha1": "04cac63679bcb75b0c56a3ada1c7c7e7db40dcac",
+    "size": 6382,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_create_outer_link_batch_task.py"
+  },
+  {
+    "sha1": "2538694d1a9f0a2c16242d380111dc679234c2f0",
+    "size": 8982,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_create_outer_link_batch_task_v2.py"
+  },
+  {
+    "sha1": "e316c64757ee3dd8c04e7e759d0b5396d376b690",
+    "size": 7063,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_create_spec_share_link.py"
+  },
+  {
+    "sha1": "4b2ea6942ce926e8995d58be1086dde8c47420a5",
+    "size": 9129,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_file_batch_copy_async.py"
+  },
+  {
+    "sha1": "efc92fc2384e519c9839a97ac446a7c94571b00c",
+    "size": 9177,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_file_batch_copy_sync.py"
+  },
+  {
+    "sha1": "3c2bdeea60c71201970bf773879281da412c6bf1",
+    "size": 7705,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_get_album_share_info.py"
+  },
+  {
+    "sha1": "b613a0af241ebf16f85be4e7bd588252e9f08141",
+    "size": 6731,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_get_content_info.py"
+  },
+  {
+    "sha1": "505bdede75049b6f30a55c6c54762dca721a908d",
+    "size": 8227,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_get_out_link.py"
+  },
+  {
+    "sha1": "fd88f9b44e1c6ef08a7347ea140b212900ff589a",
+    "size": 10139,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_get_out_link_info.py"
+  },
+  {
+    "sha1": "f4162c298f8603c0c7e9d428a8db25081ea8e075",
+    "size": 10571,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_get_out_link_new.py"
+  },
+  {
+    "sha1": "1cee47331cc8582523b60db52000d081b972ebf5",
+    "size": 4652,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_get_update_assets.py"
+  },
+  {
+    "sha1": "bb0efd683b8ad83984d2f4c596c0554851a8531b",
+    "size": 15811,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_personal_dynamic_query.py"
+  },
+  {
+    "sha1": "9efd5db389c80246d5acff17b3eb7448ef71bbff",
+    "size": 4958,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_photo_customization_add.py"
+  },
+  {
+    "sha1": "d489d1be07edd707230b81aa17ab3b515498558e",
+    "size": 5420,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_photo_customization_file_add.py"
+  },
+  {
+    "sha1": "39adc79d76005eaf0a2e8fba461601435d559818",
+    "size": 7214,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_photo_customization_file_list.py"
+  },
+  {
+    "sha1": "f99e220e5686f72adc8b1bad25e85ddbb02060c2",
+    "size": 6724,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_photo_customization_list.py"
+  },
+  {
+    "sha1": "9612ae69475e593a23d9549d81c9e59717b289b4",
+    "size": 5039,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_photo_customization_update.py"
+  },
+  {
+    "sha1": "569073de9737e3910e8c285b28106bd0dc3ad073",
+    "size": 9393,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_photo_organize_task.py"
+  },
+  {
+    "sha1": "4f75d1be285c8cc1edd34aa410c5935780c62e48",
+    "size": 5049,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_photo_organize_task_query.py"
+  },
+  {
+    "sha1": "49fb43c94ff44dc827906d071408377eaad3cc23",
+    "size": 7470,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_query_batch_task_detail.py"
+  },
+  {
+    "sha1": "6f1bfae1a8df23465c13ab9ee733d1315b170e32",
+    "size": 5190,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_reading_record_list.py"
+  },
+  {
+    "sha1": "e84fa86dac2205aed75e387bac23c580afe67024",
+    "size": 8373,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_search_ai_story.py"
+  },
+  {
+    "sha1": "c6e4e66e469d0ea573fd4e8c72588b21d86f1706",
+    "size": 8509,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_search_non_file_share_record.py"
+  },
+  {
+    "sha1": "d5a0066e45a36b991cc8e7b872c3031cdcd17d44",
+    "size": 9983,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_search_share_record.py"
+  },
+  {
+    "sha1": "e8aa1e68ea733697091cc7594b52d8d349fb014f",
+    "size": 12522,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_search_skill_file.py"
+  },
+  {
+    "sha1": "d937754367e63cceb3ca32b2abb329c2781fa174",
+    "size": 7924,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_search_subscribe_share_code.py"
+  },
+  {
+    "sha1": "c77e661ecf08b580f4243d4d15adf95841f71d35",
+    "size": 5639,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_story_memory_add.py"
+  },
+  {
+    "sha1": "dcdaff4795ac199b2fd236852b0dcba1ecf0f869",
+    "size": 6357,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_story_memory_file_list.py"
+  },
+  {
+    "sha1": "a03ecbe2fcca93e0db92c81c6ff5966932d9bce3",
+    "size": 6934,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_story_memory_intelligent_create.py"
+  },
+  {
+    "sha1": "7dcb58af33dcdb2ea0adadab55651ec89c6f734b",
+    "size": 7238,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_story_memory_list.py"
+  },
+  {
+    "sha1": "377f26b59b8e388b35633eecd60d42429a799bf1",
+    "size": 5391,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_story_memory_playlist_add.py"
+  },
+  {
+    "sha1": "d0985370d99f7853338c1e24c2fe5492c2203abf",
+    "size": 5694,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_story_memory_playlist_list.py"
+  },
+  {
+    "sha1": "de9729d4fdb8d0aac46acb39baa255cd152e602a",
+    "size": 5070,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_story_memory_update.py"
+  },
+  {
+    "sha1": "e0bce03ee29b429565841d8e0e61bc86db802751",
+    "size": 5436,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_sub_out_link.py"
+  },
+  {
+    "sha1": "291c9607a3c04d003b6e53ddff2e2cdac8829c4a",
+    "size": 6173,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_user_folder_query.py"
+  },
+  {
+    "sha1": "3e577c97ae3b9bcaeb968ba93f71839128375727",
+    "size": 6790,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/adapter_task_get.py"
+  },
+  {
+    "sha1": "6dad42c827d5c186746b23da8f05e58e05b4caa1",
+    "size": 4004,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/api_common.py"
+  },
+  {
+    "sha1": "1f6e4b13410df0a14a0343398ff0ebdb2f9bf168",
+    "size": 5372,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_agent_scope.py"
+  },
+  {
+    "sha1": "e1fd0ff2b41c9ceded3482b7c4ea280879184693",
+    "size": 4975,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_command_schemas.py"
+  },
+  {
+    "sha1": "2e2acf1afbefb063e1226d5462a25de36d8802ed",
+    "size": 23261,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_credential_store.py"
+  },
+  {
+    "sha1": "e1858710afef652193dff0bda11c28884429cbe6",
+    "size": 25398,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_idaas_clear_credentials.py"
+  },
+  {
+    "sha1": "88986fa26a46dbfedc66c7a6ce415ae9d09105da",
+    "size": 53374,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_idaas_common.py"
+  },
+  {
+    "sha1": "f11276d163fbf02dc0999acaad377f4abf8799e7",
+    "size": 17843,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_idaas_get_token.py"
+  },
+  {
+    "sha1": "f6fc6665f6a7624a904d159c821ae0f5182979f8",
+    "size": 22149,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_idaas_keychain_status.py"
+  },
+  {
+    "sha1": "0049bac7b4e20569f62d914dd7ecadd9959ce0d1",
+    "size": 20710,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_idaas_profile.py"
+  },
+  {
+    "sha1": "e61b64626e2ca8180c4a637b8f600ddd5f0fc586",
+    "size": 24920,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_idaas_unbinding.py"
+  },
+  {
+    "sha1": "3bf70bdbb78e335c880c4b75bf3f8b032888d23d",
+    "size": 677,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_profiles.json"
+  },
+  {
+    "sha1": "9a5186efb87822c52e9a918319647fbf6b621270",
+    "size": 5640,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_qr_image.py"
+  },
+  {
+    "sha1": "41a735b56ae119a1624869ab9e0c2a1280092975",
+    "size": 6156,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_reauthorize.py"
+  },
+  {
+    "sha1": "48921080d0585d89e996e93997314f05220e813e",
+    "size": 17203,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_scoped_keyring.py"
+  },
+  {
+    "sha1": "908c6e9b235ba3ef1a1ce4603718889e617a7ad5",
+    "size": 9511,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_secure_file.py"
+  },
+  {
+    "sha1": "1a65bc72dd3b8f787db7ac0ee63e89510462e454",
+    "size": 32483,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/auth_ticket_provider.py"
+  },
+  {
+    "sha1": "9188c9c3b7c8ab654b7b6d121ee41016737a818d",
+    "size": 348,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cm_cloud_activity_api.py"
+  },
+  {
+    "sha1": "cd688645e93b16c5b60cf01d98373d71b323db34",
+    "size": 228,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cm_cloud_agent_api.py"
+  },
+  {
+    "sha1": "47bd61703283333195900142271389311a200992",
+    "size": 450,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cm_cloud_album_api.py"
+  },
+  {
+    "sha1": "69baae4dd1d640c43214f33acfd4bfc8d367b5f0",
+    "size": 399,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cm_cloud_auth_api.py"
+  },
+  {
+    "sha1": "7c8bead5130bc6ff79050b79e035bfc8e0218454",
+    "size": 6223,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cm_cloud_batch_api.py"
+  },
+  {
+    "sha1": "f6b749c6fcfa9fa9c908f1ee0c5e1daa3cb9f000",
+    "size": 391,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cm_cloud_cli_api.py"
+  },
+  {
+    "sha1": "51d657e4d664f10abfb0caf41b0dea6583f98cbb",
+    "size": 437,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cm_cloud_files_api.py"
+  },
+  {
+    "sha1": "de3725c702ca7dcfbee9fe4e8ea5da12eb7d2ab7",
+    "size": 345,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cm_cloud_operation_api.py"
+  },
+  {
+    "sha1": "ff8690f5625cefe6724457c1ef20dfd894afbf83",
+    "size": 423,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cm_cloud_share_api.py"
+  },
+  {
+    "sha1": "1aac4fe6db1cd34bbf618c8a9f790e7fc9c05a6c",
+    "size": 289,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cmcloud.json"
+  },
+  {
+    "sha1": "b0709e02ae2871a05eb9d346c8de44e9fd6eeec0",
+    "size": 270,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cmcloud_adapters.py"
+  },
+  {
+    "sha1": "774b457cc5d711281951bde4a77ba82e3987ced9",
+    "size": 274,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cmcloud_auth.py"
+  },
+  {
+    "sha1": "c14c270e74eda224304be793f427fa340185ecef",
+    "size": 264,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cmcloud_core.py"
+  },
+  {
+    "sha1": "febfbf682203853db9c895f0513bdadb830ffb7b",
+    "size": 276,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cmcloud_validation.py"
+  },
+  {
+    "sha1": "5bb53e21a97cda252d08ebfd17247ede459ba2db",
+    "size": 272,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/cmcloud_workflows.py"
+  },
+  {
+    "sha1": "727f4d5483b6087067a088c22dc466397cae890a",
+    "size": 1102,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/command_activity.py"
+  },
+  {
+    "sha1": "e04f0b2bee82f30696cdc9bc4fec2e24135b281b",
+    "size": 203,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/command_agent.py"
+  },
+  {
+    "sha1": "d654c866f82c679f4e8d5975047ccf3eef8f8eac",
+    "size": 1610,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/command_album.py"
+  },
+  {
+    "sha1": "3a27e85f2821ecedcfe78e092f499c1d2c5342cd",
+    "size": 1532,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/command_auth.py"
+  },
+  {
+    "sha1": "a5f1706cfb503c34dbc0e9395c84d04b4db8d773",
+    "size": 1010,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/command_files.py"
+  },
+  {
+    "sha1": "aef2f2d31687a0eec178a801c5535bd069b2575d",
+    "size": 940,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/command_operation.py"
+  },
+  {
+    "sha1": "23aac423077b681585e9be608e70ac587bc93b8b",
+    "size": 1323,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/command_share.py"
+  },
+  {
+    "sha1": "866c891c32e97848d28cdcc3d18f3a5282965633",
+    "size": 8536,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_client_info.py"
+  },
+  {
+    "sha1": "4e5605ca46b55d829c075293f0ce825520e566a1",
+    "size": 15427,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_control_http.py"
+  },
+  {
+    "sha1": "78152b3f83af2c6d33a59d6627ab2109d846bf76",
+    "size": 41674,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_debug_log.py"
+  },
+  {
+    "sha1": "3c2f583361acc2001ba0fa80afedbe0e72f41d3c",
+    "size": 3879,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_dedicated_root_cache.py"
+  },
+  {
+    "sha1": "c8ace3b5ef297cc64b0a7df25e581590d3337f3b",
+    "size": 10139,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_device_info.py"
+  },
+  {
+    "sha1": "8511804c1ab6a007a144d9fd840442896c9472e9",
+    "size": 61712,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_executor.py"
+  },
+  {
+    "sha1": "fbc9d8f3a42aa7c9d239333fe9aa26539ad613e3",
+    "size": 2352,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_file_types.py"
+  },
+  {
+    "sha1": "e98e5e0ca06afc8a1d95a8043918a9f4b5a3968a",
+    "size": 9390,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_http_pool.py"
+  },
+  {
+    "sha1": "d4d66cebd7e0eb70e55b31713c3aaea0953dc0cf",
+    "size": 32482,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_main.py"
+  },
+  {
+    "sha1": "9bbcea90e0a65e2b65cbfda81c9e942d1e1a51ba",
+    "size": 38912,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_operation_ledger.py"
+  },
+  {
+    "sha1": "1ca3ffa3920b22b768e3f20798a45ee4462699cd",
+    "size": 26927,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_orchestrator.py"
+  },
+  {
+    "sha1": "2fe0cf46a23dca9a50afb0c0e124b96ae3af5215",
+    "size": 7118,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_platform_config.py"
+  },
+  {
+    "sha1": "56a17bfb0fccd4c8845348b250845bd7eff74f1c",
+    "size": 32521,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_registry.py"
+  },
+  {
+    "sha1": "6d17d808cffcc6be0dd87a390c5f1340983368fe",
+    "size": 13784,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_result.py"
+  },
+  {
+    "sha1": "d585b29f5c0e3827aeca7f609cad1a75655a4912",
+    "size": 2010,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_tls.py"
+  },
+  {
+    "sha1": "e790be4464431a1f8f6e14a2881f5bfa974cbd84",
+    "size": 21902,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_transport_curl.py"
+  },
+  {
+    "sha1": "90fb7ac19900d55b96a54837f1396bd506644dca",
+    "size": 1821,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/core_upstream_trace.py"
+  },
+  {
+    "sha1": "0b48332d06a9531c0abb905097ce0bfac5199a7b",
+    "size": 16295,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/dependency_bootstrap.py"
+  },
+  {
+    "sha1": "461cf99828b101e474bb98744e4bf749fb950542",
+    "size": 27792,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/validation_command_schemas.py"
+  },
+  {
+    "sha1": "667389968dc96b5bb01f9345467fb9c304a610a3",
+    "size": 3216,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/validation_file_name_rules.py"
+  },
+  {
+    "sha1": "7361a7fff0c0d8362bcf9a2213a21dc7e0ad9e46",
+    "size": 20312,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/validation_schema_validator.py"
+  },
+  {
+    "sha1": "eaaaea3a8429b90773dcd750b48e14adee33d69a",
+    "size": 1008,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/vendor_info.py"
+  },
+  {
+    "sha1": "6837abe36fb2f9c034e8bab38c178a75cd436fad",
+    "size": 46892,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/vendor_segno.py"
+  },
+  {
+    "sha1": "b80a6f00a80131459a91e9389c52dafaeea066bc",
+    "size": 1503,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/vendor_segno_LICENSE.md"
+  },
+  {
+    "sha1": "6025c56259f10383df2683fd817686ccb4e67fdb",
+    "size": 34205,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/vendor_segno_consts.py"
+  },
+  {
+    "sha1": "a45f08e691823a4da02b8e72fc287c6a6a0aabcd",
+    "size": 66054,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/vendor_segno_encoder.py"
+  },
+  {
+    "sha1": "4170d7aaf939a9a3c7b79c05b20a78eada032c27",
+    "size": 27055,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/vendor_segno_helpers.py"
+  },
+  {
+    "sha1": "caade3441dafd0c3cb622919c1622fa98d4f09ba",
+    "size": 9153,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/vendor_segno_utils.py"
+  },
+  {
+    "sha1": "8f7698499b8148da9aef5c832cd2a81161ad3ecd",
+    "size": 69003,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/vendor_segno_writers.py"
+  },
+  {
+    "sha1": "d0e919fb7d976f1bbca309de4e4205de056c50eb",
+    "size": 64630,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_common.py"
+  },
+  {
+    "sha1": "0f9e49fb995937f3d11fe4bf35130553e2579d0b",
+    "size": 12235,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s01_files_upload.py"
+  },
+  {
+    "sha1": "aed430cb3e1b20977ee4587a40c0291d604749d7",
+    "size": 11273,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s02_files_search.py"
+  },
+  {
+    "sha1": "7eeac3f3bb4acf0d803386e3ffcd937b5006995d",
+    "size": 4495,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s03_files_list.py"
+  },
+  {
+    "sha1": "1568f33f60695892dfae6e52a12deae43c49c8bb",
+    "size": 1346,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s04_files_mkdir.py"
+  },
+  {
+    "sha1": "c1779073d9503d3bfb4838432326a53b41608812",
+    "size": 11654,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s05_files_download.py"
+  },
+  {
+    "sha1": "e6d7bc4da892e417b8268ce298be8befb49df7cd",
+    "size": 9843,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s06_files_copy.py"
+  },
+  {
+    "sha1": "49190d3526eae9901c5fa4ade5944d0d80831c25",
+    "size": 739,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s07_activity_browse.py"
+  },
+  {
+    "sha1": "057da85fc460e7d261480532d18190907cac901e",
+    "size": 1536,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s08_activity_uploads.py"
+  },
+  {
+    "sha1": "73ad14bb716ab6c292c63cd23457746dcc37bdbc",
+    "size": 715,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s09_activity_share_saves.py"
+  },
+  {
+    "sha1": "ba694560a8be341a2a0a90207a9ce15d43d75f45",
+    "size": 1150,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s10_activity_group_saves.py"
+  },
+  {
+    "sha1": "92f7c0eb429fa38d34f7a7c330070739b22d4cfa",
+    "size": 631,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s11_activity_discover_saves.py"
+  },
+  {
+    "sha1": "1f33ea8678ce6e3d1c46d8954f022167f1729a89",
+    "size": 2734,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s12_activity_all_saves.py"
+  },
+  {
+    "sha1": "ad2f16845eb8f699d1a0970a54222e025e4a8f95",
+    "size": 5008,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s13_activity_reading.py"
+  },
+  {
+    "sha1": "a5a7eb9a3a8a256b286999f1a6c3edf4a704ba4c",
+    "size": 2786,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s14_files_info.py"
+  },
+  {
+    "sha1": "d6dfc8bf5b4073982274f16d70917da2c4ca64b2",
+    "size": 4896,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s15_activity_monthly_uploads.py"
+  },
+  {
+    "sha1": "f2bdcb917f1c5397c16ea3cc338fa7078409148d",
+    "size": 3248,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s16_share_create.py"
+  },
+  {
+    "sha1": "8ca76df517e82bf11674aaf313bdc71f70776b5d",
+    "size": 1564,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s18_share_subscribe.py"
+  },
+  {
+    "sha1": "061e6febd5d36c04ddee525792fd0aa84509285b",
+    "size": 1078,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s19_share_updates.py"
+  },
+  {
+    "sha1": "86a3b8416abb8fe6fd01b9686594045eddbb357c",
+    "size": 4876,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s20_share_save_updates.py"
+  },
+  {
+    "sha1": "e1163e365728e0d2c4ac7c875bb67229b792c9e3",
+    "size": 5039,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s21_share_save_selected.py"
+  },
+  {
+    "sha1": "b45fa3c7faea2da37ba1daeab565338150ebf381",
+    "size": 10983,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s22_operation_status.py"
+  },
+  {
+    "sha1": "8435f498dc700cea78aa8ca332f9fe6bcb0970b7",
+    "size": 5081,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s23_share_list_sent.py"
+  },
+  {
+    "sha1": "d5a659eed644bc0e0f7e827da7a6349bb9f8b6f8",
+    "size": 4287,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s24_share_list_subscriptions.py"
+  },
+  {
+    "sha1": "f5076f53b04cff5b06b457c53280b6e35221c0c4",
+    "size": 6206,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s25_share_browse.py"
+  },
+  {
+    "sha1": "7ede0df1b2b68418cc295ac5603089828a99e78e",
+    "size": 4397,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s26_album_search.py"
+  },
+  {
+    "sha1": "bd88c00cebc8fe14af4ef9244c4ed0bdba835e6f",
+    "size": 5344,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s27_album_list.py"
+  },
+  {
+    "sha1": "61ef6f0b97ea95ccdfa6712ea7860baf52f8a683",
+    "size": 3671,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s28_album_files.py"
+  },
+  {
+    "sha1": "c39b73b2e5a698a10e5ca4046aabc3c80b383114",
+    "size": 1602,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s29_album_create.py"
+  },
+  {
+    "sha1": "5f4a789a5b26332f002187a744b0e31b42732bd5",
+    "size": 3495,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s30_album_create_with_files.py"
+  },
+  {
+    "sha1": "f4d772617d928185628fcb95f81ac9bb7650dacf",
+    "size": 1933,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s31_album_add.py"
+  },
+  {
+    "sha1": "5791f85e8a5289aec9ea5a4781df3ec29b3f7cba",
+    "size": 2632,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s32_story_create.py"
+  },
+  {
+    "sha1": "9ec158c7df970e3b71085acbb7d35cb25e33b313",
+    "size": 4198,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s33_album_update.py"
+  },
+  {
+    "sha1": "0483a8c2bf6fb612d2d5f9de4902d45bad6cb07c",
+    "size": 4668,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s34_story_update.py"
+  },
+  {
+    "sha1": "5ce0293b09d8e5bd7e11f015b2c5911ac74092bd",
+    "size": 16551,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s35_album_share.py"
+  },
+  {
+    "sha1": "79bb1113f6867ef560092d783c84c1bc6b37cf0e",
+    "size": 1300,
+    "path": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s36_agent_info.py"
+  },
+  {
+    "sha1": "cda485d2ce1c23273b5ebc295a4f0c6ce154e0a7",
+    "size": 5702,
+    "path": "corps-archive/skills/cm-cloud/SKILL.md"
+  },
+  {
+    "sha1": "21f6639d30a696af1f7ade653fa9fcf813592ebe",
+    "size": 14397,
+    "path": "corps-archive/skills/come-up-with-a-business-idea/SKILL.md"
+  },
+  {
+    "sha1": "881511d54d3b11bd474f624e414cefa74c3ec586",
+    "size": 2384,
+    "path": "corps-archive/skills/comprehensive-web-application-development-with-security-and-performance-optimization/SKILL.md"
+  },
+  {
+    "sha1": "7efc20904916f86e1b91959a28717abdbb98f0c6",
+    "size": 13860,
+    "path": "corps-archive/skills/contract-review-max/SKILL.md"
+  },
+  {
+    "sha1": "9fabec4f93b5f1b6458e5f40571f291b659dfdca",
+    "size": 112,
+    "path": "corps-archive/skills/contract-review-max/_meta.json"
+  },
+  {
+    "sha1": "082fe5d9c526f22a3eb8707aaf92ff8eefbc329c",
+    "size": 7666,
+    "path": "corps-archive/skills/contract-review-max/references/合同审查要点清单.md"
+  },
+  {
+    "sha1": "9c4cb75a606e4426fea8895987d50426f30b0c49",
+    "size": 927,
+    "path": "corps-archive/skills/contract-review-max/references/报告数据模板.json"
+  },
+  {
+    "sha1": "cd484484ddd2e8e78e99184827f4c9c6244b77c2",
+    "size": 8972,
+    "path": "corps-archive/skills/contract-review-max/scripts/generate_report.py"
+  },
+  {
+    "sha1": "4156d8cd01cd3f8b2fb810302d07d0eccfe521cc",
+    "size": 1977,
+    "path": "corps-archive/skills/cross-platform-3d-app-development-master/SKILL.md"
+  },
+  {
+    "sha1": "d7ace2aa6c18af29d2a9b9194cff9c3a427da2c6",
+    "size": 3166,
+    "path": "corps-archive/skills/data-report-automation/SKILL.md"
+  },
+  {
+    "sha1": "cd38a5cd75c6b28ed758906dcde392d177826d33",
+    "size": 115,
+    "path": "corps-archive/skills/data-report-automation/_meta.json"
+  },
+  {
+    "sha1": "1ce9229fc78d115f8e0e0c506bae50558804064d",
+    "size": 712,
+    "path": "corps-archive/skills/data-report-automation/assets/报表模板说明.md"
+  },
+  {
+    "sha1": "ed8500ca892232490011334810600fadcf179609",
+    "size": 5728,
+    "path": "corps-archive/skills/data-report-automation/scripts/generate_report.py"
+  },
+  {
+    "sha1": "a95d5703c166229520eb5bdeb2c65b763d61d672",
+    "size": 7433,
+    "path": "corps-archive/skills/documentation-update-automation/SKILL.md"
+  },
+  {
+    "sha1": "2b88fa685eb54e2d4f502e765c1e89734af43ae3",
+    "size": 9216,
+    "path": "corps-archive/skills/dsh-upgrade-recovery/SKILL.md"
+  },
+  {
+    "sha1": "8bfd5ba89f0c4d016d0f8d83a0682523cfe5bc66",
+    "size": 5314,
+    "path": "corps-archive/skills/dual-review/SKILL.md"
+  },
+  {
+    "sha1": "4525500b5c9de83761caf6d494c9273c7b592993",
+    "size": 5752,
+    "path": "corps-archive/skills/editing-and-sound-craft/SKILL.md"
+  },
+  {
+    "sha1": "247b3b4788ebcbe321abbc1df51d6585219e2d9b",
+    "size": 1246,
+    "path": "corps-archive/skills/editing-improving-texts/SKILL.md"
+  },
+  {
+    "sha1": "0f89bed4762247860934a3a773b40eabe9416b32",
+    "size": 5200,
+    "path": "corps-archive/skills/excel-auto-zh/CHANGELOG.md"
+  },
+  {
+    "sha1": "0413c00b9d5d2a197a1062c41c6f03cf168a7a2d",
+    "size": 7017,
+    "path": "corps-archive/skills/excel-auto-zh/MARKETPLACE.md"
+  },
+  {
+    "sha1": "8e52767c1d3fa22f6cf14f8c5d80214fe986b896",
+    "size": 15205,
+    "path": "corps-archive/skills/excel-auto-zh/SKILL.md"
+  },
+  {
+    "sha1": "41e0c6c6872d569f77392df028a9f173c59faa4c",
+    "size": 106,
+    "path": "corps-archive/skills/excel-auto-zh/_meta.json"
+  },
+  {
+    "sha1": "e0f72fb15a2038b9816faa87056aea6fabdb651d",
+    "size": 4162,
+    "path": "corps-archive/skills/excel-auto-zh/references/formatting-standards.md"
+  },
+  {
+    "sha1": "41fbc2cf2a70dbb420da92bdc0df4f1eeb93fd87",
+    "size": 5037,
+    "path": "corps-archive/skills/excel-auto-zh/references/xlsm-parsing-guide.md"
+  },
+  {
+    "sha1": "0f4da13584e4c52f8c264444bc532819c679a494",
+    "size": 17590,
+    "path": "corps-archive/skills/excel-auto-zh/scripts/create_report.py"
+  },
+  {
+    "sha1": "745f7a8c6be8bfbbf30b66221babe90aaec2e2c4",
+    "size": 2675,
+    "path": "corps-archive/skills/excel-auto-zh/scripts/make_samples.py"
+  },
+  {
+    "sha1": "2025a0b0cef7cc426a45e2c097f65335168dbc9f",
+    "size": 14836,
+    "path": "corps-archive/skills/excel-auto-zh/scripts/merge_sheets.py"
+  },
+  {
+    "sha1": "bf50f6ac7bba9437f32f74e7b12deac79c6597cd",
+    "size": 27015,
+    "path": "corps-archive/skills/excel-auto-zh/scripts/parse_xlsm.py"
+  },
+  {
+    "sha1": "778499f7ebe9011e5eb04ab9d164dbf5d61b15a3",
+    "size": 11977,
+    "path": "corps-archive/skills/excel-auto-zh/scripts/xlsx_style.py"
+  },
+  {
+    "sha1": "eb3ee0e50eefdb3c918f4ef872313b4faca883f0",
+    "size": 1860,
+    "path": "corps-archive/skills/excel-auto-zh/templates/库存车龄分析.spec.json"
+  },
+  {
+    "sha1": "1a75846a4c2ccca20cd1f0ca57090095fbc65066",
+    "size": 1619,
+    "path": "corps-archive/skills/excel-auto-zh/templates/成本利润核算.spec.json"
+  },
+  {
+    "sha1": "001f9bb87354d9f0b7c8f30ff2a411bdc0184fcf",
+    "size": 1744,
+    "path": "corps-archive/skills/excel-auto-zh/templates/销售月报.spec.json"
+  },
+  {
+    "sha1": "a1484b0ff4c7f8e421d118c6284767eacbd829a9",
+    "size": 1043,
+    "path": "corps-archive/skills/explain-like-i-am-8/SKILL.md"
+  },
+  {
+    "sha1": "24d8d9427d9cefc4e88180f2f1c9165d3457dfd5",
+    "size": 3276,
+    "path": "corps-archive/skills/founder-reply/SKILL.md"
+  },
+  {
+    "sha1": "5d6c1e810e0464299876c933fbbd05d585de19d4",
+    "size": 1176,
+    "path": "corps-archive/skills/franchise-plan/README.md"
+  },
+  {
+    "sha1": "7ade6574c4267c915bc44a491fe0e7a10c6af49d",
+    "size": 6133,
+    "path": "corps-archive/skills/franchise-plan/SKILL.md"
+  },
+  {
+    "sha1": "783da090d961663fdaffa6eef8b12506f615d0f3",
+    "size": 107,
+    "path": "corps-archive/skills/franchise-plan/_meta.json"
+  },
+  {
+    "sha1": "03d72d41abba85adf67c1d992f0bd88efdad7b00",
+    "size": 20734,
+    "path": "corps-archive/skills/happywan-director/SKILL.md"
+  },
+  {
+    "sha1": "f922f5f3d2a142d1bdfab255e588558880332748",
+    "size": 6094,
+    "path": "corps-archive/skills/implementation-workflow/SKILL.md"
+  },
+  {
+    "sha1": "1e126811354fa0e3ab935e5af427baab5ccd51c2",
+    "size": 1470,
+    "path": "corps-archive/skills/incident-timeline-writer/SKILL.md"
+  },
+  {
+    "sha1": "8b0b83f6cad2212c62de6b194160a5d08b1613b3",
+    "size": 396,
+    "path": "corps-archive/skills/incident-timeline-writer/references/severity-rubric.md"
+  },
+  {
+    "sha1": "e3ec14931c002f972f780772a94ca80d63e60f38",
+    "size": 455,
+    "path": "corps-archive/skills/incident-timeline-writer/templates/incident-report.md"
+  },
+  {
+    "sha1": "feec4e82771b1bbb4a7eaa7c4d2fcbda35a5d604",
+    "size": 2073,
+    "path": "corps-archive/skills/incoming-message-decipherer/SKILL.md"
+  },
+  {
+    "sha1": "7840986dcee1ac8c9c601dcab3a6de0b004b8e35",
+    "size": 3285,
+    "path": "corps-archive/skills/inventory-supply-chain-alert-guoyiyi-ecom/SKILL.md"
+  },
+  {
+    "sha1": "adac0c3a86f25fb29a809fd48c483b754c43b342",
+    "size": 134,
+    "path": "corps-archive/skills/inventory-supply-chain-alert-guoyiyi-ecom/_meta.json"
+  },
+  {
+    "sha1": "e201dd9265e49ad0b1815774bf8cf5ed87cc3e9e",
+    "size": 355,
+    "path": "corps-archive/skills/inventory-supply-chain-alert-guoyiyi-ecom/agents/openai.yaml"
+  },
+  {
+    "sha1": "05dc49ed228f2b699d6e6c92341f35ecc207f4fe",
+    "size": 1039,
+    "path": "corps-archive/skills/inventory-supply-chain-alert-guoyiyi-ecom/references/example-task.md"
+  },
+  {
+    "sha1": "96eb08e689576d0d1456ecb1339022508807cc67",
+    "size": 755,
+    "path": "corps-archive/skills/inventory-supply-chain-alert-guoyiyi-ecom/references/field-checklist.md"
+  },
+  {
+    "sha1": "cc62278d51c6aafdb588f6a3068985215914cc88",
+    "size": 10360,
+    "path": "corps-archive/skills/jianying-create/SKILL.md"
+  },
+  {
+    "sha1": "75000dfdf7b0c85f29bb71ce83dcc4111fea2681",
+    "size": 152360,
+    "path": "corps-archive/skills/jianying-create/assets/doubao-jianying-feedback-qr.png"
+  },
+  {
+    "sha1": "df47f639022e14d55b6809f77f6d1166a05dfa7c",
+    "size": 21269,
+    "path": "corps-archive/skills/jianying-create/assets/icon.png"
+  },
+  {
+    "sha1": "729218334f994f4f4760b3f2c79888dbabc1bf0a",
+    "size": 6221,
+    "path": "corps-archive/skills/jianying-create/references/install-upgrade-and-support.md"
+  },
+  {
+    "sha1": "495dee3186b21d626cf4a0f50bf8f3e2f80855c9",
+    "size": 6420,
+    "path": "corps-archive/skills/jianying-create/references/interactions-and-cards.md"
+  },
+  {
+    "sha1": "18f3bca702a565c91e9bdea35d1cffe165a7527a",
+    "size": 5586,
+    "path": "corps-archive/skills/jianying-create/references/preview-and-export.md"
+  },
+  {
+    "sha1": "f2534d99b49d8814241d5e8f140d17ed63ff7241",
+    "size": 6040,
+    "path": "corps-archive/skills/jianying-create/references/routing-and-recipes.md"
+  },
+  {
+    "sha1": "a966376f54bed2ad9416557ae03e4bacb51b506f",
+    "size": 3812,
+    "path": "corps-archive/skills/jianying-create/references/safety-and-compliance.md"
+  },
+  {
+    "sha1": "d8af977eefc597baa58441be3478899ad73c900f",
+    "size": 6484,
+    "path": "corps-archive/skills/jianying-create/references/session-and-window.md"
+  },
+  {
+    "sha1": "2d434224386a4529555c6964828927196686bf49",
+    "size": 3114,
+    "path": "corps-archive/skills/karpathy-guidelines/SKILL.md"
+  },
+  {
+    "sha1": "6cbf11481763d6e72f165bc4d43975aa2eef7ece",
+    "size": 8054,
+    "path": "corps-archive/skills/kg-pricing-strategy/SKILL.md"
+  },
+  {
+    "sha1": "880e2d6494853c6c8bd1cb56a65ef6eae90a85e9",
+    "size": 112,
+    "path": "corps-archive/skills/kg-pricing-strategy/_meta.json"
+  },
+  {
+    "sha1": "84338de3a26d20835caad26b6f268bc10be1c3f2",
+    "size": 4679,
+    "path": "corps-archive/skills/kg-pricing-strategy/references/template.md"
+  },
+  {
+    "sha1": "7cf011f15d9515f2cf37c1e01ed048cc8ac5979f",
+    "size": 1183,
+    "path": "corps-archive/skills/language-editor/SKILL.md"
+  },
+  {
+    "sha1": "1b823fc6a3605d515fc309d1e53ee05bacd851e4",
+    "size": 5521,
+    "path": "corps-archive/skills/ledger-check/SKILL.md"
+  },
+  {
+    "sha1": "901e28efa0090f677ef7aa376ef923e295d77966",
+    "size": 4843,
+    "path": "corps-archive/skills/ledger-entry/SKILL.md"
+  },
+  {
+    "sha1": "a1651a6682da6b1c48d943cfc9b805c42a6e4cc3",
+    "size": 11002,
+    "path": "corps-archive/skills/material-sourcing-and-rights/SKILL.md"
+  },
+  {
+    "sha1": "7d88cc1bfd0b930d26ca1f9c6c72817ac9e98609",
+    "size": 25235,
+    "path": "corps-archive/skills/motion-graphics-packaging/SKILL.md"
+  },
+  {
+    "sha1": "2322ac746e34dd9e30c2b5dd9f722ef7f591607a",
+    "size": 4422,
+    "path": "corps-archive/skills/org-intel/SKILL.md"
+  },
+  {
+    "sha1": "041351dd75450e408b0c3ad086d95e33f1e63373",
+    "size": 2252,
+    "path": "corps-archive/skills/outgoing-message-proofreader/SKILL.md"
+  },
+  {
+    "sha1": "63a7178349ae39fbc39eff2ea3247497b9377290",
+    "size": 3917,
+    "path": "corps-archive/skills/photography-cinematography/SKILL.md"
+  },
+  {
+    "sha1": "8e1d81bbe21a469e24c22df779ba6e91f8ce8b0d",
+    "size": 7755,
+    "path": "corps-archive/skills/post-implementation-audit/SKILL.md"
+  },
+  {
+    "sha1": "c34d17b91fb95ae94d0a32bc24b4ae7092aaf6df",
+    "size": 3684,
+    "path": "corps-archive/skills/product-visual-design/SKILL.md"
+  },
+  {
+    "sha1": "a92d41dfeb76de37e10da6e998ac8447b266340e",
+    "size": 1884,
+    "path": "corps-archive/skills/professional-multilingual-email-writer/SKILL.md"
+  },
+  {
+    "sha1": "2ae8dfc1610dec611b60eaa01d03806298f9d300",
+    "size": 1980,
+    "path": "corps-archive/skills/project-evaluation-for-production-decision/SKILL.md"
+  },
+  {
+    "sha1": "a1e141eeb403a4d3dcd94f6d85fa69ab85275347",
+    "size": 8814,
+    "path": "corps-archive/skills/quotekit/SKILL.md"
+  },
+  {
+    "sha1": "7bc3fd9945d431583aed1c3aaa7a6a06e9749705",
+    "size": 101,
+    "path": "corps-archive/skills/quotekit/_meta.json"
+  },
+  {
+    "sha1": "5bcdbd076ccc13efcb53035282c8529122ac8136",
+    "size": 1799,
+    "path": "corps-archive/skills/requirement-analysis-and-planning-agent/SKILL.md"
+  },
+  {
+    "sha1": "35115299d95b8c8cdf3c6574506757d3592c57c0",
+    "size": 1235,
+    "path": "corps-archive/skills/sales-and-marketing-strategy/SKILL.md"
+  },
+  {
+    "sha1": "fc782919e82f3a16e7b9f41c263d250fd34a7c4a",
+    "size": 6903,
+    "path": "corps-archive/skills/sculta-3d-prototyping/SKILL.md"
+  },
+  {
+    "sha1": "bff5c72013e9376ac07f29f138dc71d63c4908cc",
+    "size": 1370,
+    "path": "corps-archive/skills/second-opinion/SKILL.md"
+  },
+  {
+    "sha1": "7f3c50821b52329e12153a94c0445d98a82b23b7",
+    "size": 4283,
+    "path": "corps-archive/skills/seo-fundamentals/SKILL.md"
+  },
+  {
+    "sha1": "f1c161f5ce75dc9dad657762ec87857db3040088",
+    "size": 2479,
+    "path": "corps-archive/skills/sniper-precision-debugging-skill/SKILL.md"
+  },
+  {
+    "sha1": "73f36785062e3cf3c22a38c1960c5f72f7014f07",
+    "size": 4506,
+    "path": "corps-archive/skills/social-account-profile/SKILL.md"
+  },
+  {
+    "sha1": "8499c07d6a7ed56e6b974fac9294ba2d72bae10d",
+    "size": 8350,
+    "path": "corps-archive/skills/social-browser-operations/SKILL.md"
+  },
+  {
+    "sha1": "2f907d054ce819287908788567ac4ab69a797359",
+    "size": 5409,
+    "path": "corps-archive/skills/social-content-learning/SKILL.md"
+  },
+  {
+    "sha1": "041937d234822cce57784dccd06084d354dc5d3a",
+    "size": 5442,
+    "path": "corps-archive/skills/social-content-preflight/SKILL.md"
+  },
+  {
+    "sha1": "5bd47b0888b8bdd509c16201f7aa5c05d1f20059",
+    "size": 2669,
+    "path": "corps-archive/skills/social-media-post-analyzer/SKILL.md"
+  },
+  {
+    "sha1": "7b8b0ea4d088b3026b2e57b8ebe33f3dad6fc890",
+    "size": 4374,
+    "path": "corps-archive/skills/social-topic-evaluation/SKILL.md"
+  },
+  {
+    "sha1": "c699ba7dc61c8e80ee7d37e9b5a7d218baa9016a",
+    "size": 1608,
+    "path": "corps-archive/skills/ticket-to-pr/SKILL.md"
+  },
+  {
+    "sha1": "0a034701fe3f952c38ce73532c4d4d10a8f057e7",
+    "size": 18083,
+    "path": "corps-archive/skills/video-production-routing/SKILL.md"
+  },
+  {
+    "sha1": "84859660e03881094334818d466e2d8e6279b4d0",
+    "size": 4055,
+    "path": "corps-archive/skills/web-application-testing-skill/SKILL.md"
+  }
+]

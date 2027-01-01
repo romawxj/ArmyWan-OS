@@ -1,0 +1,448 @@
+{
+  "schema": "armywan.v5.capabilities-status.v1",
+  "generated_at": "2027-01-01T06:11:45.993Z",
+  "generator": "tools/v5-capabilities-status.mjs",
+  "profile_inspected": "C:\\Users\\<user>\\.dsh\\profiles\\desktop",
+  "capabilities": [
+    {
+      "id": "codebase-memory",
+      "title": "codebase-memory",
+      "label": "codebase-memory",
+      "status": "connected",
+      "status_label": "已连接（DSH MCP · 实测查询/引用追踪）",
+      "connected": true,
+      "mcp_mounted": true,
+      "invocation_kind": "real_local_cbm_cli_query_trace_and_benchmark",
+      "overall_status": "three_gates_passed",
+      "blockers": [],
+      "note": "已连接（DSH MCP · 实测查询/引用追踪）. See docs/v5/phase1.md for scope and caveats.",
+      "evidence": [
+        "integrations/codebase-memory/registry.yaml",
+        "packages/codebase-memory/index.mjs",
+        "tools/codebase-memory.mjs",
+        "evidence/v5/phase1/mount/live-profile-snapshot.json",
+        "evidence/v5/phase1/codebase-memory/dsh-mcp-probe.json",
+        "evidence/v5/phase1/codebase-memory/benchmark.json",
+        "evidence/v5/phase1/codebase-memory/benchmark.log",
+        "evidence/v5/phase1/codebase-memory/query-createManualWorkOrder.json",
+        "evidence/v5/phase1/codebase-memory/trace-createManualWorkOrder.json"
+      ],
+      "repo_registered": true,
+      "real_invocation": true,
+      "gates": {
+        "repo_registered": {
+          "passed": true,
+          "evidence": [
+            "integrations/codebase-memory/registry.yaml",
+            "packages/codebase-memory/index.mjs",
+            "tools/codebase-memory.mjs"
+          ]
+        },
+        "dsh_mounted": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/mount/live-profile-snapshot.json",
+            "evidence/v5/phase1/codebase-memory/dsh-mcp-probe.json"
+          ]
+        },
+        "real_invocation": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/codebase-memory/benchmark.json",
+            "evidence/v5/phase1/codebase-memory/benchmark.log",
+            "evidence/v5/phase1/codebase-memory/query-createManualWorkOrder.json",
+            "evidence/v5/phase1/codebase-memory/trace-createManualWorkOrder.json",
+            "evidence/v5/phase1/codebase-memory/dsh-mcp-probe.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "agent-reach",
+      "title": "agent-reach",
+      "label": "Agent-Reach",
+      "status": "connected",
+      "status_label": "已连接（本地 CLI 技能 + 会话技能目录）",
+      "connected": true,
+      "mcp_mounted": false,
+      "invocation_kind": "real_local_agent_reach_cli_plus_web_search_fetch_sample",
+      "overall_status": "three_gates_passed",
+      "blockers": [],
+      "note": "已连接（本地 CLI 技能 + 会话技能目录）. See docs/v5/phase1.md for scope and caveats.",
+      "evidence": [
+        "packages/research/adapter.mjs",
+        "packages/research/index.mjs",
+        "packages/research/README.md",
+        "policies/research-channels.yaml",
+        "evidence/v5/phase1/agent-reach/session-skill-catalog.json",
+        "evidence/v5/phase1/mount/live-profile-snapshot.json",
+        "evidence/v5/phase1/research/real-brief.json",
+        "evidence/v5/phase1/research/real-brief.md",
+        "evidence/v5/phase1/research/raw/version.json",
+        "evidence/v5/phase1/research/raw/bilibili-search.stdout.txt",
+        "evidence/v5/phase1/research/raw/bilibili-read.stdout.txt",
+        "evidence/v5/phase1/research/raw/youtube-read.stdout.txt",
+        "evidence/v5/phase1/research/raw/youtube-subtitle.stdout.txt",
+        "evidence/v5/phase1/research/raw/web-search.stdout.txt"
+      ],
+      "repo_registered": true,
+      "real_invocation": true,
+      "gates": {
+        "repo_registered": {
+          "passed": true,
+          "evidence": [
+            "packages/research/adapter.mjs",
+            "packages/research/index.mjs",
+            "packages/research/README.md",
+            "policies/research-channels.yaml"
+          ]
+        },
+        "dsh_mounted": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/agent-reach/session-skill-catalog.json",
+            "evidence/v5/phase1/mount/live-profile-snapshot.json"
+          ]
+        },
+        "real_invocation": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/research/real-brief.json",
+            "evidence/v5/phase1/research/real-brief.md",
+            "evidence/v5/phase1/research/raw/version.json",
+            "evidence/v5/phase1/research/raw/bilibili-search.stdout.txt",
+            "evidence/v5/phase1/research/raw/bilibili-read.stdout.txt",
+            "evidence/v5/phase1/research/raw/youtube-read.stdout.txt",
+            "evidence/v5/phase1/research/raw/youtube-subtitle.stdout.txt",
+            "evidence/v5/phase1/research/raw/web-search.stdout.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shot-library",
+      "title": "shot-library",
+      "label": "shot-library",
+      "status": "connected",
+      "status_label": "已挂载并实测（本地镜头库，确定性输出）",
+      "connected": true,
+      "mcp_mounted": false,
+      "invocation_kind": "deterministic_local_shot_library_selection_not_model_output",
+      "overall_status": "three_gates_passed",
+      "blockers": [
+        "Selection drill is deterministic library output; no model-generated shots, and selected sample MP4 media is not checked into the repo."
+      ],
+      "note": "已挂载并实测（本地镜头库，确定性输出）. See docs/v5/phase1.md for scope and caveats.",
+      "evidence": [
+        "skills/pipelines/shot-library/SKILL.md",
+        "skills/pipelines/shot-library/LICENSE",
+        "integrations/dsh-armywan-v5/presets.js",
+        "evidence/v5/phase1/mount/live-profile-snapshot.json",
+        "evidence/v5/phase1/shot-library/drill.json",
+        "evidence/v5/phase1/shot-library/report.md",
+        "evidence/v5/phase1/shot-library/storyboard.json"
+      ],
+      "repo_registered": true,
+      "real_invocation": true,
+      "gates": {
+        "repo_registered": {
+          "passed": true,
+          "evidence": [
+            "skills/pipelines/shot-library/SKILL.md",
+            "skills/pipelines/shot-library/LICENSE",
+            "integrations/dsh-armywan-v5/presets.js"
+          ]
+        },
+        "dsh_mounted": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/mount/live-profile-snapshot.json"
+          ]
+        },
+        "real_invocation": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/shot-library/drill.json",
+            "evidence/v5/phase1/shot-library/report.md",
+            "evidence/v5/phase1/shot-library/storyboard.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "creator-skills",
+      "title": "creator-skills",
+      "label": "creator-skills",
+      "status": "connected",
+      "status_label": "已挂载并实测（本地技能样例，确定性输出）",
+      "connected": true,
+      "mcp_mounted": false,
+      "invocation_kind": "deterministic_local_creator_skill_contract_samples_not_model_output",
+      "overall_status": "three_gates_passed",
+      "blockers": [
+        "Samples are deterministic local fixtures following each SKILL.md contract, not LLM/media output. Real cover-image generation and real-audio SRT remain blocked on this host (see summary/environment evidence)."
+      ],
+      "note": "已挂载并实测（本地技能样例，确定性输出）. See docs/v5/phase1.md for scope and caveats.",
+      "evidence": [
+        "skills/creator-selected/hook-3s-script/SKILL.md",
+        "skills/creator-selected/viral-remake/SKILL.md",
+        "skills/creator-selected/bri-chinese-typeset/SKILL.md",
+        "skills/creator-selected/bri-cover-generate/SKILL.md",
+        "skills/creator-selected/bri-video-srt/SKILL.md",
+        "integrations/dsh-armywan-v5/presets.js",
+        "evidence/v5/phase1/mount/live-profile-snapshot.json",
+        "evidence/v5/phase1/creator-skills/summary.json",
+        "evidence/v5/phase1/creator-skills/environment-probe.json",
+        "evidence/v5/phase1/creator-skills/README.md",
+        "evidence/v5/phase1/creator-skills/hook-3s-script/sample.json",
+        "evidence/v5/phase1/creator-skills/viral-remake/sample.json",
+        "evidence/v5/phase1/creator-skills/bri-chinese-typeset/sample.json",
+        "evidence/v5/phase1/creator-skills/bri-cover-generate/sample.json",
+        "evidence/v5/phase1/creator-skills/bri-video-srt/sample.json"
+      ],
+      "repo_registered": true,
+      "real_invocation": true,
+      "gates": {
+        "repo_registered": {
+          "passed": true,
+          "evidence": [
+            "skills/creator-selected/hook-3s-script/SKILL.md",
+            "skills/creator-selected/viral-remake/SKILL.md",
+            "skills/creator-selected/bri-chinese-typeset/SKILL.md",
+            "skills/creator-selected/bri-cover-generate/SKILL.md",
+            "skills/creator-selected/bri-video-srt/SKILL.md",
+            "integrations/dsh-armywan-v5/presets.js"
+          ]
+        },
+        "dsh_mounted": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/mount/live-profile-snapshot.json"
+          ]
+        },
+        "real_invocation": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/creator-skills/summary.json",
+            "evidence/v5/phase1/creator-skills/environment-probe.json",
+            "evidence/v5/phase1/creator-skills/README.md",
+            "evidence/v5/phase1/creator-skills/hook-3s-script/sample.json",
+            "evidence/v5/phase1/creator-skills/viral-remake/sample.json",
+            "evidence/v5/phase1/creator-skills/bri-chinese-typeset/sample.json",
+            "evidence/v5/phase1/creator-skills/bri-cover-generate/sample.json",
+            "evidence/v5/phase1/creator-skills/bri-video-srt/sample.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "director-pipeline",
+      "title": "director-pipeline",
+      "label": "director-pipeline",
+      "status": "connected",
+      "status_label": "已挂载并实测（本地 7 阶段流水线）",
+      "connected": true,
+      "mcp_mounted": false,
+      "invocation_kind": "real_local_deterministic_director_pipeline_clean_and_kill_resume",
+      "overall_status": "three_gates_passed",
+      "blockers": [
+        "Produces a local SVG preview only; no MP4 export and no LLM/paid/external calls."
+      ],
+      "note": "已挂载并实测（本地 7 阶段流水线）. See docs/v5/phase1.md for scope and caveats.",
+      "evidence": [
+        "skills/pipelines/director/proposal.md",
+        "integrations/dsh-armywan-v5/skills/director-pipeline/SKILL.md",
+        "integrations/dsh-armywan-v5/presets.js",
+        "integrations/dsh-armywan-v5/roster.json",
+        "evidence/v5/phase1/mount/live-profile-snapshot.json",
+        "evidence/v5/phase1/director/drill-report.json",
+        "evidence/v5/phase1/director/run.log",
+        "evidence/v5/phase1/director/clean/run.json",
+        "evidence/v5/phase1/director/recovery/killed/run.json"
+      ],
+      "repo_registered": true,
+      "real_invocation": true,
+      "gates": {
+        "repo_registered": {
+          "passed": true,
+          "evidence": [
+            "skills/pipelines/director/proposal.md",
+            "integrations/dsh-armywan-v5/skills/director-pipeline/SKILL.md",
+            "integrations/dsh-armywan-v5/presets.js",
+            "integrations/dsh-armywan-v5/roster.json"
+          ]
+        },
+        "dsh_mounted": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/mount/live-profile-snapshot.json"
+          ]
+        },
+        "real_invocation": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/director/drill-report.json",
+            "evidence/v5/phase1/director/run.log",
+            "evidence/v5/phase1/director/clean/run.json",
+            "evidence/v5/phase1/director/recovery/killed/run.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "jianying",
+      "title": "jianying",
+      "label": "jianying",
+      "status": "blocked",
+      "status_label": "已挂载 · 运行不兼容（未实测）",
+      "connected": false,
+      "mcp_mounted": true,
+      "invocation_kind": "unverified_runtime_incompatible",
+      "overall_status": "blocked_runtime_incompatible",
+      "blockers": [
+        "MCP get_jianying_state reports installation.status=runtime_incompatible (resolved app 11.9.7.14887); userGuidance says the version lacks Hub Agent Host and must be updated. Updating requires explicit user confirmation; not done here.",
+        "No JianYing project/edit/export was performed."
+      ],
+      "note": "MCP get_jianying_state reports installation.status=runtime_incompatible (resolved app 11.9.7.14887); userGuidance says the version lacks Hub Agent Host and must be updated. Updating requires explicit user confirmation; not done here. No JianYing project/edit/export was performed.",
+      "evidence": [
+        "integrations/integrations-registry.yaml",
+        "packages/refine/jianying.mjs",
+        "schemas/v3/refine-jianying-export.schema.json",
+        "policies/refine-policy.yaml",
+        "evidence/v5/phase1/mount/live-profile-snapshot.json",
+        "evidence/v5/phase1/jianying/status.json"
+      ],
+      "repo_registered": true,
+      "real_invocation": false,
+      "gates": {
+        "repo_registered": {
+          "passed": true,
+          "evidence": [
+            "integrations/integrations-registry.yaml",
+            "packages/refine/jianying.mjs",
+            "schemas/v3/refine-jianying-export.schema.json",
+            "policies/refine-policy.yaml"
+          ]
+        },
+        "dsh_mounted": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/mount/live-profile-snapshot.json",
+            "evidence/v5/phase1/jianying/status.json"
+          ]
+        },
+        "real_invocation": {
+          "passed": false,
+          "evidence": [
+            "evidence/v5/phase1/jianying/status.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "openfilm",
+      "title": "openfilm",
+      "label": "openfilm",
+      "status": "connected",
+      "status_label": "已连接（DSH MCP · 握手/可达）",
+      "connected": true,
+      "mcp_mounted": true,
+      "invocation_kind": "real_openfilm_mcp_jsonrpc_handshake_and_dsh_tool_reachability",
+      "overall_status": "three_gates_passed_handshake_only",
+      "blockers": [
+        "Only MCP handshake, discovery and DSH tool reachability were exercised; no OpenFilm project was opened and no film, edit, export or paid media was produced."
+      ],
+      "note": "已连接（DSH MCP · 握手/可达）. See docs/v5/phase1.md for scope and caveats.",
+      "evidence": [
+        "packages/refine/openfilm.mjs",
+        "schemas/v3/refine-openfilm-registry.schema.json",
+        "policies/refine-policy.yaml",
+        "integrations/v5-capabilities/mcp-servers-bundle/cordis.patch.yml",
+        "evidence/v5/phase1/mount/live-profile-snapshot.json",
+        "evidence/v5/phase1/openfilm/dsh-mcp-probe.json",
+        "evidence/v5/phase1/openfilm/handshake.json"
+      ],
+      "repo_registered": true,
+      "real_invocation": true,
+      "gates": {
+        "repo_registered": {
+          "passed": true,
+          "evidence": [
+            "packages/refine/openfilm.mjs",
+            "schemas/v3/refine-openfilm-registry.schema.json",
+            "policies/refine-policy.yaml",
+            "integrations/v5-capabilities/mcp-servers-bundle/cordis.patch.yml"
+          ]
+        },
+        "dsh_mounted": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/mount/live-profile-snapshot.json",
+            "evidence/v5/phase1/openfilm/dsh-mcp-probe.json"
+          ]
+        },
+        "real_invocation": {
+          "passed": true,
+          "evidence": [
+            "evidence/v5/phase1/openfilm/handshake.json",
+            "evidence/v5/phase1/openfilm/dsh-mcp-probe.json"
+          ]
+        }
+      }
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "three_gates_passed": 6,
+    "repo_registered": 7,
+    "dsh_mounted": 7,
+    "real_invocation": 6,
+    "blocked": 1
+  },
+  "live_profile": {
+    "readable": true,
+    "all_presets_mounted": true,
+    "preset_count": 35,
+    "expected_preset_count": 35,
+    "missing_preset_ids": [],
+    "refs": {
+      "agentReach": true,
+      "shotLibrary": true,
+      "creatorSkills": true,
+      "directorPipeline": true,
+      "codebaseMemory": true,
+      "jianying": true,
+      "openfilm": true
+    },
+    "mcp_refs": {
+      "codebaseMemory": true,
+      "jianying": true,
+      "openfilm": true
+    },
+    "jianying_bundle": true,
+    "candidate_dirs": [
+      "C:\\Users\\<user>\\.dsh\\profiles\\desktop\\node_modules\\@armywan\\dsh-armywan-v5",
+      "C:\\Users\\<user>\\.dsh\\profiles\\desktop\\node_modules\\@armywan\\dsh-v5-mcp-servers"
+    ]
+  },
+  "mcp_config": {
+    "bundle": "integrations/v5-capabilities/mcp-servers-bundle",
+    "installed_in_live_profile": true,
+    "installed_rows_visible": [
+      "codebase-memory",
+      "openfilm"
+    ],
+    "expected_servers": [
+      "codebase-memory",
+      "openfilm"
+    ],
+    "note": "@armywan/dsh-v5-mcp-servers is linked in the live desktop profile; codebase-memory and openfilm rows are visible as live MCP refs."
+  },
+  "notes": [
+    "Generated read-only from repo evidence + live DSH profile inspection; no DSH profile file was modified by this generator.",
+    "A true gate requires evidence paths that exist; dsh_mounted additionally requires the installed profile to expose the capability. Agent-Reach mount is supported by the captured DSH session skill catalog (available_skills lists agent-reach).",
+    "Shot-library and creator-skills samples are deterministic local outputs, not model generations; see their evidence notes.",
+    "JianYing plugin is mounted but the runtime probe reports runtime_incompatible; real_invocation is false and no edit/export was performed.",
+    "OpenFilm has a real MCP handshake and DSH tool reachability only; no project or film was made."
+  ]
+}

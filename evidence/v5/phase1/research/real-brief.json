@@ -1,0 +1,499 @@
+{
+  "schema": "armywan.v5.research-brief.v1",
+  "generated_at_utc": "2027-01-01T05:37:56.756Z",
+  "question": "睡眠支撑类枕头（含智能可调枕）的公开内容框架与用户痛点线索是什么？用于 v5 内容/产品选题的假设生成，而非临床或市场结论。",
+  "method": {
+    "tool": "Agent-Reach",
+    "tool_version": "1.6.3",
+    "install_method": "uv",
+    "binary": "C:/Users/<user>/.local/bin/agent-reach.exe",
+    "channels_used": [
+      "bilibili",
+      "youtube",
+      "web"
+    ],
+    "mode": "live CLI calls; raw stdout saved then canonicalized by script",
+    "model_generated": false,
+    "summary": "5 条实时命令（bilibili read/search、youtube read/subtitle、web search），全部返回 ok；所有引用片段在对应内容归一化后逐字匹配。"
+  },
+  "commands": [
+    {
+      "id": "version",
+      "command": "agent-reach version",
+      "raw_file": "evidence/v5/phase1/research/raw/version.json",
+      "raw_sha256": "0da852631c502c5bd934c5c11d9091a83e2c9c9ad08845936f1101ed238e65e0",
+      "fetched_at_utc": "2027-01-01T05:37:30.456Z",
+      "ok": true,
+      "result": {
+        "version": "1.6.3",
+        "install_method": "uv"
+      }
+    },
+    {
+      "id": "bilibili-read",
+      "command": "agent-reach bilibili read BV11WUJzME7a",
+      "argv": [
+        "bilibili",
+        "read",
+        "BV11WUJzME7a"
+      ],
+      "fetched_at_utc": "2027-01-01T05:37:31.249Z",
+      "started_at_utc": "2027-01-01T05:37:31.249Z",
+      "finished_at_utc": "2027-01-01T05:37:34.578Z",
+      "exit_code": 0,
+      "ok": true,
+      "schema_version": 1,
+      "channel": "bilibili",
+      "action": "read",
+      "backend": "bili-cli",
+      "declared_elapsed_ms": 2575,
+      "attempts": [
+        {
+          "backend": "bili-cli",
+          "result": "ok"
+        }
+      ],
+      "item_count": 1,
+      "raw_file": "evidence/v5/phase1/research/raw/bilibili-read.stdout.txt",
+      "raw_bytes": 2579,
+      "raw_sha256": "bb516a03ea12297de185ac6a2968b1eee35d9b2c1749f8bd167b29bfd52c420e",
+      "stderr": null
+    },
+    {
+      "id": "bilibili-search",
+      "command": "agent-reach bilibili search 枕头 测评 推荐 --limit 10",
+      "argv": [
+        "bilibili",
+        "search",
+        "枕头 测评 推荐",
+        "--limit",
+        "10"
+      ],
+      "fetched_at_utc": "2027-01-01T05:37:34.582Z",
+      "started_at_utc": "2027-01-01T05:37:34.582Z",
+      "finished_at_utc": "2027-01-01T05:37:38.613Z",
+      "exit_code": 0,
+      "ok": true,
+      "schema_version": 1,
+      "channel": "bilibili",
+      "action": "search",
+      "backend": "bili-cli",
+      "declared_elapsed_ms": 3188,
+      "attempts": [
+        {
+          "backend": "bili-cli",
+          "result": "ok"
+        }
+      ],
+      "item_count": 10,
+      "raw_file": "evidence/v5/phase1/research/raw/bilibili-search.stdout.txt",
+      "raw_bytes": 6025,
+      "raw_sha256": "5ad6c088514be4473bd5c176c8dc391bee0dc9f43e1b8515b0d44f50b8f05572",
+      "stderr": null
+    },
+    {
+      "id": "youtube-read",
+      "command": "agent-reach youtube read 3hzYmkgK5Q4",
+      "argv": [
+        "youtube",
+        "read",
+        "3hzYmkgK5Q4"
+      ],
+      "fetched_at_utc": "2027-01-01T05:37:38.614Z",
+      "started_at_utc": "2027-01-01T05:37:38.614Z",
+      "finished_at_utc": "2027-01-01T05:37:45.660Z",
+      "exit_code": 0,
+      "ok": true,
+      "schema_version": 1,
+      "channel": "youtube",
+      "action": "read",
+      "backend": "yt-dlp",
+      "declared_elapsed_ms": 6326,
+      "attempts": [
+        {
+          "backend": "yt-dlp",
+          "result": "ok"
+        }
+      ],
+      "item_count": 1,
+      "raw_file": "evidence/v5/phase1/research/raw/youtube-read.stdout.txt",
+      "raw_bytes": 3521,
+      "raw_sha256": "c605b8324fbb7cae0876155ae17a9d1cd3d63edbeacf2ce893348e59528b635d",
+      "stderr": null
+    },
+    {
+      "id": "youtube-subtitle",
+      "command": "agent-reach youtube subtitle 3hzYmkgK5Q4 --lang en,en-orig",
+      "argv": [
+        "youtube",
+        "subtitle",
+        "3hzYmkgK5Q4",
+        "--lang",
+        "en,en-orig"
+      ],
+      "fetched_at_utc": "2027-01-01T05:37:45.661Z",
+      "started_at_utc": "2027-01-01T05:37:45.661Z",
+      "finished_at_utc": "2027-01-01T05:37:54.963Z",
+      "exit_code": 0,
+      "ok": true,
+      "schema_version": 1,
+      "channel": "youtube",
+      "action": "subtitle",
+      "backend": "yt-dlp",
+      "declared_elapsed_ms": 8406,
+      "attempts": [
+        {
+          "backend": "yt-dlp",
+          "result": "ok"
+        }
+      ],
+      "item_count": 1,
+      "raw_file": "evidence/v5/phase1/research/raw/youtube-subtitle.stdout.txt",
+      "raw_bytes": 6503,
+      "raw_sha256": "8640a7ab79a0ff35ffbb8f8b10103a17529619fcc4a4b9a4f3d4f557cd1b1e01",
+      "stderr": null
+    },
+    {
+      "id": "web-search",
+      "command": "agent-reach web search 智能睡眠抱枕 护颈 侧睡 支撑 测评 --limit 5",
+      "argv": [
+        "web",
+        "search",
+        "智能睡眠抱枕 护颈 侧睡 支撑 测评",
+        "--limit",
+        "5"
+      ],
+      "fetched_at_utc": "2027-01-01T05:37:54.964Z",
+      "started_at_utc": "2027-01-01T05:37:54.964Z",
+      "finished_at_utc": "2027-01-01T05:37:56.724Z",
+      "exit_code": 0,
+      "ok": true,
+      "schema_version": 1,
+      "channel": "web",
+      "action": "search",
+      "backend": "exa",
+      "declared_elapsed_ms": 892,
+      "attempts": [
+        {
+          "backend": "exa",
+          "result": "ok"
+        }
+      ],
+      "item_count": 5,
+      "raw_file": "evidence/v5/phase1/research/raw/web-search.stdout.txt",
+      "raw_bytes": 37838,
+      "raw_sha256": "584f855bc2bcfdeb946725b47725e2338ce36fbe86d0f21575a0191c20d831c7",
+      "stderr": null
+    }
+  ],
+  "channel_coverage": [
+    "bilibili",
+    "youtube",
+    "web"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "claim": "B站头部枕头测评视频（测评社，抓取时播放 117383）自述以“肌电仪实测 + 百人试睡 30 天”覆盖 58 款、30–3000 元枕头，并从贴合度、支撑力、透气性、舒适度四维筛出 4 款。",
+      "channel": "bilibili",
+      "evidence_type": "creator_claim",
+      "source": {
+        "title": "【年度枕头推荐】58款枕头世纪大PK！30-3000全价位覆盖，实验室实测+真人试睡30天，谁才是睡眠王者？枕头怎么选？失眠必看！枕头测评/记忆棉枕乳胶枕眠同学",
+        "author": "测评社",
+        "url": "https://www.bilibili.com/video/BV11WUJzME7a",
+        "published_at": null
+      },
+      "fetched_at_utc": "2027-01-01T05:37:31.249Z",
+      "content_hash": {
+        "algorithm": "sha256",
+        "value": "aa209c058fa433a873ea5b68ef4cdd7dea86129e99a1411dc8c7372a1fa5fae5",
+        "canonicalization": "sha256 of UTF-8 JSON.stringify(canonical item shown in this object's fields)"
+      },
+      "canonical_item": {
+        "channel": "bilibili",
+        "action": "read",
+        "url": "https://www.bilibili.com/video/BV11WUJzME7a",
+        "title": "【年度枕头推荐】58款枕头世纪大PK！30-3000全价位覆盖，实验室实测+真人试睡30天，谁才是睡眠王者？枕头怎么选？失眠必看！枕头测评/记忆棉枕乳胶枕眠同学",
+        "author": "测评社",
+        "published_at": null,
+        "text": "这可能是我们今年最较真的一期枕头评测！沉淀3年研发经验，集齐58款热门枕头，价格从30元到3000元全覆盖，记忆棉、乳胶、羽绒、棉花全材质一网打尽，经典老牌与热销新锐齐聚！ 肌电仪实测+百人试睡，从贴合度、支撑力、透气性、舒适度四个维度综合测评，最终筛选出4款最佳枕头。只为帮大家告别落枕、肩酸颈痛、半夜惊醒，踏踏实实睡个好觉！ 不管是全能深睡款、女生软糯款，还是工学分区枕、高支撑乳胶枕全都有，看完直接精准选枕！ 各款枕头参考入手价与直达链接，全部整理放在置顶评论里，有需求的朋友直接抄作业！"
+      },
+      "quote_fragments": [
+        "集齐58款热门枕头，价格从30元到3000元全覆盖，记忆棉、乳胶、羽绒、棉花全材质一网打尽",
+        "肌电仪实测+百人试睡，从贴合度、支撑力、透气性、舒适度四个维度综合测评，最终筛选出4款最佳枕头。"
+      ],
+      "quotes_display": "集齐58款热门枕头，价格从30元到3000元全覆盖，记忆棉、乳胶、羽绒、棉花全材质一网打尽 …… 肌电仪实测+百人试睡，从贴合度、支撑力、透气性、舒适度四个维度综合测评，最终筛选出4款最佳枕头。",
+      "raw_file": "evidence/v5/phase1/research/raw/bilibili-read.stdout.txt",
+      "raw_sha256": "bb516a03ea12297de185ac6a2968b1eee35d9b2c1749f8bd167b29bfd52c420e",
+      "caveat": "创作者在标题与简介中的自述；未独立验证样本来源、仪器与试睡设计。它是内容供给/营销话术证据，不是产品功效证据。"
+    },
+    {
+      "id": "F2",
+      "claim": "B站检索“枕头 测评 推荐”（limit 10）时，9/10 条结果标题直接围绕枕头；按播放量最高的为“【从夯到拉】锐评2026热门枕头！100-500全价位覆盖，真人试睡30天，看看谁谁更值得买？枕头｜枕头推荐｜枕头测评｜乳胶枕｜记忆棉枕｜亚朵｜眠同学深度测评”（4,125,246 次播放），标题主打全价位覆盖、真人试睡 30 天与“从夯到拉”锐评。",
+      "channel": "bilibili",
+      "evidence_type": "search_snapshot",
+      "source": {
+        "title": "【从夯到拉】锐评2026热门枕头！100-500全价位覆盖，真人试睡30天，看看谁谁更值得买？枕头｜枕头推荐｜枕头测评｜乳胶枕｜记忆棉枕｜亚朵｜眠同学深度测评",
+        "author": "枕头研究所",
+        "url": "https://www.bilibili.com/video/BV1Hm6yB8E2Q",
+        "published_at": null
+      },
+      "fetched_at_utc": "2027-01-01T05:37:34.582Z",
+      "content_hash": {
+        "algorithm": "sha256",
+        "value": "e2d69bb34be162bb36b00488ae086e34f874c3d2ba3be935b31b995312472f9d",
+        "canonicalization": "sha256 of UTF-8 JSON.stringify(canonical item shown in this object's fields)"
+      },
+      "canonical_item": {
+        "channel": "bilibili",
+        "action": "search",
+        "query": "枕头 测评 推荐",
+        "url": "https://www.bilibili.com/video/BV1Hm6yB8E2Q",
+        "title": "【从夯到拉】锐评2026热门枕头！100-500全价位覆盖，真人试睡30天，看看谁谁更值得买？枕头｜枕头推荐｜枕头测评｜乳胶枕｜记忆棉枕｜亚朵｜眠同学深度测评",
+        "author": "枕头研究所",
+        "published_at": null,
+        "play": 4125246,
+        "duration": "8:22"
+      },
+      "quote_fragments": [
+        "【从夯到拉】锐评2026热门枕头！100-500全价位覆盖，真人试睡30天，看看谁谁更值得买？枕头｜枕头推荐｜枕头测评｜乳胶枕｜记忆棉枕｜亚朵｜眠同学深度测评"
+      ],
+      "quotes_display": "【从夯到拉】锐评2026热门枕头！100-500全价位覆盖，真人试睡30天，看看谁谁更值得买？枕头｜枕头推荐｜枕头测评｜乳胶枕｜记忆棉枕｜亚朵｜眠同学深度测评",
+      "raw_file": "evidence/v5/phase1/research/raw/bilibili-search.stdout.txt",
+      "raw_sha256": "5ad6c088514be4473bd5c176c8dc391bee0dc9f43e1b8515b0d44f50b8f05572",
+      "caveat": "搜索排序、标题和播放量是抓取时快照，会随时间变化；标题为创作者自述，不代表独立评价。"
+    },
+    {
+      "id": "F3",
+      "claim": "YouTube“The Best Pillows for Neck Pain 2026 – Our Top 6 Picks!”（Sleep Doctor，发布 2026-07-30，抓取时播放 17,844）给出 6 款枕头，章节含“Best for Side Sleepers”“Best for Neck Support”，并声明由测试团队选品且存在联盟佣金披露。",
+      "channel": "youtube",
+      "evidence_type": "affiliate_content",
+      "source": {
+        "title": "The Best Pillows for Neck Pain 2026 – Our Top 6 Picks!",
+        "author": "Sleep Doctor",
+        "url": "https://www.youtube.com/watch?v=3hzYmkgK5Q4",
+        "published_at": "2026-07-30"
+      },
+      "fetched_at_utc": "2027-01-01T05:37:38.614Z",
+      "content_hash": {
+        "algorithm": "sha256",
+        "value": "5eafc1d72ea03c0db6824459838ee5a2fb5df01ab03f08921fa83e2161d75df9",
+        "canonicalization": "sha256 of UTF-8 JSON.stringify(canonical item shown in this object's fields)"
+      },
+      "canonical_item": {
+        "channel": "youtube",
+        "action": "read",
+        "url": "https://www.youtube.com/watch?v=3hzYmkgK5Q4",
+        "title": "The Best Pillows for Neck Pain 2026 – Our Top 6 Picks!",
+        "author": "Sleep Doctor",
+        "published_at": "2026-07-30",
+        "text": "⤵️ Click the links below for the latest discounts on the Best Pillows for Neck Pain of 2026! ⤵️ ✅ Saatva Latex Pillow: https://my.sleepdoctor.com/go/saatva-latex-pillow-best-pillows-for-neck-pain-2026-yt Click the link above to get the latest discount at Saatva! ✅ Layla Kapok Pillow: https://my.sleepdoctor.com/go/layla-kapok-pillow-best-pillows-for-neck-pain-2026-yt Click the link above to get the latest discount at Layla! ✅ Silk & Snow Pillow: https://my.sleepdoctor.com/go/silk-snow-pillow-best-pillows-for-neck-pain-2026-yt Click the link above to get the latest discount at Silk & Snow! ✅ Eli & Elm Side Sleeper Pillow: https://my.sleepdoctor.com/go/eli-and-elm-cotton-side-sleeper-pillow-best-pillows-for-neck-pain-2026-yt Click the link above to get the latest discount at Eli & Elm! ✅ Brooklyn Bedding Talalay Latex Pillow: https://my.sleepdoctor.com/go/brooklyn-bedding-talalay-latex-pillow-best-pillows-for-neck-pain-2026-yt Click the link above to get the latest discount at Brooklyn Bedding! ✅ Sweet Zzz Plant Based Pillow: https://my.sleepdoctor.com/go/sweet-zzz-plant-based-pillow-best-pillows-for-neck-pain-2026-yt Click the link above to get the latest discount at Sweet Zzz! Waking up with a stiff neck isn’t just annoying — it can ruin your whole day. The right pillow can make a huge difference, but with so many options out there, it’s hard to know which one will actually support your neck and keep your spine aligned. At Sleep Doctor, our team of mattress testing experts does the hard work of testing each pillow we can get our hands on. Join David Rubin, Sleep Doctor's Director of Product Testing, as he breaks down the top pillows of 2026 and explains who they are right for! Chapters: 0:00 The Best Pillows for Neck Pain of 2026! 0:39 Best Overall 1:23 Best Value 2:04 Most Comfortable 2:46 Best for Side Sleepers 3:23 Best for Neck Support 4:00 Balanced Support + Breathability 4:35 Outro 😴 Michael Breus, Ph.D., is a double board-certified clinical psychologist and sleep expert. He's been in practice since 1999 and helped thousands of patients improve their sleep. Dr. Breus has written five books on sleep and conducted over 1,000 interviews to the press and public. *Please note: When readers choose to buy our independently chosen editorial picks, we may earn affiliate commissions that support our work. #bestmattress #mattress #mattressreview #bestpillow"
+      },
+      "quote_fragments": [
+        "At Sleep Doctor, our team of mattress testing experts does the hard work of testing each pillow we can get our hands on.",
+        "we may earn affiliate commissions that support our work"
+      ],
+      "quotes_display": "At Sleep Doctor, our team of mattress testing experts does the hard work of testing each pillow we can get our hands on. …… we may earn affiliate commissions that support our work",
+      "raw_file": "evidence/v5/phase1/research/raw/youtube-read.stdout.txt",
+      "raw_sha256": "c605b8324fbb7cae0876155ae17a9d1cd3d63edbeacf2ce893348e59528b635d",
+      "caveat": "品牌联盟导购视频（简介含返佣链接），属编辑推荐/营销材料；不是独立临床或疗效证据。"
+    },
+    {
+      "id": "F4",
+      "claim": "同一视频在侧睡段落把 Eli & Elm Cotton Side Sleeper 描述为专为严格侧睡且颈肩紧张的人设计，并称可通过乳胶或记忆棉填充调整支撑以匹配体型。",
+      "channel": "youtube",
+      "evidence_type": "affiliate_content",
+      "source": {
+        "title": "The Best Pillows for Neck Pain 2026 – Our Top 6 Picks!",
+        "author": null,
+        "url": "https://www.youtube.com/watch?v=3hzYmkgK5Q4",
+        "published_at": null
+      },
+      "fetched_at_utc": "2027-01-01T05:37:45.661Z",
+      "content_hash": {
+        "algorithm": "sha256",
+        "value": "cfb28bfbe743fe60660911979092876da45b6725795305ebcb0bf8c243d24a76",
+        "canonicalization": "sha256 of UTF-8 JSON.stringify(canonical item shown in this object's fields)"
+      },
+      "canonical_item": {
+        "channel": "youtube",
+        "action": "subtitle",
+        "url": "https://www.youtube.com/watch?v=3hzYmkgK5Q4",
+        "title": "The Best Pillows for Neck Pain 2026 – Our Top 6 Picks!",
+        "published_at": null,
+        "text": "Waking up with a stiff neck isn't just annoying. It can ruin your whole day. The right pillow can make a huge difference, but with so many options out there, it's hard to know which one will actually support your neck and keep your spine aligned. In this video, I'm breaking down the best pillows for neck pain. These are pillows designed to relieve pressure, improve sleep posture, and help you wake up feeling rested instead of sore. Hi everyone, I'm David Rubin, director of product testing at Sleep Doctor. Whether you sleep on your back, side, or stomach, these picks are based on real comfort, durability, and support so you can finally say goodbye to neck pain at night. And if you're interested in any of the pillows on this list, I've got updated discount and promo codes in the description below. Let's jump in. If you're looking for one pillow that just does almost everything right, the Saatva Latex pillow is the one I keep coming back to. What I really like about it is the construction. You've got a shredded Talalay latex core in the center, which gives you responsive, durable support, and then an outer layer of down alternative fibers that add a plush, hotel style comfort. It's all wrapped in a breathable organic cotton cover. When I tested it, medium soft, but still supportive. My head didn't sink too far, and it held its shape really well overnight. That's huge for keeping your neck in neutral alignment. You can choose a standard loft for back or stomach sleeping, or a higher loft for side sleeping. I also appreciate that the cover and outer layer are machine washable, and it comes with a 45-night trial. For back and side sleepers who want plush comfort without losing support, this is my top overall pick. If you want something adjustable without spending a fortune, the Layla Kapok pillow is a great value. What makes this one stand out is the adjustable loft. You can remove or redistribute the fill to dial in that exact height and firmness that works for you. I always tell people, neck alignment is everything, and this pillow lets you really fine-tune it. Inside, it's a blend of shredded memory foam and natural Kapok fibers. That combination gives it a plush, almost airy feel, but with enough structure to support your head and neck. It also sleeps cooler than a lot of traditional memory foam pillows. I will say you may need a little trial and error to get the fill just right, but once you do, it's super versatile. For combination sleepers or anyone on a budget who still wants customization, this is a smart pick. If pure comfort is your priority, the Silk & Snow pillow really impressed me. This pillow has an adjustable shredded memory foam core blended with down alternative fill, all inside a breathable cotton shell. The result is a plush, cozy feel that still offers moderate support. When I tried it, it felt soft and inviting right away, but not so soft that my head bottomed out. I'd call it medium firmness overall, which makes it pretty versatile. Our testers across back, side, and combination sleeping all rated it highly for comfort. It just has that ahh factor when you lie down. One thing to keep in mind, there's usually a break-in period before returns are accepted, so give yourself time to adjust. If you're a backer combo sleeper who wants cushioning without sacrificing support, this one feels incredibly comfortable. If you're a strict side sleeper dealing with neck or shoulder tension, the Eli & Elm Cotton Side Sleeper Pillow was clearly designed with you in mind. What makes this pillow different is the shape. It has a recess center that creates space for your shoulder, which helps keep your neck in a neutral position instead of bending upward or collapsing downward. That design detail makes a real difference. It's also adjustable with fill options like latex or memory foam, so you can tweak the support level to match your body type. When I tested it, I immediately noticed how much better my shoulder felt compared to a traditional rectangular pillow. For dedicated side sleepers who struggle with neck strain, this targeted design can be a game changer. If your main concern is strong consistent neck support, I really like the Brooklyn Bedding Talalay Latex Pillow. Latex feels very different from memory foam. It's more responsive and buoyant. Instead of sinking in, your head feels gently lifted and supported. That responsiveness helps keep your neck from dipping out of alignment, which is key if you wake up stiff. It also sleeps cool. The breathable Tencel cover combined with naturally airy latex helps with airflow and moisture control. You can choose between low and high loft, so you can match it to your sleep position. If you're a side or back sleeper who prefers a supportive, slightly bouncy feel without heavy sink, this is a great choice. If you want something that lands right in the middle, not too plush, not too firm, the SweetZ plant-based pillow offers a really nice balance. It has a medium firmness and a well-proportioned loft that keeps your head aligned without pushing it too high. The plant-based down alternative construction promotes airflow and temperature regulation, which I noticed helped it sleep fairly cool. When I tested it, it felt supportive but still soft enough to be comfortable right away. I'd say this one works especially well for back sleepers and moderate loft side sleepers. If you're a strict stomach sleeper, it might feel a bit too plush. But for balanced support with good breathability, it's a very dependable option. That rounds out our picks for the best pillows for neck pain. Remember, we have discount links to all of these pillows down in the description below. Please let me know what you think in the comments, and be sure to subscribe for not only more sleep product reviews, but also tips and strategies to help you fall asleep and stay asleep all night. This is David Rubin, Sleepopolis."
+      },
+      "quote_fragments": [
+        "If you're a strict side sleeper dealing with neck or shoulder tension, the Eli & Elm Cotton Side Sleeper Pillow was clearly designed with you in mind.",
+        "It's also adjustable with fill options like latex or memory foam, so you can tweak the support level to match your body type."
+      ],
+      "quotes_display": "If you're a strict side sleeper dealing with neck or shoulder tension, the Eli & Elm Cotton Side Sleeper Pillow was clearly designed with you in mind. …… It's also adjustable with fill options like latex or memory foam, so you can tweak the support level to match your body type.",
+      "raw_file": "evidence/v5/phase1/research/raw/youtube-subtitle.stdout.txt",
+      "raw_sha256": "8640a7ab79a0ff35ffbb8f8b10103a17529619fcc4a4b9a4f3d4f557cd1b1e01",
+      "caveat": "口播/字幕来自含联盟返佣的视频；表达的是视频作者主张，未在独立样本上复测。字幕由 yt-dlp 获取，原句已做空白归一化后逐字匹配。"
+    },
+    {
+      "id": "F5",
+      "claim": "同一视频把“颈部对齐”作为选枕核心标准（“neck alignment is everything”），并把可精调支撑、透气 Tencel 枕套与透气乳胶用于解释气流和湿气控制。",
+      "channel": "youtube",
+      "evidence_type": "affiliate_content",
+      "source": {
+        "title": "The Best Pillows for Neck Pain 2026 – Our Top 6 Picks!",
+        "author": null,
+        "url": "https://www.youtube.com/watch?v=3hzYmkgK5Q4",
+        "published_at": null
+      },
+      "fetched_at_utc": "2027-01-01T05:37:45.661Z",
+      "content_hash": {
+        "algorithm": "sha256",
+        "value": "cfb28bfbe743fe60660911979092876da45b6725795305ebcb0bf8c243d24a76",
+        "canonicalization": "sha256 of UTF-8 JSON.stringify(canonical item shown in this object's fields)"
+      },
+      "canonical_item": {
+        "channel": "youtube",
+        "action": "subtitle",
+        "url": "https://www.youtube.com/watch?v=3hzYmkgK5Q4",
+        "title": "The Best Pillows for Neck Pain 2026 – Our Top 6 Picks!",
+        "published_at": null,
+        "text": "Waking up with a stiff neck isn't just annoying. It can ruin your whole day. The right pillow can make a huge difference, but with so many options out there, it's hard to know which one will actually support your neck and keep your spine aligned. In this video, I'm breaking down the best pillows for neck pain. These are pillows designed to relieve pressure, improve sleep posture, and help you wake up feeling rested instead of sore. Hi everyone, I'm David Rubin, director of product testing at Sleep Doctor. Whether you sleep on your back, side, or stomach, these picks are based on real comfort, durability, and support so you can finally say goodbye to neck pain at night. And if you're interested in any of the pillows on this list, I've got updated discount and promo codes in the description below. Let's jump in. If you're looking for one pillow that just does almost everything right, the Saatva Latex pillow is the one I keep coming back to. What I really like about it is the construction. You've got a shredded Talalay latex core in the center, which gives you responsive, durable support, and then an outer layer of down alternative fibers that add a plush, hotel style comfort. It's all wrapped in a breathable organic cotton cover. When I tested it, medium soft, but still supportive. My head didn't sink too far, and it held its shape really well overnight. That's huge for keeping your neck in neutral alignment. You can choose a standard loft for back or stomach sleeping, or a higher loft for side sleeping. I also appreciate that the cover and outer layer are machine washable, and it comes with a 45-night trial. For back and side sleepers who want plush comfort without losing support, this is my top overall pick. If you want something adjustable without spending a fortune, the Layla Kapok pillow is a great value. What makes this one stand out is the adjustable loft. You can remove or redistribute the fill to dial in that exact height and firmness that works for you. I always tell people, neck alignment is everything, and this pillow lets you really fine-tune it. Inside, it's a blend of shredded memory foam and natural Kapok fibers. That combination gives it a plush, almost airy feel, but with enough structure to support your head and neck. It also sleeps cooler than a lot of traditional memory foam pillows. I will say you may need a little trial and error to get the fill just right, but once you do, it's super versatile. For combination sleepers or anyone on a budget who still wants customization, this is a smart pick. If pure comfort is your priority, the Silk & Snow pillow really impressed me. This pillow has an adjustable shredded memory foam core blended with down alternative fill, all inside a breathable cotton shell. The result is a plush, cozy feel that still offers moderate support. When I tried it, it felt soft and inviting right away, but not so soft that my head bottomed out. I'd call it medium firmness overall, which makes it pretty versatile. Our testers across back, side, and combination sleeping all rated it highly for comfort. It just has that ahh factor when you lie down. One thing to keep in mind, there's usually a break-in period before returns are accepted, so give yourself time to adjust. If you're a backer combo sleeper who wants cushioning without sacrificing support, this one feels incredibly comfortable. If you're a strict side sleeper dealing with neck or shoulder tension, the Eli & Elm Cotton Side Sleeper Pillow was clearly designed with you in mind. What makes this pillow different is the shape. It has a recess center that creates space for your shoulder, which helps keep your neck in a neutral position instead of bending upward or collapsing downward. That design detail makes a real difference. It's also adjustable with fill options like latex or memory foam, so you can tweak the support level to match your body type. When I tested it, I immediately noticed how much better my shoulder felt compared to a traditional rectangular pillow. For dedicated side sleepers who struggle with neck strain, this targeted design can be a game changer. If your main concern is strong consistent neck support, I really like the Brooklyn Bedding Talalay Latex Pillow. Latex feels very different from memory foam. It's more responsive and buoyant. Instead of sinking in, your head feels gently lifted and supported. That responsiveness helps keep your neck from dipping out of alignment, which is key if you wake up stiff. It also sleeps cool. The breathable Tencel cover combined with naturally airy latex helps with airflow and moisture control. You can choose between low and high loft, so you can match it to your sleep position. If you're a side or back sleeper who prefers a supportive, slightly bouncy feel without heavy sink, this is a great choice. If you want something that lands right in the middle, not too plush, not too firm, the SweetZ plant-based pillow offers a really nice balance. It has a medium firmness and a well-proportioned loft that keeps your head aligned without pushing it too high. The plant-based down alternative construction promotes airflow and temperature regulation, which I noticed helped it sleep fairly cool. When I tested it, it felt supportive but still soft enough to be comfortable right away. I'd say this one works especially well for back sleepers and moderate loft side sleepers. If you're a strict stomach sleeper, it might feel a bit too plush. But for balanced support with good breathability, it's a very dependable option. That rounds out our picks for the best pillows for neck pain. Remember, we have discount links to all of these pillows down in the description below. Please let me know what you think in the comments, and be sure to subscribe for not only more sleep product reviews, but also tips and strategies to help you fall asleep and stay asleep all night. This is David Rubin, Sleepopolis."
+      },
+      "quote_fragments": [
+        "I always tell people, neck alignment is everything, and this pillow lets you really fine-tune it.",
+        "The breathable Tencel cover combined with naturally airy latex helps with airflow and moisture control."
+      ],
+      "quotes_display": "I always tell people, neck alignment is everything, and this pillow lets you really fine-tune it. …… The breathable Tencel cover combined with naturally airy latex helps with airflow and moisture control.",
+      "raw_file": "evidence/v5/phase1/research/raw/youtube-subtitle.stdout.txt",
+      "raw_sha256": "8640a7ab79a0ff35ffbb8f8b10103a17529619fcc4a4b9a4f3d4f557cd1b1e01",
+      "caveat": "创作者/导购视频观点；未提供对照试验数据，只能说明头部内容如何表述卖点。"
+    },
+    {
+      "id": "F6",
+      "claim": "2022 年新浪众测一篇小白鲸智能枕体验文称：枕头以 100μm 超薄压力传感器判断睡姿并自动调高；侧睡可调 4–14cm、仰睡 2–7cm；内置 5000mAh 电池；充放气声仅 23.1dB。",
+      "channel": "web",
+      "evidence_type": "third_party_user_review",
+      "source": {
+        "title": "睡眠差？也许是枕头的锅！小白鲸智能枕体验_原创_新浪众测",
+        "author": "Cool说数码",
+        "url": "https://zhongce.sina.com.cn/interface/article/view/146054/",
+        "published_at": "2022-09-09T00:00:00.000Z"
+      },
+      "fetched_at_utc": "2027-01-01T05:37:54.964Z",
+      "content_hash": {
+        "algorithm": "sha256",
+        "value": "5e6dfa9e41df1c5d447d40d15cc940e5ef17f3981b4c5c2d0af93263d1d960ee",
+        "canonicalization": "sha256 of UTF-8 JSON.stringify(canonical item shown in this object's fields)"
+      },
+      "canonical_item": {
+        "channel": "web",
+        "action": "search",
+        "query": "智能睡眠抱枕 护颈 侧睡 支撑 测评",
+        "url": "https://zhongce.sina.com.cn/interface/article/view/146054/",
+        "title": "睡眠差？也许是枕头的锅！小白鲸智能枕体验_原创_新浪众测",
+        "author": "Cool说数码",
+        "published_at": "2022-09-09T00:00:00.000Z",
+        "text": "Cool说数码 2022-09-09 12:58 ... 其实我也知道，除了对自己作息习惯要做出改变之外，最重要的是晚上睡眠问题一定要重视起来。期间我也尝试过传统的荞麦皮枕头和乳胶枕，前者太过生硬，侧睡舒服仰睡又太高了，后者则是容易掉渣、出现异味。 偶然间一位被颈椎问题困扰多年的老友推荐我使用小白鲸智能枕头，他告诉我这款产品不是普通的枕头，而是可以根据每个人定制最合理的枕头高度，晚上不管是侧睡和还是仰睡，枕头都能自动调节高度，一度都要上牵引的他用这款产品大大缓解了颈椎问题，所以我毫不犹豫就入手了，现在分享给大家这段时间的使用体验。 相信不少朋友跟我一样，家里有高低不同、材质不同的枕头，因为不同的身高、体重、年龄都会对枕头有着不同的需求，而枕头的作用也直接关乎了整晚的睡眠质量，枕头太高容易脊椎反弓、打呼噜等，枕头太低又会导致肩膀压力过大而腰酸背痛，时间长了容易脊椎侧弯。所以，不管是仰睡还是侧睡都要有合适的高度，这样睡眠才有质量，一觉醒来才能清醒解乏。 我们都知道，颈椎先天是有一定弧度的。所以晚上睡觉的时候，如果是仰睡那么枕头其实应该是一个相对低的高度才比较合理，这样可以更好地适配原生头部颈椎的弧度。如果枕头过高，那么“低头”的姿态就会给颈椎带来压力。如果是侧睡，较低的枕头无法有效支撑头颈，势必会给肩膀带来过大的压力，第二天肩膀酸痛也就不可避免了，长此以往甚至会出现脊椎侧弯的情况。 并且，晚上睡觉时候不可能一个姿势到天亮，一般晚上都要翻身15-30次，智能枕头能够在我们改变睡姿的时候自动调整高度，让颈椎整晚都处在一个舒服的状态。 小白鲸智能枕头在外观上与普通枕头没有太大区别，枕头的弧度非常贴合我们的颈部曲线。枕头前端这块薄薄的部分是整个枕头的感应区域，内置100μm超薄压力传感器，可以通过感应压力变化来判断睡姿，从而根据预设数值调节枕头高度。 枕套选用的是杜邦科技全棉材质，柔弹亲肤，触摸起来非常舒适，也不易变形起球，同时还加入了Polygiene抗菌剂，可以有效抑制葡萄球菌，即便是面部皮肤敏感的人群也可以放心使用。 不过还是建议多准备一个枕套备用，换洗起来也非常方便。 ... 打开之后可以看到内枕套有着密密麻麻的小气孔，便于内部排湿透气，干燥的环境也能有效抑制螨虫滋生。 虽然是充电设计，但是整个枕头看不到任何开关和按钮，只需要在第一次使用前，在小程序设定好高度就不用管了，很好上手。内置5000mAh的18650可充电电池，采用了V0级最高防火等级材料，3层结构保护，充电电压仅为3.7V，安全方面不用的安心，并且充电也很方便，充满可以连续使用半个月。 枕芯的材质也是非常关键的，就像前面说的荞麦皮枕头要硬一些，价格不菲的天然乳胶枕要软一些，而小白鲸智能枕头则是采用的美国亨斯迈记忆棉，这是宇航员返回地面的专用缓冲材料，足见品牌方在用料上有多么用心。 实际的睡眠体验中，根据自己身材设定好枕头参数之后，躺上去可以微微感觉到气囊在充气或放气，头部和颈部支撑都非常舒服。不像之前用过的乳胶枕太软导致头部支撑力度不足，颈部也会感觉不适。 在尝试不断翻身的测试中，会感觉到枕头由于感应到睡姿发生变化而不断进行自动充放气以调整高度。比如从仰睡转为侧睡时，你会感觉枕头的高度慢慢抬高，这样就能有效防止脊椎侧弯。从侧躺转为仰睡时，枕头也会自动降低高度从而保证我们的呼吸更为顺畅，也能在一定程度上缓解打鼾。 画面加速后，可以看到侧睡时枕头充气的全过程。由于其采用了迷你静音气泵及AirSilent呼吸式静音充放气技术，充放气声音仅有23.1dB，所以都是在不知不觉中完成了高度的调节。 以前睡觉经常出现侧睡耳朵压红的现象，自从使用了小白鲸智能枕头后明显感觉耳朵舒服多了。更科学的枕头高度智能管理，不同睡姿下都能让头部或面部获得一个舒适的支撑，不管是侧睡还是仰睡颈椎都能保持自然的弧度，一觉醒来神清气爽。 画面加速后，可以看到仰睡时枕头放气的全过程。当小白鲸智能枕感应区侦测到睡姿变化的同时，0.1ms即刻高速响应，配合小程序预设数据及时的调节枕头高度。 如果体格健壮，那么侧睡和仰睡高度肯定要高一些；如果体型偏瘦小，就要低一些。小白鲸智能枕侧睡可调节的高度范围是4-14cm，仰睡可调节的高度范围是2-7cm，可以满足大部分体型所需的枕头高度。 高度调节在小程序中通过简单的设置就能完成。在小程序中输入自己的身高、体重等数据，系统就会给出建议高度，并且可以根据自己实际的体验进行随时修改，很方便。 通过睡姿学习功能，还可以让枕头更熟悉我们的睡姿，让睡姿判断更加准确。 另外，小程序中还能对我们的睡眠时长、深睡浅睡、翻身次数等数据进行监测和记录，方便我们随时了解自己的睡眠情况。 我使用小白鲸智能枕头已经有一段时间了，这款产品让我再次感受到了什么叫科技改变生活。这段时间睡眠质量有了很大的改善，并且偶尔颈椎不舒服的毛病也没有了。不管是枕芯还是枕套都使用了高端的材质，还能根据睡姿自动调节高度，智能枕的睡眠体验的确不是普通枕头可以比拟的。 当然，这款枕头并不能代替医学牵引和药物，但是可以作为辅助手段来帮助你缓解颈椎不适、预防不良睡姿导致的颈椎疾病。就我的个人体验而言，小白鲸智能枕确实比我之前用过的荞麦枕头、乳胶枕头舒服很多，睡醒之后整个人的状态也好了不少，个人觉得非常值得推荐。 ---"
+      },
+      "quote_fragments": [
+        "晚上睡觉时候不可能一个姿势到天亮，一般晚上都要翻身15-30次，智能枕头能够在我们改变睡姿的时候自动调整高度，让颈椎整晚都处在一个舒服的状态。",
+        "内置100μm超薄压力传感器，可以通过感应压力变化来判断睡姿，从而根据预设数值调节枕头高度。",
+        "小白鲸智能枕侧睡可调节的高度范围是4-14cm，仰睡可调节的高度范围是2-7cm",
+        "内置5000mAh的18650可充电电池",
+        "充放气声音仅有23.1dB"
+      ],
+      "quotes_display": "晚上睡觉时候不可能一个姿势到天亮，一般晚上都要翻身15-30次，智能枕头能够在我们改变睡姿的时候自动调整高度，让颈椎整晚都处在一个舒服的状态。 …… 内置100μm超薄压力传感器，可以通过感应压力变化来判断睡姿，从而根据预设数值调节枕头高度。 …… 小白鲸智能枕侧睡可调节的高度范围是4-14cm，仰睡可调节的高度范围是2-7cm …… 内置5000mAh的18650可充电电池 …… 充放气声音仅有23.1dB",
+      "raw_file": "evidence/v5/phase1/research/raw/web-search.stdout.txt",
+      "raw_sha256": "584f855bc2bcfdeb946725b47725e2338ce36fbe86d0f21575a0191c20d831c7",
+      "caveat": "单篇 2022-09-09 新浪众测体验稿（作者 Cool说数码），非独立实验室、非同行评审；参数与体验为作者/品牌口径，本次未复测，不能当作性能结论。"
+    },
+    {
+      "id": "F7",
+      "claim": "知乎一篇自费购买并拆机的用户长帖报告可升降智能枕的局限：侧卧压感方案“对伸缩睡者无效，除非改为压感背心”；有人反馈充气声影响睡眠；长期忘充电可能因阀门泄气或气囊充满带来不适、提醒不显著。",
+      "channel": "web",
+      "evidence_type": "third_party_user_review",
+      "source": {
+        "title": "护颈（椎）升降枕 篇二：侧边压感智能枕能侧卧充气仰卧放气（但对伸缩睡者无效，除非改为压感背心） - 知乎",
+        "author": "alpha boy",
+        "url": "https://zhuanlan.zhihu.com/p/368407188",
+        "published_at": "2021-04-28T00:29:55.000Z"
+      },
+      "fetched_at_utc": "2027-01-01T05:37:54.964Z",
+      "content_hash": {
+        "algorithm": "sha256",
+        "value": "e3b32b4f32ae6872a45e83b4f49d4005d7471b73a7b48263aa9567bf2400728e",
+        "canonicalization": "sha256 of UTF-8 JSON.stringify(canonical item shown in this object's fields)"
+      },
+      "canonical_item": {
+        "channel": "web",
+        "action": "search",
+        "query": "智能睡眠抱枕 护颈 侧睡 支撑 测评",
+        "url": "https://zhuanlan.zhihu.com/p/368407188",
+        "title": "护颈（椎）升降枕 篇二：侧边压感智能枕能侧卧充气仰卧放气（但对伸缩睡者无效，除非改为压感背心） - 知乎",
+        "author": "alpha boy",
+        "published_at": "2021-04-28T00:29:55.000Z",
+        "text": "# 护颈（椎）升降枕 篇二：侧边压感智能枕能侧卧充气仰卧放气（但对伸缩睡者无效，除非改为压感背心） alpha boy 成功拆机清过几台笔记本的灰,也酸洗坏过热水器,分享经验不包对 08:13 2025-10-4追加：现在智能枕插电也没有充气声了，电池版的插电用似乎还是不行，大概是类似电动剃须刀的原理？强制用电池来减少触电风险？ 11:24 2025-9-20追加：发现长期忘充电的适高智能枕，虽然插电后没有滴滴滴三声提示音，但是多等一会儿后也有充气声，所以估计可以插电用，上次刚开始没提示音我还以为坏了，纯属误会。看来其有两种提醒机制，一种是短期忘充电，会充满气囊让人早起不舒服，提醒充电；但长期忘充电，常开式电磁阀没有电力维持了，会漏光气提醒充电，但感觉不显著。 另外直插电版的美梦宝有人反馈比适高声音大，但适高也有个别人反馈充气声音影响睡眠，所以对于听觉特别敏感的人，还是要买退货运费险套着更大的枕套试用的。 16:01 2025-8-1追加：4、5年后电池充不进去电，内置电池的智能枕就没法用了。所以删除内置电池的卡片了。感觉还是直插电的可靠而且廉价。 问了下天猫客服，中控换新229元，睡姿传感器159元，枕芯换新129元……晕哪，等于换电池必须中控全换，客服说电池在中控里…… 创作立场声明：自费在闲鱼买的二手适高，半年后疑似故障免费以旧换新，然后刷了新版ROM，也算没有直接拿赠品吧，哈哈。其他的只能搜集网上资料云评测了，千儿八百的枕头不可能都买一遍的。 书接上回，既然各式各样的弹簧枕要么刚性太大压不下去，要么应力松弛升不起来： 护颈（椎）升降枕 篇一：4种蓄力（压簧或拉簧加杠杆滑轮组）升降枕，压得下去就升不起来，反之亦然，只能凑合用压簧阵列式 我就只好去尝试淘宝推送的电子升降枕类产品了。 ## 侧边压力感应电动充放气智能枕 这种国内最早做的上回说过就是适高智能枕了，根据其官方在 Kickstarter上提供的拆机图（ The World's First Auto-adjustable Pillow for Neck Protection），可以发现它是在一侧布置了压力感应条（我猜就是100微米薄膜力敏电阻，毕竟像日本防干烧燃气灶的SI传感器，后来看小米旗下的云米出的仿制品的介绍里，就直接说是芝浦热敏电阻~~感应之后的电信号变化，可能也就是电阻变化实现起来比较容易？）。 言归正传，用其能检测出人的睡姿变化，然后用内置的简单处理器决策是充气还是放气。充气时用的是悬挂在隔音舱里的专利低噪气泵（不知道是否隔膜泵？参考专利网站资料：一种用于高度调节枕头中的静音充气结构）： 最新版本的噪音据说就23.1分贝（早期机型好像比这个数据高，不过充气速度似乎也快2倍？其实就算是早期机型，我尝试用手机分贝检测app去测，发现也根本无法引起数值波动的，因为还没有我家客厅里的冰箱压缩机或窗外呼啸的风等事物产生的背景噪音大）。 然后其储存气体的气囊，也是有专利的 TPU多层扁平气囊，似乎是能让升降过程更加平稳均匀，且又不需要使用可能会感觉硌人的铝合金托板？参考专利网站页面：一种高度调节枕头使用的气囊和高度调节枕头 大致效果如下图（估计厂家是用了16倍速充气测试的，要真这么快肯定不是23.1分贝的噪音了，标题里那个动态图其实也是加速播放的，因为我自己的体验是用最新版ROM固件，标准高度下充满还是得3分钟的）： 不过放气则是直接用的电磁阀，貌似TPU材料有弹性所以放气过程不需要气泵参与？总之这些描述的科技感十足，相当让人心动，所以我后来就在闲鱼买了个四折的1代机（个人猜测的1代，其实众筹网站上还有0代的原型机呢）。到货后就迫不及待地用5kg的大米测试一下它的升力（删除了2次偶数帧，近似于4倍速播放吧）： 看起来效果不错？接下来我又测试了半年，让老妈当受试者（因为一开始是通过打呼噜时间来确定对睡眠的影响的，而我不打呼噜），同时用了呼噜检测app（靠录音分析声音大小来判断人是否打呼噜的应用），以分析1代机对睡眠的影响，对照物，是老妈被楼下经常请老人吃饭的一个卖保健品的公司推销的800块的B型枕。初步的结果如下： 怎么说呢，从计数效率（两个比率直接相减）上看，标准高度的1代适高，相对于B型枕矮的那一侧，减少了4.26%的打呼噜时间，但似乎也减少了18.12%的睡眠时间？而把最高和最低充气高度都降低一点的适高，相对于B型枕高的那一侧，减少了老妈1.65%的打呼噜时间，也增加了6.69%的睡眠时间，好像有点用？ 呃，需要说明的是老妈有时午睡没有去开检测app，而晚上她并不是一直睡到天亮，而是会在凌晨起来练气功，所以看起来有好多天睡眠时间都很短…… 【04:43 2021-4-29追加：其实用我老妈的打呼噜时间来做的测试未必很准，因为可能我半夜起来打开冰箱用微波炉热东西吃产生的噪音，也被手机app录进去了，导致误判为打呼噜，最后结果产生了误差也难说~~只能说仅供参考吧。】 总之睡1代机很难说一定比睡矮侧的B型枕更好，后来老妈烦了，懒得试验了，我才开始试睡，之后陆陆续续发现了一些问题，计有： 1、移位睡误放气，先在边缘侧卧然后转到居中侧卧时会误放气且不充气；2、趴着睡时会误充气；3、垫（着裹住肩膀的）被（子）睡时，会在侧卧后不充气（因为分散了压力？）；4、横（着手)臂(侧）卧时，胳膊压在压感条上也会导致不充气；5、仰卧时双手举着手机看小说会误充气~~ 6、夏天用有些闷热；7、斜侧卧时无法像我想得那样AI自适应，充气到一半高度（想太美了~~）；8、没电时会持续充气到最大高度，立即充电也不能立即放气只能从侧卧开始入睡；9、连接安卓4.4.4里的低版本微信中的小程序总是不成功；10、最大的问题是半年后疑似管线漏气，侧卧时无限充气…… 在知乎则有个网友听我提过这个产品后买了一台，然后他有伸缩睡的奇特习惯，睡着睡着就把压感条给弯折了，导致始终充气，结果花了40运费给退了。悲剧。当时以为又上当了。 不过，没多久适高开出来天猫店了，我就问他们的客服能否发个类似自行车补胎的维修视频给我，好让我尝试自己用502胶水修一下？没想到他们说可以用顺丰到付发过去免费换新，个人感觉换来的是2代机。新版本从硬件上看似乎就是记忆棉打了孔，改善了问题6闷热（但偶尔能听到一点TPU气囊放气后折叠的类似塑料袋的声音，而且里面的枕套也不方便拆了）。 软件上，乍一看就是修正了以前的一些微信小程序里的文字标示错误（如充气灵敏度的数字越高越容易充气，一开始是写反了的，哈哈）……恰好我的旧手机也坏了，换了新的小米max3，之后微信小程序和适高之间的连接就正常了。可以调节充气灵敏度了，而且看起来2代适高ROM里的固件本身也有升级。 像问题2趴着睡和5仰卧时举着手机看小说时误充气的现象减少了。然后调高充气灵敏度到12级，问题1移位睡、3垫被睡和4横臂睡不充气都改善了，不过调到15级充气灵敏度时反而会仰卧也充气，感觉是个没意义的档位？ 就这样，又过了几个月，和他们聊天时得知可以下载内测版的小白鲸小程序了，就试了下，里面有刷ROM升级枕头固件的功能（虽然也有个刷完后不会提示是否成功的小问题，但再往后的版本能提示正在重启了）： （从这个示意图里看，适高的枕面不是平的，而是有符合人体生理曲线的弧度。另外内测版小程序里还有个奇葩问题，保修期限怎么到2121年了？哈哈。一般就2年，有段时间有评论行数每多一行加一个月，最多12个月的活动，后来好像是改成送额外枕套的活动了？需要注意的是那个纳米银枕套老不洗还是会发黑的~~） 言归正传，刷机后，15级灵敏度下仰卧也充气的问题解决了，其他一些误充气和误放气现象似乎又进一步减轻了，而且还多了每天深度睡眠时间的统计功能（可惜不能离线缓存）： 可选的仰卧充气高度也多了一档+1.5厘米（其实升级后增加的更多的是侧卧时降低高度的档位）： 这真不错诶，好像我这个2代机和3代机比，就差一些针对宽肩膀用户的颈椎支撑条了？（可惜没发现这个条有单卖的，也许可以去定制3厘米的50D高密度海绵垫来替代？） 总之，适高确实不是做一锤子买卖的，一直在持续开发和改进固件。呃，要注意的是真要买的人得先用他们的小程序分析一下按自己的身高体重要选哪个型号，像衣服一样有大小的，早期的参考数据是这样的： （就这组数据秒杀了一堆弹簧枕，因为绝大部分弹簧枕连自己的高度是多少厘米都不标的。） 后来又有了S+、M+、L+三个中间型号，所以得按需选枕，不要选错了（而且现在好像也没有30天无理由退货服务了，只有7天了……后来变成90天内退货负担199损耗费的模式了。进天猫后价格翻倍了）。 （如果觉得贵，要么像我一样买二手的半价机，再去刷新版固件，以及买个新枕套——其实旧的我也试过洗衣机标准洗没破……不过洗多了确实会破~~进天猫后枕套价格也翻倍了？ ... ## 压力感应背心电动充放气升降枕 抱歉，从这个产品开始只能云分析了，毕竟不可能都买，而且这个压感背心版淘宝上现在搜不到了。据说它是河南一个按摩店老板发明的，参考专利页面：自动升降枕头 从网上搜到的视频（关键词是“按摩店老板发明自动升降枕头，自动调节舒适高度，一周买200个”）里看，似乎就是单一气囊，用铝合金板来分散压力的？不知道用户会不会觉得硬？ 从专利文档来分析，它的特点是随机配送一个力敏电阻背心或者腰带，睡觉时直接穿在身上，然后不管用户怎么伸缩，总能检测到睡姿的，因此哪怕头只接触了一小半的枕头也有效。而且因为它的气泵是外置的，意味着就算噪音大，也可以通过加长气管放到远处的方法来隔音： 再加上枕头看着比适高窄和短，充气速度快到不可思议，好像就11秒？比美国首创这玩意的 Innolabs公司的原始设计30秒还快（需要说明的是，为了符合上传的动态图不得大于8MB的要求，下面的图其实删除过几次偶数帧等于也是加速播放的）： 只是其价格也贵得离谱，印象中淘宝还有卖的时候电动版要1398（送些止疼的药物？还有个798的是手动充气固定高度版）……因为看不出来它有用蓝牙连接微信小程序以精确调节充气高度等功能，感觉性价比偏低，除非是有伸缩睡习惯的人要去考虑（视频里有其联系方式），对其他人并不推荐。 ## 气压检测电动充放气升降枕 这个产品叫美梦宝，乍一看和睡眠拾光、心月升降枕之类的淘宝推送的适高山寨版差不多，连侧边力敏电阻条都有，无非就是类似压感背心升降枕那样也是气泵外置，估计可以降低成本隔离噪音： 甚至从专利网站上搜索到的描述也差不多，有压力感应条的，参考：自动调整高度的充气枕头垫 但是，和他们的客服聊天时，其介绍说那是他们的1代机，2代机改了原理了，是纯气压检测，枕头内部已经没有电路了？还发了个照片作证据： 咦咦咦咦咦？奇怪了，那么那个疑似力敏电阻条的部分，莫非里面其实是很薄的气管？插头里的三根管子，是通过分析里面的气体流速来估测用户是在仰卧还是侧卧吗？那能否实现只对3分之1的气囊充气来提升充气速度啊？或者只是2代机上市后没有及时修改掉1代机的文案？ 假设它真的是对枕头的整体受力做分析的，那么它也是有可能去应付有伸缩睡习惯的用户的（只要最后都能伸回原位）。 另外他们似乎没有内置充电电池，貌似是用笔记本电脑上的那种变压器去直接供电的，所以省掉了一些硬件，价格便宜70，也算一个小优点吧。当然类似压力感应背心升降枕的高速充气的特色，我估计他们也有。 差点忘了说了，如果用户的脖子比较长，则这种气泵外置的机型还有个优点是不容易硌到用户的头，不过适高的工程师也可以应用户要求临时组装一个气泵外置的样机供使用。 ... 【13:48 2023-2-20追加： 知乎有网友去买了气压检测的机器试了试，发现是侧边条里有睡姿检测气囊，所以还是依赖侧边条的。晕。难怪其客服最后说对伸缩睡、悬空睡的人也可能无效……不过如果是气囊，则伸缩睡时复位到原位后，反而窝弯力敏电阻条导致枕头始终充气的问题应该可以避免。】 ... ## 总结 如果没有伸缩睡（或悬空睡）的问题，平时也不会有斜侧卧之类的特殊睡姿，且脖子痛的问题比较严重的话，可以考虑下适高智能枕了，开发了6年多相对比较成熟。 而且弹簧枕类产品除了以前说的要么刚性太大压不下去，要么用久了容易应力松弛外，还有个问题就是边缘缺乏支撑，翻身到边缘时总有点头在向外面滑落的感觉： （自己给自己拍，居然拍出一种通缉犯的感觉来，赶紧打马赛克，我晕……） 而适高因为边缘有80到100D（每立方米80到100公斤）的高密度海绵作支撑物，反而没有这种滑落感，不拍自己了，用个电水壶展示一下（大概32倍速播放的）： 不过从放气时电水壶会向内歪来看，哈哈，也许它会有个新问题，就是用户仰卧在边缘时可能头会向内歪？这个问题是其硬件结构导致的，估计无法通过软件升级来修正： 但对我来说仰卧在侧面的可能性不大，倒不是大问题。 言归正传，如果有伸缩睡的习惯的话，确实麻烦，没法用适高，或许可以关注一下美梦宝2代机那种传说中的纯气压检测升降枕？不过我也没用过，还没有足够的信心推荐…… 呃，补充一下，适高2代机还解决了一个1代机时代的问题，即胳膊压在头上或垫在头下时不会误充气了。 和老妈谈做实验的那些天的感受，她说我第一天用B型枕，第二天用智能枕之类的交叉试验方式导致枕头高度经常变化，睡得很不舒服，再加上已经很习惯B型枕了，自然睡眠时间就减少了……当时是因为断断续续下雨，我想平衡雨天和普通日子里的噪音干扰所以用了交叉试验的方式……因此，那组实验的参考价值又下降了，哈哈。难弄。最好有几百人的非交叉的随机分组对照实验。 2021-10-14追加：新问题，发现适高的小程序莫名其妙升级了，升到新版后反而无法兼容旧版本的固件了？ ... 13:19 2023-2-22，装小厨宝时把脖子崴了~~然后睡觉后好了，过几天又加重了，连接蓝牙后发现智能枕的缺电警告始终充气模式激活了，原来是被枕头给顶得加重了脖子疼。感觉最好能改成电力不足时，每天检测到用户开始睡觉就滴滴滴响三声，但是充气量就是中等的不高不低的量。 ---"
+      },
+      "quote_fragments": [
+        "对伸缩睡者无效，除非改为压感背心",
+        "适高也有个别人反馈充气声音影响睡眠",
+        "短期忘充电，会充满气囊让人早起不舒服，提醒充电",
+        "长期忘充电的适高智能枕"
+      ],
+      "quotes_display": "对伸缩睡者无效，除非改为压感背心 …… 适高也有个别人反馈充气声音影响睡眠 …… 短期忘充电，会充满气囊让人早起不舒服，提醒充电 …… 长期忘充电的适高智能枕",
+      "raw_file": "evidence/v5/phase1/research/raw/web-search.stdout.txt",
+      "raw_sha256": "584f855bc2bcfdeb946725b47725e2338ce36fbe86d0f21575a0191c20d831c7",
+      "caveat": "单一用户 2021-04-28 帖子（含 2025-10-04 追加），自述样本为二手/个人使用，非对照研究；只能作为待验证的用户痛点线索。"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H1",
+      "label": "hypothesis — 未验证，不是有来源结论",
+      "text": "面向侧睡人群的视频内容，可优先用可视化方式演示“侧睡时颈部不悬空、肩不压”，再解释可调高度/填充与透气性，而不是堆叠材料参数。",
+      "basis_findings": [
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "rationale": "头部英文导购内容用“颈部对齐 + 侧睡专用设计 + 可调填充”来组织说服链。",
+      "how_to_test": "对 3 个脚本做真人小样本盲评/访谈，观察完播、理解度与购买意愿；不能凭这些视频推断用户真实偏好。"
+    },
+    {
+      "id": "H2",
+      "label": "hypothesis — 未验证，不是有来源结论",
+      "text": "自动调高类智能枕的潜在购买阻力可能集中在噪声、忘充电/供电、体动识别可靠性；可测试“断电仍可手动调、可拆洗、夜间静音模式”的差异化定位。",
+      "basis_findings": [
+        "F6",
+        "F7"
+      ],
+      "rationale": "一篇 2022 年体验稿主打自动调节与 23.1dB 静音，而一篇用户长帖恰好报告噪声、充电与压感局限；两者形成需要验证的对照。",
+      "how_to_test": "拆机/实测噪声与断电行为，访谈 8–12 名侧睡用户，再决定是否写进卖点。"
+    },
+    {
+      "id": "H3",
+      "label": "hypothesis — 未验证，不是有来源结论",
+      "text": "B站高播放枕头内容采用“30 天真人试睡＋多价位榜单＋仪器”的重制作格式；小团队不宜直接复制，可测试轻量、单变量、连续记录的“7 天侧睡实测”系列作为切入。",
+      "basis_findings": [
+        "F1",
+        "F2"
+      ],
+      "rationale": "检索头部结果反复出现“全价位 + 真人试睡 30 天 + 横评/榜單”，但这是供给侧格式观察，不代表观众一定偏好轻量格式。",
+      "how_to_test": "先发 1 条单变量实测样片，对比同类选题的完播、收藏与评论；再决定是否系列化。"
+    }
+  ],
+  "limitations": [
+    "这是 5 条命令、7 条证据片段的定向快照，不是穷尽检索或系统综述；搜索排序与互动数字随抓取时间变化。",
+    "B站简介、YouTube 联盟视频、新浪众测体验稿和知乎用户长帖均为创作者/用户自述或营销材料；无独立实验室复测、无同行评审、无临床功效证据。",
+    "Bilibili 返回 published_at 为 null（源未提供），因此以 fetched_at_utc 及原始 stdout 哈希锚定；YouTube 日期为 2026-07-30，新浪为 2022-09-09，知乎为 2021-04-28（含 2025-10-04 追加）。",
+    "web 搜索结果正文来自 Agent-Reach/Exa 返回的摘录文本，未另行保存网页完整 HTML；引用只在返回文本内可核对。",
+    "没有调用图像/视频理解模型，也没有抓取评论；样本选择（BV11WUJzME7a、3hzYmkgK5Q4）是人工指定的头部样例，不代表随机抽样。",
+    "H1–H3 是作者提出的待验证假设，没有来源，不得作为事实引用。",
+    "未在仓库存放任何账号、cookie 或 API 密钥；Agent-Reach 的本机登录状态仅由 CLI 自身读取。"
+  ],
+  "reproduction": {
+    "binary": "C:/Users/<user>/.local/bin/agent-reach.exe",
+    "version": "1.6.3",
+    "command": "node tools/v5-research-drill.mjs",
+    "note": "脚本会重新发起实时网络请求并覆盖本目录的 raw/ 与简报；若网络/搜索排序变化，结果与哈希会变化。验证既有快照请运行 node --test tests/v5-capabilities.test.mjs（只读既有文件，不联网）。",
+    "install": "在本机用 uv 安装 Agent-Reach 1.6.3 后，二进制位于 %USERPROFILE%\\.local\\bin\\agent-reach.exe；安装命令与 setup/check 记录见 evidence/v5/phase1/research/install.log（若提供）。"
+  }
+}

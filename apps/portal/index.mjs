@@ -11,6 +11,8 @@ import { createManualWorkOrder, ManualIntakeError } from '../../packages/manual-
 import { createDshSettings, DshSettingsError } from './dsh-settings.mjs';
 import { createDeliverables, DeliverablesError } from './deliverables.mjs';
 import { createDraftStore, DraftError, normalizeIdea } from '../../packages/creative-drafts/index.mjs';
+import { createV5Store } from './v5-store.mjs';
+import { V5Error } from './v5-errors.mjs';
 
 const PORTAL_DIR = fileURLToPath(new URL('../../portal/', import.meta.url));
 const ROOT_DIR = path.resolve(PORTAL_DIR, '..');
@@ -29,6 +31,12 @@ const STATIC_FILES = new Map([
   ['/portal/dsh.js', { file: 'dsh.js', type: 'text/javascript; charset=utf-8' }],
   ['/portal/deliverables.css', { file: 'deliverables.css', type: 'text/css; charset=utf-8' }],
   ['/portal/deliverables.js', { file: 'deliverables.js', type: 'text/javascript; charset=utf-8' }],
+  // v5 Phase 2 — dual-entry unified work orders (portal desk + steward view)
+  ['/steward', { file: 'steward.html', type: 'text/html; charset=utf-8' }],
+  ['/steward/', { file: 'steward.html', type: 'text/html; charset=utf-8' }],
+  ['/portal/v5.css', { file: 'v5.css', type: 'text/css; charset=utf-8' }],
+  ['/portal/v5.js', { file: 'v5.js', type: 'text/javascript; charset=utf-8' }],
+  ['/portal/steward.js', { file: 'steward.js', type: 'text/javascript; charset=utf-8' }],
 ]);
 
 const SECURITY_HEADERS = Object.freeze({
@@ -164,6 +172,172 @@ function publicOrder(order) {
  * secret values only written to the local credentials store, and local archive
  * installs). Remote login, publishing and migrations remain out of scope.
  */
+function v5Fail(res, status, code, message, details, allow) {
+  sendJson(res, status, { ok: false, error: { code, message, ...(details ? { details } : {}) } }, allow ? { Allow: allow } : {});
+}
+
+function v5Allow(res, method, allowed) {
+  if (allowed.includes(method)) return true;
+  v5Fail(res, 405, 'METHOD_NOT_ALLOWED', `仅支持 ${allowed.join(' / ')}。`, undefined, allowed.join(', '));
+  return false;
+}
+
+/**
+ * v5 Phase 2 API — dual-entry unified work orders.
+ * All reads and writes go to the ONE store (var/v5) shared by the portal desk
+ * and the steward CLI/chat view. Writes are already gated by the same-origin +
+ * CSRF checks that protect every /api/* POST/PUT/PATCH/DELETE.
+ */
+async function handleV5Api({ v5, csrfToken, req, res, method, pathname, url }) {
+  const ok = (payload, status = 200) => sendJson(res, status, { ok: true, ...payload });
+  const decode = (s) => { try { return decodeURIComponent(s); } catch { throw new PortalHttpError(400, 'INVALID_PATH', '路径编码不正确。'); } };
+
+  if (pathname === '/api/v5/state') {
+    if (!v5Allow(res, method, ['GET'])) return;
+    const settings = v5.settingsState();
+    ok({
+      csrfToken,
+      generated_at: new Date().toISOString(),
+      families: v5.listFamilies(),
+      optional_fields: settings.optional_fields,
+      orders: v5.listOrderViews(),
+      steward: v5.stewardState(),
+      legion: v5.legionView(),
+      settings,
+      capabilities: v5.capabilities(),
+      delivery: v5.deliveryView(),
+    });
+    return;
+  }
+  if (pathname === '/api/v5/orders') {
+    if (method === 'GET') {
+      ok({ orders: v5.listOrderViews() });
+      return;
+    }
+    if (!v5Allow(res, method, ['POST'])) return;
+    const body = requirePlainObject(await readJsonBody(req));
+    // The portal desk always stamps source=portal (even if a stale client sends something else);
+    // only the steward endpoint / CLI writes source=chat.
+    const view = v5.createOrder({ ...body, source: 'portal' }, { defaultSource: 'portal', by: 'founder' });
+    ok({ order: view.order, views: view.views }, 201);
+    return;
+  }
+  if (pathname === '/api/v5/legion') {
+    if (!v5Allow(res, method, ['GET'])) return;
+    ok({ legion: v5.legionView() });
+    return;
+  }
+  if (pathname.startsWith('/api/v5/legion/presets/')) {
+    const rest = pathname.slice('/api/v5/legion/presets/'.length).split('/').map(decode);
+    const id = rest[0];
+    if (rest.length === 2 && (rest[1] === 'wake' || rest[1] === 'sleep')) {
+      if (!v5Allow(res, method, ['POST'])) return;
+      const body = requirePlainObject(await readJsonBody(req));
+      if (rest[1] === 'wake') {
+        const result = v5.wakePreset(id, body);
+        ok({ result, legion: v5.legionView(), steward: v5.stewardState() });
+      } else {
+        const result = v5.sleepPreset(id, body);
+        ok({ result, legion: v5.legionView() });
+      }
+      return;
+    }
+  }
+  if (pathname === '/api/v5/settings') {
+    if (method === 'GET') { ok({ settings: v5.settingsState() }); return; }
+    if (!v5Allow(res, method, ['PUT'])) return;
+    const body = requirePlainObject(await readJsonBody(req));
+    v5.updateSettings(body);
+    ok({ settings: v5.settingsState() });
+    return;
+  }
+  if (pathname === '/api/v5/settings/reset') {
+    if (!v5Allow(res, method, ['POST'])) return;
+    const body = requirePlainObject(await readJsonBody(req));
+    v5.resetSettings(body);
+    ok({ settings: v5.settingsState() });
+    return;
+  }
+  if (pathname === '/api/v5/delivery') {
+    if (!v5Allow(res, method, ['GET'])) return;
+    ok({ delivery: v5.deliveryView() });
+    return;
+  }
+  if (pathname === '/api/v5/steward/state') {
+    if (!v5Allow(res, method, ['GET'])) return;
+    ok({ steward: v5.stewardState() });
+    return;
+  }
+  if (pathname === '/api/v5/steward/orders') {
+    if (method === 'GET') { ok({ steward: v5.stewardState() }); return; }
+    if (!v5Allow(res, method, ['POST'])) return;
+    const body = requirePlainObject(await readJsonBody(req));
+    const view = v5.createOrder({ ...body, source: 'chat' }, { defaultSource: 'chat', by: 'steward' });
+    ok({ order: view.order, views: view.views, steward: v5.stewardState() }, 201);
+    return;
+  }
+  if (pathname.startsWith('/api/v5/orders/')) {
+    const parts = pathname.slice('/api/v5/orders/'.length).split('/').map(decode);
+    const id = parts[0];
+    if (!id) throw new PortalHttpError(404, 'NOT_FOUND', '没有这个工单接口。');
+    if (parts.length === 1) {
+      if (!v5Allow(res, method, ['GET'])) return;
+      const view = v5.getOrderView(id);
+      ok({ order: view.order, views: view.views });
+      return;
+    }
+    const leaf = parts[1];
+    if (parts.length === 2 && leaf === 'artifacts') {
+      throw new PortalHttpError(404, 'NOT_FOUND', '请带上 artifactId。');
+    }
+    if (parts.length === 4 && leaf === 'artifacts' && parts[3] === 'raw') {
+      if (!v5Allow(res, method, ['GET'])) return;
+      const { buffer, mime, artifact } = v5.readArtifact(id, parts[2]);
+      const download = url.searchParams.get('download') === '1';
+      const asciiName = String(artifact.file_name ?? artifact.title ?? 'artifact').replace(/[^\w.\-]+/g, '_').replace(/^_+|_+$/g, '') || 'artifact';
+      const headers = {
+        ...SECURITY_HEADERS,
+        'Content-Type': mime || 'application/octet-stream',
+        'Content-Length': buffer.length,
+        'Content-Disposition': `${download ? 'attachment' : 'inline'}; filename="${asciiName}"; filename*=UTF-8''${encodeURIComponent(artifact.file_name ?? asciiName)}`,
+      };
+      if (/html|svg/i.test(String(mime ?? ''))) headers['Content-Security-Policy'] = "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'";
+      res.writeHead(200, headers);
+      res.end(buffer);
+      return;
+    }
+    if (parts.length === 4 && leaf === 'steps' && parts[3] === 'start') {
+      if (!v5Allow(res, method, ['POST'])) return;
+      ok({ order: v5.startStep(id, parts[2]).order });
+      return;
+    }
+    if (parts.length === 3 && leaf === 'steps') {
+      if (!v5Allow(res, method, ['POST'])) return;
+      const view = v5.startStep(id, parts[2]);
+      ok({ order: view.order, views: view.views });
+      return;
+    }
+    if (parts.length === 2 && method === 'POST') {
+      const body = requirePlainObject(await readJsonBody(req));
+      let view;
+      switch (leaf) {
+        case 'approve-plan': view = v5.approvePlan(id, body); break;
+        case 'reject-plan': view = v5.rejectPlan(id, body); break;
+        case 'annotate': view = v5.annotate(id, body); break;
+        case 'accept': view = v5.accept(id, body); break;
+        case 'resolve-budget': view = v5.resolveBudget(id, body); break;
+        case 'unblock': view = v5.unblockOrder(id, body); break;
+        case 'record-cost': view = v5.recordCost(id, body); break;
+        default: throw new PortalHttpError(404, 'NOT_FOUND', '没有这个工单操作接口。');
+      }
+      ok({ order: view.order, views: view.views, steward: v5.stewardState() });
+      return;
+    }
+    throw new PortalHttpError(404, 'NOT_FOUND', '没有这个工单接口。');
+  }
+  throw new PortalHttpError(404, 'NOT_FOUND', '没有这个 v5 本地接口。');
+}
+
 export function createPortalServer({
   root = REPO_ROOT,
   host = '127.0.0.1',
@@ -180,6 +354,7 @@ export function createPortalServer({
   creativeDraftsDir = process.env.ARMYWAN_CREATIVE_DRAFT_DIR || path.join(root, 'var', 'creative-drafts'),
   orgRoot = undefined,
   worktreesRoot = undefined,
+  v5Dir = process.env.ARMYWAN_V5_DIR || path.join(root, 'var', 'v5'),
   now = () => new Date(),
 } = {}) {
   if (!['127.0.0.1', '::1', 'localhost'].includes(host)) {
@@ -192,6 +367,7 @@ export function createPortalServer({
   const dshSettings = createDshSettings({ dshHome, archiveRoot: dshArchiveRoot, dshInstallDir, now });
   const liveDeliverables = deliverablesReader ?? createDeliverables({ root, orgRoot, worktreesRoot, now });
   const creativeDrafts = createDraftStore({ dir: creativeDraftsDir, now });
+  const v5 = createV5Store({ root, dir: v5Dir, now });
 
   const stateNow = () => collectPortalState({
     root, workOrdersDir, runtime: runtimeInfo, repository: repositoryInfo, now: now(),
@@ -280,6 +456,10 @@ export function createPortalServer({
           const composed = composeBrief(body.brief, preferences);
           const order = createManualWorkOrder({ brief: composed, root: workOrdersDir, createdAt: now() });
           sendJson(res, 201, { ok: true, order: publicOrder(order) });
+          return;
+        }
+        if (pathname === '/api/v5' || pathname.startsWith('/api/v5/')) {
+          await handleV5Api({ v5, csrfToken, req, res, method, pathname, url });
           return;
         }
         if (pathname === '/api/deliverables') {
@@ -418,6 +598,10 @@ export function createPortalServer({
         sendJson(res, error.status ?? 400, { ok: false, error: { code: error.code, message: error.message } });
         return;
       }
+      if (error instanceof V5Error) {
+        sendJson(res, error.status ?? 400, { ok: false, error: { code: error.code, message: error.message, ...(error.details ? { details: error.details } : {}) } });
+        return;
+      }
       if (error instanceof DraftError) {
         sendJson(res, error.status ?? 400, { ok: false, error: { code: error.code, message: error.message, ...(error.details ? { details: error.details } : {}) } });
         return;
@@ -430,7 +614,7 @@ export function createPortalServer({
   return {
     server, host, port, root, workOrdersDir, creativeDraftsDir, creativeDrafts, csrfToken,
     runtime: runtimeInfo, repository: repositoryInfo,
-    dshSettings, deliverables: liveDeliverables,
+    dshSettings, deliverables: liveDeliverables, v5, v5Dir,
   };
 }
 

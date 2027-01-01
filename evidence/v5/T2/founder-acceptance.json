@@ -1,0 +1,22 @@
+{
+  "schema": "armywan.v5.t2.founder-acceptance.v1",
+  "order_id": "V5-20270101-135705-72ce0c",
+  "task": "T2",
+  "status": "PENDING",
+  "signer": null,
+  "signature": null,
+  "signed_at": null,
+  "founder_data_pack_present": false,
+  "founder_has_reviewed": false,
+  "note": "无创始人数据包，创始人尚未验收、未签字、未授权发布。本文件是 PENDING 占位；不接受任何代签。门户计划批准/唤醒是 v5-t2-social 的演示代行操作，不是验收。",
+  "acceptance_sheet": "deliverables/v5/T2/docs/acceptance-pending.md",
+  "items_pending": [
+    "文案（标题/正文/配文/话题标签）",
+    "6 张 1080×1440 图片 + contact sheet（AI 视频抽帧 + 排版，非实拍）",
+    "合规预检 PASS 与 AI 声明保留",
+    "确认未发布、无商业合作、无购买链接"
+  ],
+  "not_signed_by": null,
+  "generated_at": "2027-01-01T14:08:00+08:00",
+  "generated_by": "v5-t2-social"
+}

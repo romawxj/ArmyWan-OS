@@ -1,0 +1,9 @@
+# URL/redirect check, run after capture: 2027-01-01T13:26:13+08:00
+https://api-docs.deepseek.com/quick_start/pricing => 200 https://api-docs.deepseek.com/quick_start/pricing/
+https://www.alibabacloud.com/help/en/model-studio/model-pricing => 200 https://www.alibabacloud.com/help/en/model-studio/model-pricing
+https://runwayml.com/pricing => 200 https://runway.com/pricing
+https://elevenlabs.io/pricing => 200 https://elevenlabs.io/pricing
+https://suno.com/pricing => 200 https://suno.com/pricing
+https://www.heygen.com/pricing => 200 https://www.heygen.com/pricing
+https://www.capcut.com/pricing => 200 https://www.capcut.com/pricing
+https://ai.google.dev/gemini-api/docs/pricing => 200 https://aistudio.google.com/docs/pricing

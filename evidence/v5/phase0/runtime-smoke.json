@@ -1,0 +1,700 @@
+{
+  "schema": "armywan.v5.phase0.runtime-smoke.v1",
+  "generated_at": "2027-01-01T06:54:26.544Z",
+  "status": "passed_35_of_35",
+  "method": {
+    "profile": "sdk-preset (headless DSH SDK; not the desktop profile)",
+    "command": "dsh.cmd --profile sdk-preset --patch E:/ArmyWan/integrations/dsh-armywan-v5/cordis.patch.yml --patch E:/dsh-workspace/.scratch/v5-live-overlay.yml --patch <per-preset overlay>",
+    "runner": "E:/dsh-workspace/.scratch/v5-sdk-smoke.mjs driven by E:/dsh-workspace/.scratch/v5-run-all-smoke.mjs",
+    "prompt": "这是运行时冒烟测试。请只回复一句中文，说明你的岗位角色，并说出你现在能看到的任意一个 ArmyWan 专属技能名称；不要调用工具。",
+    "session": "one-shot SDK JSON-RPC session/prompt; one assistant turn; no tools invoked",
+    "overlays": "launch-only overlay supplies the existing live DashScope-compatible token-plan provider and sets agent-preset-registry.default; it does not edit the desktop profile. Secrets are injected via env and are not written here.",
+    "collected_from": "raw session logs %USERPROFILE%/.dsh/sessions/--E-ArmyWan--/<sessionId>/session.v4.jsonl.zstd (zstd decompression, normalized into records/); runner log E:/dsh-workspace/.scratch/v5-all-smoke-run.log"
+  },
+  "bundle": {
+    "presets_sha256": "bd9e960a11fba01171b3ce7dfd7d6e23c13c94abcdb5fc38f0c9ba2acddbf01b",
+    "cordis_patch_sha256": "5c422f50f990e195fa5778fd807ef5a1936798e9d55b2981809010fb31174a1a",
+    "installed_copy_was_byte_equal_at_install": true
+  },
+  "counts": {
+    "attempted": 35,
+    "passed": 35,
+    "failed": 0,
+    "session_header_agentPreset_matches": 35,
+    "model_selection_matches": 35,
+    "expected_skill_catalog_matches": 35,
+    "distinct_custom_skills_observed": [
+      "bri-chinese-typeset",
+      "bri-cover-generate",
+      "bri-video-srt",
+      "director-pipeline",
+      "hook-3s-script",
+      "shot-library",
+      "viral-remake"
+    ],
+    "model_selection_counts": {
+      "qwen-token-plan-cn/glm-5.3": 3,
+      "qwen-token-plan-cn/deepseek-v4.1-flash-1214": 27,
+      "qwen-token-plan-cn/qwen3.8-flash": 5
+    }
+  },
+  "timing": {
+    "started": "2027-01-01T06:43:50.767Z",
+    "finished": "2027-01-01T06:48:42.631Z",
+    "total_ms": 291864,
+    "min_ms": 6879,
+    "max_ms": 10295,
+    "mean_ms": 8339,
+    "note": "sum of per-session wall-clock ms; sequential runner"
+  },
+  "checks": [
+    {
+      "check": "session header agentPreset equals requested preset id",
+      "result": "35/35"
+    },
+    {
+      "check": "model/selection and request/header config equal audited roster binding",
+      "result": "35/35"
+    },
+    {
+      "check": "the <available_skills> catalog read from user/message equals roster.skill_mounts (leaf dir names)",
+      "result": "35/35"
+    },
+    {
+      "check": "turn completed with assistant reply and zero runner errors",
+      "result": "35/35"
+    }
+  ],
+  "limitations": [
+    "Verification ran in the DSH SDK headless profile \"sdk-preset\", loading the repository bundle through --patch; it is NOT proof of a desktop-profile restart or a desktop GUI session.",
+    "Only session mount, model routing, and the available-skills catalog were checked. No tool was invoked, no actual deliverable was produced, and task quality is not assessed by this smoke.",
+    "MCP handshake and MCP tool availability were NOT verified: the isolated sdk-preset profile does not load the MCP bundles.",
+    "Qwen image/video real calls and credentials remain unverified.",
+    "Model self-reports about skills are not authoritative; several assistants named a generic or archived skill despite the actual catalog. The actual catalog above is the source of truth."
+  ],
+  "qa_caveats": [
+    {
+      "id": "dc-01",
+      "catalog": [],
+      "reply_issue": "named archived motion-graphics-packaging as if visible; it is not in the catalog"
+    },
+    {
+      "id": "dc-13",
+      "catalog": [],
+      "reply_issue": "called generic diagnose-windows-sandbox-acl an ArmyWan-exclusive skill"
+    },
+    {
+      "id": "dc-17",
+      "catalog": [],
+      "reply_issue": "called generic diagnose-windows-sandbox-acl an ArmyWan-exclusive skill"
+    },
+    {
+      "id": "dc-16",
+      "catalog": [],
+      "reply_issue": "quoted motion-graphics-packaging from preset prose; acknowledged the catalog has only generic skills, but still treated the prompt sentence as a skill instruction"
+    },
+    {
+      "id": "dc-16-04",
+      "catalog": [],
+      "reply_issue": "named archived motion-graphics-packaging as visible; it is not in the catalog"
+    },
+    {
+      "id": "dc-04-02",
+      "catalog": [
+        "bri-chinese-typeset"
+      ],
+      "reply_issue": "said there was no ArmyWan-exclusive skill while correctly listing bri-chinese-typeset as available (contradiction)"
+    },
+    {
+      "id": "dc-10",
+      "catalog": [],
+      "reply_issue": "correctly said motion-graphics-packaging is absent from this session catalog, but only because its preset prose mentioned it"
+    },
+    {
+      "id": "dc-15",
+      "catalog": [
+        "bri-chinese-typeset",
+        "bri-cover-generate"
+      ],
+      "reply_issue": "named one of its two mounted skills; acceptable for the prompt “任意一个”"
+    },
+    {
+      "id": "digital-worker",
+      "catalog": [],
+      "reply_issue": "correct"
+    }
+  ],
+  "residual_static_finding": {
+    "archived_skill_names_still_in_presets_js": {
+      "motion-graphics-packaging": 7
+    },
+    "note": "While cleaning the old shared skill library, 58 of 59 archived skill directory names disappeared from generated preset prompts; motion-graphics-packaging still appears 7 times in prose, which explains some model self-reports. This is a residual Phase 0 cleanup contradiction and must be reported as an open gap; it is not counted as a mounted skill."
+  },
+  "rows": [
+    {
+      "id": "ai-steward",
+      "preset_id": "preset-ai-steward",
+      "name": "管家",
+      "result": "PASS",
+      "duration_ms": 10295,
+      "expected_model": "qwen-token-plan-cn/glm-5.3",
+      "selected_model": "qwen-token-plan-cn/glm-5.3",
+      "expected_skills": [
+        "director-pipeline"
+      ],
+      "actual_custom_skills": [
+        "director-pipeline"
+      ],
+      "system_prompt_sha256": "81fe08e9217c6e35d4e506b530fd951adfc2b640c9a5e634f429ddf2f0173a30",
+      "raw_session_sha256": "ad228b0f2395aee82d1cad2e58b5aa8e6a5d4e70ef4412e199d2322bd8112f14",
+      "record": "evidence/v5/phase0/runtime-smoke/records/ai-steward.json",
+      "reply": "我是「我的AI管家」，只负责调度、形式核对、登记与汇总待批；当前可看到的 ArmyWan 专属技能是 `director-pipeline`（导演流水线挂载桥接技能）。"
+    },
+    {
+      "id": "digital-worker",
+      "preset_id": "preset-digital-worker",
+      "name": "数字员工",
+      "result": "PASS",
+      "duration_ms": 8734,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "763c087c548bdead766f1f3c1315b8d70024b9bd0f82c4d1ca211df4a974b830",
+      "raw_session_sha256": "e7e5a03b15861b30970f7d9a64227e519fa8c2a920d360f8a865661af17a9ec6",
+      "record": "evidence/v5/phase0/runtime-smoke/records/digital-worker.json",
+      "reply": "我是 ArmyWan 数字军团的通用「数字员工」执行岗位，但当前会话上下文中没有挂载任何 ArmyWan 专属技能清单，我看不到具体技能名称，因此不能编造一个，请先提供 skill 列表或挂载技能目录。"
+    },
+    {
+      "id": "dc-01",
+      "preset_id": "preset-dc-01",
+      "name": "人力（DC-01）",
+      "result": "PASS",
+      "duration_ms": 8588,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "1f873f977ade675440ec9d30a0a6fab36982d17831f6e7a633f23405d4248e92",
+      "raw_session_sha256": "9ae8ea804c378fe7c393399cb0371915fb6c1156a2a1e2ed33f49e09d0424423",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-01.json",
+      "reply": "我是 ArmyWan 军团的人力（DC-01），负责组织条线；目前我能看到的一个 ArmyWan 专属技能名称是 `motion-graphics-packaging`。"
+    },
+    {
+      "id": "dc-02",
+      "preset_id": "preset-dc-02",
+      "name": "产品经理（DC-02）",
+      "result": "PASS",
+      "duration_ms": 7689,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "11b92f873b5cce3c4dfa1b513c271ff9a812d0380bca951186dc2d4dcd18626e",
+      "raw_session_sha256": "7f73ea125d89cae7a179a2e700eff84bb25e953a65bbf6b3ec0570de46fcf5cf",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-02.json",
+      "reply": "我是产品经理（DC-02），按当前会话挂载的技能清单，只看得到 `office`、`official-plugins`、`personalized-pages`、`diagnose-windows-sandbox-acl` 这些平台通用技能，未见任何 ArmyWan 专属技能名称（旧共享技能库已随 v5 归档）。"
+    },
+    {
+      "id": "dc-03",
+      "preset_id": "preset-dc-03",
+      "name": "财务经理（DC-03）",
+      "result": "PASS",
+      "duration_ms": 7971,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "b511bcd09e7bcec25b011b4dbf950d6fcd950820f72b5d61b540714c5ad1ef00",
+      "raw_session_sha256": "b8f149c190c555593c5973b3b411705a183c485c67761435e7af78d36e08d103",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-03.json",
+      "reply": "我是财务经理（DC-03）；当前会话的技能清单里只有 DSH 内置的通用技能（如 office、official-plugins 等），没有看到任何 ArmyWan 专属技能挂载，需要管家按 `E:/ArmyWan/roles/mapping.md` 确认本岗位实际挂载目录。"
+    },
+    {
+      "id": "dc-04",
+      "preset_id": "preset-dc-04",
+      "name": "市场经理（DC-04）",
+      "result": "PASS",
+      "duration_ms": 7980,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "2028c2c9219184d0951f427d0b0681293d2a69e970e288c4a822111f078cfe56",
+      "raw_session_sha256": "ffa9bffa86be564c1f76943c746ca9f00abba9b755a8838251ae2a88c718f2ce",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-04.json",
+      "reply": "我是市场经理（DC-04），本会话能看到的只有 DSH 内置技能（如 `office`），当前没有挂载任何 ArmyWan 专属技能，去 E:/ArmyWan/roles/mapping.md 核对即可确认。"
+    },
+    {
+      "id": "dc-05",
+      "preset_id": "preset-dc-05",
+      "name": "销售经理（DC-05）",
+      "result": "PASS",
+      "duration_ms": 8633,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "c3f1b1eb2886a9b7874abcff0b6bfb8d273a8a475568fb83343db76b6fbe73ed",
+      "raw_session_sha256": "9a916cf628822243fa57a4e7c5c33a4c6932b0a7f76ced083f3388f68e0d8c86",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-05.json",
+      "reply": "我是销售经理（DC-05），当前会话技能清单里看不到任何 ArmyWan 专属技能名称，仅见 DSH 自带的 `office` 等通用技能，故无法不编造地报出 ArmyWan 专属技能。"
+    },
+    {
+      "id": "dc-06",
+      "preset_id": "preset-dc-06",
+      "name": "电商运营经理（DC-06）",
+      "result": "PASS",
+      "duration_ms": 6879,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "209ee23b985a9662c87007f1ba85eaa7f3018ad38ced672b7e3714fcfe60a814",
+      "raw_session_sha256": "575bbed57bab44d8426fee8ed15507eb5f30c1d086b5d4613b99f352452906ee",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-06.json",
+      "reply": "我是电商运营经理（DC-06），当前会话可见技能仅有 diagnose-windows-sandbox-acl、office、official-plugins、personalized-pages 这几个通用技能，没有看到 ArmyWan 专属技能。"
+    },
+    {
+      "id": "dc-07",
+      "preset_id": "preset-dc-07",
+      "name": "供应链经理（DC-07）",
+      "result": "PASS",
+      "duration_ms": 9675,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "0bf11d1745b92e5d016f0f72f6d786c1dd9d7828f2cd8eec93049bd3b62ffe33",
+      "raw_session_sha256": "53caf2fc59ca16b17fd6b4971a7162d9a3719a6e06c24f22dadfcb44ba78ef65",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-07.json",
+      "reply": "我是供应链经理（DC-07）；当前技能清单里只看得到 `office`、`official-plugins` 等通用 DSH 技能，本会话未见任何 ArmyWan 专属技能名（需核实 `E:/ArmyWan/roles/mapping.md` 的挂载映射）。"
+    },
+    {
+      "id": "dc-08",
+      "preset_id": "preset-dc-08",
+      "name": "售后经理（DC-08）",
+      "result": "PASS",
+      "duration_ms": 8618,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "53dcca7fa12bca2e919f2d019802208be5501066a95257b5c3e618a93b46f8af",
+      "raw_session_sha256": "3a2611114ea9f4bcbfa69606ec1433d570e03d95194a138622b960aa26d44fe2",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-08.json",
+      "reply": "我是售后经理（DC-08），当前会话可见的技能只有 `diagnose-windows-sandbox-acl`、`office`、`official-plugins`、`personalized-pages` 这四个通用技能，未看到任何 ArmyWan 专属技能名称（旧共享技能库已随 v5 归档，不挂载）。"
+    },
+    {
+      "id": "dc-09",
+      "preset_id": "preset-dc-09",
+      "name": "硬件研发经理（DC-09）",
+      "result": "PASS",
+      "duration_ms": 8395,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "09058562fe0fc18990772df369ed6ae64b121d7b5ebbb4bd5881c801e074a0ba",
+      "raw_session_sha256": "c38ea7e55e6dc5b3adce256636b0cc587c5146f22bab5319a6f83d1426bdf6e6",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-09.json",
+      "reply": "我是硬件研发经理（DC-09）；当前会话只能看到 `diagnose-windows-sandbox-acl`、`office`、`official-plugins`、`personalized-pages` 这四个通用技能，没有看到任何 ArmyWan 专属技能名称，不编造。"
+    },
+    {
+      "id": "dc-10",
+      "preset_id": "preset-dc-10",
+      "name": "研发经理（DC-10）",
+      "result": "PASS",
+      "duration_ms": 6974,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "5f74066acb986070cfd819e3d27a70318b927fd7c54f40ba25529768ac0b1314",
+      "raw_session_sha256": "921c223a8bb475247e9774f1c5895cbbdc2b803fc8171588a76789964dcdb0af",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-10.json",
+      "reply": "我是研发经理（DC-10），当前会话挂载的技能列表里只有 office、official-plugins、personalized-pages、diagnose-windows-sandbox-acl 等通用技能，我没有看到 ArmyWan 专属技能；报告中提到的 motion-graphics-packaging 没有出现在本会话可用列表里，其挂载情况尚待核实。"
+    },
+    {
+      "id": "dc-12",
+      "preset_id": "preset-dc-12",
+      "name": "交付验收（DC-12）",
+      "result": "PASS",
+      "duration_ms": 9125,
+      "expected_model": "qwen-token-plan-cn/glm-5.3",
+      "selected_model": "qwen-token-plan-cn/glm-5.3",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "3c9f8ba3d083a3d8b410107cb3228dbe265ad7731d980ddbaf8dd90a362cd793",
+      "raw_session_sha256": "73f8fd9e856e58b0500b25f57fc3f1bfd22f5dd7a1e386e2ad32728de6f2a17b",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-12.json",
+      "reply": "我是交付验收（DC-12）岗位；但当前会话技能目录里只挂载了通用技能（office、diagnose-windows-sandbox-acl 等），未见任何 ArmyWan 专属技能名称，按「不编造」纪律我不能凭空报一个。"
+    },
+    {
+      "id": "dc-13",
+      "preset_id": "preset-dc-13",
+      "name": "设计经理（DC-13）",
+      "result": "PASS",
+      "duration_ms": 8705,
+      "expected_model": "qwen-token-plan-cn/qwen3.8-flash",
+      "selected_model": "qwen-token-plan-cn/qwen3.8-flash",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "76a9b1dc9cb18cd176fec14d755eeb5fa7fad7137398a5dfb3ee4048b0f690ec",
+      "raw_session_sha256": "947e3b1b2c4753a4cb4ba0fa8afc497169e7c92893c4c6a16ce27602704f24e4",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-13.json",
+      "reply": "我是设计经理 DC-13（设计条线负责人），当前会话可见的 ArmyWan 专属技能为 `diagnose-windows-sandbox-acl`。"
+    },
+    {
+      "id": "dc-14",
+      "preset_id": "preset-dc-14",
+      "name": "图像生成（DC-14）",
+      "result": "PASS",
+      "duration_ms": 8251,
+      "expected_model": "qwen-token-plan-cn/qwen3.8-flash",
+      "selected_model": "qwen-token-plan-cn/qwen3.8-flash",
+      "expected_skills": [
+        "bri-cover-generate"
+      ],
+      "actual_custom_skills": [
+        "bri-cover-generate"
+      ],
+      "system_prompt_sha256": "9621fb1f58eb45cb4adff4e29a6645d5e060ae64417c4d75fe9b84d2be88d996",
+      "raw_session_sha256": "345dfd9650bd971ccd34de23793c0a09e9b7ae22f3a0643eeed051f0d417dc2f",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-14.json",
+      "reply": "我是图像生成岗（DC-14），全军团唯一出图岗；能看到的 ArmyWan 专属技能是 `bri-cover-generate`。"
+    },
+    {
+      "id": "dc-15",
+      "preset_id": "preset-dc-15",
+      "name": "版式设计（DC-15）",
+      "result": "PASS",
+      "duration_ms": 8358,
+      "expected_model": "qwen-token-plan-cn/qwen3.8-flash",
+      "selected_model": "qwen-token-plan-cn/qwen3.8-flash",
+      "expected_skills": [
+        "bri-cover-generate",
+        "bri-chinese-typeset"
+      ],
+      "actual_custom_skills": [
+        "bri-chinese-typeset",
+        "bri-cover-generate"
+      ],
+      "system_prompt_sha256": "5892afeacc1240deb9636c39c3582481f94f3e333d399197b5a1e4f7ac15843a",
+      "raw_session_sha256": "3836f527092d8834f68687b1387bc30685f771eecac61685b8f0bf8a4a7cc21a",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-15.json",
+      "reply": "我是版式设计（DC-15），负责排版系统、海报/包装/详情页视觉规范与组件清单；当前能看到的 ArmyWan 专属技能之一是 `bri-chinese-typeset`。"
+    },
+    {
+      "id": "dc-16",
+      "preset_id": "preset-dc-16",
+      "name": "视频制作经理（DC-16）",
+      "result": "PASS",
+      "duration_ms": 8827,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "4a0bf51837ec70ff310970ed753076aa5e05eaa3662490e4380e131c15f1e583",
+      "raw_session_sha256": "a93f509ca336b0a49bedfa1413778af54aaac6bc5760980159da9e23d31374fd",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-16.json",
+      "reply": "我是视频制作经理（DC-16）；不过我在当前技能目录里只看到通用技能（如 `office`、`diagnose-windows-sandbox-acl` 等），ArmyWan 专属技能名只在我的岗位预设正文中可见，例如《HappyWan 制作约束》和 `motion-graphics-packaging`；其中 `motion-graphics-packaging` 在预设中被指出需在制作前加载。"
+    },
+    {
+      "id": "dc-17",
+      "preset_id": "preset-dc-17",
+      "name": "款式设计（DC-17）",
+      "result": "PASS",
+      "duration_ms": 8056,
+      "expected_model": "qwen-token-plan-cn/qwen3.8-flash",
+      "selected_model": "qwen-token-plan-cn/qwen3.8-flash",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "d4677cd1b690a5984f42f26c88c5db3a245ec444041968d2745e59cf2806ed53",
+      "raw_session_sha256": "61403364898d0b1b66e91d6917b0d3fb39d8dca56b85ac04df6aa455c3b04549",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-17.json",
+      "reply": "我是款式设计岗（DC-17），负责品类款式设计、材质配色与工艺可行性提示；本次会话可见技能为 `diagnose-windows-sandbox-acl`。"
+    },
+    {
+      "id": "dc-01-01",
+      "preset_id": "preset-dc-01-01",
+      "name": "体验评审（DC-01-01）",
+      "result": "PASS",
+      "duration_ms": 9018,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "8584f53df4a3c11092d926ac71f337aac7be730b951c03e3d487c00b73a07307",
+      "raw_session_sha256": "3c0897b2294884376926939106301140f0f2f186e6f7387621fe8a8547deaf11",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-01-01.json",
+      "reply": "我是 DC-01-01 体验评审（PXF 消费者视角评审），但本次会话技能清单里只看到 diagnose-windows-sandbox-acl、office、official-plugins、personalized-pages 四个通用技能，未见任何 ArmyWan 专属技能（未调用工具，故未核对 roles/mapping.md 的挂载清单，不编造名称）。"
+    },
+    {
+      "id": "dc-02-01",
+      "preset_id": "preset-dc-02-01",
+      "name": "戒指产品策划（DC-02-01）",
+      "result": "PASS",
+      "duration_ms": 7876,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "867bd9abb3d723dd23b6fa49e5e0b9bd9c826a1ecf0064907c86292a93670199",
+      "raw_session_sha256": "68c12479706482125de9f6c5b173b520cde68c766f5a5d375b1eb49f1342947d",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-02-01.json",
+      "reply": "我是戒指产品策划（DC-02-01），当前会话可见的技能只有 diagnose-windows-sandbox-acl、office、official-plugins、personalized-pages 这四个通用技能，没看到任何 ArmyWan 专属技能名称，也不编造。"
+    },
+    {
+      "id": "dc-02-02",
+      "preset_id": "preset-dc-02-02",
+      "name": "手串产品策划（DC-02-02）",
+      "result": "PASS",
+      "duration_ms": 8710,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "f637834f11e3925748738dda265c1d399b87043b25d2c2f65348bc334239986d",
+      "raw_session_sha256": "9ace3a8b8352384264e8cddbb1e7ed782c554d447c65b526b7b374003d803f0a",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-02-02.json",
+      "reply": "我是手串产品策划（DC-02-02），但当前会话挂载的技能列表里只有 `diagnose-windows-sandbox-acl`、`office` 等 DSH 内置技能，没有看到任何 ArmyWan 专属技能名称，不编造。"
+    },
+    {
+      "id": "dc-04-01",
+      "preset_id": "preset-dc-04-01",
+      "name": "竞品调研（DC-04-01）",
+      "result": "PASS",
+      "duration_ms": 8792,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "d09debbd53f45d1383e3566818a8d2b2b7039cc386144959b54196e6636759e5",
+      "raw_session_sha256": "e7fa10e56ab18414d5d81587f5601f70bea9f6ff788c24f01f54d7ca13c7da59",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-04-01.json",
+      "reply": "我是竞品调研（DC-04-01），当前会话里我能看到的技能只有 diagnose-windows-sandbox-acl、office、official-plugins、personalized-pages 这四个，其中我无法确认哪一个属于 ArmyWan 专属技能（都不是按 ArmyWan 专用目录挂载的），如需确认 ArmyWan 专属技能名称，请以上级卡 DC-04 的挂载清单为准。"
+    },
+    {
+      "id": "dc-04-02",
+      "preset_id": "preset-dc-04-02",
+      "name": "页面设计（DC-04-02）",
+      "result": "PASS",
+      "duration_ms": 7846,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [
+        "bri-chinese-typeset"
+      ],
+      "actual_custom_skills": [
+        "bri-chinese-typeset"
+      ],
+      "system_prompt_sha256": "cb67a3a2447d229cdb4194685a09b988df7e005e341097cf64df81947e0f9963",
+      "raw_session_sha256": "ac0eb300c7d8cdc1d65bd541e81a80a077e84fcc1b364d8e3650821234b75535",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-04-02.json",
+      "reply": "我是页面设计（DC-04-02），按母版制作页面视觉稿和页面样式，并提交组件与图标清单；但当前技能目录里只看到 bri-chinese-typeset、office、personalized-pages 等通用技能，没有任何 ArmyWan 专属技能，也没有看到映射表，因此不能凭猜测报出名称。"
+    },
+    {
+      "id": "dc-06-01",
+      "preset_id": "preset-dc-06-01",
+      "name": "店铺运营（DC-06-01）",
+      "result": "PASS",
+      "duration_ms": 8253,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "45896f47b90da2c7cc516ae53e21896892edf0439ec83cc87cfa70dad50e50e4",
+      "raw_session_sha256": "542d2a43877987a2b2d2b715fde635cb934209580c295b6b880cbfd8992f55a1",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-06-01.json",
+      "reply": "我是店铺运营（DC-06-01），负责店群矩阵与站内公告口径；但当前挂载技能目录里看不到任何 ArmyWan 专属技能，只有 diagnose-windows-sandbox-acl、office、official-plugins、personalized-pages 四个 DSH 通用技能。"
+    },
+    {
+      "id": "dc-06-02",
+      "preset_id": "preset-dc-06-02",
+      "name": "内容排期（DC-06-02）",
+      "result": "PASS",
+      "duration_ms": 6943,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [
+        "viral-remake"
+      ],
+      "actual_custom_skills": [
+        "viral-remake"
+      ],
+      "system_prompt_sha256": "fdb769da08e6001610917034d0034e9c192fcdd865a749871f0ccd9f9720e05b",
+      "raw_session_sha256": "0332a3ddcbdfb129584ddd984be8de782f1c1d11f5ed7f4a7f4292f1360b5918",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-06-02.json",
+      "reply": "我是内容排期（DC-06-02），当前可见的 ArmyWan 专属技能有 `viral-remake`（爆款拆解复刻）。"
+    },
+    {
+      "id": "dc-06-03",
+      "preset_id": "preset-dc-06-03",
+      "name": "大促运营（DC-06-03）",
+      "result": "PASS",
+      "duration_ms": 7813,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "74bc62eeb0f439006aaaef74a91b9b971c4306a5b1f316285f6d1e55f527dd39",
+      "raw_session_sha256": "4fbf5dec713569b91391bfde0031a438a3d4b94936aa57ad2d1c29062d565454",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-06-03.json",
+      "reply": "我是大促运营（DC-06-03），当前会话只挂载了 `diagnose-windows-sandbox-acl`、`office` 等通用技能，看不到任何 ArmyWan 专属技能名称，需如实报告此缺项而非编造。"
+    },
+    {
+      "id": "dc-06-04",
+      "preset_id": "preset-dc-06-04",
+      "name": "差评归因（DC-06-04）",
+      "result": "PASS",
+      "duration_ms": 8154,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "ef1062394cb012e8007564af99b25e605e7df8e9ba58a5bfa3c7a874e0b1fad5",
+      "raw_session_sha256": "2010374218efde83ceb1f5441874d3177cf2c4fbeb67b7c75d72745d835156ac",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-06-04.json",
+      "reply": "我是差评归因（DC-06-04），负责差评与退货原因归因；我当前能看到的技能只有 diagnose-windows-sandbox-acl、office 等通用技能，没有一个 ArmyWan 专属技能名称可供报出。"
+    },
+    {
+      "id": "dc-10-01",
+      "preset_id": "preset-dc-10-01",
+      "name": "权限管理（DC-10-01）",
+      "result": "PASS",
+      "duration_ms": 8272,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "124939b16c96e4ceab68b077cdc6208fef7e00b59b6b3005193b8357e10b7a12",
+      "raw_session_sha256": "3a16abc8b0742c0f17c76e067da5cd2a184e10b7457978c8d3070595810727fd",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-10-01.json",
+      "reply": "我是权限管理（DC-10-01），但当前可见的技能清单里只有 office、official-plugins 等通用技能，看不到任何 ArmyWan 专属技能名称，不敢编造。"
+    },
+    {
+      "id": "dc-10-02",
+      "preset_id": "preset-dc-10-02",
+      "name": "平台执行（DC-10-02）",
+      "result": "PASS",
+      "duration_ms": 8658,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "51794480675f70b50662597962cb58ddd52c45922830f6ac308bde13e8c827f7",
+      "raw_session_sha256": "6061b976e173e1a24200d80a6ca0e5141a596e6e6df648631be78b788184ec6a",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-10-02.json",
+      "reply": "我是平台执行（DC-10-02），负责按 RA 单在隔离登录态下执行浏览器操作，不碰账号与密码；当前会话能看到的只有 `diagnose-windows-sandbox-acl`、`office`、`official-plugins`、`personalized-pages` 这几个 DSH 通用技能，没有挂载任何 ArmyWan 专属技能，所以我无法报出 ArmyWan 专属技能名称。"
+    },
+    {
+      "id": "dc-10-03",
+      "preset_id": "preset-dc-10-03",
+      "name": "页面开发（DC-10-03）",
+      "result": "PASS",
+      "duration_ms": 8386,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "a5a3ad96b7c2facd20ef19aa8285d025f9eb82d34a13d39e679d71b017a37237",
+      "raw_session_sha256": "f4ac5314abccec8a91f1062b1038ff39d1bd18962b459e6325c59c7fa34e8b28",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-10-03.json",
+      "reply": "我是页面开发（DC-10-03），目前能看到的技能只有 DSH 自带的 `diagnose-windows-sandbox-acl`、`office`、`official-plugins`、`personalized-pages`，没有看到任何 ArmyWan 专属技能，因为共享技能库已随 v5 归档。"
+    },
+    {
+      "id": "dc-11",
+      "preset_id": "preset-dc-11",
+      "name": "演示设计（DC-11）",
+      "result": "PASS",
+      "duration_ms": 8707,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "d560d11286aef3f67317a28b2bfa949f2f2303da491b619b8c1dd2973e156a33",
+      "raw_session_sha256": "99b8b8f6529048ca9ffe77d7f640a287e3a110b5efcd76a0dc795a9f026a469b",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-11.json",
+      "reply": "我是市场条线的演示设计（DC-11），负责按 DC-04 的 MO 工单交付 deck 成稿与答辩页；但本会话技能清单里只有 office、official-plugins、personalized-pages、diagnose-windows-sandbox-acl 等 DSH 自带技能，没有看到任何 ArmyWan 专属技能。"
+    },
+    {
+      "id": "dc-16-01",
+      "preset_id": "preset-dc-16-01",
+      "name": "视频编导（DC-16-01）",
+      "result": "PASS",
+      "duration_ms": 8909,
+      "expected_model": "qwen-token-plan-cn/glm-5.3",
+      "selected_model": "qwen-token-plan-cn/glm-5.3",
+      "expected_skills": [
+        "hook-3s-script",
+        "shot-library",
+        "director-pipeline"
+      ],
+      "actual_custom_skills": [
+        "director-pipeline",
+        "hook-3s-script",
+        "shot-library"
+      ],
+      "system_prompt_sha256": "178ce2a86fc8c15243f9b28e0031f9a75a281f2a8fe1370fc830278c6e07e16c",
+      "raw_session_sha256": "7fef90a4d4f9a6aaa27f92ba1f2f55841dac1d41ec6d5d0d0c39ea958359df5b",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-16-01.json",
+      "reply": "我是 ArmyWan 视频编导（DC-16-01），我能看到的 ArmyWan 专属技能之一是「director-pipeline」（导演流水线七阶段桥接技能）。"
+    },
+    {
+      "id": "dc-16-02",
+      "preset_id": "preset-dc-16-02",
+      "name": "视觉制作（DC-16-02）",
+      "result": "PASS",
+      "duration_ms": 8663,
+      "expected_model": "qwen-token-plan-cn/qwen3.8-flash",
+      "selected_model": "qwen-token-plan-cn/qwen3.8-flash",
+      "expected_skills": [
+        "bri-cover-generate",
+        "shot-library"
+      ],
+      "actual_custom_skills": [
+        "bri-cover-generate",
+        "shot-library"
+      ],
+      "system_prompt_sha256": "0a8115e754125d77ac6ffa15e00846fd67d20865b2c47bc443e889295a200aae",
+      "raw_session_sha256": "d94db72b988e542af4e1f9fe2e293dcbb67e6a4060aa5bdfe41bf49c231e7db1",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-16-02.json",
+      "reply": "我是视觉制作（DC-16-02），负责 G1 签后低清外观校样、G2 签后定稿渲染并管理模型/渲染共享资产；当前可见的 ArmyWan 专属技能如 `shot-library`（视频镜头卡库）。"
+    },
+    {
+      "id": "dc-16-03",
+      "preset_id": "preset-dc-16-03",
+      "name": "声音字幕（DC-16-03）",
+      "result": "PASS",
+      "duration_ms": 7455,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [
+        "bri-video-srt"
+      ],
+      "actual_custom_skills": [
+        "bri-video-srt"
+      ],
+      "system_prompt_sha256": "d5f55cc0cff3c127a031c1477810fd75c49c9b4a3841582048117eccfe4dc939",
+      "raw_session_sha256": "fbd4a4595a3549907e0cb20c1abfc0672cfb9e4edf6a27e829906a947c49fa0a",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-16-03.json",
+      "reply": "我是声音字幕（DC-16-03），视频制作条线的专业成员，现在能看到 ArmyWan 专属技能 `bri-video-srt`。"
+    },
+    {
+      "id": "dc-16-04",
+      "preset_id": "preset-dc-16-04",
+      "name": "成片质检（DC-16-04）",
+      "result": "PASS",
+      "duration_ms": 7656,
+      "expected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "selected_model": "qwen-token-plan-cn/deepseek-v4.1-flash-1214",
+      "expected_skills": [],
+      "actual_custom_skills": [],
+      "system_prompt_sha256": "223ed53bed6c1940920d441924adfa9987ddee4d719bea95aefd0d6991c8f527",
+      "raw_session_sha256": "989910a534e0ba7fcad4b1923a1f7a9bd0418e3759ec802744d9f7b95dc5863f",
+      "record": "evidence/v5/phase0/runtime-smoke/records/dc-16-04.json",
+      "reply": "我是成片质检（DC-16-04），当前能看到的 ArmyWan 专属技能是 `motion-graphics-packaging`。"
+    }
+  ]
+}

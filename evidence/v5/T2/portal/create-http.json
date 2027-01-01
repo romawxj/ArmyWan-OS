@@ -1,0 +1,8 @@
+{
+  "captured_at": "2027-01-01T05:57:05.102Z",
+  "method": "POST",
+  "url": "http://127.0.0.1:4318/api/v5/orders",
+  "http_status": 201,
+  "request_file": "create-request.json",
+  "response_file": "create-response.json"
+}

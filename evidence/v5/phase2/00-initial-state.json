@@ -1,0 +1,110 @@
+{
+  "generated_at": "2027-01-01T05:58:11.256Z",
+  "base": "http://127.0.0.1:4318",
+  "state_schema_present": true,
+  "families": [
+    {
+      "id": "content",
+      "label": "内容生产",
+      "hint": "图文、视频、文案、脚本、封面"
+    },
+    {
+      "id": "research",
+      "label": "调研取证",
+      "hint": "竞品、用户、信源、数据核实"
+    },
+    {
+      "id": "product_brand",
+      "label": "产品与品牌",
+      "hint": "卖点、定位、包装、品牌口径"
+    },
+    {
+      "id": "finance",
+      "label": "经营财务",
+      "hint": "成本、报价、对账、利润"
+    },
+    {
+      "id": "ecommerce",
+      "label": "电商运营",
+      "hint": "店铺、详情页、上新、大促、差评"
+    },
+    {
+      "id": "acquisition",
+      "label": "获客增长",
+      "hint": "投放、线索、私域、转化"
+    },
+    {
+      "id": "delivery",
+      "label": "交付与验收",
+      "hint": "验收标准、复验、整改、归档"
+    },
+    {
+      "id": "engineering",
+      "label": "研发与自动化",
+      "hint": "工具、脚本、接口、页面、权限"
+    },
+    {
+      "id": "people",
+      "label": "人事与行政",
+      "hint": "招聘、入职、培训、绩效、排班"
+    }
+  ],
+  "optional_fields": [
+    {
+      "key": "product",
+      "label": "产品 / 对象"
+    },
+    {
+      "key": "platform",
+      "label": "平台 / 渠道"
+    },
+    {
+      "key": "deliverable",
+      "label": "期望交付"
+    },
+    {
+      "key": "due",
+      "label": "期望时间"
+    },
+    {
+      "key": "constraints",
+      "label": "约束 / 口径"
+    },
+    {
+      "key": "reference",
+      "label": "参考 / 素材"
+    },
+    {
+      "key": "founder_data_pack",
+      "label": "创始人数据包"
+    },
+    {
+      "key": "founder_acceptance",
+      "label": "创始人验收"
+    }
+  ],
+  "legion_counts": {
+    "total": 35,
+    "on_duty": 11,
+    "sleeping": 24,
+    "woken": 1
+  },
+  "existing_orders": 3,
+  "existing_sources": [
+    {
+      "id": "V5-20270101-135751-5c397b",
+      "source": "portal",
+      "status": "completed"
+    },
+    {
+      "id": "V5-20270101-135751-c72428",
+      "source": "chat",
+      "status": "awaiting_plan_approval"
+    },
+    {
+      "id": "V5-20270101-135705-72ce0c",
+      "source": "portal",
+      "status": "in_progress"
+    }
+  ]
+}

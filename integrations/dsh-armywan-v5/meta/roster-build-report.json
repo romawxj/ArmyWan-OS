@@ -1,0 +1,39 @@
+{
+  "schema": "armywan.roster-build-report.v1",
+  "generator": "integrations/dsh-armywan-v5/scripts/build_roster.cjs",
+  "preset_count": 35,
+  "on_duty": [
+    "ai-steward",
+    "dc-02",
+    "dc-04",
+    "dc-12",
+    "dc-16",
+    "dc-16-01",
+    "dc-16-02",
+    "dc-16-03",
+    "dc-16-04",
+    "dc-01-01"
+  ],
+  "model_counts": {
+    "qwen-token-plan-cn/glm-5.3": 3,
+    "qwen-token-plan-cn/deepseek-v4.1-flash-1214": 27,
+    "qwen-token-plan-cn/qwen3.8-flash": 5
+  },
+  "unique_skill_mounts": [
+    "E:/ArmyWan/integrations/dsh-armywan-v5/skills/director-pipeline",
+    "E:/ArmyWan/skills/creator-selected/bri-chinese-typeset",
+    "E:/ArmyWan/skills/creator-selected/bri-cover-generate",
+    "E:/ArmyWan/skills/creator-selected/bri-video-srt",
+    "E:/ArmyWan/skills/creator-selected/hook-3s-script",
+    "E:/ArmyWan/skills/creator-selected/viral-remake",
+    "E:/ArmyWan/skills/pipelines/shot-library"
+  ],
+  "mapping_rows": 35,
+  "runtime_smoke": {
+    "path": "evidence/v5/phase0/runtime-smoke.json",
+    "passed": 35,
+    "attempted": 35,
+    "model_runtime_verified": 35,
+    "dispatch_ready": 0
+  }
+}

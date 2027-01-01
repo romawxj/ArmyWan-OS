@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ArmyWan v5 MCP 服务器",
+    "description": "向共享 MCP 管理器追加两个只读为主的 MCP 服务器：codebase-memory（固定版本 0.13.0 本地二进制，索引 E:\\ArmyWan）与 OpenFilm（固定 npx openfilm@0.6.4 mcp）。禁用此插件会移除这两行，不会替换现有 MCP 服务器。它只是把服务器工具暴露给 Agent，不会自行开始渲染、重建索引或调用付费模型。"
+  }
+}

@@ -92,11 +92,11 @@ scan('privacy-and-secret-hygiene', () => {
   for (const f of files) {
     const p = resolve(ROOT, f); if (!existsSync(p)) continue;
     const st = statSync(p); need(st.isFile(), `non-file appears in candidate source set: ${f}`);
-    // evidence/v3 is the disclosed, privacy-scanned proof bundle for the v3 delivery.
-    // Everything else under evidence/ stays ignored; the bundle is still scanned below.
+    // evidence/v3 and evidence/v5 are the disclosed, privacy-scanned proof bundles.
+    // Everything else under evidence/ stays ignored; both bundles are still scanned below.
     const normalized = f.replaceAll('\\','/');
-    const isV3Evidence = normalized.startsWith('evidence/v3/');
-    need(isV3Evidence || !/^(backups|upgrade-reports|evidence|node_modules|var|app\/profile-staging)\//.test(normalized), `ignored material would enter source set: ${f}`);
+    const isDisclosedEvidence = normalized.startsWith('evidence/v3/') || normalized.startsWith('evidence/v5/');
+    need(isDisclosedEvidence || !/^(backups|upgrade-reports|evidence|node_modules|var|app\/profile-staging)\//.test(normalized), `ignored material would enter source set: ${f}`);
     need(!/(^|\/)(\.env|node_modules|\.worktrees|id_rsa|id_ed25519)(\/|$)/.test(f), `forbidden path: ${f}`);
     const text = readFileSync(p, 'utf8'); scanned++;
     for (const [id, re] of forbidden) need(!re.test(text), `${id} found in ${f}`);

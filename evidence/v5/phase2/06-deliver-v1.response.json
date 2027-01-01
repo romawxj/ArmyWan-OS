@@ -1,0 +1,78 @@
+{
+  "saved_at": "2027-01-01T05:58:11.805Z",
+  "order_id": "V5-20270101-135811-5ea228",
+  "status": "awaiting_acceptance",
+  "current_version": 1,
+  "artifacts": [
+    {
+      "id": "AR-1-de78e371",
+      "step_id": "s1",
+      "version": 1,
+      "title": "需求拆解与事实清单（v1）",
+      "kind": "markdown",
+      "file_name": "v1-01-copy.md",
+      "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-de78e371/raw",
+      "size_bytes": 491,
+      "sha256": "c0328e43f48f20b6714b98a34765f6dae8a47f6ccd3b28795fdeea81a7498dea"
+    },
+    {
+      "id": "AR-1-eeb71280",
+      "step_id": "s2",
+      "version": 1,
+      "title": "标题与正文起草（v1）",
+      "kind": "markdown",
+      "file_name": "v1-02-layout.md",
+      "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-eeb71280/raw",
+      "size_bytes": 475,
+      "sha256": "93a1c13c2b45a8bc81ed9b53c7e9a911a884f1f316ea20bce2defdf99a9d7c57"
+    },
+    {
+      "id": "AR-1-66ec8f3c",
+      "step_id": "s3",
+      "version": 1,
+      "title": "视觉与版式制作（v1）",
+      "kind": "markdown",
+      "file_name": "v1-03-preflight.md",
+      "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-66ec8f3c/raw",
+      "size_bytes": 484,
+      "sha256": "51f9a8d2d224af929e457ea3f5ae699e0c1eb479aefe9a3ab97cec6cacb06973"
+    },
+    {
+      "id": "AR-1-c594cb7d",
+      "step_id": "s4",
+      "version": 1,
+      "title": "合规预检与交付验收（v1）",
+      "kind": "markdown",
+      "file_name": "v1-04-acceptance.md",
+      "url": "/api/v5/orders/V5-20270101-135811-5ea228/artifacts/AR-1-c594cb7d/raw",
+      "size_bytes": 487,
+      "sha256": "e89cbcfb2ef057f32c563290ef587a72642e725a06109ea340c2021c527be8cc"
+    }
+  ],
+  "deliveries": [
+    {
+      "step": "s1",
+      "step_title": "需求拆解与事实清单",
+      "file": "evidence/v5/phase2/live-artifacts/v1-01-copy.md",
+      "cli": "✓ 已交付：AR-1-de78e371 · v1 · markdown · 需求拆解与事实清单（v1）（491 字节，sha256 c0328e43f48f…）\n  工单 V5-20270101-135811-5ea228 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135811-5ea228"
+    },
+    {
+      "step": "s2",
+      "step_title": "标题与正文起草",
+      "file": "evidence/v5/phase2/live-artifacts/v1-02-layout.md",
+      "cli": "✓ 已交付：AR-1-eeb71280 · v1 · markdown · 标题与正文起草（v1）（475 字节，sha256 93a1c13c2b45…）\n  工单 V5-20270101-135811-5ea228 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135811-5ea228"
+    },
+    {
+      "step": "s3",
+      "step_title": "视觉与版式制作",
+      "file": "evidence/v5/phase2/live-artifacts/v1-03-preflight.md",
+      "cli": "✓ 已交付：AR-1-66ec8f3c · v1 · markdown · 视觉与版式制作（v1）（484 字节，sha256 51f9a8d2d224…）\n  工单 V5-20270101-135811-5ea228 现在：执行中 · 下一步（steward）：管家执行中\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135811-5ea228"
+    },
+    {
+      "step": "s4",
+      "step_title": "合规预检与交付验收",
+      "file": "evidence/v5/phase2/live-artifacts/v1-04-acceptance.md",
+      "cli": "✓ 已交付：AR-1-c594cb7d · v1 · markdown · 合规预检与交付验收（v1）（487 字节，sha256 e89cbcfb2ef0…）\n  工单 V5-20270101-135811-5ea228 现在：待你验收 · 下一步（founder）：验收 v1\n  门户查看：http://127.0.0.1:4318/#task/V5-20270101-135811-5ea228"
+    }
+  ]
+}

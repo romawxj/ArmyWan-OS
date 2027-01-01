@@ -1,0 +1,314 @@
+{
+  "generatedAt": "2027-01-01T05:19:39.214Z",
+  "algorithm": "sha256",
+  "files": {
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/acceptance-gate.js": {
+      "bytes": 5200,
+      "sha256": "b4f407d021883bb36cf70aa20d06c5f7bb8f07a81d2df0ae996dde9463e5d11f"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/approval-receipt.js": {
+      "bytes": 3132,
+      "sha256": "21c5ccb0036327701c6e4deb8cd5466b43dc7bcf6c37aebc9134c21650c64e32"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/check-knowledge-entry.mjs": {
+      "bytes": 9273,
+      "sha256": "900e221a9d5572e518f3431a62cd54495708187a5d2f5676074bec7866ed78bc"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/cloud.js": {
+      "bytes": 16942,
+      "sha256": "de0cdfdaf24bbca697adcd478e68b6cc3f6b071463527a2c87be79d19e18aba0"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/cordis.patch.yml": {
+      "bytes": 1066442,
+      "sha256": "3963bdec230d43eb4e98cba12822c44e5ee4d28352ed98f7a6ecd9dd1ca39099"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/deliverable-check.js": {
+      "bytes": 1766,
+      "sha256": "b70f55aa04d9b73aa9fdb6dd564bd2257e38313e21eee0774fca890e198ce495"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/dispatch.js": {
+      "bytes": 133775,
+      "sha256": "26c84377f441f526e411a0c30f997ae8caf34ecd257e1c6e8fa572e8e1e65178"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/index.js": {
+      "bytes": 1237,
+      "sha256": "7bd7ac0581402feadf9a0543ebb1bf6ce77ff4122ee3e18d54553f734ac962cb"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/knowledge.js": {
+      "bytes": 5041,
+      "sha256": "0aff1905ff8b2d1242543b48da370df2a7be8422538d50102e42317f547ab42a"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/package-lock.json": {
+      "bytes": 660,
+      "sha256": "e910aee50f47356ab78335befcf6bfb40060e816105d1eda993ea919efceb339"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/package.json": {
+      "bytes": 993,
+      "sha256": "f406930643238c7aaccdf9d1ee36d440debff212e4a140e5d6b6977848b82623"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/presets.js": {
+      "bytes": 1088751,
+      "sha256": "c79734f61689e9c3307a4c8bd34be207726e0e0581023e0264cacc220d6ba912"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/publisher.js": {
+      "bytes": 7044,
+      "sha256": "595cff14cbe6da6a8e7482336aeca7306eec5c28a1bdab0685bed0d827d3c816"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/repair.js": {
+      "bytes": 14259,
+      "sha256": "70d15d2b48259b978fe65be76ee98af0f827c7a3df5be8354e53ceba2286d92c"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/report.js": {
+      "bytes": 42693,
+      "sha256": "0ac44a514a1a2817e089344fdc900168509931414ee2ae63d100621d2098028a"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/runtime.js": {
+      "bytes": 15501,
+      "sha256": "03a387229013977d176cf678d5590bc4136e191aafe9e224d9e62257c869df55"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/build_members.cjs": {
+      "bytes": 8020,
+      "sha256": "a1674298abba6d3b8956ff9ff71077ff08c1858f51350aba7d39962d959a0958"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/build_overview.cjs": {
+      "bytes": 13047,
+      "sha256": "3c0c5e7cd355bf93f5af362a2066c15e12bb4c24785c6c9de53b0bf8b5b41645"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/build_presets.cjs": {
+      "bytes": 81513,
+      "sha256": "7af060edb2f6aa3fe9f9fe2bef9ab94c4d481fa39bd1f8658238443cca63a627"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/check-skills.cjs": {
+      "bytes": 5429,
+      "sha256": "4fe849bbfe18beae00d14717e725acc500f421e81f29dfa49c46a180958088dd"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/governance-v3-smoke.cjs": {
+      "bytes": 78178,
+      "sha256": "f5e8b11b9f043f517d3f03dbe370c642a086e79134f6eea9856ee8616b9cee1a"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/import_prompts_chat.cjs": {
+      "bytes": 10847,
+      "sha256": "1cb7b38bd3c811c7729c952fe21a53d08b2d88860287b18cf22c2b07718335b7"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/import_skills.cjs": {
+      "bytes": 6601,
+      "sha256": "571bec2ca72892085086b110906b48edb439ca91dfe684876ad26b009dfcabe0"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/list_prompts_chat.cjs": {
+      "bytes": 3867,
+      "sha256": "50b0d85d09cb8d743b22141b6064b2c4cc848e669df1262f30491e39af74356c"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/lock-worker.cjs": {
+      "bytes": 638,
+      "sha256": "584c9012705288e5224da20d87d51a7959dd960a21daf712da68e3c2877b41e8"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/overview_curation.json": {
+      "bytes": 3999,
+      "sha256": "0a5c2348cb602e8eed18c26efc5b5ef825f75c68d67dae863cf159281e007944"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/preset-template-sync.cjs": {
+      "bytes": 6039,
+      "sha256": "bfaa2e6274689bb75d8c6e9e66328e636f5740c97fbc7bc44e78dacef74ad8b6"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/render-report.cjs": {
+      "bytes": 7244,
+      "sha256": "929cc522dc8eca2bc52b92517ba96a8e7646cabb0dd8b43bd17e7e208e7c2fca"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/report-smoke.cjs": {
+      "bytes": 6583,
+      "sha256": "4d9028e5812fc06c6a5d6add35734a148b2a500b3dd772fc26f2ff2d002c5317"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/rewrite_persona.cjs": {
+      "bytes": 4573,
+      "sha256": "666f37f76e9024ff773e2ad4d0e186332cb064cc1cae57ca71351b2bb23b34d3"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/role-display-names.cjs": {
+      "bytes": 2324,
+      "sha256": "51efec3c792dd42113e8ee0ba0c3623f47a9d67819dfca1117007921c3cb1494"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/role-identities.cjs": {
+      "bytes": 8614,
+      "sha256": "3285245201c32daca45aa470260714836fb51ec01b5cf46a429740e5e144251a"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/role-identity-smoke.cjs": {
+      "bytes": 5396,
+      "sha256": "208e702e68a3a31881aeac2b1d4e20a3dea94bfe4125bb9ae8d6423c88e31600"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/runtime-smoke.cjs": {
+      "bytes": 3886,
+      "sha256": "2b1f858e526e1e794c3087be8a2389dbe74715c8328d42aae2c5340c68777703"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/smoke.cjs": {
+      "bytes": 12628,
+      "sha256": "5aaf141572d0095070aa0aa4a4726fac6b8629cbaa8843306f08fcd9ffaf1a5f"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/sync-knowledge-checker.cjs": {
+      "bytes": 1328,
+      "sha256": "031a6ec7cc5c8aaafb4ebfc35935e62640d638c8cf504c740a0cf008e177cf86"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/v3-rules-block.cjs": {
+      "bytes": 9005,
+      "sha256": "6e7740f83fd7129ae16a63bb4614daf74f624f2ce34e1bff5b127a376613f88e"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/weekly-smoke.cjs": {
+      "bytes": 13437,
+      "sha256": "3b9ca7619449becf31eabea76c3e9d9ffc9f2e018771c8e42897de54e8b9211e"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/worktree-smoke.cjs": {
+      "bytes": 22572,
+      "sha256": "d725ec84e9ac8de2ec536f1b2462be23333dcfaeedec373bdf3b4074da934498"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/scripts/worktree-sparse-smoke.cjs": {
+      "bytes": 6758,
+      "sha256": "babdf7f2419cbb25ac4c8c6f76cfb09c09330934c279fc4d5424d9b64bc3fd73"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/state-integrity.js": {
+      "bytes": 4479,
+      "sha256": "d9287b42a2c2bc19b291ff61fadd5b7667dc1e3af3d2f607b1df8eb1085616b2"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/weekly-log.js": {
+      "bytes": 26017,
+      "sha256": "d2511018b19622643135f05bd69d0b190cde9e8b9de94cdf7a0bcd0affef4693"
+    },
+    "old-digital-corps/corps-archive/plugins/dsh-digital-corps/worktree.js": {
+      "bytes": 26697,
+      "sha256": "52afcb9cac19cb1f79255bdc8dad64e5b7565e0ff08356712e19d56e3ad9c17c"
+    },
+    "old-profile-snapshot-e6cb164/cordis.patch.yml": {
+      "bytes": 1184061,
+      "sha256": "312a23f602c7fad29867118c3ab3ec53a6275d9e0d48c1108885d9ca223e9ad1"
+    },
+    "old-profile-snapshot-e6cb164/cordis.yml": {
+      "bytes": 230,
+      "sha256": "95127554ac3978f839ba4b704c629a5a56ab8489e8dfaeb44d6ea10d1693758a"
+    },
+    "old-profile-snapshot-e6cb164/credentials.refs.txt": {
+      "bytes": 245,
+      "sha256": "072ae28c430271d73ac15c50c68187889f87e5a968f78b52cba9e27306afc68d"
+    },
+    "old-profile-snapshot-e6cb164/MANIFEST.md": {
+      "bytes": 674,
+      "sha256": "a5f449dd52b5646a9a4aab9695b7794bb5ad8039cbcca4518966de7437999799"
+    },
+    "old-profile-snapshot-e6cb164/package.json": {
+      "bytes": 1739,
+      "sha256": "decb6338afac76bfd99a48632a08a04f1c67b4ccf9bd3df2473fd67278a15b2d"
+    },
+    "old-profile-snapshot-e6cb164/pnpm-workspace.yaml": {
+      "bytes": 149,
+      "sha256": "36dfb2178ff8decd81dad64fe6118d3a1ad7c17f4c9ccaf17d990e67f69354ac"
+    },
+    "repo:roles/roles.yaml": {
+      "bytes": 2187,
+      "sha256": "e7e10b6e5b54cddbc3e69adcc9e3cf082efafcc77fdbc1096a9275ecb2e7d46a"
+    },
+    "repo:policies/worker-pools.yaml": {
+      "bytes": 1207,
+      "sha256": "14491e522f4c18d936a6f88b7a7bc39d6af79e14f573f43663fa6617ecf9910f"
+    },
+    "repo:integrations/dsh-settings/model-registry.yaml": {
+      "bytes": 15236,
+      "sha256": "7d7ad80751df30e64e14b9cd3a56b745dad4a6ac328bb9b9f50901fd7786ff9a"
+    },
+    "repo:docs/v5/requirements-v5.md": {
+      "bytes": 24872,
+      "sha256": "1aef62b36dc18ab7cac9d9b9cb38ec270983b2a6410e5eb23f8160e034c8e0e1"
+    },
+    "repo:CHANGELOG.md": {
+      "bytes": 9837,
+      "sha256": "c6a005d2bf68f9ff71f155c2d10a0b5d29d18cf54ec12c1e4ec85151c7506478"
+    },
+    "repo:docs/migration/legacy-disposition.md": {
+      "bytes": 3088,
+      "sha256": "3cd47b330e3f356879e31f06d7eee94d88608a177663ebf1d0e4d2d852c8b58e"
+    },
+    "repo:archive/README.md": {
+      "bytes": 1243,
+      "sha256": "f638eabd8beadcb57f8504cc8b87667c78552aba3bc5893d4ae800a5bd091b8d"
+    },
+    "repo:archive/catalog.json": {
+      "bytes": 231,
+      "sha256": "f2eabb956fe2b9c5d83de60d4582597f9470caca8b0a9c4292892fb82c77e082"
+    },
+    "git-HEAD:archive/README.md": {
+      "bytes": 1243,
+      "sha256": "f638eabd8beadcb57f8504cc8b87667c78552aba3bc5893d4ae800a5bd091b8d"
+    },
+    "git-HEAD:archive/catalog.json": {
+      "bytes": 231,
+      "sha256": "f2eabb956fe2b9c5d83de60d4582597f9470caca8b0a9c4292892fb82c77e082"
+    },
+    "git-e6cb164:corps-archive/README.md": {
+      "bytes": 3358,
+      "sha256": "c44bfa7173f8046e3ef3befda6f8f1ca49f932aca5408e1bb2815347f7c0a769"
+    },
+    "git-e6cb164:corps-archive/catalog.json": {
+      "bytes": 43477,
+      "sha256": "075f2119f251e67b9e16bcd0ef8a11b5bfbcce7a391f89018e2a209e9ee56602"
+    },
+    "git-e6cb164:corps-archive/plugins/dsh-digital-corps/presets.js": {
+      "bytes": 1088751,
+      "sha256": "c79734f61689e9c3307a4c8bd34be207726e0e0581023e0264cacc220d6ba912"
+    },
+    "git-e6cb164:corps-archive/plugins/dsh-digital-corps/cordis.patch.yml": {
+      "bytes": 1066442,
+      "sha256": "3963bdec230d43eb4e98cba12822c44e5ee4d28352ed98f7a6ecd9dd1ca39099"
+    },
+    "git-e6cb164:corps-archive/profile-snapshot/cordis.patch.yml": {
+      "bytes": 1166408,
+      "sha256": "9237de3a0903838d21a129bc5eaf74af22c5db224340e8f0336c65ece47d01de"
+    },
+    "git-e6cb164:corps-archive/profile-snapshot/package.json": {
+      "bytes": 1684,
+      "sha256": "d0a4c01ef44aaf2b230947df976ff8a0d25c9d9c41d7ddf3ad73fc68f85da8bd"
+    },
+    "git-e6cb164:corps-archive/profile-snapshot/cordis.yml": {
+      "bytes": 223,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e"
+    },
+    "git-e6cb164:corps-archive/profile-snapshot/pnpm-workspace.yaml": {
+      "bytes": 138,
+      "sha256": "70d639cf1416ea4ae4cb3af05fc99cb154b01bc36ad0ded56e4590c15c8103a9"
+    },
+    "git-e6cb164:corps-archive/profile-snapshot/credentials.refs.txt": {
+      "bytes": 236,
+      "sha256": "56b4700a5408c0c510a7f720bfd05e02cda99b5e333330661d817eecfe8c8df2"
+    },
+    "live-profile:cordis.patch.yml": {
+      "bytes": 7504,
+      "sha256": "3e7b6da8577db643411ec432ba08ea8ed226d98edb910f166668a986578b79b4"
+    },
+    "live-profile:package.json": {
+      "bytes": 1556,
+      "sha256": "e945a807b03c2edb06d0b511e0ebdb86a0a4567effebba1055cf296608045da9"
+    },
+    "live-profile:cordis.yml": {
+      "bytes": 223,
+      "sha256": "c300dcf2ebc5f02062d6591268d29d3db6fe45e0cb138f5467276fe2ba06076e"
+    },
+    "live-profile:pnpm-workspace.yaml": {
+      "bytes": 138,
+      "sha256": "70d639cf1416ea4ae4cb3af05fc99cb154b01bc36ad0ded56e4590c15c8103a9"
+    },
+    "live-profile:backups/layout-20261228/cordis.patch.yml": {
+      "bytes": 954571,
+      "sha256": "137203cd8b9b877e4b0807048c74846ddb7e9cc81a413d1b16018f265278646a"
+    },
+    "live-profile:backups/layout-20261228/presets.js": {
+      "bytes": 976820,
+      "sha256": "5763cbc1a4b4b430f7194e12cf9fcc60d1791381d175a78ccb35cc5326f525a6"
+    },
+    "live-profile:backups/layout-20261228/dispatch.js": {
+      "bytes": 112121,
+      "sha256": "632f68aec0dcb355db1cf7a9e53c2054fd31b0d795ab009f2b7e0f0afe581dd8"
+    },
+    "live-profile:backups/layout-20261228/scripts__build_presets.cjs": {
+      "bytes": 76989,
+      "sha256": "cb0e0ef47709cc13d0117442c13a8c48153a1778b7e42f82ae0096958bb98997"
+    },
+    "live-profile:backups/layout-20261228/worktree.js": {
+      "bytes": 22737,
+      "sha256": "f0bbdc1f8a7f4dc3eecf89cbe7892f0b4c4ab68f52a56c2851114ffec403055a"
+    }
+  }
+}

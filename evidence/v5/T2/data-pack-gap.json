@@ -1,0 +1,71 @@
+{
+  "schema": "armywan.t2.data-pack-gap.v1",
+  "checked_at": "2027-01-01T05:24:07.468Z",
+  "founder_data_pack_present": false,
+  "conclusion": "No founder data pack exists for T2. Therefore all product, audience, material and experiential statements in the post are illustrative hypotheses (H1–H6), explicitly tagged in the copy; founder acceptance is PENDING and no signature is recorded.",
+  "checks": [
+    {
+      "path": "organization/",
+      "exists": true,
+      "files_found": 0,
+      "result": "empty — no founder/organization profile or data pack files"
+    },
+    {
+      "path": "knowledge/sources.yaml",
+      "exists": true,
+      "sha256": "d8eccc08570533eaaabdda742b6e93f1b481b7e561202fee6186fd804f45120f",
+      "source_count": 2,
+      "source_ids": [
+        "knowledge:armywan-architecture-directive",
+        "knowledge:staging-release-policy"
+      ],
+      "source_classes": [
+        "internal",
+        "internal"
+      ],
+      "result": "only 2 internal directive/policy sources; intentionally no verified product/audience/efficacy/brand sources (file header states so)"
+    },
+    {
+      "path": "knowledge/research-briefs/latest.json",
+      "exists": true,
+      "sha256": "8d4b2878f8b87d58445b1c4cd191253aa57f5580592ed9bf471d9efac97f40b3",
+      "brief_id": "rb-e74c5708da82",
+      "topic": "智能睡眠抱枕：七类知识源内容证据简报",
+      "provenance_class": "synthetic-fixture",
+      "provenance": {
+        "adapter": "local-fixture",
+        "network": "none",
+        "synthetic": true,
+        "corpus": "evidence/v3/rq-302/fixtures/corpus.json",
+        "upstream_repo": "https://github.com/Panniantong/Agent-Reach",
+        "upstream_commit": "6b0b283ef90c6078ba1e49d84bfd8b1b24b05722",
+        "note": "本地合成夹具；未调用真实 Agent-Reach 或任何网络渠道；数字与账号均为合成，不代表真实平台内容。"
+      },
+      "usable_as_verified_product_fact": false,
+      "result": "synthetic-fixture research brief (fixture.armywan.local, network:none, synthetic:true) — NOT a founder data pack and NOT real evidence. It is not cited as fact in the post."
+    },
+    {
+      "path": "knowledge/research-sources.yaml",
+      "exists": true,
+      "sha256": "7e1bee114a9800717f2ae14e1a49b2ea5d995676f29323b7144d11145263e7c9",
+      "synthetic_fixture": true,
+      "usable_as_verified_product_fact": false,
+      "result": "registry for the synthetic fixture brief only"
+    },
+    {
+      "path": "work-orders/",
+      "exists": true,
+      "order_dirs": [
+        "WO-20270101-032734-b5a6bb"
+      ],
+      "is_founder_data_pack": false,
+      "result": "pre-existing legacy WO-20270101-032734-b5a6bb (portal console intake) is a work order, not a founder product data pack"
+    }
+  ],
+  "consequence": {
+    "product_name_size_material_shape": "hypothesis H1–H4 (illustrative example agreed with T1)",
+    "first_person_experience": "hypothesis H5–H6 (示例设定, not a real user testimonial)",
+    "external_verified_fact_count": 0,
+    "founder_acceptance": "PENDING"
+  }
+}

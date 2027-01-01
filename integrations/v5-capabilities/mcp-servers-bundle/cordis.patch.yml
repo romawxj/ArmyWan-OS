@@ -1,0 +1,32 @@
+# ArmyWan v5 Phase 1 — MCP servers for the DeepSeek Harness desktop profile.
+#
+# This is an additive config-only bundle. It does NOT replace the manager's
+# `config.servers` map and does NOT touch the existing jianying-mcp,
+# windows-mcp-bridge or blender-mcp rows. Each inserted row is an
+# @deepseek-ai/dsh-mcp-manager/server registration (Node/DSH equivalent of a
+# settings-managed `servers.<name>` entry); the row's own `disabled` field is
+# its on/off switch. Never add `enabled:` to these rows.
+#
+# Paths are absolute for this Windows host. The codebase-memory binary is the
+# pinned 0.13.0 local install; OpenFilm is fetched only from the pinned
+# `openfilm@0.6.4` npm package and is already in the npm cache after the Phase-1
+# handshake drill. Verify the absolute paths before installing.
+- insert:
+    - id: armywan-v5-mcp-codebase-memory
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: codebase-memory
+        transport: stdio
+        command: 'C:/Users/<user>/AppData/Local/Programs/codebase-memory-mcp/codebase-memory-mcp.exe'
+        args: []
+        cwd: 'E:/ArmyWan'
+        startupTimeoutMs: 30000
+    - id: armywan-v5-mcp-openfilm
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: openfilm
+        transport: stdio
+        command: 'C:/Program Files/nodejs/npx.cmd'
+        args: ['-y', 'openfilm@0.6.4', 'mcp']
+        cwd: 'E:/ArmyWan'
+        startupTimeoutMs: 120000

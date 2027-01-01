@@ -1,0 +1,50 @@
+{
+  "status": 200,
+  "saved_at": "2027-01-01T05:58:11.343Z",
+  "order_id": "V5-20270101-135811-5ea228",
+  "order": {
+    "id": "V5-20270101-135811-5ea228",
+    "status": "in_progress",
+    "budget": {
+      "currency": "CNY",
+      "cap_cny": 20,
+      "estimate": {
+        "known_min_cny": 0,
+        "known_max_cny": 0,
+        "unpriced_steps": [
+          "s2",
+          "s3"
+        ],
+        "unpriced_count": 2,
+        "pricing": "partial",
+        "basis": "登记价 × 调用次数；未登记价目不计入估算，须先批准再执行（不许先花后报）"
+      },
+      "approved": true,
+      "approval": {
+        "by": "founder",
+        "at": "2027-01-01T05:58:11.333Z",
+        "cap_cny": 20,
+        "allow_unpriced": true,
+        "allow_over_cap": true,
+        "note": null
+      },
+      "actual": {
+        "cny": null,
+        "status": "unconfirmed",
+        "note": "未确认：尚无实际账单登记",
+        "recorded_at": null,
+        "entries": 0
+      },
+      "frozen": false,
+      "status": "approved",
+      "reason": "已批准：2 个未定价步骤按单笔上限 ¥20 内实报",
+      "requested_at": "2027-01-01T05:58:11.270Z"
+    },
+    "wake_needed": [],
+    "next_action": {
+      "owner": "steward",
+      "label": "管家执行中",
+      "hint": "等待 steward 交付物；交付后这里会出现待验收版本"
+    }
+  }
+}

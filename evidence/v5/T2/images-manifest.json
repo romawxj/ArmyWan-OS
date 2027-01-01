@@ -1,0 +1,348 @@
+{
+  "schema": "armywan.t2.images-manifest.v2",
+  "generated_at": "2027-01-01T13:49:18+08:00",
+  "generator": "qwen_video_generate (happywan) frames via ffmpeg + local Pillow typography overlay (evidence/v5/T2/scripts/compose_cards_from_frames.py)",
+  "is_qwen_image_generate_output": false,
+  "is_qwen_video_generate_frame": true,
+  "is_photograph": false,
+  "ai_generated_scene": true,
+  "image_model_403": "evidence/v5/T2/image-generation-attempts.json",
+  "disclosure": "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍",
+  "post_source": "deliverables/v5/T2/copy/post.json",
+  "cards": [
+    {
+      "file": "deliverables/v5/T2/images/01-cover.jpg",
+      "page": "cover",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 365880,
+      "sha256": "79b7d8d10696a3c98137ac6e9835ae331fbad604d4ef2292ff159710d5fd893f",
+      "rendered_lines": [
+        "睡前关机仪式",
+        "把手机放远一点，抱一会儿",
+        "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "headline_split": [
+        "把手机放远一点，",
+        "抱一会儿"
+      ],
+      "footer_rendered_lines": [
+        "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "top_scrim": {
+        "height": 780,
+        "max_alpha": 248
+      },
+      "frame": {
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-A-0.6s.png",
+        "raw_size": [
+          1080,
+          1920
+        ],
+        "raw_sha256": "ba71e4cf4163aefd5edd1c03972cdb4742964b34be162d71389b3b323fbf0194",
+        "frame_time_s": 0.6,
+        "extract_cmd": "ffmpeg -y -v error -ss 0.6 -i evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4 -frames:v 1 evidence/v5/T2/generated/frames/raw-A-0.6s.png",
+        "crop_box_in_raw": [
+          0,
+          0,
+          1080,
+          1440
+        ],
+        "scaled_to": [
+          1080,
+          1440
+        ]
+      },
+      "source_clip": {
+        "file": "evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4",
+        "sha256": "79f156176722015b21fc32ef7459192d72aced58fd052ffb3c91ec9795014310",
+        "bytes": 8460418,
+        "task_id": "aefe1f94-1b32-4222-98d4-dd63249a294a",
+        "request_id": "0557fdf2-f84a-9176-b00b-635a9cae9615",
+        "model": "happywan",
+        "resolution": "1080P",
+        "ratio": "9:16",
+        "duration_s": 3,
+        "created_at": "2027-01-01T05:33:31.602Z",
+        "prompt": "Vertical 9:16 premium product still-life, night. A plump cream-colored ribbed-knit crescent moon pillow with a small brass crescent charm at one corner rests on a rumpled midnight-blue linen bed. A dark smartphone lies face down on the warm oak bedside table beside it, and a small amber bedside lamp casts a soft warm halo. Slow cinematic push-in, gentle light sweep, luxury calm mood, realistic knit texture, film grain. No people, no text, no logos, no watermark."
+      }
+    },
+    {
+      "file": "deliverables/v5/T2/images/02-phone.jpg",
+      "page": "01",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 256214,
+      "sha256": "10d0af8c51f14a6b00d2fdfa2d7074a1945293a74d748bf30703bdafec406b1f",
+      "rendered_lines": [
+        "01｜手机放远一点，开勿扰",
+        "把屏幕朝下，世界安静一半",
+        "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "footer_rendered_lines": [
+        "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "top_scrim": {
+        "height": 650,
+        "max_alpha": 236
+      },
+      "frame": {
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-B-1.5s.png",
+        "raw_size": [
+          720,
+          1280
+        ],
+        "raw_sha256": "9e3037a8b162adffd425b258a980eb1d359363308a5865a06445a2e33ad7e6a2",
+        "frame_time_s": 1.5,
+        "extract_cmd": "ffmpeg -y -v error -ss 1.5 -i evidence/v5/T2/generated/clips/video_20270101_133521_1.mp4 -frames:v 1 evidence/v5/T2/generated/frames/raw-B-1.5s.png",
+        "crop_box_in_raw": [
+          0,
+          160,
+          720,
+          1120
+        ],
+        "scaled_to": [
+          1080,
+          1440
+        ]
+      },
+      "source_clip": {
+        "file": "evidence/v5/T2/generated/clips/video_20270101_133521_1.mp4",
+        "sha256": "4662280c9585eb730730f71b3a4ec420abef0166f95ae578b6985feed437e0f3",
+        "bytes": 1672251,
+        "task_id": "303dcd96-a124-4861-9807-0b34275b0e65",
+        "request_id": "f4f92d00-9166-9438-ad3d-d2357f231943",
+        "model": "happywan",
+        "resolution": "720P",
+        "ratio": "9:16",
+        "duration_s": 3,
+        "created_at": "2027-01-01T05:35:21.810Z",
+        "prompt": "Vertical 9:16 close-up lifestyle shot, midnight bedroom. A dark smartphone lies face down on a warm oak bedside table next to a softly glowing amber night lamp; in the soft-focus background, a plump cream ribbed-knit pillow rests on deep navy linen bedding. Slow lateral camera drift, shallow depth of field, warm amber glow against cool midnight blue shadows, quiet bedtime mood, realistic, film grain. No people, no text, no logos, no watermark."
+      }
+    },
+    {
+      "file": "deliverables/v5/T2/images/03-hero.jpg",
+      "page": "02",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 363284,
+      "sha256": "2ac093d9aed6e68bb85e6364a3c8c6d7a47c72b8dc3fcd9efb1678e8c9b50fc4",
+      "rendered_lines": [
+        "02｜抱起这只“月亮”",
+        "月光睡眠抱枕 Moonlit Hug〔假设H1〕",
+        "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "footer_rendered_lines": [
+        "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "top_scrim": {
+        "height": 780,
+        "max_alpha": 250
+      },
+      "frame": {
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-A-1.5s.png",
+        "raw_size": [
+          1080,
+          1920
+        ],
+        "raw_sha256": "3020240830bb2f78f4f683473c8272156a5a2c5ac65180054aca439bd6e18b6b",
+        "frame_time_s": 1.5,
+        "extract_cmd": "ffmpeg -y -v error -ss 1.5 -i evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4 -frames:v 1 evidence/v5/T2/generated/frames/raw-A-1.5s.png",
+        "crop_box_in_raw": [
+          0,
+          0,
+          1080,
+          1440
+        ],
+        "scaled_to": [
+          1080,
+          1440
+        ]
+      },
+      "source_clip": {
+        "file": "evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4",
+        "sha256": "79f156176722015b21fc32ef7459192d72aced58fd052ffb3c91ec9795014310",
+        "bytes": 8460418,
+        "task_id": "aefe1f94-1b32-4222-98d4-dd63249a294a",
+        "request_id": "0557fdf2-f84a-9176-b00b-635a9cae9615",
+        "model": "happywan",
+        "resolution": "1080P",
+        "ratio": "9:16",
+        "duration_s": 3,
+        "created_at": "2027-01-01T05:33:31.602Z",
+        "prompt": "Vertical 9:16 premium product still-life, night. A plump cream-colored ribbed-knit crescent moon pillow with a small brass crescent charm at one corner rests on a rumpled midnight-blue linen bed. A dark smartphone lies face down on the warm oak bedside table beside it, and a small amber bedside lamp casts a soft warm halo. Slow cinematic push-in, gentle light sweep, luxury calm mood, realistic knit texture, film grain. No people, no text, no logos, no watermark."
+      }
+    },
+    {
+      "file": "deliverables/v5/T2/images/04-knit.jpg",
+      "page": "03",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 322699,
+      "sha256": "889add538d6bda7ff99654ef0ed4e85af7fc755437e8bd620fdbfe01723ded50",
+      "rendered_lines": [
+        "03｜针织外套，可拆洗〔假设H3〕",
+        "55×35cm，抱个满怀〔假设H2〕",
+        "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "footer_rendered_lines": [
+        "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "top_scrim": {
+        "height": 760,
+        "max_alpha": 250
+      },
+      "frame": {
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-C-2.4s.png",
+        "raw_size": [
+          720,
+          1280
+        ],
+        "raw_sha256": "4455e900219a4b01bdbb63f03ed27b09f4e2c324deaeeac8874e44aa9c1939ce",
+        "frame_time_s": 2.4,
+        "extract_cmd": "ffmpeg -y -v error -ss 2.4 -i evidence/v5/T2/generated/clips/video_20270101_133713_1.mp4 -frames:v 1 evidence/v5/T2/generated/frames/raw-C-2.4s.png",
+        "crop_box_in_raw": [
+          0,
+          80,
+          720,
+          1040
+        ],
+        "scaled_to": [
+          1080,
+          1440
+        ]
+      },
+      "source_clip": {
+        "file": "evidence/v5/T2/generated/clips/video_20270101_133713_1.mp4",
+        "sha256": "4748882fc47a303aadb72b5789777d9d12fc71c12cd11c13b42008594716fc5d",
+        "bytes": 2641625,
+        "task_id": "775b5bc1-80f5-4aa5-b0a9-6a6b3ab41097",
+        "request_id": "2d65c01c-ac37-964c-9001-8b35b59ca8c8",
+        "model": "happywan",
+        "resolution": "720P",
+        "ratio": "9:16",
+        "duration_s": 3,
+        "created_at": "2027-01-01T05:37:13.432Z",
+        "prompt": "Vertical 9:16 macro product detail, night. Extreme close-up of a plump cream-colored chunky ribbed-knit pillow cover: soft yarn loops, and a slim brass zipper running along one seam with a small crescent-shaped pull. Warm amber lamp light rakes across the texture, deep navy blue background bokeh. Slow graceful camera glide along the zipper, shallow depth of field, tactile, luxurious, realistic, film grain. No people, no text, no logos, no watermark."
+      }
+    },
+    {
+      "file": "deliverables/v5/T2/images/05-lamp.jpg",
+      "page": "04",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 247611,
+      "sha256": "f70eba5bbcaab2d355b2913c97f00ae9dc1617daf0a0d3496c2c3eedf447b8cd",
+      "rendered_lines": [
+        "04｜关大灯，留一盏小夜灯",
+        "抱一会儿，发会儿呆，不刷了",
+        "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "footer_rendered_lines": [
+        "AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "top_scrim": {
+        "height": 650,
+        "max_alpha": 236
+      },
+      "frame": {
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-B-0.6s.png",
+        "raw_size": [
+          720,
+          1280
+        ],
+        "raw_sha256": "392c1d5f46560d589bc61cc006b192621b9f742e80eb4c6733499b82d00bdcec",
+        "frame_time_s": 0.6,
+        "extract_cmd": "ffmpeg -y -v error -ss 0.6 -i evidence/v5/T2/generated/clips/video_20270101_133521_1.mp4 -frames:v 1 evidence/v5/T2/generated/frames/raw-B-0.6s.png",
+        "crop_box_in_raw": [
+          0,
+          160,
+          720,
+          1120
+        ],
+        "scaled_to": [
+          1080,
+          1440
+        ]
+      },
+      "source_clip": {
+        "file": "evidence/v5/T2/generated/clips/video_20270101_133521_1.mp4",
+        "sha256": "4662280c9585eb730730f71b3a4ec420abef0166f95ae578b6985feed437e0f3",
+        "bytes": 1672251,
+        "task_id": "303dcd96-a124-4861-9807-0b34275b0e65",
+        "request_id": "f4f92d00-9166-9438-ad3d-d2357f231943",
+        "model": "happywan",
+        "resolution": "720P",
+        "ratio": "9:16",
+        "duration_s": 3,
+        "created_at": "2027-01-01T05:35:21.810Z",
+        "prompt": "Vertical 9:16 close-up lifestyle shot, midnight bedroom. A dark smartphone lies face down on a warm oak bedside table next to a softly glowing amber night lamp; in the soft-focus background, a plump cream ribbed-knit pillow rests on deep navy linen bedding. Slow lateral camera drift, shallow depth of field, warm amber glow against cool midnight blue shadows, quiet bedtime mood, realistic, film grain. No people, no text, no logos, no watermark."
+      }
+    },
+    {
+      "file": "deliverables/v5/T2/images/06-closing.jpg",
+      "page": "05",
+      "width": 1080,
+      "height": 1440,
+      "bytes": 328340,
+      "sha256": "0f31dbdb14d7137c1ae941c005a600eeff04bb849e48d89a5ae8de216d15703d",
+      "rendered_lines": [
+        "05｜今晚，给自己一个“关机”理由",
+        "不承诺任何功效 · 未发布 · AI 生成画面（示例草稿）· 产品信息为假设 · 视频抽帧·非实拍"
+      ],
+      "footer_rendered_lines": [
+        "不承诺任何功效 · 未发布 · AI 生成画面（示例草稿） · 产品信息为假设",
+        "· 视频抽帧 · 非实拍"
+      ],
+      "top_scrim": {
+        "height": 780,
+        "max_alpha": 248
+      },
+      "frame": {
+        "raw_frame": "evidence/v5/T2/generated/frames/raw-A-2.4s.png",
+        "raw_size": [
+          1080,
+          1920
+        ],
+        "raw_sha256": "42bc7e4a354c0b209ac1da217cd70ce4a7598563a7b915b6b665048cacd7693f",
+        "frame_time_s": 2.4,
+        "extract_cmd": "ffmpeg -y -v error -ss 2.4 -i evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4 -frames:v 1 evidence/v5/T2/generated/frames/raw-A-2.4s.png",
+        "crop_box_in_raw": [
+          0,
+          480,
+          1080,
+          1920
+        ],
+        "scaled_to": [
+          1080,
+          1440
+        ]
+      },
+      "source_clip": {
+        "file": "evidence/v5/T2/generated/clips/video_20270101_133331_1.mp4",
+        "sha256": "79f156176722015b21fc32ef7459192d72aced58fd052ffb3c91ec9795014310",
+        "bytes": 8460418,
+        "task_id": "aefe1f94-1b32-4222-98d4-dd63249a294a",
+        "request_id": "0557fdf2-f84a-9176-b00b-635a9cae9615",
+        "model": "happywan",
+        "resolution": "1080P",
+        "ratio": "9:16",
+        "duration_s": 3,
+        "created_at": "2027-01-01T05:33:31.602Z",
+        "prompt": "Vertical 9:16 premium product still-life, night. A plump cream-colored ribbed-knit crescent moon pillow with a small brass crescent charm at one corner rests on a rumpled midnight-blue linen bed. A dark smartphone lies face down on the warm oak bedside table beside it, and a small amber bedside lamp casts a soft warm halo. Slow cinematic push-in, gentle light sweep, luxury calm mood, realistic knit texture, film grain. No people, no text, no logos, no watermark."
+      }
+    }
+  ],
+  "contact_sheet": {
+    "file": "deliverables/v5/T2/layout/contact-sheet.png",
+    "width": 1596,
+    "height": 1680,
+    "bytes": 2338892,
+    "sha256": "fbca7aa44e8a5027b38afb77cca53e01d4d3a51604a1e4f403ff587dbb3999ac"
+  },
+  "superseded_illustrations": "evidence/v5/T2/archive/v2-local-illustrations/ (Pillow illustrations used after image-model 403 and before the lead-directed video-frame pivot; no longer referenced by deliverables)",
+  "text_integrity": {
+    "rule": "Every rendered string comes from post.json cover_copy / subtitles (the exact strings passed to compliance preflight); only line breaks and the ｜ separator were used as layout devices.",
+    "normalization": "strip whitespace and '｜' from both sides before compare"
+  }
+}

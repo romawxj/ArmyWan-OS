@@ -1,0 +1,74 @@
+{
+  "schema": "armywan.t2.cost-estimate.v2",
+  "recorded_at": "2027-01-01T13:51:00+08:00",
+  "currency": "USD",
+  "policy": "policies/budget-policy.yaml (armywan-budget-policy-v1)",
+  "pricing_disclaimer": "All paid-provider ranges in the policy are 预留估算区间 UNCONFIRMED_ESTIMATE — not current vendor prices, not quotes, not a bill. Actual billing is 未确认 for every paid call; the qwen tools returned task ids / files only, no price or billing receipt. No local budget ledger (var/budget) existed at 13:30.",
+  "planned_image_path": {
+    "capability": "image.generate",
+    "provider": "qwen.image",
+    "models_attempted": ["wan2.7-image-pro", "wan2.7-image", "qwen-image-3.0-pro", "qwen-image-2.0-pro", "qwen-image-2.0"],
+    "units_planned": 6,
+    "unit": "image",
+    "unit_range_usd": { "min": 0.02, "max": 0.08 },
+    "range_usd": { "min": 0.12, "max": 0.48 },
+    "pricing_status": "UNCONFIRMED_ESTIMATE",
+    "basis": "policies/budget-policy.yaml providers.qwen.image: cost_range_usd {min: 0.02, max: 0.08} per image",
+    "caps": { "per_run_usd": 3.0, "per_day_usd": 5.0, "comparison": "worst_case_upper_bound" },
+    "within_caps": "0.48 worst-case upper bound <= 3.00 per_run and <= 5.00 per_day",
+    "outcome": "not executed: all 5 allowed models returned HTTP 403 API-Key restrictions (evidence/v5/T2/image-generation-attempts.json). Whether refused calls are billed is 未确认; actual=未确认."
+  },
+  "used_video_path": {
+    "capability": "video.generate",
+    "provider": "happywan.video",
+    "tool": "qwen_video_generate",
+    "model": "happywan",
+    "calls": 4,
+    "units": [
+      { "task_id": "aefe1f94-1b32-4222-98d4-dd63249a294a", "resolution": "1080P", "seconds": 3 },
+      { "task_id": "303dcd96-a124-4861-9807-0b34275b0e65", "resolution": "720P", "seconds": 3 },
+      { "task_id": "775b5bc1-80f5-4aa5-b0a9-6a6b3ab41097", "resolution": "720P", "seconds": 3 },
+      { "task_id": "4411c2e9-4d9d-48e1-928c-b0880e5a2b01", "resolution": "720P", "seconds": 3 }
+    ],
+    "total_seconds": 12,
+    "unit_range_usd_per_second": { "min": 0.05, "max": 0.2 },
+    "range_usd": { "min": 0.6, "max": 2.4 },
+    "pricing_status": "UNCONFIRMED_ESTIMATE",
+    "basis": "policies/budget-policy.yaml providers.happywan.video: cost_range_usd {min: 0.05, max: 0.20} per second; 5s≈$0.25–1.00. Range below applies the per-second range to 4×3s=12s.",
+    "caps": { "per_run_usd": 3.0, "per_day_usd": 5.0, "comparison": "worst_case_upper_bound" },
+    "within_caps": "2.40 worst-case upper bound <= 3.00 per_run and <= 5.00 per_day. No other same-day paid commitments observed; no budget ledger existed so no deduction was recorded. Lead directed this paid video path at 2027-01-01T13:30:52+08:00 after the qwen_image 403s.",
+    "outcome": "executed: 4/4 clips delivered. Final cards use frame A@0.6/1.5/2.4, B@0.6/1.5, C@2.4; clip D was generated/evaluated but not used in the six final cards. See video-generation-record.json.",
+    "actual_cost": "未确认"
+  },
+  "auxiliary_vision_qa": {
+    "tool": "qwen_vision_inspect",
+    "model_reported": "qwen3.8-flash",
+    "calls": 6,
+    "call_purpose": [
+      "13:30 v2 contact-sheet QA (flagged phone stripe)",
+      "13:41 v3 candidate frame strips (A/B/C/D)",
+      "13:46 6-card QA (flagged card 05 footer wrap + square cushion in D)",
+      "13:47 3 alternative frames for the closing card",
+      "13:48 re-check of 06-closing + contact sheet (flagged clipped bottom caption, dangling dot, low-contrast subheads)",
+      "13:49 final QA: pass (no blocker-level visual defects)"
+    ],
+    "cost": "未确认（工具无计费/价格回执）"
+  },
+  "local_free": {
+    "image.generate free_channels": ["local.render", "local.asset"],
+    "local Pillow/numpy renders": "v2 illustration set (superseded) + v3 six cards + 2 contact sheets; $0 local compute",
+    "ffmpeg frame extraction": "4→10 frames local; $0",
+    "compliance preflight CLI": "4 runs (main, 2 sensitivity, 1 negative control); $0 local repo tool",
+    "preview/docs generation": "$0 local"
+  },
+  "cost_lines": {
+    "qwen_image_generate": "0 delivered images; 5 API refusals; 未确认 whether refused calls are billed; actual=未确认",
+    "qwen_image_list": "read-only, free",
+    "qwen_video_generate": "4 calls, 12 seconds of happywan video; estimate 0.60–2.40 USD (UNCONFIRMED_ESTIMATE); actual=未确认",
+    "qwen_vision_inspect": "6 calls; cost 未确认",
+    "local Pillow/numpy/ffmpeg render": "$0 (local)",
+    "compliance preflight": "$0 (local repo tool)"
+  },
+  "order_actual_cost": "未确认",
+  "estimate_vs_actual": "Only estimates exist. Total worst-case paid range if both the 403-refused image calls (0.12–0.48) and the executed video calls (0.60–2.40) were hypothetically billed: 0.72–2.88 USD, still within caps; but refused-call billing and video actual billing are both 未确认. Do not present any figure as the actual cost."
+}
