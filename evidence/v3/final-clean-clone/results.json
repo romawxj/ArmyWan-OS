@@ -1,0 +1,26 @@
+﻿[
+    {
+        "name":  "deliver",
+        "exit_code":  0,
+        "observed_at":  "2027-01-01T04:04:45.6615149Z",
+        "duration_ms":  39441.9195
+    },
+    {
+        "name":  "test",
+        "exit_code":  0,
+        "observed_at":  "2027-01-01T04:05:06.9706878Z",
+        "duration_ms":  21216.0606
+    },
+    {
+        "name":  "verify",
+        "exit_code":  0,
+        "observed_at":  "2027-01-01T04:05:30.1857081Z",
+        "duration_ms":  23212.6176
+    },
+    {
+        "name":  "check",
+        "exit_code":  0,
+        "observed_at":  "2027-01-01T04:05:39.2633626Z",
+        "duration_ms":  9077.9716
+    }
+]

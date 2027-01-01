@@ -1,0 +1,67 @@
+
+> armywan-os@0.2.0-internal.1 deliver
+> node scripts/build-demo-delivery.mjs
+
+{
+  "ok": true,
+  "packageDir": "E:\\ArmyWan-clean-v3c\\deliverables\\CASE-20261230-001-睡眠抱枕传播",
+  "manifest": {
+    "ok": true,
+    "package_id": "CASE-20261230-001-睡眠抱枕传播",
+    "generated_at": "2027-01-01T04:04:37.018Z",
+    "manifest_sha256": "2fb8fd73f2d8bd5051c5ff2479165a2aba1cb882fb03b3281e95cbb3c4cd6063",
+    "file_count": 41,
+    "total_bytes": 6603371,
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "events": 43,
+    "head": "6993ecaeae991318e425706258863e7ee12745df85eee53c6dba49f3794b1052"
+  },
+  "offline": {
+    "ok": true,
+    "relocated_copy": true,
+    "remote_requests": 0,
+    "note": "A copy of the package was opened with file:// in headless Edge with host resolution disabled and background networking disabled.",
+    "desktop": {
+      "screenshot": "offline-report-desktop.png",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "bytes": 634473,
+      "width": 1440,
+      "height": 1100,
+      "exit_code": 0
+    },
+    "mobile": {
+      "screenshot": "offline-report-mobile.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "bytes": 170375,
+      "width": 390,
+      "height": 844,
+      "exit_code": 0
+    }
+  },
+  "performance": {
+    "total_wall_ms": 37732,
+    "node_span_ms": 33396,
+    "duration_sum_ms": 74097,
+    "node_count": 10,
+    "paid_calls": 0,
+    "model_cost_micros": 0
+  },
+  "assertions": {
+    "staging_not_published": true,
+    "human_approval_not_claimed": true,
+    "manifest_verified": true,
+    "audit_valid": true,
+    "offline_copy_opened": true,
+    "no_remote_resources": true,
+    "no_temporary_package_members": true
+  }
+}

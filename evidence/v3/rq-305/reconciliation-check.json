@@ -1,16 +1,9 @@
 {
-  "upstream_clone_present": true,
-  "upstream_path": "E:/dsh-workspace/.scratch/upstream/video-shotcraft",
-  "commit": "7c8f06b6720833a48809f2201d8085b78fa4a486",
-  "expected_commit": "7c8f06b6720833a48809f2201d8085b78fa4a486",
-  "baseline_counts": {
+  "ok": true,
+  "checked": {
     "cards": 124,
-    "categories": 10,
-    "styles": 150,
-    "sample_refs": 150,
-    "reference_paths": 151,
     "reference_files": 151,
-    "artifacts": 3
+    "upstream": true
   },
   "checks": [
     {
@@ -101,7 +94,7 @@
     {
       "id": "upstream.cards",
       "ok": true,
-      "detail": "124/124 card Markdown files byte-identical to upstream"
+      "detail": "124/124 card Markdown files canonical-LF identical to upstream"
     },
     {
       "id": "upstream.artifacts",
@@ -109,15 +102,5 @@
       "detail": "3/3 upstream artifacts match (LICENSE, ATTRIBUTION, gallery index)"
     }
   ],
-  "errors": [],
-  "ok": true,
-  "fresh_reconciliation_counts": {
-    "cards": 124,
-    "categories": 10,
-    "styles": 150,
-    "sample_refs": 150,
-    "reference_paths": 151,
-    "reference_files": 151,
-    "artifacts": 3
-  }
+  "errors": []
 }

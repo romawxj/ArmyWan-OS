@@ -1,36 +1,17 @@
 {
   "schema": "armywan.v3.delivery-ledger.v1",
   "requirements_version": "v3.0",
-  "generated_at": "2027-01-01T03:46:46.242Z",
-  "generated_by": "ledger subagent (delegated by lead) from docs/v3/rq-301..312.md, evidence/v3 drill/test logs, and tools/check-v3-delivery.mjs contract; interim verification fields are marked for lead finalization.",
+  "generated_at": "2027-01-01T04:06:37.295Z",
+  "generated_by": "ledger subagent (delegated by lead) compiled requirements and local drill evidence; lead finalized verification fields from the fresh clean clone of 5beb240 and GitHub Actions run 53085899164.",
   "scope": "local staging only: harmless synthetic fixtures, local loopback HTTP, local deterministic drills. No production dispatch, migration, external publish, paid action, real media platform review, real-device JianYing verification, or real-provider billing.",
   "baseline_commit": "27c16b209ec35aea6d0d5b0d227217957fdf681f",
   "baseline_commit_date": "2026-12-31T17:50:48+08:00",
   "baseline_commit_subject": "feat: add live employee deliverables view and profile backup",
   "interim": {
-    "status": "INTERIM_LEDGER_BEFORE_FINAL_COMMIT_AND_CLEAN_CLONE",
-    "as_of": "2027-01-01T03:46:46.242Z",
-    "warning": "This ledger is compiled on the pre-delivery working tree. No clean clone of the v3.0 delivery commit has been run yet and npm ci has not been run yet. The checker-required true/0 fields listed below are schema placeholders, not observed results. Lead must replace them after committing and running the clean-clone verification.",
-    "checker_placeholders": [
-      "verification.clean_clone.working_tree_clean=true is a placeholder required by tools/check-v3-delivery.mjs; the v3.0 working tree is NOT clean and no v3.0 clean clone has been run.",
-      "verification.clean_clone.commit/path are null; checker prints UNKNOWN until lead fills the real delivery commit and fresh clone path.",
-      "verification.npm_ci.exit_code=0 is a placeholder; npm ci has NOT been run for v3.0 yet.",
-      "verification.npm_run_verify is a working-tree pre-commit observation (or an explicit placeholder until the post-ledger run completes); the final clean-clone run is pending.",
-      "verification.check_final_requirements.exit_code=0 is an observed local exit code, but its verdict is BLOCKED with 4 unresolved blockers; the final run is pending."
-    ],
-    "observed_on_working_tree": {
-      "npm_test": "236/236 pass, 0 fail (evidence/v3/full-test.log)",
-      "check_final_requirements": "exit 0, configuration_valid=true, ready=false, verdict=BLOCKED, 4 blockers (evidence/v3/_ledger/check-final-requirements.log)",
-      "npm_run_verify": "PASS 18/18 with 0 failed on the pre-delivery working tree that includes this ledger (evidence/v3/_ledger/verify-postledger.log + .json). Final clean-clone rerun pending."
-    },
-    "pending_fields_to_replace": [
-      "verification.clean_clone",
-      "verification.npm_ci",
-      "verification.npm_run_verify (final clean-clone run)",
-      "verification.npm_test (final clean-clone run)",
-      "verification.check_final_requirements (final clean-clone run)"
-    ],
-    "note": "npm_run_verify was updated from placeholder to an observed working-tree PASS after the ledger was written. clean_clone and npm_ci remain checker-shape placeholders; npm_test and npm_run_verify are observed on the pre-delivery working tree only and must be rerun in the final clean clone."
+    "status": "SUPERSEDED_BY_FINAL_CLEAN_CLONE_AND_CI_VERIFICATION",
+    "superseded_at": "2027-01-01T04:06:37.295Z",
+    "note": "The initial pre-delivery compile (2027-01-01T03:46:46.242Z) used checker-shape placeholders for clean_clone/npm_ci and only observed the pre-commit working tree. Those placeholders have been replaced with observed results from a fresh clone and CI; production release remains BLOCKED.",
+    "initial_compile_retained_in_git_history": "docs/v3/delivery-ledger.json in commit 21efc73db088102ffa77e94a6f10d0940fa791d6"
   },
   "requirements": [
     {
@@ -229,7 +210,8 @@
         "evidence/v3/rq-305/content-type-selections.json",
         "evidence/v3/rq-305/modes.json",
         "evidence/v3/rq-305/reconciliation-check.json",
-        "evidence/v3/rq-305/tests.log"
+        "evidence/v3/rq-305/tests.log",
+        "evidence/v3/final-clean-clone/summary.json"
       ],
       "tests": {
         "command": "node --test tests/shot-library.test.mjs",
@@ -830,22 +812,25 @@
     {
       "id": "clean_clone_retest",
       "label": "干净克隆复测：npm ci + npm test + npm run verify + 最终需求检查",
-      "value": null,
+      "value": 236,
       "target": {
-        "criteria": "在交付提交的全新 clean clone 上：npm ci exit 0；npm test 236/236 exit 0；npm run verify PASS (18/18 scans) exit 0；node tools/check-final-requirements.mjs exit 0；working tree clean",
-        "status": "pending"
+        "criteria": "On a fresh clone of the delivery commit: npm ci exit 0; npm run deliver exit 0; npm test 236/236 exit 0; npm run verify PASS 18/18 exit 0; check-final-requirements exit 0; working tree clean; GitHub Actions verify run success",
+        "status": "met"
       },
-      "target_met": false,
-      "status": "PARTIAL_LOCAL_SAMPLE",
-      "sample_kind": "pending_final_verification",
-      "sample_basis": "尚未对 v3.0 交付提交做 clean clone：由 lead 在提交后执行并回填真实 commit/path/时间；旧 0.2.0 提交 911c5dd 的 clean clone（52/52）不属于 v3.0 证据，仅供参考。当前仅观察到未交付工作树上的 npm test 236/236、npm run verify 18/18 PASS 与 check-final-requirements exit 0；no clean clone sample exists yet.",
+      "target_met": true,
+      "status": "PASS_LOCAL_SAMPLE",
+      "sample_kind": "local_clean_clone_and_ci_retest",
+      "sample_basis": "本地 staging 干净克隆复测（提交 5beb240，全新 clone 到 E:/ArmyWan-clean-v3c）：npm ci exit 0，npm run deliver exit 0，npm test 236/236，npm run verify 18/18，check-final-requirements exit 0（BLOCKED / 4 blockers），deliver 后 git status 干净；GitHub Actions run 53085899164 全步骤 success。仅证明本地/CI 工程验证，不代表生产发布。",
       "evidence": [
-        "evidence/v3/full-test.log",
-        "evidence/v3/_ledger/check-final-requirements.log",
-        "evidence/v3/_ledger/verify-postledger.json",
-        "evidence/v3/_ledger/verify-postledger.log"
+        "evidence/v3/final-clean-clone/summary.json",
+        "evidence/v3/final-clean-clone/test-final.log",
+        "evidence/v3/final-clean-clone/verify-final.log",
+        "evidence/v3/final-clean-clone/check-final-final.log",
+        "evidence/v3/final-clean-clone/ci-run.json"
       ],
-      "note": "target_met=false 且 status=PARTIAL_LOCAL_SAMPLE 是有意如实标注：等 lead 在交付提交上跑完 clean clone 后，应改为真实结果并更新 verification.clean_clone。"
+      "note": "Recorded on code+CI commit 5beb240; the following ledger/docs/evidence finalization commit is docs-only. Production verdict remains BLOCKED with 4 blockers.",
+      "unit": "tests_passed",
+      "sample_size": 1
     }
   ],
   "release": {
@@ -874,57 +859,66 @@
     "RQ-310 QA first-pass, rework, cost, and citation figures come from seeded synthetic deterministic fixtures (210 records), not real model trials or provider bills; no model is claimed production-available.",
     "Portal and all drills ran on local loopback/staging with harmless or synthetic fixtures; no production deployment, migration, external publish, or concurrency/load test was performed.",
     "RQ-301 token figures are UTF-8 bytes/4 estimates from one local code task; wall-clock time was slower with the graph (+938.65 ms).",
-    "The final clean-clone verification (fresh clone, npm ci, npm test, npm run verify) on the v3.0 delivery commit has not been completed yet; see interim and verification sections."
+    "Clean-clone and GitHub Actions verify passed for code+CI commit 5beb240ab840e4ac61bc16229d0f5e34cf93bad0; this does not authorize production, external publishing, paid actions, migration, or real platform accounts. The ledger/docs finalization commit follows it and changes only documentation/evidence."
   ],
   "verification": {
-    "status": "INTERIM_PARTIAL",
-    "observed_at": "2027-01-01T03:46:46.242Z",
-    "note": "npm_test and npm_run_verify passed on the pre-delivery working tree (this ledger was present for the verify run); check_final_requirements exited 0 with verdict BLOCKED (4 blockers). clean_clone and npm_ci are still checker-shape placeholders, and all working-tree results still need a fresh clean-clone rerun by lead after commit.",
+    "status": "VERIFIED_LOCAL_CLEAN_CLONE_AND_CI_PASS",
+    "observed_at": "2027-01-01T04:06:37.295Z",
+    "note": "Fresh clone of origin/main at 5beb240ab840e4ac61bc16229d0f5e34cf93bad0 passed npm ci, npm run deliver, npm test 236/236, npm run verify 18/18, and check-final-requirements exit 0 (verdict BLOCKED, 4 blockers). GitHub Actions verify run 53085899164 also passed. This ledger/docs/evidence finalization commit is a subsequent docs-only commit; the clean-clone fields record the verified code+CI commit as required because a commit cannot contain its own hash.",
     "clean_clone": {
-      "command": "git clone <delivery commit> && cd <clone> && npm ci && npm test && npm run verify",
-      "commit": null,
-      "path": null,
+      "command": "git clone https://github.com/romawxj/ArmyWan-OS.git E:/ArmyWan-clean-v3c && cd E:/ArmyWan-clean-v3c && npm ci --no-audit --no-fund && npm run deliver && npm test && npm run verify && node tools/check-final-requirements.mjs",
+      "commit": "5beb240ab840e4ac61bc16229d0f5e34cf93bad0",
+      "commit_subject": "ci: install ffmpeg for QA and refine fixture tests",
+      "path": "E:/ArmyWan-clean-v3c",
       "working_tree_clean": true,
-      "observed": false,
-      "status": "interim_pending_final_lead_run",
-      "note": "PLACEHOLDER: working_tree_clean=true is required by tools/check-v3-delivery.mjs but has NOT been observed for v3.0; no v3.0 clean clone has been run yet. commit/path null until lead fills the real delivery commit and fresh clone path."
+      "observed": true,
+      "status": "PASS_LOCAL_CLEAN_CLONE_AT_DELIVERY_COMMIT",
+      "verified_at": "2027-01-01T04:06:37.295Z",
+      "evidence": [
+        "evidence/v3/final-clean-clone/summary.json",
+        "evidence/v3/final-clean-clone/clone-final.log",
+        "evidence/v3/final-clean-clone/ci-run.json"
+      ],
+      "note": "Clone of origin/main after pushing 5beb240; git status --short was empty after npm run deliver. Earlier clone of 21efc73 failed 233/236 due CRLF/LF raw hashing; fixed by canonical-LF digests in 553297d. CI for 553297d failed because windows-latest lacked ffmpeg (23 QA/refine tests); fixed by installing ffmpeg in the workflow in 5beb240 and then passing CI."
     },
     "npm_ci": {
-      "command": "npm ci",
+      "command": "npm ci --no-audit --no-fund",
       "exit_code": 0,
-      "observed": false,
-      "status": "interim_pending_final_lead_run",
-      "note": "PLACEHOLDER: npm ci has NOT been run for v3.0 yet; exit_code=0 is required by the checker shape only."
+      "observed": true,
+      "status": "PASS_CLEAN_CLONE",
+      "result": "added 6 packages in 2s",
+      "verified_at": "2027-01-01T04:03:59Z",
+      "evidence": [
+        "evidence/v3/final-clean-clone/npm-ci-final.log"
+      ]
     },
     "npm_test": {
       "command": "npm test",
       "exit_code": 0,
       "observed": true,
-      "status": "PASS_LOCAL_WORKING_TREE_PRE_LEDGER",
+      "status": "PASS_CLEAN_CLONE",
       "tests_passed": 236,
       "tests_total": 236,
       "tests_failed": 0,
-      "duration_ms": 38162.3656,
-      "verified_at": "2027-01-01T03:35:45.442Z",
-      "evidence": "evidence/v3/full-test.log",
-      "note": "Observed on the pre-delivery working tree (full-test.log: tests 236 / pass 236 / fail 0). Final clean-clone rerun pending."
+      "duration_ms": 19545.5199,
+      "verified_at": "2027-01-01T04:05:06.9706878Z",
+      "evidence": [
+        "evidence/v3/final-clean-clone/test-final.log"
+      ]
     },
     "npm_run_verify": {
-      "command": "npm run verify -- --json-out evidence/v3/_ledger/verify-postledger.json",
+      "command": "npm run verify",
       "exit_code": 0,
       "observed": true,
-      "status": "PASS_LOCAL_WORKING_TREE_POST_LEDGER",
+      "status": "PASS_CLEAN_CLONE",
       "passed": 18,
       "total": 18,
       "failed": 0,
       "summary": "ArmyWan verify: PASS (18 passed, 0 failed)",
-      "verified_at": "2027-01-01T03:46:32.939Z",
+      "verified_at": "2027-01-01T04:05:30.1857081Z",
       "evidence": [
-        "evidence/v3/_ledger/verify-postledger.json",
-        "evidence/v3/_ledger/verify-postledger.log",
-        "evidence/v3/full-test.log"
-      ],
-      "note": "Observed on the pre-delivery working tree after docs/v3/delivery-ledger.json was written (v3-delivery-ledger PASS, 18/18 scans PASS, 0 failed). This upgrades the earlier placeholder. The final clean-clone rerun is still pending; the checker requires exit_code 0, which this run actually produced."
+        "evidence/v3/final-clean-clone/verify-final.log"
+      ]
     },
     "check_final_requirements": {
       "command": "node tools/check-final-requirements.mjs",
@@ -935,9 +929,31 @@
       "configuration_valid": true,
       "ready": false,
       "blockers": 4,
-      "verified_at": "2027-01-01T03:45:32.073Z",
-      "evidence": "evidence/v3/_ledger/check-final-requirements.log",
-      "note": "Exit code 0 means the requirements configuration evaluated cleanly; the reported verdict is BLOCKED with 4 unresolved blockers and is not a release approval. Final clean-clone rerun pending."
+      "blockers_list": [
+        "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+        "PLATFORMS_NOT_VALIDATED_IN_STAGING_6",
+        "PLATFORM_ACCOUNTS_NOT_VALIDATED_6",
+        "PLATFORM_ACCOUNTS_NOT_COLLECTED"
+      ],
+      "verified_at": "2027-01-01T04:05:39.2633626Z",
+      "evidence": [
+        "evidence/v3/final-clean-clone/check-final-final.log"
+      ],
+      "note": "Exit 0 means the guard evaluated cleanly; the reported verdict is BLOCKED with 4 unresolved blockers and is not a release approval."
+    },
+    "github_actions": {
+      "workflow": "verify",
+      "run_id": 53085899164,
+      "url": "https://github.com/romawxj/ArmyWan-OS/actions/runs/53085899164",
+      "head_sha": "5beb240ab840e4ac61bc16229d0f5e34cf93bad0",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T04:03:24Z",
+      "updated_at": "2027-01-01T04:05:21Z",
+      "evidence": [
+        "evidence/v3/final-clean-clone/ci-run.json"
+      ],
+      "note": "GitHub Actions windows-latest run passed all steps, including install ffmpeg, npm ci, generate/clean diff, npm test, npm run verify, final requirements check, drill and recovery."
     }
   }
 }

@@ -1,0 +1,7 @@
+final-requirements: configuration_valid=true ready=false verdict=BLOCKED
+release: production_dispatch=false migration_ready=false external_publish=false paid_action=false
+operator-mode: manual_publish=AVAILABLE_FOR_OWNER_MANUAL_PUBLISH (accounts_required=false, system_publishes=false); automated_publish=BLOCKED
+BLOCKER CONTENT_BLOCKED_KNOWLEDGE_MISSING
+BLOCKER PLATFORMS_NOT_VALIDATED_IN_STAGING_6
+BLOCKER PLATFORM_ACCOUNTS_NOT_VALIDATED_6
+BLOCKER PLATFORM_ACCOUNTS_NOT_COLLECTED

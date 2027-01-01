@@ -1,0 +1,126 @@
+{
+  "schema": "armywan.v3.final-clean-clone.v1",
+  "generated_at": "2027-01-01T04:06:37.295Z",
+  "verified_commit": "5beb240ab840e4ac61bc16229d0f5e34cf93bad0",
+  "verified_commit_subject": "ci: install ffmpeg for QA and refine fixture tests",
+  "remote": "https://github.com/romawxj/ArmyWan-OS.git",
+  "branch": "main",
+  "clone_path": "E:/ArmyWan-clean-v3c",
+  "source": "fresh git clone of origin/main at 5beb240 after pushing the CI ffmpeg fix",
+  "working_tree_clean_after_deliver": true,
+  "commands": [
+    {
+      "name": "git clone",
+      "observed_at": "2027-01-01T04:03:59Z",
+      "exit_code": 0,
+      "log": "clone-final.log",
+      "sha256": "1ea07ae3a7dfcb259263267c493ad98d7dc66c08b2cace49a973d4a84c528ed4"
+    },
+    {
+      "name": "npm ci --no-audit --no-fund",
+      "observed_at": "2027-01-01T04:03:59Z",
+      "exit_code": 0,
+      "result": "added 6 packages in 2s",
+      "log": "npm-ci-final.log",
+      "sha256": "6b17e44888bc55105a1b0a4fe943c53e6d092d0d0f3002f3f48ba18a759f8faf"
+    },
+    {
+      "name": "npm run deliver",
+      "observed_at": "2027-01-01T04:04:45.6615149Z",
+      "exit_code": 0,
+      "duration_ms": 39441.9195,
+      "log": "deliver-final.log",
+      "sha256": "1c7ea4b42deab7e93955d1d80826d5c5e65877cb587f2b3055a37ed69335c9ef"
+    },
+    {
+      "name": "npm test",
+      "observed_at": "2027-01-01T04:05:06.9706878Z",
+      "exit_code": 0,
+      "tests": 236,
+      "pass": 236,
+      "fail": 0,
+      "duration_ms": 19545.5199,
+      "log": "test-final.log",
+      "sha256": "b631ebb904846351fe63ea93e2d5c919c07af154316e49621b0fc7663544ee31"
+    },
+    {
+      "name": "npm run verify",
+      "observed_at": "2027-01-01T04:05:30.1857081Z",
+      "exit_code": 0,
+      "passed": 18,
+      "failed": 0,
+      "summary": "ArmyWan verify: PASS (18 passed, 0 failed)",
+      "log": "verify-final.log",
+      "sha256": "868d09c592374f3eee34d668525a4c401360c10c69c61e75478428df0a77cb71"
+    },
+    {
+      "name": "node tools/check-final-requirements.mjs",
+      "observed_at": "2027-01-01T04:05:39.2633626Z",
+      "exit_code": 0,
+      "verdict": "BLOCKED",
+      "configuration_valid": true,
+      "ready": false,
+      "blockers": [
+        "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+        "PLATFORMS_NOT_VALIDATED_IN_STAGING_6",
+        "PLATFORM_ACCOUNTS_NOT_VALIDATED_6",
+        "PLATFORM_ACCOUNTS_NOT_COLLECTED"
+      ],
+      "note": "Exit 0 means the guard evaluated cleanly; the production verdict remains BLOCKED and all release flags remain false.",
+      "log": "check-final-final.log",
+      "sha256": "b64b8aac0ed41b46f9803dae3135858fa9cf17343a3eb5f73c9ca4bb7fd43d51"
+    }
+  ],
+  "github_actions": {
+    "workflow": "verify",
+    "run_id": 53085899164,
+    "url": "https://github.com/romawxj/ArmyWan-OS/actions/runs/53085899164",
+    "head_sha": "5beb240ab840e4ac61bc16229d0f5e34cf93bad0",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2027-01-01T04:03:24Z",
+    "updated_at": "2027-01-01T04:05:21Z",
+    "evidence": "ci-run.json",
+    "steps_succeeded": [
+      "Set up job",
+      "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "Ensure the main baseline ref is available",
+      "Run actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e",
+      "Install ffmpeg for QA / refine fixture tests",
+      "Run npm ci --ignore-scripts",
+      "Run npm run generate",
+      "Generated files must be committed",
+      "Unit and negative tests",
+      "Run npm run verify",
+      "Evaluate final staging gates (not a release authorization)",
+      "Run npm run drill",
+      "Run npm run recovery",
+      "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "Post Run actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e",
+      "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+      "Complete job"
+    ],
+    "note": "GitHub Actions windows-latest run passed all steps, including install ffmpeg, npm ci, generate/clean diff, npm test, npm run verify, final requirements check, drill and recovery."
+  },
+  "previous_attempts": [
+    {
+      "commit": "21efc73db088102ffa77e94a6f10d0940fa791d6",
+      "path": "E:/ArmyWan-clean-v3",
+      "result": "FAIL",
+      "tests": "233 pass / 3 fail (236)",
+      "cause": "shot-library hashed raw CRLF bytes on the authoring machine; the clean clone uses LF because .gitattributes sets eol=lf",
+      "fix": "canonical-LF text digests in packages/shot-library/library.mjs plus regenerated manifest, reconciliation baseline and RQ-305 drill evidence",
+      "fixed_in": "553297d93361d98d78052668d642416fc42c3dca"
+    },
+    {
+      "commit": "553297d93361d98d78052668d642416fc42c3dca",
+      "path": "E:/ArmyWan-clean-v3b",
+      "result": "LOCAL_PASS_CI_FAIL",
+      "tests": "236 pass / 0 fail",
+      "ci": "GitHub Actions run 53085206168 failed because ffmpeg was absent on windows-latest (23 QA/refine tests failed with FFMPEG_MISSING)",
+      "fixed_in": "5beb240ab840e4ac61bc16229d0f5e34cf93bad0"
+    }
+  ],
+  "privacy_check": "no personal machine username or credentials in logs",
+  "release_ready": false
+}

@@ -1,0 +1,23 @@
+
+> armywan-os@0.2.0-internal.1 verify
+> node tools/verify.mjs
+
+PASS required-layout 
+PASS merge-baseline-current 
+PASS registry-lock-reproducible 
+PASS schema-catalogue-13 
+PASS declarative-runtime-registries 
+PASS fail-closed-compatibility 
+PASS privacy-and-secret-hygiene 
+PASS large-binary-git-gate 
+PASS codebase-memory-index-not-in-git 
+PASS legacy-path-map-and-residue 
+PASS core-unit-and-negative-tests 
+PASS final-requirements-control-plane 
+PASS v3-dual-quality-gates 
+PASS v3-refine-channel 
+PASS v3-design-token-system 
+PASS v3-compliance-preflight 
+PASS v3-creator-skill-screening 
+PASS v3-delivery-ledger 
+ArmyWan verify: PASS (18 passed, 0 failed)
