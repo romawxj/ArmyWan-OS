@@ -55,6 +55,19 @@ function normalizeRelocation(text) {
   return out;
 }
 
+// roster.json stores absolute skill_mounts, so a clean clone at a different
+// directory is a legitimate relocation rather than a stale roster.  Compare
+// parsed string leaves after normalising both recorded roots; mapping.md can
+// be compared as text because it is written with forward slashes.
+function normalizeRelocationValue(value) {
+  if (typeof value === 'string') return normalizeRelocation(value);
+  if (Array.isArray(value)) return value.map(normalizeRelocationValue);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, normalizeRelocationValue(v)]));
+  }
+  return value;
+}
+
 async function main() {
   const checkOnly = process.argv.includes('--check');
   const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
@@ -318,12 +331,12 @@ async function main() {
     // generated_at changes each run; only structural fields are compared.
     let parsed = null;
     try { parsed = cur ? JSON.parse(cur) : null; } catch { parsed = null; }
-    const sameRoster = !!parsed && JSON.stringify(parsed) === JSON.stringify(roster);
+    const sameRoster = !!parsed && JSON.stringify(normalizeRelocationValue(parsed)) === JSON.stringify(normalizeRelocationValue(roster));
     if (!parsed || parsed.preset_count !== 35 || parsed.rows.length !== 35 || !sameRoster) {
       console.error('roster.json missing/stale - run build_roster.cjs');
       process.exit(1);
     }
-    console.log(JSON.stringify({ ok: true, check: 'fresh (mapping byte-equal; roster structurally byte-equal)', preset_count: rows.length }));
+    console.log(JSON.stringify({ ok: true, check: 'fresh (mapping byte-equal or pure relocation; roster structurally equal after relocation normalisation)', preset_count: rows.length }));
     return;
   }
 

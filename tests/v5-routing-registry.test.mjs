@@ -5,6 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -326,46 +327,81 @@ test('validator rejects broken references and dishonest dispatch/budget settings
   bad((c) => { c.models.find((m) => m.id === 'glm-5.3').binding_status = 'VALIDATED'; }, 'requires verification_ref evidence');
 });
 
-test('rebuild_from_registry.cjs is deterministic, fresh-checked and idempotent', () => {
-  const MAPPING_ABS = path.join(REPO, 'roles', 'mapping.md');
-  const snapshot = () => Object.fromEntries([META_ABS, PRESETS_ABS, PATCH_ABS, ROSTER_ABS, MAPPING_ABS, REGISTRY_ABS].map((f) => [path.basename(f), crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));
-  const run = () => {
-    const res = spawnSync(process.execPath, [REBUILD_ABS], { cwd: REPO, encoding: 'utf8', timeout: 120000 });
-    assert.equal(res.status, 0, `rebuild failed: ${res.stderr || res.stdout}`);
-    const out = String(res.stdout || '').trim();
-    // The CLI prints one pretty JSON summary; tolerate any leading log lines.
-    const start = out.indexOf('{');
-    assert.ok(start >= 0, `no JSON summary in rebuild output: ${out.slice(0, 300)}`);
-    return JSON.parse(out.slice(start));
-  };
-  const before = snapshot();
-  const first = run();
-  assert.equal(first.ok, true);
-  assert.equal(first.network, false);
-  assert.equal(first.installed_to_live_profile, false);
-  assert.equal(first.registry_sha256, liveSha256);
-  assert.equal(first.preset_count, 35);
-  assert.equal(first.router_rows, 35);
-  assert.deepEqual(first.deterministic_presets, ['dc-12']);
-  assert.equal(first.prompt_model_mentions, 0);
-  assert.equal(first.model_runtime_verified, 34);
-  assert.equal(first.dispatch_ready, 0);
-  const afterFirst = snapshot();
-  assert.deepEqual(afterFirst, before, 'a fresh rebuild must reproduce the bytes already on disk (no drift)');
-  // Explicit stable hash comparisons from the CLI against the files on disk.
-  assert.equal(first.presets_sha256, afterFirst['presets.js']);
-  assert.equal(first.patch_sha256, afterFirst['cordis.patch.yml']);
-  assert.equal(first.roster_sha256, afterFirst['roster.json']);
-  assert.equal(first.mapping_sha256, afterFirst['mapping.md']);
-  const second = run();
-  assert.equal(second.ok, true);
-  for (const k of ['registry_sha256', 'presets_sha256', 'meta_sha256', 'patch_sha256', 'roster_sha256', 'mapping_sha256', 'preset_count', 'router_rows', 'prompt_model_mentions', 'model_runtime_verified', 'dispatch_ready', 'model_counts']) {
-    assert.deepEqual(second[k], first[k], `rebuild summary drifted on ${k}`);
+test('rebuild_from_registry.cjs is deterministic, fresh-checked and idempotent', { timeout: 180000 }, () => {
+  // Run the writer in an isolated copy. Generated router file URLs and skill
+  // mount dirs are absolute, so a rebuild legitimately relocates them when
+  // the checkout itself is relocated (clean clone / CI). Mutating the live
+  // checkout would also race the other test files, which read these files in
+  // parallel. The isolated copy gets its own byte-idempotence check; on the
+  // original path the existing --check tests already assert byte freshness.
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'armywan-routing-rebuild-'));
+  const excluded = new Set(['.git', 'node_modules', 'var', '.scratch']);
+  try {
+    fs.cpSync(REPO, tmp, {
+      recursive: true,
+      filter: (src) => {
+        const rel = path.relative(REPO, src).replace(/\\/g, '/');
+        if (!rel) return true;
+        return !excluded.has(rel.split('/')[0]);
+      },
+    });
+    fs.symlinkSync(path.join(REPO, 'node_modules'), path.join(tmp, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
+
+    const at = (rel) => path.join(tmp, ...rel.split('/'));
+    const TMP_META = at('integrations/dsh-armywan-v5/meta/preset-meta.json');
+    const TMP_PRESETS = at('integrations/dsh-armywan-v5/presets.js');
+    const TMP_PATCH = at('integrations/dsh-armywan-v5/cordis.patch.yml');
+    const TMP_ROSTER = at('integrations/dsh-armywan-v5/roster.json');
+    const TMP_MAPPING = at('roles/mapping.md');
+    const TMP_REGISTRY = at(REGISTRY_REL);
+    const TMP_REBUILD = at('integrations/dsh-armywan-v5/scripts/rebuild_from_registry.cjs');
+    const snapshot = () => Object.fromEntries([TMP_META, TMP_PRESETS, TMP_PATCH, TMP_ROSTER, TMP_MAPPING, TMP_REGISTRY].map((f) => [path.basename(f), crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));
+    const run = () => {
+      const res = spawnSync(process.execPath, [TMP_REBUILD], { cwd: tmp, encoding: 'utf8', timeout: 120000 });
+      assert.equal(res.status, 0, `rebuild failed: ${res.stderr || res.stdout}`);
+      const out = String(res.stdout || '').trim();
+      // The CLI prints one pretty JSON summary; tolerate any leading log lines.
+      const start = out.indexOf('{');
+      assert.ok(start >= 0, `no JSON summary in rebuild output: ${out.slice(0, 300)}`);
+      return JSON.parse(out.slice(start));
+    };
+
+    // A relocated fresh copy is accepted by --check before it is rebuilt.
+    const preRosterCheck = spawnSync(process.execPath, [at('integrations/dsh-armywan-v5/scripts/build_roster.cjs'), '--check'], { cwd: tmp, encoding: 'utf8', timeout: 60000 });
+    assert.equal(preRosterCheck.status, 0, preRosterCheck.stderr || preRosterCheck.stdout);
+    const prePresetsCheck = spawnSync(process.execPath, [at('integrations/dsh-armywan-v5/scripts/build_presets.cjs'), '--check'], { cwd: tmp, encoding: 'utf8', timeout: 60000 });
+    assert.equal(prePresetsCheck.status, 0, prePresetsCheck.stderr || prePresetsCheck.stdout);
+
+    const first = run();
+    assert.equal(first.ok, true);
+    assert.equal(first.network, false);
+    assert.equal(first.installed_to_live_profile, false);
+    assert.equal(first.registry_sha256, liveSha256);
+    assert.equal(first.preset_count, 35);
+    assert.equal(first.router_rows, 35);
+    assert.deepEqual(first.deterministic_presets, ['dc-12']);
+    assert.equal(first.prompt_model_mentions, 0);
+    assert.equal(first.model_runtime_verified, 34);
+    assert.equal(first.dispatch_ready, 0);
+    const afterFirst = snapshot();
+    // Explicit stable hash comparisons from the CLI against the files on disk.
+    assert.equal(first.presets_sha256, afterFirst['presets.js']);
+    assert.equal(first.patch_sha256, afterFirst['cordis.patch.yml']);
+    assert.equal(first.roster_sha256, afterFirst['roster.json']);
+    assert.equal(first.mapping_sha256, afterFirst['mapping.md']);
+    const second = run();
+    assert.equal(second.ok, true);
+    for (const k of ['registry_sha256', 'presets_sha256', 'meta_sha256', 'patch_sha256', 'roster_sha256', 'mapping_sha256', 'preset_count', 'router_rows', 'prompt_model_mentions', 'model_runtime_verified', 'dispatch_ready', 'model_counts']) {
+      assert.deepEqual(second[k], first[k], `rebuild summary drifted on ${k}`);
+    }
+    assert.deepEqual(snapshot(), afterFirst, 'second rebuild must be byte-identical');
+    const rosterCheck = spawnSync(process.execPath, [at('integrations/dsh-armywan-v5/scripts/build_roster.cjs'), '--check'], { cwd: tmp, encoding: 'utf8', timeout: 60000 });
+    assert.equal(rosterCheck.status, 0, rosterCheck.stderr || rosterCheck.stdout);
+    assert.equal(JSON.parse(rosterCheck.stdout.trim().split(/\r?\n/).pop()).ok, true);
+    const presetsCheck = spawnSync(process.execPath, [at('integrations/dsh-armywan-v5/scripts/build_presets.cjs'), '--check'], { cwd: tmp, encoding: 'utf8', timeout: 60000 });
+    assert.equal(presetsCheck.status, 0, presetsCheck.stderr || presetsCheck.stdout);
+  } finally {
+    try { fs.unlinkSync(path.join(tmp, 'node_modules')); } catch {}
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
-  assert.deepEqual(snapshot(), afterFirst, 'second rebuild must be byte-identical');
-  const rosterCheck = spawnSync(process.execPath, [path.join(PKG, 'scripts', 'build_roster.cjs'), '--check'], { cwd: REPO, encoding: 'utf8', timeout: 60000 });
-  assert.equal(rosterCheck.status, 0, rosterCheck.stderr || rosterCheck.stdout);
-  assert.equal(JSON.parse(rosterCheck.stdout.trim().split(/\r?\n/).pop()).ok, true);
-  const presetsCheck = spawnSync(process.execPath, [path.join(PKG, 'scripts', 'build_presets.cjs'), '--check'], { cwd: REPO, encoding: 'utf8', timeout: 60000 });
-  assert.equal(presetsCheck.status, 0, presetsCheck.stderr || presetsCheck.stdout);
 });
