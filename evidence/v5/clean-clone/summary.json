@@ -1,0 +1,97 @@
+{
+  "schema": "armywan.v5.clean-clone-verification.v1",
+  "generated_at_utc": "2027-01-01T07:34:36.682Z",
+  "repository": "https://github.com/romawxj/ArmyWan-OS.git",
+  "branch": "main",
+  "commit": "3ffd9519e50e64c988af3469cf8b4a6d1d11b469",
+  "clone_path": "E:/dsh-workspace/.scratch/armywan-v5-clean-final",
+  "checkout": "fresh clone; git reset --hard origin/main after git fetch; working tree clean before npm ci",
+  "environment": {
+    "node": "v24.5.0",
+    "npm": "11.5.1",
+    "platform": "win32",
+    "shell": "PowerShell via npm.cmd (same npm CLI)"
+  },
+  "commands": [
+    {
+      "step": 1,
+      "command": "npm ci",
+      "exit_code": 0,
+      "log": "npm-ci.log",
+      "observed": "dependencies installed; found 0 vulnerabilities"
+    },
+    {
+      "step": 2,
+      "command": "npm test",
+      "exit_code": 0,
+      "log": "test.log",
+      "counts": {
+        "tests": 288,
+        "pass": 286,
+        "fail": 0,
+        "skipped": 2,
+        "todo": 0
+      },
+      "skipped": [
+        "generated staging delivery package and offline evidence are present and consistent (# SKIP; optional staging fixture)",
+        "RQ-305 reconcile: copied library reconciles against upstream commit 7c8f06b (# upstream clone not present at <clone>/var/upstream/video-shotcraft)"
+      ],
+      "note": "The two skipped tests are optional local upstream-clone checks. The main working checkout has those clones and passed 288/288 on the same source tree."
+    },
+    {
+      "step": 3,
+      "command": "npm run verify",
+      "exit_code": 0,
+      "log": "verify.log",
+      "observed": "ArmyWan verify: PASS (18 passed, 0 failed)"
+    },
+    {
+      "step": 4,
+      "command": "node tools/check-final-requirements.mjs",
+      "exit_code": 0,
+      "log": "final-requirements.log",
+      "observed": {
+        "configuration_valid": true,
+        "ready": false,
+        "verdict": "BLOCKED",
+        "blockers": [
+          "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+          "PLATFORMS_NOT_VALIDATED_IN_STAGING_6",
+          "PLATFORM_ACCOUNTS_NOT_VALIDATED_6",
+          "PLATFORM_ACCOUNTS_NOT_COLLECTED"
+        ]
+      }
+    }
+  ],
+  "proofchain": [
+    "93ed6366096a6892110363e619cef5ee42411559: feat(v5): deliver trial legion presets, portal and evidence (first v5 commit)",
+    "8631e2492562e17027edb495011d50ca1f5903d9: fix(v5): make clean-clone verification relocation-aware (repo-root normalisation in build checks/tests)",
+    "3ffd9519e50e64c988af3469cf8b4a6d1d11b469: fix(v5): normalize research raw stdout line endings and hashes (clean-clone LF hashes)"
+  ],
+  "ci": {
+    "workflow": "verify",
+    "run_id": 53107374088,
+    "head_sha": "3ffd9519e50e64c988af3469cf8b4a6d1d11b469",
+    "conclusion": "success",
+    "url": "https://github.com/romawxj/ArmyWan-OS/actions/runs/53107374088"
+  },
+  "scope_note": "This clean clone checks the tracked contract (npm ci, npm test, npm run verify, check-final-requirements). The full-workspace node tools/check-v5-delivery.mjs / npm run v5:check needs deliverables/v5 and other local artefacts intentionally excluded by .gitignore; in a clone it correctly reports those products missing, so that full local acceptance check is run in the working checkout, not used as a clone gate.",
+  "logs": {
+    "npm-ci.log": {
+      "bytes": 296,
+      "sha256": "a6a3bf9aa69189a84c016faf2264aab105b279f6cab20b30455c54ed551099ec"
+    },
+    "test.log": {
+      "bytes": 63872,
+      "sha256": "29a3ecb6482b810587b79def720f17803eab2ffc16ee8d47ecc569e62f83443c"
+    },
+    "verify.log": {
+      "bytes": 1376,
+      "sha256": "7b1e8c237a6cb486d750ab589e22494dfdfaf9be17f2c491833d45df733f745d"
+    },
+    "final-requirements.log": {
+      "bytes": 984,
+      "sha256": "59657183fc4ca9f9a2e3a5b927a2c3dd548be045677065913d2349877a16981f"
+    }
+  }
+}

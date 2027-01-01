@@ -136,6 +136,8 @@ node tools/check-v5-delivery.mjs --write
 仓库历史上忽略了 `evidence/`。台账/报告会引用 `evidence/v5/**`，但**是否被 git 跟踪由 lead 决定**（`git add -f` 或调整 `.gitignore` 是 lead 的事，v5-ledger 不改 `.gitignore`）。
 - 检查器的密钥扫描范围是 **git 跟踪的 + 未跟踪且未被忽略的 v5 文件**；被 `.gitignore` 排除、又没被 `git add -f` 的证据文件不在该范围里。所以"SECRET SCAN 0 findings"不等于忽略目录也扫过；提交前请确认 `git status --ignored` 下的证据是否纳入跟踪，或单独对忽略目录做同样的模式扫描（不要打印命中的值）。
 - 若证据不被跟踪，landing 到干净 clone 后 `npm run v5:check` 会如实报缺证据/降级，这是正确行为，不要改检查器去"放行"。
+- 本次 v5 的 `deliverables/*` 仍按仓库策略被 `.gitignore` 排除（`deliverables/v5/T1|T2|T3` 不随 Git 分发）。所以干净 clone 的验收链按需求第 249 行只跑 `npm ci` → `npm test` → `npm run verify` → `node tools/check-final-requirements.mjs`；`npm run v5:check` / `node tools/check-v5-delivery.mjs` 需要本地 `deliverables/v5` 与已装 profile，在完整工作 checkout 中运行，不能在干净 clone 里当作通过条件（clone 中它会如实报 T1/T2/T3 产物缺失）。本次干净 clone 读数已存 `evidence/v5/clean-clone/summary.json`。
+- 搬目录 / clean clone 后，`build_presets.cjs --check` 与 `build_roster.cjs --check` 把"只有绝对仓库根不同、其余一致"识别为 `fresh-after-relocation`；这是为了让复核能在 clone 里通过，不是把旧 bundle 当可安装的新路径——真要安装或发布前，必须在当前目录重跑 `build_presets.cjs` 与 `build_roster.cjs` 并重做测试。
 
 ---
 

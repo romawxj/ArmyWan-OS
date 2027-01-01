@@ -1,8 +1,8 @@
 {
   "schema": "armywan.v5.delivery-ledger.v1",
-  "generatedAt": "2027-01-01T07:16:13.435Z",
+  "generatedAt": "2027-01-01T07:35:15.183Z",
   "generator": "tools/check-v5-delivery.mjs",
-  "head": "fc9fbfd",
+  "head": "3ffd951",
   "baselineHead": "fc9fbfd",
   "ok": true,
   "ledgerStatus": {
@@ -1630,7 +1630,13 @@
       "path": "evidence/v5/phase0/presets-build.json"
     }
   ],
-  "warnings": [],
+  "warnings": [
+    {
+      "code": "AUDIT_BASELINE_HEAD_DIFFERS",
+      "message": "audit baseline fc9fbfd vs current HEAD 3ffd951; audit counted the baseline, re-check deltas if the tree changed after it",
+      "path": "docs/v5/audit.json"
+    }
+  ],
   "violations": [],
   "claims": [
     {
@@ -1703,7 +1709,7 @@
       "id": "secret-scan",
       "claim": "tracked v5 文件无 API key/secret 字面量",
       "status": "clean",
-      "evidence": "scan 413 files; findings=0"
+      "evidence": "scan 414 files; findings=0"
     },
     {
       "id": "conclusion",
@@ -1713,8 +1719,8 @@
     }
   ],
   "secretScan": {
-    "filesScanned": 413,
-    "binarySkipped": 62,
+    "filesScanned": 414,
+    "binarySkipped": 66,
     "tooLargeSkipped": 0,
     "findings": [],
     "source": "git tracked + untracked-not-ignored",
@@ -1726,13 +1732,12 @@
       "apps/portal/index.mjs",
       "apps/portal/settings.mjs",
       "apps/portal/state.mjs",
-      "apps/steward/demo-delivery.mjs",
-      "package.json",
       "apps/portal/v5-capabilities.mjs",
       "apps/portal/v5-errors.mjs",
       "apps/portal/v5-legion.mjs",
       "apps/portal/v5-model.mjs",
       "apps/portal/v5-store.mjs",
+      "apps/steward/demo-delivery.mjs",
       "apps/steward/v5-chat.mjs",
       "docs/v5/T1.md",
       "docs/v5/T2.md",
@@ -2119,6 +2124,7 @@
       "integrations/v5-capabilities/mcp/README.md",
       "integrations/v5-capabilities/mcp/desktop-profile.patch.yml",
       "integrations/v5-capabilities/mcp/manager-servers.patch.yml",
+      "package.json",
       "roles/mapping.md",
       "tests/v5-capabilities.test.mjs",
       "tests/v5-delivery-ledger.test.mjs",
@@ -2131,7 +2137,8 @@
       "tools/v5-creator-samples.mjs",
       "tools/v5-openfilm-handshake.mjs",
       "tools/v5-research-drill.mjs",
-      "tools/v5-shot-library-drill.mjs"
+      "tools/v5-shot-library-drill.mjs",
+      "evidence/v5/clean-clone/summary.json"
     ]
   },
   "finalRequirements": {
@@ -2163,7 +2170,7 @@
   "ledgerConsistency": {
     "present": true,
     "path": "docs/v5/delivery-ledger.json",
-    "previousGeneratedAt": "2027-01-01T06:22:26.894Z",
+    "previousGeneratedAt": "2027-01-01T07:16:13.435Z",
     "previousHead": "fc9fbfd",
     "consistent": true,
     "staleUpgrades": []

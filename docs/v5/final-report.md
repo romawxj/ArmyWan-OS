@@ -123,6 +123,8 @@ npm test                                          # 全仓测试
 - `node tools/check-final-requirements.mjs`：`configuration_valid=true`、`ready=false`、`verdict=BLOCKED`、`invariantErrors=0`、exit 0；`--require-ready` 模式 exit 1（检查器实际跑出，未改其口径/阈值）。blockers：`CONTENT_BLOCKED_KNOWLEDGE_MISSING`、`PLATFORMS_NOT_VALIDATED_IN_STAGING_6`、`PLATFORM_ACCOUNTS_NOT_VALIDATED_6`、`PLATFORM_ACCOUNTS_NOT_COLLECTED`。
 - 保持 false 的 release 旗标：`production_dispatch_allowed`、`migration_ready`、`external_publish_allowed`、`paid_action_allowed`、`live_profile_switch_allowed`；另 `founder_signature_verified=false`。`ui-settings.enabled` 仍 false（审计 D4）。
 - **外部发布：仍为创始人手工。** v5 没有任何自动对外发布；T2 未发布，T1/T3 未发布，`external_publish_allowed=false`。
+- **干净克隆复测**（[`evidence/v5/clean-clone/summary.json`](../evidence/v5/clean-clone/summary.json)，克隆于 `3ffd9519e50e64c988af3469cf8b4a6d1d11b469`）：`npm ci` exit 0；`npm test` **286 pass / 2 skipped / 0 fail**（288 项中 2 项因干净 clone 没有本机可选 `var/upstream/video-shotcraft` 等上游副本而 skip；主工作区同一源码 **288/288 pass**）；`npm run verify` **18/18 pass**；`node tools/check-final-requirements.mjs` exit 0（`configuration_valid=true, ready=false, verdict=BLOCKED`，四个 blockers 同 §8）。GitHub Actions `verify` run `53107374088`（同一 `3ffd951`）success。`npm run v5:check` 需本地未入库的 `deliverables/v5`，按 runbook 在完整工作目录运行，不作为 clone 的通过条件。
+- **可复现性修复**：首版 v5 提交 `93ed636` 的 clone 暴露了换行（research raw stdout 的 CRLF vs clone LF）与绝对根路径（bundle 的 file URL / skill mounts / roster）两类差异；`8631e24` 让 `build_presets --check`、`build_roster --check` 与 `tests/v5-presets.test.mjs` 能识别纯 relocation，`3ffd951` 把 5 个 research raw 统一为 LF 并更新 manifest 的 raw sha256。`3ffd951` 即本次 clone 与 CI 的绿色提交；在真实安装到新路径前仍应按 runbook 重建 bundle。
 
 ## 9. 未验证项（逐项，不写"无"）
 
