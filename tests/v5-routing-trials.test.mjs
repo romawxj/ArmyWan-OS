@@ -489,7 +489,10 @@ test('evidence integrity: real-evidence files exist, carry provider proof fields
     const cred = resolveProviderCredential(providerId, reg);
     if (cred.ok) secrets.push(cred.key);
   }
-  assert.ok(secrets.length > 0, 'at least one provider credential source is available for the leak scan');
+  // A local workstation has the provider credential, so the exact value can
+  // be checked for absence.  A clean CI checkout has no credential store and
+  // no key env var; do not make portable evidence checks depend on one.  The
+  // generic key-shaped token regex below still runs everywhere.
 
   const perCallFiles = [];
   for (const abs of files) {

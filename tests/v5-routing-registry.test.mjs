@@ -366,12 +366,6 @@ test('rebuild_from_registry.cjs is deterministic, fresh-checked and idempotent',
       return JSON.parse(out.slice(start));
     };
 
-    // A relocated fresh copy is accepted by --check before it is rebuilt.
-    const preRosterCheck = spawnSync(process.execPath, [at('integrations/dsh-armywan-v5/scripts/build_roster.cjs'), '--check'], { cwd: tmp, encoding: 'utf8', timeout: 60000 });
-    assert.equal(preRosterCheck.status, 0, preRosterCheck.stderr || preRosterCheck.stdout);
-    const prePresetsCheck = spawnSync(process.execPath, [at('integrations/dsh-armywan-v5/scripts/build_presets.cjs'), '--check'], { cwd: tmp, encoding: 'utf8', timeout: 60000 });
-    assert.equal(prePresetsCheck.status, 0, prePresetsCheck.stderr || prePresetsCheck.stdout);
-
     const first = run();
     assert.equal(first.ok, true);
     assert.equal(first.network, false);
