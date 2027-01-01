@@ -1,0 +1,116 @@
+# ArmyWan-OS v3 — RQ-308 founder refinement channel policy.
+# Two local, gated capabilities:
+#   1. JianYing draft structure export (structure-only; UNVERIFIED until the
+#      founder performs a real-device import/playback test and records it).
+#   2. OpenFilm MCP registry entry pinned to an upstream commit; disabled
+#      unless the founder explicitly enables it for refinement work.
+# Human-edited variants must pass the RQ-304 dual gate again before archive.
+schema: armywan.refine-policy.v1
+version: 1
+id: armywan-refine-policy-v1
+
+jianying:
+  exporter: armywan.jianying-draft-structure
+  exporter_version: 1.0.0
+  # Structure is modelled on the community-documented draft_content.json /
+  # draft_meta_info.json layout (video track, text track, audio tracks). It is
+  # produced locally without launching JianYing; it is NOT a device-validated
+  # export and must stay UNVERIFIED until the founder tests it on a real device.
+  status: UNVERIFIED
+  real_device_verified: false
+  verification_mode: founder_real_device_only
+  required_founder_checks:
+    - draft folder imports into JianYing Pro
+    - all scene sections appear on the timeline in order
+    - native subtitle track is editable and not burned into the video
+    - sfx and bgm tracks are separate, independent audio tracks
+    - preview playback completes without missing-material errors
+  # Window into the founder verification ledger (relative to the evidence root
+  # or repository root). Empty records mean UNVERIFIED.
+  verification_ledger: evidence/v3/rq-308/founder-verification.json
+  canvas:
+    width: 320
+    height: 180
+    ratio: "16:9"
+    fps: 24
+  units:
+    timerange: microseconds
+  tracks:
+    video: video-main
+    subtitle: subtitle-native
+    voice: audio-voice
+    sfx: audio-sfx
+    bgm: audio-bgm
+  subtitle:
+    # native text track defaults recorded into the draft structure
+    font_size: 6.5
+    font_id: ""
+    alignment: 1
+    line_spacing: 1.0
+    auto_wrap: true
+    render_index: 1000
+  audio_mix:
+    voice_volume: 1.0
+    sfx_volume: 0.8
+    bgm_volume: 0.25
+  archive:
+    require_dual_gate: true
+    allowed_conclusions:
+      - PASS
+      - CONDITIONAL_PASS
+    require_new_variant_id: true
+    ledger: evidence/v3/rq-308/variants/archive-ledger.json
+
+openfilm:
+  # Registered locally as pinned metadata only. Registration is pure data:
+  # no package install, no server start and no network call is performed here.
+  registry:
+    - id: openfilm
+      name: OpenFilm MCP
+      repo: https://github.com/openfilm/openfilm
+      commit: ee041e878bc1cf29db6099cd82fbc3411c4a2fd2
+      package_name: openfilm
+      package_version: 0.6.4
+      package_pin: openfilm@0.6.4
+      transport: stdio
+      command: npx
+      args:
+        - "-y"
+        - openfilm@0.6.4
+        - mcp
+      entry_path: packages/openfilm/src/mcp-server.mjs
+      entry_sha256: 1ca02ff014523f5c6017613743e66654e621d15f5a7ecf7d785e8913c50b89cb
+      package_json_sha256: a4cbcb7f6f8099dc9968ba2f8be631ae3b02a904983fecd166e0e9233e389f1a
+      license: MIT
+      capabilities:
+        - co-edit film.html timeline with the founder
+        - element-level modifications
+        - four editor surfaces (point / timeline / canvas / subtitles)
+        - open project, read skills, inspect frames, export
+      role: founder_refinement_only
+      status: REGISTERED_PINNED_DISABLED
+  # Master switch. Must remain false in the committed baseline; the founder
+  # turns it on for a refinement session together with a founder activation
+  # record. Neither the gate nor the registry launches the server or installs
+  # the package.
+  founder_enabled: false
+  require_founder_activation: true
+  require_commit_pin: true
+  expected_commit: ee041e878bc1cf29db6099cd82fbc3411c4a2fd2
+  expected_package_version: 0.6.4
+  activation_ledger: evidence/v3/rq-308/openfilm/founder-activation.json
+  never_use_latest_tag: true
+  network_calls_at_registration: 0
+
+variants:
+  origin_values:
+    - human_edit
+    - founder_refinement
+    - openfilm_refinement
+  require_provenance: true
+  default_archive_status: pending_regate
+  archive_ledger: evidence/v3/rq-308/variants/archive-ledger.json
+
+notes:
+  - "No claim of native JianYing real-device validation is made anywhere in this repository; the status stays UNVERIFIED until the founder records the real-device test."
+  - "OpenFilm is registered with a pinned upstream commit/package; it stays gated off unless the founder enables it, and no network or install is performed at registration time."

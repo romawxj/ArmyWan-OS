@@ -16,6 +16,9 @@ var/
 *.sqlite*
 .worktrees/
 coverage/
+# codebase-memory-mcp graph indexes are local build artifacts, never source.
+.codebase-memory/
+.codebase-memory-*
 # Private business briefs and hand-made drafts stay on this computer.
 /work-orders/
 # Temporary archive-import manifests and one-off inspection scripts.

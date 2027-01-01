@@ -1,0 +1,201 @@
+{
+  "schema": "armywan.design-evidence.v1",
+  "rq": "RQ-309",
+  "generated_at": "2027-01-01T03:29:25.008Z",
+  "upstream": {
+    "repo": "armywan-design",
+    "commit": "326ec860e51fce0241ce4d750df0fe880a374759",
+    "sections": 8,
+    "rules": 11
+  },
+  "design": {
+    "schema": "armywan.design-tokens.v1",
+    "source": "DESIGN.md",
+    "digest": "e16a84907f2a5ec2",
+    "name": "ArmyWan-OS Design System",
+    "colorCount": 74,
+    "lightColorCount": 37,
+    "darkColorCount": 37,
+    "typographyCount": 9,
+    "typographyExports": [
+      "--type-sans-family",
+      "--type-sans-size",
+      "--type-sans-weight",
+      "--type-sans-line-height",
+      "--type-sans-letter-spacing",
+      "--type-display-family",
+      "--type-display-size",
+      "--type-display-weight",
+      "--type-display-line-height",
+      "--type-display-letter-spacing",
+      "--type-mono-family",
+      "--type-mono-size",
+      "--type-mono-weight",
+      "--type-mono-line-height",
+      "--type-mono-letter-spacing",
+      "--type-title-family",
+      "--type-title-size",
+      "--type-title-weight",
+      "--type-title-line-height",
+      "--type-title-letter-spacing",
+      "--type-heading-family",
+      "--type-heading-size",
+      "--type-heading-weight",
+      "--type-heading-line-height",
+      "--type-heading-letter-spacing",
+      "--type-subheading-family",
+      "--type-subheading-size",
+      "--type-subheading-weight",
+      "--type-subheading-line-height",
+      "--type-subheading-letter-spacing",
+      "--type-body-family",
+      "--type-body-size",
+      "--type-body-weight",
+      "--type-body-line-height",
+      "--type-body-letter-spacing",
+      "--type-small-family",
+      "--type-small-size",
+      "--type-small-weight",
+      "--type-small-line-height",
+      "--type-small-letter-spacing",
+      "--type-caption-family",
+      "--type-caption-size",
+      "--type-caption-weight",
+      "--type-caption-line-height",
+      "--type-caption-letter-spacing"
+    ],
+    "spacingCount": 12,
+    "roundedCount": 8,
+    "componentCount": 56,
+    "sectionCount": 8,
+    "sections": [
+      "Overview",
+      "Colors",
+      "Typography",
+      "Layout",
+      "Elevation & Depth",
+      "Motion & Micro-interaction",
+      "Voice & Content Strategy",
+      "Components"
+    ],
+    "summary": "DESIGN.md defines 74 colors, 9 typography tokens, 12 spacing tokens, 8 rounding tokens, 56 components, and 8 prose chapters."
+  },
+  "contrast": {
+    "standard": "WCAG 2.1 AA (4.5:1 normal text)",
+    "minimum": 4.5,
+    "pairCount": 34,
+    "lightCount": 17,
+    "darkCount": 17,
+    "skipped": 0,
+    "minimumRatio": 4.65,
+    "allPassAA": true,
+    "minLight": {
+      "component": "brass-tag-light",
+      "ratio": 4.65,
+      "background": "brass-soft",
+      "text": "brass"
+    },
+    "minDark": {
+      "component": "caption-dark",
+      "ratio": 7.11,
+      "background": "dark-paper",
+      "text": "dark-muted"
+    },
+    "image_light": "light.png",
+    "image_dark": "dark.png",
+    "snapshot_light": "light.html",
+    "snapshot_dark": "dark.html"
+  },
+  "lint": {
+    "ok": true,
+    "pass": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "rulesImplemented": 11,
+    "ruleCounts": {
+      "broken-ref": 0,
+      "contrast-ratio": 0,
+      "missing-primary": 0,
+      "missing-sections": 0,
+      "missing-typography": 0,
+      "omitted-rules": 0,
+      "orphaned-tokens": 0,
+      "section-order": 0,
+      "token-like-ignored": 0,
+      "token-summary": 1,
+      "unknown-key": 0
+    }
+  },
+  "styleGuard": {
+    "positive_verdict": "PASS",
+    "positive_violations": 0,
+    "css_verdict": "PASS",
+    "note": "negative fixtures are covered in tests/design.test.mjs: literal color / unknown token / url() / @import → CONDITIONAL_PASS"
+  },
+  "css": {
+    "portal_and_cover_literal_colors": 0,
+    "files": [
+      {
+        "file": "portal/portal.css",
+        "role": "portal",
+        "colorLiterals": 0,
+        "hex": 0,
+        "colorFunctions": 0,
+        "varUsages": 619,
+        "provenance": "tokens only — zero literal colors"
+      },
+      {
+        "file": "portal/dsh.css",
+        "role": "portal",
+        "colorLiterals": 0,
+        "hex": 0,
+        "colorFunctions": 0,
+        "varUsages": 129,
+        "provenance": "tokens only — zero literal colors"
+      },
+      {
+        "file": "portal/deliverables.css",
+        "role": "portal",
+        "colorLiterals": 0,
+        "hex": 0,
+        "colorFunctions": 0,
+        "varUsages": 97,
+        "provenance": "tokens only — zero literal colors"
+      },
+      {
+        "file": "packages/design/cover-subtitle.css",
+        "role": "cover-subtitle",
+        "colorLiterals": 0,
+        "hex": 0,
+        "colorFunctions": 0,
+        "varUsages": 89,
+        "provenance": "tokens only — zero literal colors"
+      },
+      {
+        "file": "portal/tokens.css",
+        "role": "generated-tokens",
+        "colorLiterals": 111,
+        "hex": 87,
+        "colorFunctions": 24,
+        "varUsages": 2,
+        "provenance": "generated from DESIGN.md (definitions live here only)"
+      }
+    ]
+  },
+  "verdict": "PASS",
+  "screenshots": {
+    "light": {
+      "ok": true,
+      "status": 0,
+      "bytes": 147056,
+      "engine": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    },
+    "dark": {
+      "ok": true,
+      "status": 0,
+      "bytes": 152178,
+      "engine": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    }
+  }
+}

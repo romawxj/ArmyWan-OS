@@ -1,0 +1,176 @@
+{
+  "schema": "armywan.verify.v1",
+  "started_at": "2027-01-01T03:46:32.937Z",
+  "finished_at": "2027-01-01T03:46:32.937Z",
+  "environment": {
+    "node": "v24.5.0",
+    "platform": "win32",
+    "repo": "E:\\ArmyWan"
+  },
+  "result": "PASS",
+  "summary": {
+    "passed": 18,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "required-layout",
+      "status": "PASS",
+      "files": "present"
+    },
+    {
+      "id": "merge-baseline-current",
+      "status": "PASS",
+      "ok": true,
+      "code": "BASELINE_CURRENT",
+      "main": "main",
+      "head": "HEAD",
+      "main_commit": "27c16b209ec35aea6d0d5b0d227217957fdf681f",
+      "head_commit": "27c16b209ec35aea6d0d5b0d227217957fdf681f",
+      "merge_base": "27c16b209ec35aea6d0d5b0d227217957fdf681f",
+      "main_is_ancestor_of_head": true,
+      "message": "Candidate contains the latest main commit; baseline check passed."
+    },
+    {
+      "id": "registry-lock-reproducible",
+      "status": "PASS",
+      "counts": {
+        "rules": 16,
+        "approval_actions": 13,
+        "workflows": 4,
+        "skills": 10,
+        "integrations": 5
+      }
+    },
+    {
+      "id": "schema-catalogue-13",
+      "status": "PASS",
+      "schemas": 13
+    },
+    {
+      "id": "declarative-runtime-registries",
+      "status": "PASS",
+      "runtime_schemas": 7,
+      "worker_pools": 9,
+      "capabilities": 8,
+      "adapters": 4,
+      "knowledge_sources": 2,
+      "legacy_paths": 11
+    },
+    {
+      "id": "fail-closed-compatibility",
+      "status": "PASS",
+      "rollout": false,
+      "reason": "On observed 0.3.0-rc.5 and separately on prerelease 0.4.0-rc.2, isolated real-DSH raw probes passed pre-denial, post-dispatch single execution and post-close denial through ctx.tools.execute and the process-local guard. The actual built-in read/write tool bodies were exercised, including a verified post-dispatch filesystem write. On rc.2 only, a deterministic protocol mock and, on 2026-12-30, a real provider text model configured through isolated staging Settings drove guarded built-in read/write loops with error/success feedback and exact one-shot effects. The real model passed 15 model requests over five phases with matching approval, replay, actor, case and close-case controls; a separate request returned parseable JSON. A copy of the verified baseline profile under isolated rc.2 produced only PARTIAL_CONFIG_LOAD_WITH_SKIPPED_INCOMPATIBLE_BUNDLES (six bundles skipped, three patch entries missing, migration_ready=false). Stable 0.4.0 is still absent from npm (E404); only one real text model and read/write tools are verified, other model-driven side-effecting tools and live profile migration/rollback remain unverified; no founder production signature exists. No cutover performed."
+    },
+    {
+      "id": "privacy-and-secret-hygiene",
+      "status": "PASS",
+      "scanned": 1476
+    },
+    {
+      "id": "large-binary-git-gate",
+      "status": "PASS",
+      "scanned": 1476,
+      "threshold_bytes": 5242880
+    },
+    {
+      "id": "codebase-memory-index-not-in-git",
+      "status": "PASS",
+      "tracked_index_files": 0,
+      "index_candidates": 0,
+      "tools": 17
+    },
+    {
+      "id": "legacy-path-map-and-residue",
+      "status": "PASS",
+      "registry": {
+        "ok": true,
+        "entries": 11,
+        "by_status": {
+          "mapped": 5,
+          "migrated": 1,
+          "deprecated": 0,
+          "blocked": 5
+        }
+      },
+      "residue": {
+        "candidates": 1476,
+        "source_files_scanned": 110,
+        "violations": 0
+      }
+    },
+    {
+      "id": "core-unit-and-negative-tests",
+      "status": "PASS",
+      "exit_code": 0,
+      "tests_passed": 236,
+      "tests_failed": 0
+    },
+    {
+      "id": "final-requirements-control-plane",
+      "status": "PASS",
+      "verdict": "BLOCKED",
+      "ready": false,
+      "unresolved_blockers": 4,
+      "counts": {
+        "model_categories": 5,
+        "happywan_registered": true,
+        "happywan_staging_runtime_verified": true,
+        "happywan_staging_modes_verified": 2,
+        "knowledge_sources": 0,
+        "platforms": 6,
+        "platforms_staging_verified": 0,
+        "accounts_not_validated": 6,
+        "active_skill_bindings": 1,
+        "content_preflight_rehearsal_passed": true,
+        "owner_action_cards_waiting_for_owner": 7
+      }
+    },
+    {
+      "id": "v3-dual-quality-gates",
+      "status": "PASS",
+      "verdict": "PASS",
+      "scenarios": 5,
+      "frames": 6,
+      "bad_clips": "FAIL with return ticket"
+    },
+    {
+      "id": "v3-refine-channel",
+      "status": "PASS",
+      "refine_drill_assertions": 43,
+      "jianying": "UNVERIFIED",
+      "openfilm": "GATED_OFF",
+      "archived": 1,
+      "returned": 2
+    },
+    {
+      "id": "v3-design-token-system",
+      "status": "PASS",
+      "colors": 74,
+      "chapters": 8,
+      "lint_rules": 11,
+      "hardcoded_colors": 0
+    },
+    {
+      "id": "v3-compliance-preflight",
+      "status": "PASS",
+      "cases": 8,
+      "checks": 167,
+      "rules": 12
+    },
+    {
+      "id": "v3-creator-skill-screening",
+      "status": "PASS",
+      "selected": 5,
+      "rejected": 14,
+      "rework": "26->0",
+      "sources": 5
+    },
+    {
+      "id": "v3-delivery-ledger",
+      "status": "PASS",
+      "summary": "PASS v3-delivery-ledger: 12/12 RQs, 4/4 milestones, 8/8 metrics, 90 RQ evidence paths"
+    }
+  ]
+}

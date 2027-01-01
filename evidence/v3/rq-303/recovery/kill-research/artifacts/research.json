@@ -1,0 +1,133 @@
+{
+  "schema": "armywan.director.research-brief.v1",
+  "run_id": "rq303-drill-20270101",
+  "topic": "七段导演流水线：让本地内容交付可检查、可恢复",
+  "audience": "本地内容团队与创始人",
+  "researched_at": "2027-01-01T02:30:00.000Z",
+  "angles": [
+    {
+      "id": "angle-01",
+      "title": "证据链优先：从提案到断点续跑的完整走查",
+      "summary": "按流水线的先后顺序讲清三件事：七段一步不跳、先估后花且人审开门、每句事实挂来源且断点可恢复。",
+      "source_ids": [
+        "lc-01",
+        "lc-02",
+        "lc-03",
+        "lc-04"
+      ]
+    },
+    {
+      "id": "angle-02",
+      "title": "快剪速览：一条零成本的本地故事板是怎么来的",
+      "summary": "把镜头对准零付费、零外呼的本地 SVG 制作路径，强调可检查与可恢复，适合作为 45 秒导览。",
+      "source_ids": [
+        "lc-01",
+        "lc-02"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "lc-01",
+      "title": "七段顺序，一段都不能跳",
+      "publisher": "ArmyWan 本地知识卡",
+      "channel": "local-card",
+      "url": "local://armywan/knowledge/lc-01",
+      "retrieved_at": "2026-12-30T00:00:00.000Z",
+      "valid_until": "2028-01-01T00:00:00.000Z",
+      "content_hash": "cc96700e980753c6d1da4e5abb2b8daf9694628daf9a3e9a7220dd7e173ae6e1"
+    },
+    {
+      "id": "lc-02",
+      "title": "先估后花：提案处的人审预算门",
+      "publisher": "ArmyWan 本地知识卡",
+      "channel": "local-card",
+      "url": "local://armywan/knowledge/lc-02",
+      "retrieved_at": "2026-12-30T00:00:00.000Z",
+      "valid_until": "2028-01-01T00:00:00.000Z",
+      "content_hash": "505c89c0b645b171fce64728fcff2a1c9ac2f7f3841b6fcc8a39eeed8f6028df"
+    },
+    {
+      "id": "lc-03",
+      "title": "每一句事实都要有出处",
+      "publisher": "ArmyWan 本地知识卡",
+      "channel": "local-card",
+      "url": "local://armywan/knowledge/lc-03",
+      "retrieved_at": "2026-12-30T00:00:00.000Z",
+      "valid_until": "2028-01-01T00:00:00.000Z",
+      "content_hash": "f2f885a79c42c7180defa7077014d2da207f779e83eb795dc7a86106423f1584"
+    },
+    {
+      "id": "lc-04",
+      "title": "断点续跑：哈希链与一致的产物",
+      "publisher": "ArmyWan 本地知识卡",
+      "channel": "local-card",
+      "url": "local://armywan/knowledge/lc-04",
+      "retrieved_at": "2026-12-30T00:00:00.000Z",
+      "valid_until": "2028-01-01T00:00:00.000Z",
+      "content_hash": "4660992fe0608c2016c50c13b95af9d288c4eeca37f07206dba3b1f39c7acbe2"
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-01",
+      "source_id": "lc-01",
+      "text": "ArmyWan 导演流水线把制作拆成 research 到 qa 七个顺序阶段。",
+      "confidence": 0.96
+    },
+    {
+      "id": "fact-02",
+      "source_id": "lc-01",
+      "text": "每个阶段都有技能说明、产物 schema 与决策日志，跳过任意阶段会被状态机拒绝。",
+      "confidence": 0.95
+    },
+    {
+      "id": "fact-03",
+      "source_id": "lc-02",
+      "text": "提案阶段先给出范围、交付物与估算成本，等待创始人明确批准。",
+      "confidence": 0.94
+    },
+    {
+      "id": "fact-04",
+      "source_id": "lc-02",
+      "text": "预检会比较估算成本与预算上限，超限即停。",
+      "confidence": 0.97
+    },
+    {
+      "id": "fact-05",
+      "source_id": "lc-03",
+      "text": "每句事实陈述都必须挂接 knowledge source ID，撑不起来源的句子只能显式标为 hypothesis。",
+      "confidence": 0.98
+    },
+    {
+      "id": "fact-06",
+      "source_id": "lc-03",
+      "text": "验收时事实句引用覆盖率必须达到 100%，缺一条即退回。",
+      "confidence": 0.97
+    },
+    {
+      "id": "fact-07",
+      "source_id": "lc-04",
+      "text": "每个阶段完成后写 checkpoint，记录产物和决策日志的哈希，并链接到上一个 checkpoint。",
+      "confidence": 0.99
+    },
+    {
+      "id": "fact-08",
+      "source_id": "lc-04",
+      "text": "进程在任意阶段被杀后从最近 checkpoint 恢复，重放出的产物哈希与干净运行一致。",
+      "confidence": 0.93
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "hyp-01",
+      "text": "在任意一步被杀后，这一步的产物哈希仍然复现得出来。",
+      "basis": "基于本地确定性处理器与冻结时钟的推断，尚未由第三方复演。"
+    },
+    {
+      "id": "hyp-02",
+      "text": "四张本地知识卡足以支撑一段 45 秒的入门讲解。",
+      "basis": "按 8 句、每句约 5 秒的节奏估算，未做观众测试。"
+    }
+  ]
+}

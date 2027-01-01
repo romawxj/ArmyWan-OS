@@ -1,0 +1,38 @@
+{
+  "schema": "armywan.director.decision-log.v1",
+  "run_id": "rq303-drill-20270101",
+  "stage": "assets",
+  "decisions": [
+    {
+      "id": "dec-assets-01",
+      "stage": "assets",
+      "subject": "选择场景素材的生成方式",
+      "alternatives": [
+        {
+          "id": "local-svg-cards",
+          "label": "本地原创 SVG 卡片",
+          "summary": "每场一张 1280×720 SVG，离线、确定性、$0，哈希可复算；不是视频成片。"
+        },
+        {
+          "id": "external-cloud-images",
+          "label": "外部云端图像生成",
+          "summary": "观感更好，但按次计费并需要外网，工具注册表将其标为 unavailable。"
+        },
+        {
+          "id": "placeholder-only",
+          "label": "仅占位色块",
+          "summary": "最便宜，但无法证明素材真的按分镜生成，QA 无物可验。"
+        }
+      ],
+      "selected": "local-svg-cards",
+      "confidence": 0.93,
+      "rationale": "本地剖面要求零付费、零外呼、可复现；SVG 卡片由分镜的 headline/subline 确定性生成，字节哈希可写进清单并由合成阶段逐个复算，足以充当 RQ-303 的本地无害素材。",
+      "cost": {
+        "usd": 0,
+        "kind": "free_local",
+        "note": "4 SVG cards written locally, 0 paid calls, 0 external calls"
+      },
+      "timestamp": "2027-01-01T02:34:00.000Z"
+    }
+  ]
+}

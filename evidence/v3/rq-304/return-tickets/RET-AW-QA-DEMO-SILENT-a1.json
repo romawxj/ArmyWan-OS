@@ -1,0 +1,74 @@
+{
+  "schema": "armywan.qa-return-ticket.v1",
+  "quest": "RQ-304",
+  "ticket_id": "RET-AW-QA-DEMO-SILENT-a1",
+  "report_id": "QA-AW-QA-DEMO-SILENT-a1",
+  "deliverable_id": "AW-QA-DEMO-SILENT",
+  "created_at": "2027-01-01T02:59:09.951Z",
+  "conclusion": "FAIL",
+  "auto_return": true,
+  "target_stage": "compose",
+  "reason_codes": [
+    "AUDIO_SILENT",
+    "AUDIO_LOUDNESS_OUT_OF_RANGE",
+    "SUBTITLE_NOT_VOICED"
+  ],
+  "reasons": [
+    {
+      "gate": "post_render",
+      "code": "AUDIO_SILENT",
+      "message": "audio is silent: mean_volume -91 dBFS <= -55 dBFS",
+      "return_stage": "compose",
+      "measured": {
+        "mean_volume_dbfs": -91,
+        "max_volume_dbfs": -91,
+        "voiced_ratio": 0
+      },
+      "limit": {
+        "silence_mean_volume_dbfs": -55,
+        "min_voiced_ratio": 0.5
+      }
+    },
+    {
+      "gate": "post_render",
+      "code": "AUDIO_LOUDNESS_OUT_OF_RANGE",
+      "message": "integrated loudness -70 LUFS is outside [-24, -12] LUFS by more than 3 LU",
+      "return_stage": "compose",
+      "measured": {
+        "integrated_lufs": -70,
+        "mean_volume_dbfs": -91
+      },
+      "limit": {
+        "target_min_lufs": -24,
+        "target_max_lufs": -12,
+        "conditional_tolerance_lu": 3
+      }
+    },
+    {
+      "gate": "post_render",
+      "code": "SUBTITLE_NOT_VOICED",
+      "message": "only 0 of subtitle time overlaps voiced audio; hard minimum is 0.9",
+      "return_stage": "compose",
+      "measured": {
+        "subtitle_coverage": 0,
+        "covered_s": 0,
+        "subtitle_total_s": 3.7
+      },
+      "limit": {
+        "target_subtitle_coverage_min": 0.98,
+        "hard_subtitle_coverage_min": 0.9
+      }
+    }
+  ],
+  "failed_gates": [
+    "post_render"
+  ],
+  "policy": {
+    "path": "policies/qa-policy.yaml",
+    "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+    "version": 1,
+    "schema": "armywan.qa-policy.v1",
+    "id": "armywan-qa-policy-v1"
+  },
+  "status": "open"
+}

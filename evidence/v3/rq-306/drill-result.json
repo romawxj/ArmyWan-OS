@@ -1,0 +1,723 @@
+{
+  "schema": "armywan.budget-drill-result.v1",
+  "ok": true,
+  "generated_at": "2027-01-01T03:08:11.339Z",
+  "policy": {
+    "id": "armywan-budget-policy-v1",
+    "version": 1,
+    "caps": {
+      "comparison": "worst_case_upper_bound",
+      "per_run_usd": 3,
+      "per_day_usd": 5,
+      "note": "单次上限约束一单（一次渲染作业）的最坏估价；单日上限约束同一自然日已承诺金额之和 （已记录的 actual 优先，未结算的已放行单按估价上界预留）。超限只能由创始人针对 该 estimate 一次性批准 override，不会抬高这里的全局 caps。"
+    },
+    "routing": {
+      "strategy": "local_free_first",
+      "prefer_free_by_default": true,
+      "skip_free_reason_required": true,
+      "skip_free_reason_min_chars": 8,
+      "silent_downgrade_allowed": false
+    }
+  },
+  "ledger_dir": "evidence/v3/rq-306/ledger",
+  "checks_total": 71,
+  "checks_passed": 71,
+  "checks_failed": 0,
+  "checks": [
+    {
+      "id": "policy.exit_ok",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "id": "policy.caps",
+      "ok": true,
+      "detail": "per_run=3 per_day=5"
+    },
+    {
+      "id": "providers.exit_ok",
+      "ok": true,
+      "detail": "providers=9"
+    },
+    {
+      "id": "providers.free_zero_cost",
+      "ok": true,
+      "detail": "free=local.tts,local.render,local.asset,local.compose"
+    },
+    {
+      "id": "local.exit_0",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "id": "local.verdict_within",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "local.zero_cost",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "local.all_default_free",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "local.authorized",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "local.actual_zero_completed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "skipfree.missing_reason_rejected",
+      "ok": true,
+      "detail": "exit=1 code=FREE_CHANNEL_SKIP_REASON_REQUIRED"
+    },
+    {
+      "id": "skipfree.error_names_free_channels",
+      "ok": true,
+      "detail": "{\"item_id\":\"hero\",\"capability\":\"video.render\",\"provider\":\"happywan.video\",\"free_channels\":[\"local.render\"],\"min_chars\":8,\"given_chars\":0}"
+    },
+    {
+      "id": "skipfree.no_ledger_run_created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "skipfree.short_reason_rejected",
+      "ok": true,
+      "detail": "exit=1 code=FREE_CHANNEL_SKIP_REASON_REQUIRED"
+    },
+    {
+      "id": "paid1.exit_0",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "id": "paid1.verdict_within",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "paid1.range",
+      "ok": true,
+      "detail": "{\"min\":0.34,\"max\":1.36,\"expected\":0.85}"
+    },
+    {
+      "id": "paid1.skip_free_reasons_recorded",
+      "ok": true,
+      "detail": "[\"hero\",\"cover\"]"
+    },
+    {
+      "id": "paid1.routing_mixed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "paid1.committed_before",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "paid1.actual_variance",
+      "ok": true,
+      "detail": "{\"expected_usd\":0.85,\"actual_usd\":0.9,\"variance_usd\":0.05,\"variance_abs_usd\":0.05,\"variance_pct\":0.055556,\"variance_pct_of_actual\":0.055556,\"tolerance_pct\":0.2,\"within_tolerance\":true,\"within_estimate_range\":true,\"within_upper_bound\":true,\"over_upper_bound_usd\":0,\"basis\":\"midpoint_expected\",\"formula\":\"|expected - actual| / actual\"}"
+    },
+    {
+      "id": "paid2.exit_0",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "id": "paid2.committed_today_0_90",
+      "ok": true,
+      "detail": "{\"comparison\":\"worst_case_upper_bound\",\"per_run_usd\":3,\"per_day_usd\":5,\"committed_today_usd\":0.9,\"remaining_run_usd\":3,\"remaining_day_usd\":4.1}"
+    },
+    {
+      "id": "paid2.verdict_within",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "paid2.actual_variance",
+      "ok": true,
+      "detail": "{\"expected_usd\":0.85,\"actual_usd\":0.87,\"variance_usd\":0.02,\"variance_abs_usd\":0.02,\"variance_pct\":0.022989,\"variance_pct_of_actual\":0.022989,\"tolerance_pct\":0.2,\"within_tolerance\":true,\"within_estimate_range\":true,\"within_upper_bound\":true,\"over_upper_bound_usd\":0,\"basis\":\"midpoint_expected\",\"formula\":\"|expected - actual| / actual\"}"
+    },
+    {
+      "id": "over.exit_3",
+      "ok": true,
+      "detail": "exit=3"
+    },
+    {
+      "id": "over.verdict_over",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "over.subtotal",
+      "ok": true,
+      "detail": "{\"min\":1.58,\"max\":6.32,\"expected\":3.95}"
+    },
+    {
+      "id": "over.reasons_both",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "over.over_by",
+      "ok": true,
+      "detail": "{\"per_run_usd\":3.32,\"per_day_usd\":3.09}"
+    },
+    {
+      "id": "over.caps_committed_1_77",
+      "ok": true,
+      "detail": "{\"comparison\":\"worst_case_upper_bound\",\"per_run_usd\":3,\"per_day_usd\":5,\"committed_today_usd\":1.77,\"remaining_run_usd\":3,\"remaining_day_usd\":3.23}"
+    },
+    {
+      "id": "over.run_frozen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "over.ledger_has_card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "over.ledger_no_actuals",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "card.amounts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "card.options",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "card.guard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "card.snapshot_items",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "deny.approve.self (approver=executor=producer)",
+      "ok": true,
+      "detail": "expected APPROVER_IS_EXECUTOR, got APPROVER_IS_EXECUTOR (exit 1)"
+    },
+    {
+      "id": "deny.approve.non_founder (accountant)",
+      "ok": true,
+      "detail": "expected APPROVER_NOT_AUTHORIZED, got APPROVER_NOT_AUTHORIZED (exit 1)"
+    },
+    {
+      "id": "deny.approve.amount_too_low (1.00 < 6.32)",
+      "ok": true,
+      "detail": "expected APPROVAL_AMOUNT_TOO_LOW, got APPROVAL_AMOUNT_TOO_LOW (exit 1)"
+    },
+    {
+      "id": "deny.approve.wrong_estimate",
+      "ok": true,
+      "detail": "expected ESTIMATE_MISMATCH, got ESTIMATE_MISMATCH (exit 1)"
+    },
+    {
+      "id": "deny.approve.wrong_executor",
+      "ok": true,
+      "detail": "expected EXECUTOR_MISMATCH, got EXECUTOR_MISMATCH (exit 1)"
+    },
+    {
+      "id": "deny.resume.before_approval",
+      "ok": true,
+      "detail": "expected NOT_APPROVED, got NOT_APPROVED (exit 1)"
+    },
+    {
+      "id": "deny.actual.before_approval_resume",
+      "ok": true,
+      "detail": "expected NOT_IN_PRODUCTION, got NOT_IN_PRODUCTION (exit 1)"
+    },
+    {
+      "id": "deny.run_still_frozen",
+      "ok": true,
+      "detail": "status=frozen"
+    },
+    {
+      "id": "deny.ledger_no_approvals",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "approve.exit_0",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "id": "approve.record",
+      "ok": true,
+      "detail": "{\"approval_id\":\"apr-run-over-001\",\"run_id\":\"run-over-001\",\"estimate_id\":\"be-d7d68a0d9625\",\"approver\":\"founder\",\"approver_role\":\"founder\",\"executor\":\"producer\",\"amount_usd\":6.32,\"required_min_usd\":6.32,\"reason\":\"主片是发布主物料，一次性批准覆盖最坏上界 6.32\",\"approved_at\":\"2027-01-01T03:08:07.960Z\",\"scope\":\"one_time\",\"bound_to\":{\"run_id\":\"run-over-001\",\"estimate_id\":\"be-d7d68a0d9625\"},\"changes_global_caps\":false}"
+    },
+    {
+      "id": "approve.run_status_approved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "approve.duplicate_rejected",
+      "ok": true,
+      "detail": "exit=1 code=ALREADY_APPROVED"
+    },
+    {
+      "id": "resume.wrong_executor_rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "actual.not_allowed_while_approved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "resume.exit_0",
+      "ok": true,
+      "detail": "exit=0 status=resumed"
+    },
+    {
+      "id": "over.actual_variance",
+      "ok": true,
+      "detail": "{\"expected_usd\":3.95,\"actual_usd\":4,\"variance_usd\":0.05,\"variance_abs_usd\":0.05,\"variance_pct\":0.0125,\"variance_pct_of_actual\":0.0125,\"tolerance_pct\":0.2,\"within_tolerance\":true,\"within_estimate_range\":true,\"within_upper_bound\":true,\"over_upper_bound_usd\":0,\"basis\":\"midpoint_expected\",\"formula\":\"|expected - actual| / actual\"}"
+    },
+    {
+      "id": "day.exit_3",
+      "ok": true,
+      "detail": "exit=3"
+    },
+    {
+      "id": "day.reason_only_day",
+      "ok": true,
+      "detail": "[\"per_day_cap_exceeded\"]"
+    },
+    {
+      "id": "day.amounts",
+      "ok": true,
+      "detail": "{\"subtotal\":{\"min\":0.15,\"max\":0.6,\"expected\":0.375},\"over_by\":{\"per_run_usd\":0,\"per_day_usd\":1.37}}"
+    },
+    {
+      "id": "day.committed_5_77",
+      "ok": true,
+      "detail": "{\"comparison\":\"worst_case_upper_bound\",\"per_run_usd\":3,\"per_day_usd\":5,\"committed_today_usd\":5.77,\"remaining_run_usd\":3,\"remaining_day_usd\":-0.77}"
+    },
+    {
+      "id": "day.frozen_card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "day.approve",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "day.resume",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "day.actual_variance",
+      "ok": true,
+      "detail": "{\"expected_usd\":0.375,\"actual_usd\":0.4,\"variance_usd\":0.025,\"variance_abs_usd\":0.025,\"variance_pct\":0.0625,\"variance_pct_of_actual\":0.0625,\"tolerance_pct\":0.2,\"within_tolerance\":true,\"within_estimate_range\":true,\"within_upper_bound\":true,\"over_upper_bound_usd\":0,\"basis\":\"midpoint_expected\",\"formula\":\"|expected - actual| / actual\"}"
+    },
+    {
+      "id": "after.exit_3_again",
+      "ok": true,
+      "detail": "exit=3"
+    },
+    {
+      "id": "after.caps_unchanged",
+      "ok": true,
+      "detail": "{\"comparison\":\"worst_case_upper_bound\",\"per_run_usd\":3,\"per_day_usd\":5,\"committed_today_usd\":6.17,\"remaining_run_usd\":3,\"remaining_day_usd\":-1.17}"
+    },
+    {
+      "id": "ledger.exit_0",
+      "ok": true,
+      "detail": "rows=6"
+    },
+    {
+      "id": "ledger.four_with_actuals",
+      "ok": true,
+      "detail": "with actuals=5"
+    },
+    {
+      "id": "ledger.all_within_20pct",
+      "ok": true,
+      "detail": "[[\"run-local-001\",0],[\"run-paid-001\",0.055556],[\"run-paid-002\",0.022989],[\"run-over-001\",0.0125],[\"run-daycap-001\",0.0625]]"
+    },
+    {
+      "id": "ledger.actual_sum_6_17",
+      "ok": true,
+      "detail": "sum=6.17"
+    },
+    {
+      "id": "ledger.totals",
+      "ok": true,
+      "detail": "{\"runs\":6,\"frozen\":1,\"approved_waiting_resume\":0,\"resumed\":0,\"completed\":5,\"variance_review\":0,\"actual_total_usd\":6.17,\"outstanding_reserved_usd\":0}"
+    },
+    {
+      "id": "ledger.text_ok",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "denials": [
+    {
+      "step": "approve.self (approver=executor=producer)",
+      "expected_code": "APPROVER_IS_EXECUTOR",
+      "got_code": "APPROVER_IS_EXECUTOR",
+      "exit": 1,
+      "ok": true
+    },
+    {
+      "step": "approve.non_founder (accountant)",
+      "expected_code": "APPROVER_NOT_AUTHORIZED",
+      "got_code": "APPROVER_NOT_AUTHORIZED",
+      "exit": 1,
+      "ok": true
+    },
+    {
+      "step": "approve.amount_too_low (1.00 < 6.32)",
+      "expected_code": "APPROVAL_AMOUNT_TOO_LOW",
+      "got_code": "APPROVAL_AMOUNT_TOO_LOW",
+      "exit": 1,
+      "ok": true
+    },
+    {
+      "step": "approve.wrong_estimate",
+      "expected_code": "ESTIMATE_MISMATCH",
+      "got_code": "ESTIMATE_MISMATCH",
+      "exit": 1,
+      "ok": true
+    },
+    {
+      "step": "approve.wrong_executor",
+      "expected_code": "EXECUTOR_MISMATCH",
+      "got_code": "EXECUTOR_MISMATCH",
+      "exit": 1,
+      "ok": true
+    },
+    {
+      "step": "resume.before_approval",
+      "expected_code": "NOT_APPROVED",
+      "got_code": "NOT_APPROVED",
+      "exit": 1,
+      "ok": true
+    },
+    {
+      "step": "actual.before_approval_resume",
+      "expected_code": "NOT_IN_PRODUCTION",
+      "got_code": "NOT_IN_PRODUCTION",
+      "exit": 1,
+      "ok": true
+    }
+  ],
+  "timeline": [
+    {
+      "step": "policy",
+      "elapsed_ms": 296.98
+    },
+    {
+      "step": "providers",
+      "elapsed_ms": 277.69
+    },
+    {
+      "step": "estimate.run-local-001",
+      "elapsed_ms": 350.38
+    },
+    {
+      "step": "actual.run-local-001",
+      "elapsed_ms": 322.76
+    },
+    {
+      "step": "estimate.run-noreason-001 (expect error)",
+      "elapsed_ms": 269
+    },
+    {
+      "step": "estimate.run-shortreason-001 (expect error)",
+      "elapsed_ms": 326.66
+    },
+    {
+      "step": "estimate.run-paid-001",
+      "elapsed_ms": 293.5
+    },
+    {
+      "step": "actual.run-paid-001",
+      "elapsed_ms": 286.81
+    },
+    {
+      "step": "estimate.run-paid-002",
+      "elapsed_ms": 272.2
+    },
+    {
+      "step": "actual.run-paid-002",
+      "elapsed_ms": 290.5
+    },
+    {
+      "step": "estimate.run-over-001 (forced over-limit)",
+      "elapsed_ms": 268.03
+    },
+    {
+      "step": "approve.self (approver=executor=producer)",
+      "elapsed_ms": 312.85
+    },
+    {
+      "step": "approve.non_founder (accountant)",
+      "elapsed_ms": 321.98
+    },
+    {
+      "step": "approve.amount_too_low (1.00 < 6.32)",
+      "elapsed_ms": 291.38
+    },
+    {
+      "step": "approve.wrong_estimate",
+      "elapsed_ms": 307.71
+    },
+    {
+      "step": "approve.wrong_executor",
+      "elapsed_ms": 322.67
+    },
+    {
+      "step": "resume.before_approval",
+      "elapsed_ms": 377.68
+    },
+    {
+      "step": "actual.before_approval_resume",
+      "elapsed_ms": 294.1
+    },
+    {
+      "step": "show.after_denials",
+      "elapsed_ms": 298.32
+    },
+    {
+      "step": "approve.founder",
+      "elapsed_ms": 289.92
+    },
+    {
+      "step": "approve.duplicate",
+      "elapsed_ms": 266.06
+    },
+    {
+      "step": "resume.wrong_executor",
+      "elapsed_ms": 293.29
+    },
+    {
+      "step": "actual.while_approved_not_resumed",
+      "elapsed_ms": 273.37
+    },
+    {
+      "step": "resume.executor",
+      "elapsed_ms": 257.17
+    },
+    {
+      "step": "actual.run-over-001",
+      "elapsed_ms": 276.07
+    },
+    {
+      "step": "estimate.run-daycap-001 (day-cap over-limit)",
+      "elapsed_ms": 270.77
+    },
+    {
+      "step": "approve.daycap.founder",
+      "elapsed_ms": 269.98
+    },
+    {
+      "step": "resume.daycap",
+      "elapsed_ms": 255.19
+    },
+    {
+      "step": "actual.run-daycap-001",
+      "elapsed_ms": 256.23
+    },
+    {
+      "step": "estimate.run-after-001 (again over-limit)",
+      "elapsed_ms": 375.76
+    },
+    {
+      "step": "ledger.json",
+      "elapsed_ms": 261.61
+    },
+    {
+      "step": "ledger.text",
+      "elapsed_ms": 262.52
+    }
+  ],
+  "total_elapsed_ms": 9415.02,
+  "totals": {
+    "runs": 6,
+    "frozen": 1,
+    "approved_waiting_resume": 0,
+    "resumed": 0,
+    "completed": 5,
+    "variance_review": 0,
+    "actual_total_usd": 6.17,
+    "outstanding_reserved_usd": 0
+  },
+  "variance_rows": [
+    {
+      "run_id": "run-local-001",
+      "title": "Ink Press 本地免费预热片",
+      "date": "2027-01-01",
+      "status": "completed",
+      "estimate_id": "be-64c2caa959da",
+      "requested_by": "producer",
+      "estimate_min_usd": 0,
+      "estimate_max_usd": 0,
+      "estimate_expected_usd": 0,
+      "paid_item_count": 0,
+      "free_channel_used": 5,
+      "reasons": [],
+      "approver": null,
+      "approval_amount_usd": null,
+      "resumed_at": null,
+      "actual_usd": 0,
+      "variance_usd": 0,
+      "variance_pct": 0,
+      "within_tolerance": true
+    },
+    {
+      "run_id": "run-paid-001",
+      "title": "Ink Press 发布主片 · 第一版",
+      "date": "2027-01-01",
+      "status": "completed",
+      "estimate_id": "be-6789396509a3",
+      "requested_by": "producer",
+      "estimate_min_usd": 0.34,
+      "estimate_max_usd": 1.36,
+      "estimate_expected_usd": 0.85,
+      "paid_item_count": 2,
+      "free_channel_used": 2,
+      "reasons": [],
+      "approver": null,
+      "approval_amount_usd": null,
+      "resumed_at": null,
+      "actual_usd": 0.9,
+      "variance_usd": 0.05,
+      "variance_pct": 0.055556,
+      "within_tolerance": true
+    },
+    {
+      "run_id": "run-paid-002",
+      "title": "Ink Press 发布主片 · 第二版",
+      "date": "2027-01-01",
+      "status": "completed",
+      "estimate_id": "be-d8d680f10681",
+      "requested_by": "producer",
+      "estimate_min_usd": 0.34,
+      "estimate_max_usd": 1.36,
+      "estimate_expected_usd": 0.85,
+      "paid_item_count": 2,
+      "free_channel_used": 2,
+      "reasons": [],
+      "approver": null,
+      "approval_amount_usd": null,
+      "resumed_at": null,
+      "actual_usd": 0.87,
+      "variance_usd": 0.02,
+      "variance_pct": 0.022989,
+      "within_tolerance": true
+    },
+    {
+      "run_id": "run-over-001",
+      "title": "Ink Press 30 秒主片 · 超限版",
+      "date": "2027-01-01",
+      "status": "completed",
+      "estimate_id": "be-d7d68a0d9625",
+      "requested_by": "producer",
+      "estimate_min_usd": 1.58,
+      "estimate_max_usd": 6.32,
+      "estimate_expected_usd": 3.95,
+      "paid_item_count": 2,
+      "free_channel_used": 2,
+      "reasons": [
+        "per_run_cap_exceeded",
+        "per_day_cap_exceeded"
+      ],
+      "approver": "founder",
+      "approval_amount_usd": 6.32,
+      "resumed_at": "2027-01-01T03:08:09.055Z",
+      "actual_usd": 4,
+      "variance_usd": 0.05,
+      "variance_pct": 0.0125,
+      "within_tolerance": true
+    },
+    {
+      "run_id": "run-daycap-001",
+      "title": "主片花絮 · 日上限触发",
+      "date": "2027-01-01",
+      "status": "completed",
+      "estimate_id": "be-83fecee5c5ee",
+      "requested_by": "producer",
+      "estimate_min_usd": 0.15,
+      "estimate_max_usd": 0.6,
+      "estimate_expected_usd": 0.375,
+      "paid_item_count": 1,
+      "free_channel_used": 1,
+      "reasons": [
+        "per_day_cap_exceeded"
+      ],
+      "approver": "founder",
+      "approval_amount_usd": 0.6,
+      "resumed_at": "2027-01-01T03:08:10.129Z",
+      "actual_usd": 0.4,
+      "variance_usd": 0.025,
+      "variance_pct": 0.0625,
+      "within_tolerance": true
+    },
+    {
+      "run_id": "run-after-001",
+      "title": "批准之后的新增预算单",
+      "date": "2027-01-01",
+      "status": "frozen",
+      "estimate_id": "be-63d229d8cd25",
+      "requested_by": "producer",
+      "estimate_min_usd": 1,
+      "estimate_max_usd": 4,
+      "estimate_expected_usd": 2.5,
+      "paid_item_count": 1,
+      "free_channel_used": 0,
+      "reasons": [
+        "per_run_cap_exceeded",
+        "per_day_cap_exceeded"
+      ],
+      "approver": null,
+      "approval_amount_usd": null,
+      "resumed_at": null,
+      "actual_usd": null,
+      "variance_usd": null,
+      "variance_pct": null,
+      "within_tolerance": null
+    }
+  ],
+  "artifacts": {
+    "policy": "budget-policy.json",
+    "providers": "provider-registry.json",
+    "commands": "cli-commands.json",
+    "ledger": "ledger.json",
+    "ledger_table": "ledger-table.txt",
+    "variance_ledger": "variance-ledger.json",
+    "operation_card": "operation-card.json",
+    "drill_result": "drill-result.json",
+    "drill_log": "drill.log",
+    "timing": "timing.json"
+  }
+}

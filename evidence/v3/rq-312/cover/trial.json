@@ -1,0 +1,102 @@
+{
+  "slug": "cover",
+  "skill": "bri-cover-generate",
+  "workflow": "cover",
+  "workflow_label": "封面",
+  "source_repo": "bridge-wang/creator-skills",
+  "upstream_path": "skills/bri-cover-generate/SKILL.md",
+  "how": "按 bri-cover-generate（观点输出型）：先定类型 → 标题 1–2 行（最多 3 行）→ 安全区（左右 ≥8%、3:4 与横版上下 ≥18%、9:16 下沿 ≤1508px）→ 四比例（3:4/9:16/16:9/4:3）同帧独立布局。**本轮只做规范级试跑（版式规格成稿），未运行 cover.py Python 渲染管线（本机 Python 缺 Pillow/NumPy）**。",
+  "before_file": "evidence/v3/rq-312/cover/before.md",
+  "after_file": "evidence/v3/rq-312/cover/after.md",
+  "rework_before": 7,
+  "rework_after": 0,
+  "checks_before": [
+    {
+      "id": "branch",
+      "label": "先确定封面类型（opinion / practical）",
+      "passed": false,
+      "detail": "branch=\"\""
+    },
+    {
+      "id": "lines",
+      "label": "标题 2–3 行且逐行非空（最多 3 行）",
+      "passed": false,
+      "detail": "1 行"
+    },
+    {
+      "id": "ratios",
+      "label": "四比例齐全：3:4 / 9:16 / 16:9 / 4:3",
+      "passed": false,
+      "detail": "3:4"
+    },
+    {
+      "id": "safe",
+      "label": "安全区：左右 ≥8%，3:4 与横版上下 ≥18%",
+      "passed": false,
+      "detail": "左右 0% / 上下 0%"
+    },
+    {
+      "id": "916",
+      "label": "9:16 标题字面下沿 ≤1508px",
+      "passed": false,
+      "detail": "下沿 1900px"
+    },
+    {
+      "id": "framing",
+      "label": "同一原帧、四图独立布局",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "id": "words",
+      "label": "标题用字与用户原文一致且无绝对化用语",
+      "passed": false,
+      "detail": ""
+    }
+  ],
+  "checks_after": [
+    {
+      "id": "branch",
+      "label": "先确定封面类型（opinion / practical）",
+      "passed": true,
+      "detail": "branch=\"opinion\""
+    },
+    {
+      "id": "lines",
+      "label": "标题 2–3 行且逐行非空（最多 3 行）",
+      "passed": true,
+      "detail": "2 行"
+    },
+    {
+      "id": "ratios",
+      "label": "四比例齐全：3:4 / 9:16 / 16:9 / 4:3",
+      "passed": true,
+      "detail": "3:4 9:16 16:9 4:3"
+    },
+    {
+      "id": "safe",
+      "label": "安全区：左右 ≥8%，3:4 与横版上下 ≥18%",
+      "passed": true,
+      "detail": "左右 8% / 上下 18%"
+    },
+    {
+      "id": "916",
+      "label": "9:16 标题字面下沿 ≤1508px",
+      "passed": true,
+      "detail": "下沿 1508px"
+    },
+    {
+      "id": "framing",
+      "label": "同一原帧、四图独立布局",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "words",
+      "label": "标题用字与用户原文一致且无绝对化用语",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "effective": true
+}

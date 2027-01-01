@@ -1,0 +1,11 @@
+{
+  "schema": "armywan.director.approval.v1",
+  "run_id": "rq303-drill-20270101",
+  "stage": "proposal",
+  "decision": "approved",
+  "approved_by": "founder-local-drill",
+  "approval_ref": "drill-auto-approval",
+  "note": "创始人已查看提案与预估成本，批准进入脚本及后续阶段。",
+  "proposal_sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+  "decided_at": "2027-01-01T02:31:59.999Z"
+}

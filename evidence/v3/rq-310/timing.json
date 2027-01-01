@@ -1,0 +1,29 @@
+{
+  "schema": "armywan.workforce-drill-timing.v1",
+  "rq": "RQ-310",
+  "generated_at": "2027-01-01T02:55:25.070Z",
+  "elapsed_ms": 200.384,
+  "steps": [
+    {
+      "name": "profiles",
+      "status": "PASS",
+      "elapsed_ms": 43.806
+    },
+    {
+      "name": "trials",
+      "status": "PASS",
+      "elapsed_ms": 51.323
+    },
+    {
+      "name": "assigned_roles",
+      "status": "PASS",
+      "elapsed_ms": 68.43
+    },
+    {
+      "name": "advisor_gating",
+      "status": "PASS",
+      "elapsed_ms": 7.167
+    }
+  ],
+  "trial_records": 210
+}

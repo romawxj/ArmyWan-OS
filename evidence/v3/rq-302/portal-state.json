@@ -1,0 +1,127 @@
+{
+  "generated_at": "2027-01-01T02:40:51.173Z",
+  "channels": [
+    {
+      "id": "xiaohongshu",
+      "label": "小红书",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "bilibili",
+      "label": "B站",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "v2ex",
+      "label": "V2EX",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "xueqiu",
+      "label": "雪球",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "web",
+      "label": "网页",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "twitter",
+      "label": "X/Twitter",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "reddit",
+      "label": "Reddit",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "boss",
+      "label": "BOSS直聘",
+      "enabled": true,
+      "read_only": true
+    },
+    {
+      "id": "xiaoyuzhou",
+      "label": "小宇宙",
+      "enabled": true,
+      "read_only": true
+    }
+  ],
+  "cloud_mcp": {
+    "enabled": false,
+    "mode": "on_demand"
+  },
+  "upstream": {
+    "repo": "https://github.com/Panniantong/Agent-Reach",
+    "commit": "6b0b283ef90c6078ba1e49d84bfd8b1b24b05722"
+  },
+  "warnings": [],
+  "brief": {
+    "brief_id": "rb-e74c5708da82",
+    "topic": "智能睡眠抱枕：七类知识源内容证据简报",
+    "registration_status": "registered",
+    "created_at": "2027-01-01T02:40:51.173Z",
+    "registered_at": "2027-01-01T02:40:51.173Z",
+    "valid_until": "2027-01-08T02:40:51.173Z",
+    "claims_total": 9,
+    "evidence_claims": 7,
+    "hypothesis_claims": 2,
+    "hashed_sources": 7,
+    "categories": [
+      "product",
+      "brand",
+      "audience",
+      "evidence",
+      "business-goal",
+      "material",
+      "platform-rule"
+    ],
+    "provenance_class": "synthetic-fixture",
+    "reminders": [],
+    "source": "knowledge/research-briefs/latest.json",
+    "registry_path": "knowledge/research-sources.yaml",
+    "status": "fresh",
+    "freshness": "fresh",
+    "needs_refetch": false,
+    "days_remaining": 7
+  }
+}

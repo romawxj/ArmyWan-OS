@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/workforce-trial-evidence.schema.json",
+  "title": "ArmyWan workforce role trial evidence (RQ-310)",
+  "description": "One role evidence file: 20-50 local deterministic synthetic trial records with Section 1 quality/cost aggregates. real_provider_trials=false and real_provider_billing=false always. Synthetic fixtures never select a production tier and never release a model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "role", "model_id", "difficulty", "modality", "evidence_kind", "real_provider_trials", "real_provider_billing", "fixture_notice", "generated_at", "generator", "generator_version", "sample_count", "sample_count_bounds", "fixture_seed", "synthetic_placeholder_rates", "aggregates", "targets", "all_targets_met", "selection", "records_sha256", "records"],
+  "properties": {
+    "schema": { "const": "armywan.workforce-trial-evidence.v1" },
+    "role": { "enum": ["steward", "engineer", "researcher", "screenwriter", "producer", "qa", "accountant"] },
+    "model_id": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "difficulty": { "enum": ["strong", "mid", "media_specialist", "deterministic_first"] },
+    "modality": { "enum": ["text_reasoning", "media", "hybrid_deterministic_text"] },
+    "evidence_kind": { "const": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING" },
+    "real_provider_trials": { "const": false },
+    "real_provider_billing": { "const": false },
+    "fixture_notice": { "type": "string", "minLength": 80 },
+    "generated_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" },
+    "generator": { "const": "tools/workforce-drill.mjs" },
+    "generator_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "sample_count": { "type": "integer", "minimum": 20, "maximum": 50 },
+    "sample_count_bounds": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [{ "const": 20 }, { "const": 50 }],
+      "items": false
+    },
+    "fixture_seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "synthetic_placeholder_rates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "basis", "text", "media"],
+      "properties": {
+        "currency": { "const": "USD" },
+        "basis": { "const": "SYNTHETIC_PLACEHOLDER_RATES_ARITHMETIC_ONLY_NOT_PROVIDER_PRICING" },
+        "text": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["input_usd_per_million_tokens", "output_usd_per_million_tokens"],
+          "properties": {
+            "input_usd_per_million_tokens": { "type": "number", "minimum": 0 },
+            "output_usd_per_million_tokens": { "type": "number", "minimum": 0 }
+          }
+        },
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["video_units", "video_seconds_usd"],
+          "properties": {
+            "video_units": { "type": "integer", "minimum": 1 },
+            "video_seconds_usd": { "type": "number", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "aggregates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sample_count", "quality_records", "cost_records", "qa_first_pass_count", "qa_first_pass_rate", "rework_total", "avg_rework_count", "avg_rubric_score", "avg_initial_rubric_score", "recovery_attempted", "recovery_succeeded", "recovery_success_rate", "cost_estimate_usd_total", "cost_actual_usd_total", "per_order_cost_estimate_usd", "per_order_cost_actual_usd", "cost_estimate_vs_actual_gap_ratio", "factual_claims_total", "covered_claims_total", "uncovered_claims_total", "citation_coverage", "required_fields_total", "required_fields_initially_present", "required_fields_final_present", "required_fields_initial_completeness", "required_fields_final_completeness", "avg_latency_ms"],
+      "properties": {
+        "sample_count": { "type": "integer", "minimum": 20, "maximum": 50 },
+        "quality_records": { "type": "integer", "minimum": 20, "maximum": 50 },
+        "cost_records": { "type": "integer", "minimum": 20, "maximum": 50 },
+        "qa_first_pass_count": { "type": "integer", "minimum": 0, "maximum": 50 },
+        "qa_first_pass_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rework_total": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "avg_rework_count": { "type": "number", "minimum": 0, "maximum": 3 },
+        "avg_rubric_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "avg_initial_rubric_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "recovery_attempted": { "type": "integer", "minimum": 0, "maximum": 50 },
+        "recovery_succeeded": { "type": "integer", "minimum": 0, "maximum": 50 },
+        "recovery_success_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "cost_estimate_usd_total": { "type": "number", "minimum": 0 },
+        "cost_actual_usd_total": { "type": "number", "minimum": 0 },
+        "per_order_cost_estimate_usd": { "type": "number", "minimum": 0 },
+        "per_order_cost_actual_usd": { "type": "number", "minimum": 0 },
+        "cost_estimate_vs_actual_gap_ratio": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "factual_claims_total": { "type": "integer", "minimum": 0 },
+        "covered_claims_total": { "type": "integer", "minimum": 0 },
+        "uncovered_claims_total": { "type": "integer", "minimum": 0 },
+        "citation_coverage": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "required_fields_total": { "type": "integer", "minimum": 0 },
+        "required_fields_initially_present": { "type": "integer", "minimum": 0 },
+        "required_fields_final_present": { "type": "integer", "minimum": 0 },
+        "required_fields_initial_completeness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "required_fields_final_completeness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "avg_latency_ms": { "type": "number", "minimum": 0 }
+      }
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["qa_first_pass_rate", "avg_rework_count", "recovery_success_rate", "per_order_cost", "citation_coverage"],
+      "properties": {
+        "qa_first_pass_rate": { "$ref": "#/$defs/target" },
+        "avg_rework_count": { "$ref": "#/$defs/target" },
+        "recovery_success_rate": { "$ref": "#/$defs/target" },
+        "per_order_cost": { "$ref": "#/$defs/target" },
+        "citation_coverage": { "$ref": "#/$defs/target" }
+      }
+    },
+    "all_targets_met": { "type": "boolean" },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "real_provider_samples_completed", "real_provider_samples_required_per_role", "real_provider_trials_completed", "production_tier_assigned", "note"],
+      "properties": {
+        "status": { "const": "SYNTHETIC_FIXTURE_MEETS_TARGETS_NOT_REAL_PROVIDER_EVIDENCE" },
+        "real_provider_samples_completed": { "const": 0 },
+        "real_provider_samples_required_per_role": { "const": "20-50" },
+        "real_provider_trials_completed": { "const": false },
+        "production_tier_assigned": { "const": false },
+        "note": { "type": "string", "minLength": 20 }
+      }
+    },
+    "records_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "records": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 50,
+      "items": { "$ref": "https://armywan.local/schemas/v3/workforce-trial-record.schema.json" }
+    }
+  },
+  "$defs": {
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["comparator", "target", "observed", "pass"],
+      "properties": {
+        "comparator": { "enum": ["gte", "lte", "eq"] },
+        "target": { "type": "number", "minimum": 0, "maximum": 1 },
+        "observed": { "type": "number", "minimum": 0, "maximum": 1 },
+        "pass": { "type": "boolean" }
+      }
+    }
+  }
+}

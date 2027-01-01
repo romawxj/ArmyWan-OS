@@ -1,0 +1,9 @@
+{
+  "measured_at": "2027-01-01T03:20:56.697Z",
+  "command": "node tools/creator-skills-drill.mjs",
+  "elapsed_ms": 1724.18,
+  "trials_ms": 2.47,
+  "evaluation_replay_ms": 0.82,
+  "checks_before_total": 31,
+  "checks_after_total": 31
+}

@@ -1,0 +1,220 @@
+{
+  "schema": "armywan.codebase-memory-benchmark.v1",
+  "generated_at": "2027-01-01T02:52:02.862Z",
+  "repo_commit": "27c16b209ec35aea6d0d5b0d227217957fdf681f",
+  "task": {
+    "id": "RQ-301-real-change-invalid-createdAt",
+    "description": "修复 createManualWorkOrder / newWorkOrderId 对非法 createdAt 抛出 RangeError 而非 CREATED_AT_INVALID，并补回归测试",
+    "symbol": "createManualWorkOrder",
+    "baseline_query": "createdAt",
+    "test_file": "tests/manual-delivery.test.mjs"
+  },
+  "baseline": {
+    "strategy": "git-grep then read every matching file (no graph)",
+    "discovery_command": "git grep -l -F -- createdAt",
+    "discovery_ms": 100,
+    "files": [
+      {
+        "file": "apps/portal/index.mjs",
+        "bytes": 19454,
+        "lines": 420
+      },
+      {
+        "file": "apps/steward/demo-delivery.mjs",
+        "bytes": 78043,
+        "lines": 929
+      },
+      {
+        "file": "corps-archive/plugins/dsh-digital-corps/dispatch.js",
+        "bytes": 135579,
+        "lines": 1805
+      },
+      {
+        "file": "corps-archive/plugins/dsh-digital-corps/runtime.js",
+        "bytes": 15919,
+        "lines": 419
+      },
+      {
+        "file": "corps-archive/plugins/dsh-digital-corps/scripts/runtime-smoke.cjs",
+        "bytes": 3977,
+        "lines": 92
+      },
+      {
+        "file": "corps-archive/plugins/dsh-digital-corps/scripts/weekly-smoke.cjs",
+        "bytes": 13659,
+        "lines": 223
+      },
+      {
+        "file": "corps-archive/plugins/dsh-digital-corps/weekly-log.js",
+        "bytes": 26493,
+        "lines": 477
+      },
+      {
+        "file": "corps-archive/plugins/dsh-qwen-image-generate/CHANGELOG.md",
+        "bytes": 7400,
+        "lines": 79
+      },
+      {
+        "file": "corps-archive/plugins/dsh-qwen-image-generate/README.md",
+        "bytes": 21945,
+        "lines": 247
+      },
+      {
+        "file": "corps-archive/plugins/dsh-qwen-image-generate/src/tools/image.js",
+        "bytes": 24923,
+        "lines": 475
+      },
+      {
+        "file": "corps-archive/plugins/dsh-qwen-image-generate/src/tools/list.js",
+        "bytes": 5486,
+        "lines": 122
+      },
+      {
+        "file": "corps-archive/plugins/dsh-qwen-image-generate/src/tools/video.js",
+        "bytes": 20613,
+        "lines": 422
+      },
+      {
+        "file": "corps-archive/plugins/dsh-qwen-image-generate/test/list.test.mjs",
+        "bytes": 5335,
+        "lines": 116
+      },
+      {
+        "file": "corps-archive/skills/cm-cloud-manage/references/album.md",
+        "bytes": 12967,
+        "lines": 145
+      },
+      {
+        "file": "corps-archive/skills/cm-cloud-manage/references/files.md",
+        "bytes": 21977,
+        "lines": 151
+      },
+      {
+        "file": "corps-archive/skills/cm-cloud-manage/scripts/adapter_idaas_search_skill_file.py",
+        "bytes": 12791,
+        "lines": 270
+      },
+      {
+        "file": "corps-archive/skills/cm-cloud-manage/scripts/core_operation_ledger.py",
+        "bytes": 39825,
+        "lines": 914
+      },
+      {
+        "file": "corps-archive/skills/cm-cloud-manage/scripts/validation_command_schemas.py",
+        "bytes": 28549,
+        "lines": 758
+      },
+      {
+        "file": "corps-archive/skills/cm-cloud-manage/scripts/workflow_common.py",
+        "bytes": 66220,
+        "lines": 1591
+      },
+      {
+        "file": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s02_files_search.py",
+        "bytes": 11519,
+        "lines": 247
+      },
+      {
+        "file": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s14_files_info.py",
+        "bytes": 2847,
+        "lines": 62
+      },
+      {
+        "file": "corps-archive/skills/cm-cloud-manage/scripts/workflow_s25_share_browse.py",
+        "bytes": 6347,
+        "lines": 142
+      },
+      {
+        "file": "integrations/dsh-adapter/policy.mjs",
+        "bytes": 4510,
+        "lines": 125
+      },
+      {
+        "file": "packages/delivery/report.mjs",
+        "bytes": 44031,
+        "lines": 243
+      },
+      {
+        "file": "packages/manual-delivery/index.mjs",
+        "bytes": 6285,
+        "lines": 152
+      },
+      {
+        "file": "tests/manual-delivery.test.mjs",
+        "bytes": 4410,
+        "lines": 67
+      },
+      {
+        "file": "tools/happywan-evidence.mjs",
+        "bytes": 27513,
+        "lines": 422
+      }
+    ],
+    "bytes_read": 668617,
+    "estimated_tokens": 167155,
+    "read_ms": 9.09,
+    "estimation_note": "Estimated tokens = UTF-8 bytes / 4 (same proxy for both strategies, not a provider bill).",
+    "file_count": 27,
+    "total_ms": 109.09
+  },
+  "graph": {
+    "strategy": "codebase-memory search_graph with connected callers/tests, then read edit site and its regression test",
+    "query": {
+      "tool": "search_graph",
+      "project": "armywan-os",
+      "symbol": "createManualWorkOrder",
+      "result_file": "packages/manual-delivery/index.mjs",
+      "lines": "42-149",
+      "connected": [
+        "createPortalServer",
+        "tools/steward.mjs",
+        "tests/manual-delivery.test.mjs",
+        "ManualIntakeError",
+        "workOrderTimestamp",
+        "newWorkOrderId",
+        "quoted"
+      ],
+      "connected_files": [
+        "tests/manual-delivery.test.mjs",
+        "tools/steward.mjs"
+      ]
+    },
+    "query_ms": 1046.93,
+    "files": [
+      {
+        "file": "packages/manual-delivery/index.mjs",
+        "bytes": 6285,
+        "lines": 152
+      },
+      {
+        "file": "tests/manual-delivery.test.mjs",
+        "bytes": 4410,
+        "lines": 67
+      }
+    ],
+    "bytes_read": 10695,
+    "estimated_tokens": 2674,
+    "read_ms": 0.81,
+    "estimation_note": "Estimated tokens = UTF-8 bytes / 4 (same proxy for both strategies, not a provider bill).",
+    "file_count": 2,
+    "total_ms": 1047.74
+  },
+  "comparison": {
+    "files_without_graph": 27,
+    "files_with_graph": 2,
+    "files_saved": 25,
+    "files_reduction_percent": 92.59,
+    "bytes_read_without_graph": 668617,
+    "bytes_read_with_graph": 10695,
+    "bytes_reduction_percent": 98.4,
+    "estimated_tokens_without_graph": 167155,
+    "estimated_tokens_with_graph": 2674,
+    "estimated_token_reduction_percent": 98.4,
+    "wall_time_ms_without_graph": 109.09,
+    "wall_time_ms_with_graph": 1047.74,
+    "wall_time_delta_ms": 938.65,
+    "target_files_reduction_percent": 50,
+    "target_met": true,
+    "latency_note": "Wall time includes spawning the local CBM CLI. On this small repository the graph query costs more wall time than git grep; the measured win is fewer files and bytes loaded. Reuse a warm daemon and persist the index for repeated larger tasks."
+  }
+}

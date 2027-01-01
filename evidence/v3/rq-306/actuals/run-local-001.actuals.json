@@ -1,0 +1,25 @@
+{
+  "run_id": "run-local-001",
+  "items": [
+    {
+      "item_id": "voice",
+      "amount_usd": 0
+    },
+    {
+      "item_id": "frames",
+      "amount_usd": 0
+    },
+    {
+      "item_id": "images",
+      "amount_usd": 0
+    },
+    {
+      "item_id": "mix",
+      "amount_usd": 0
+    },
+    {
+      "item_id": "export",
+      "amount_usd": 0
+    }
+  ]
+}

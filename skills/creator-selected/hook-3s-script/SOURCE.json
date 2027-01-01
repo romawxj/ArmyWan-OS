@@ -1,0 +1,13 @@
+{
+  "skill": "hook-3s-script",
+  "workflow": "title",
+  "source_repo": "xianyu110/ecommerce-video-skills",
+  "source_url": "https://github.com/xianyu110/ecommerce-video-skills",
+  "source_commit": "ade4c5914f9278a071c15f9a1f8da12cc6ce8181",
+  "license": "MIT",
+  "upstream_path": "skills/hook-3s-script/SKILL.md",
+  "copied": "2027-01-01, from local clone",
+  "copied_files": "1 file (SKILL.md)",
+  "screening_record": "docs/v3/skill-screening.md",
+  "trial_evidence": "evidence/v3/rq-312/title"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "armywan.render-job.v1",
+  "run_id": "run-daycap-001",
+  "title": "主片花絮 · 日上限触发",
+  "requester": "producer",
+  "date": "2027-01-01",
+  "items": [
+    {
+      "id": "hero",
+      "capability": "video.render",
+      "quantity": 3,
+      "provider": "happywan.video",
+      "skip_free_reason": "花絮要与主片使用同一付费模型以保持画面风格一致"
+    },
+    {
+      "id": "export",
+      "capability": "compose.export",
+      "quantity": 15
+    }
+  ]
+}

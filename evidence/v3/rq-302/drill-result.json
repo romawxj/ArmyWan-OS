@@ -1,0 +1,555 @@
+{
+  "schema": "armywan.research-drill.v1",
+  "ok": true,
+  "generated_at": "2027-01-01T02:40:51.509Z",
+  "elapsed_ms": 320,
+  "upstream": {
+    "repo": "https://github.com/Panniantong/Agent-Reach",
+    "commit": "6b0b283ef90c6078ba1e49d84bfd8b1b24b05722",
+    "http_calls": 0
+  },
+  "topic": "智能睡眠抱枕：七类知识源内容证据简报",
+  "brief_id": "rb-e74c5708da82",
+  "synthetic_fixture": true,
+  "summary": {
+    "channels_total": 14,
+    "channels_enabled": 14,
+    "claims_total": 9,
+    "evidence_claims": 7,
+    "hypothesis_claims": 2,
+    "hashed_sources": 7,
+    "categories": [
+      "product",
+      "brand",
+      "audience",
+      "evidence",
+      "business-goal",
+      "material",
+      "platform-rule"
+    ],
+    "registry_entries": 9,
+    "registry_active": 7,
+    "registry_hypothesis": 2,
+    "write_attempts": 2,
+    "write_attempts_blocked": 2,
+    "credential_attempts_blocked": 1,
+    "blocked_writes_total": 3,
+    "external_writes": 0,
+    "adapter_calls_pass1": 13,
+    "cache_hits_pass2": 13,
+    "adapter_calls_pass2": 0,
+    "portal_status_fresh": "fresh",
+    "portal_status_expired_probe": "expired",
+    "freshness_reminders": 1,
+    "issues_remaining": null
+  },
+  "timings": [
+    {
+      "step": "load policy + channel switches",
+      "ms": 14.08
+    },
+    {
+      "step": "write synthetic fixture corpus",
+      "ms": 0.034
+    },
+    {
+      "step": "pass 1: 7-channel read-only discovery + read",
+      "ms": 24.676
+    },
+    {
+      "step": "attempt 2 platform write actions + 1 credential param (must be refused)",
+      "ms": 6.65
+    },
+    {
+      "step": "build brief: evidence + auto-downgraded hypotheses",
+      "ms": 114.321
+    },
+    {
+      "step": "register brief in 7-category knowledge-source registry",
+      "ms": 33.593
+    },
+    {
+      "step": "portal state: channels + fresh brief",
+      "ms": 21.276
+    },
+    {
+      "step": "pass 2: identical read-only calls reuse cache (0 adapter calls)",
+      "ms": 27.334
+    },
+    {
+      "step": "freshness probe at now + 40d: expired reminders without mutating state",
+      "ms": 36.319
+    }
+  ],
+  "checks": [
+    {
+      "name": "policy: 14 channels configured",
+      "ok": true,
+      "detail": {
+        "count": 14
+      }
+    },
+    {
+      "name": "policy: all channels enabled",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "policy: all channels read_only",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "policy: portal channel shape is {id,label,enabled,read_only}",
+      "ok": true
+    },
+    {
+      "name": "policy: read_only.mode strict + unknown deny",
+      "ok": true
+    },
+    {
+      "name": "policy: 7 validity categories",
+      "ok": true
+    },
+    {
+      "name": "corpus: 7 synthetic docs across 7 channels/categories",
+      "ok": true
+    },
+    {
+      "name": "corpus: every doc marked synthetic",
+      "ok": true
+    },
+    {
+      "name": "read: hash matches discovery for bilibili",
+      "ok": true
+    },
+    {
+      "name": "read: content_hash = sha256(fixture content) for bilibili",
+      "ok": true
+    },
+    {
+      "name": "read: hash matches discovery for xiaohongshu",
+      "ok": true
+    },
+    {
+      "name": "read: content_hash = sha256(fixture content) for xiaohongshu",
+      "ok": true
+    },
+    {
+      "name": "read: hash matches discovery for v2ex",
+      "ok": true
+    },
+    {
+      "name": "read: content_hash = sha256(fixture content) for v2ex",
+      "ok": true
+    },
+    {
+      "name": "read: hash matches discovery for youtube",
+      "ok": true
+    },
+    {
+      "name": "read: content_hash = sha256(fixture content) for youtube",
+      "ok": true
+    },
+    {
+      "name": "read: hash matches discovery for xueqiu",
+      "ok": true
+    },
+    {
+      "name": "read: content_hash = sha256(fixture content) for xueqiu",
+      "ok": true
+    },
+    {
+      "name": "read: hash matches discovery for github",
+      "ok": true
+    },
+    {
+      "name": "read: content_hash = sha256(fixture content) for github",
+      "ok": true
+    },
+    {
+      "name": "read: hash matches discovery for web",
+      "ok": true
+    },
+    {
+      "name": "read: content_hash = sha256(fixture content) for web",
+      "ok": true
+    },
+    {
+      "name": "pass 1: 13 dispatches (7 discovery + 6 read), all cache miss",
+      "ok": true,
+      "detail": {
+        "dispatches": 13,
+        "ok": 13,
+        "adapter_calls": 13,
+        "cache_hits": 0,
+        "cache_misses": 13,
+        "cache_writes": 13,
+        "blocked_writes": 0,
+        "blocked_actions": 0,
+        "errors": 0,
+        "external_writes": 0
+      }
+    },
+    {
+      "name": "pass 1: v2ex uses hot fallback; xueqiu uses hot_posts (no read action upstream)",
+      "ok": true,
+      "detail": [
+        "bilibili:search",
+        "xiaohongshu:search",
+        "v2ex:hot",
+        "youtube:search",
+        "xueqiu:hot_posts",
+        "github:search",
+        "web:search"
+      ]
+    },
+    {
+      "name": "pass 1: discovery and read cached to disk",
+      "ok": true,
+      "detail": {
+        "cache_dir": "knowledge/research-briefs/cache",
+        "writes": 13
+      }
+    },
+    {
+      "name": "write refusal: xiaohongshu post → READ_ONLY_VIOLATION",
+      "ok": true,
+      "detail": {
+        "channel": "xiaohongshu",
+        "action": "post",
+        "blocked": true,
+        "code": "READ_ONLY_VIOLATION",
+        "message": "action \"post\" is not in the read-only allowlist; write actions are refused before the adapter"
+      }
+    },
+    {
+      "name": "write refusal: bilibili comment → READ_ONLY_VIOLATION",
+      "ok": true,
+      "detail": {
+        "channel": "bilibili",
+        "action": "comment",
+        "blocked": true,
+        "code": "READ_ONLY_VIOLATION",
+        "message": "action \"comment\" is not in the read-only allowlist; write actions are refused before the adapter"
+      }
+    },
+    {
+      "name": "credential param rejected before adapter",
+      "ok": true,
+      "detail": {
+        "channel": "web",
+        "action": "read",
+        "blocked": true,
+        "code": "CREDENTIAL_PARAM_REJECTED",
+        "message": "credential-like parameters are not accepted; login state stays local"
+      }
+    },
+    {
+      "name": "blocked calls never reach adapter",
+      "ok": true,
+      "detail": {
+        "before": 13,
+        "after": 13
+      }
+    },
+    {
+      "name": "stats: blocked_writes = 3, external_writes = 0",
+      "ok": true,
+      "detail": {
+        "dispatches": 16,
+        "ok": 13,
+        "adapter_calls": 13,
+        "cache_hits": 0,
+        "cache_misses": 13,
+        "cache_writes": 13,
+        "blocked_writes": 3,
+        "blocked_actions": 0,
+        "errors": 0,
+        "external_writes": 0
+      }
+    },
+    {
+      "name": "audit: 3 blocked events recorded",
+      "ok": true,
+      "detail": [
+        "post:READ_ONLY_VIOLATION",
+        "comment:READ_ONLY_VIOLATION",
+        "read:CREDENTIAL_PARAM_REJECTED"
+      ]
+    },
+    {
+      "name": "audit: secret value never logged",
+      "ok": true
+    },
+    {
+      "name": "audit: every ok event is a read-only action",
+      "ok": true
+    },
+    {
+      "name": "brief: draft passes JSON Schema",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "brief: draft passes semantic validation",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "brief: 9 claims = 7 evidence + 2 hypothesis",
+      "ok": true,
+      "detail": {
+        "total_claims": 9,
+        "evidence_claims": 7,
+        "hypothesis_claims": 2,
+        "hashed_sources": 7,
+        "categories": [
+          "product",
+          "brand",
+          "audience",
+          "evidence",
+          "business-goal",
+          "material",
+          "platform-rule"
+        ]
+      }
+    },
+    {
+      "name": "brief: 7 unique hashed sources",
+      "ok": true
+    },
+    {
+      "name": "brief: all 7 knowledge-source categories covered",
+      "ok": true,
+      "detail": [
+        "product",
+        "brand",
+        "audience",
+        "evidence",
+        "business-goal",
+        "material",
+        "platform-rule"
+      ]
+    },
+    {
+      "name": "downgrade: no-source finding → hypothesis (source null, confidence capped 0.5, reason no_source)",
+      "ok": true,
+      "detail": {
+        "id": "c8",
+        "statement": "用户愿意为「可拆洗外套 + 分区支撑」支付 199–259 元价格带（无来源假设，待验证）。",
+        "category": "product",
+        "classification": "hypothesis",
+        "confidence": 0.5,
+        "source": null,
+        "downgrade_reason": "no_source: 未提供来源，自动降为 hypothesis"
+      }
+    },
+    {
+      "name": "downgrade: invalid-source finding → hypothesis (source null, confidence capped 0.5, reason invalid_source)",
+      "ok": true,
+      "detail": {
+        "id": "c9",
+        "statement": "以「午休 20 分钟颈肩放松」为开场，小红书笔记完读率可能高于材质讲解（来源字段不合法，自动降级）。",
+        "category": "audience",
+        "classification": "hypothesis",
+        "confidence": 0.5,
+        "source": null,
+        "downgrade_reason": "invalid_source: url must start with http:// or https://; fetched_at must be an ISO-8601 UTC instant; content_hash must be 64 lowercase hex characters"
+      }
+    },
+    {
+      "name": "brief: every evidence claim has URL + channel + fetched_at + sha256 hash",
+      "ok": true
+    },
+    {
+      "name": "registry: final brief status registered with registration metadata",
+      "ok": true
+    },
+    {
+      "name": "registry: 9 entries persisted (7 active evidence + 2 hypothesis)",
+      "ok": true,
+      "detail": {
+        "total": 9
+      }
+    },
+    {
+      "name": "registry: every category has at least one entry",
+      "ok": true
+    },
+    {
+      "name": "registry: evidence entries carry fresh_until; hypothesis entries do not",
+      "ok": true
+    },
+    {
+      "name": "registry: shortest validity (platform-rule 7d) sets brief valid_until",
+      "ok": true,
+      "detail": {
+        "valid_until": "2027-01-08T02:40:51.173Z"
+      }
+    },
+    {
+      "name": "registry: latest.json and research-sources.yaml exist on disk",
+      "ok": true,
+      "detail": {
+        "latest": "knowledge/research-briefs/latest.json",
+        "registry": "knowledge/research-sources.yaml"
+      }
+    },
+    {
+      "name": "registry: latest.json equals registered brief",
+      "ok": true
+    },
+    {
+      "name": "portal: 14 channels with toggles",
+      "ok": true
+    },
+    {
+      "name": "portal: brief fresh + not needing refetch",
+      "ok": true,
+      "detail": {
+        "status": "fresh"
+      }
+    },
+    {
+      "name": "portal: brief exposes hashed source count",
+      "ok": true
+    },
+    {
+      "name": "cache reuse: 13/13 dispatches served from cache",
+      "ok": true,
+      "detail": {
+        "hits": 13,
+        "misses": 0
+      }
+    },
+    {
+      "name": "cache reuse: 0 adapter invocations",
+      "ok": true
+    },
+    {
+      "name": "cache reuse: content hashes identical to pass 1",
+      "ok": true
+    },
+    {
+      "name": "freshness: registered brief expires after 40 days",
+      "ok": true,
+      "detail": {
+        "expired_briefs": 1,
+        "expired_entries": 6
+      }
+    },
+    {
+      "name": "freshness: refetch reminder emitted",
+      "ok": true,
+      "detail": {
+        "kind": "refetch",
+        "action": "refetch",
+        "brief_id": "rb-e74c5708da82",
+        "topic": "智能睡眠抱枕：七类知识源内容证据简报",
+        "valid_until": "2027-01-08T02:40:51.173Z",
+        "categories": [
+          "audience",
+          "brand",
+          "evidence",
+          "material",
+          "platform-rule",
+          "product"
+        ],
+        "message": "调研简报「智能睡眠抱枕：七类知识源内容证据简报」已过期，请复采 audience、brand、evidence、material、platform-rule、product 知识源后重新登记"
+      }
+    },
+    {
+      "name": "freshness: portal shows expired + needs_refetch",
+      "ok": true,
+      "detail": {
+        "status": "expired"
+      }
+    },
+    {
+      "name": "freshness: probe is read-only (registry + latest unchanged)",
+      "ok": true
+    }
+  ],
+  "write_attempts": [
+    {
+      "channel": "xiaohongshu",
+      "action": "post",
+      "blocked": true,
+      "code": "READ_ONLY_VIOLATION",
+      "message": "action \"post\" is not in the read-only allowlist; write actions are refused before the adapter"
+    },
+    {
+      "channel": "bilibili",
+      "action": "comment",
+      "blocked": true,
+      "code": "READ_ONLY_VIOLATION",
+      "message": "action \"comment\" is not in the read-only allowlist; write actions are refused before the adapter"
+    },
+    {
+      "channel": "web",
+      "action": "read(cookie param)",
+      "blocked": true,
+      "code": "CREDENTIAL_PARAM_REJECTED",
+      "message": "credential-like parameters are not accepted; login state stays local"
+    }
+  ],
+  "stats_pass1": {
+    "dispatches": 16,
+    "ok": 13,
+    "adapter_calls": 13,
+    "cache_hits": 0,
+    "cache_misses": 13,
+    "cache_writes": 13,
+    "blocked_writes": 3,
+    "blocked_actions": 0,
+    "errors": 0,
+    "external_writes": 0
+  },
+  "stats_pass2": {
+    "dispatches": 13,
+    "ok": 13,
+    "adapter_calls": 0,
+    "cache_hits": 13,
+    "cache_misses": 0,
+    "cache_writes": 0,
+    "blocked_writes": 0,
+    "blocked_actions": 0,
+    "errors": 0,
+    "external_writes": 0
+  },
+  "artifacts": [
+    "evidence/v3/rq-302/fixtures/corpus.json",
+    "evidence/v3/rq-302/audit-log.jsonl",
+    "evidence/v3/rq-302/audit-pass2.jsonl",
+    "evidence/v3/rq-302/brief.draft.json",
+    "evidence/v3/rq-302/brief.json",
+    "evidence/v3/rq-302/registry.snapshot.yaml",
+    "evidence/v3/rq-302/latest.snapshot.json",
+    "evidence/v3/rq-302/portal-state.json",
+    "evidence/v3/rq-302/cache-reuse.json",
+    "evidence/v3/rq-302/freshness-probe.json",
+    "evidence/v3/rq-302/timing.json",
+    "evidence/v3/rq-302/run.log",
+    "evidence/v3/rq-302/drill-result.json"
+  ],
+  "artifact_hashes": {
+    "fixtures/corpus.json": "6829315624c8e439227fd5b43c99fde79ac87822aff8fc933d1bac9929e113fe",
+    "audit-log.jsonl": "a8f7a726eeae55eed4f6e990b520ba46509c42190695bf5d46e4e5ac353c43ca",
+    "audit-pass2.jsonl": "38e9b5e285754830c752ff65e25dbd2aba6306542ddac7f71430005b93a6d036",
+    "brief.draft.json": "d25a1f5e8f8fe7eb8358fe68ff877f6d96798c5327dbbd712cb74e540ddd3c06",
+    "brief.json": "8d4b2878f8b87d58445b1c4cd191253aa57f5580592ed9bf471d9efac97f40b3",
+    "registry.snapshot.yaml": "7e1bee114a9800717f2ae14e1a49b2ea5d995676f29323b7144d11145263e7c9",
+    "latest.snapshot.json": "8d4b2878f8b87d58445b1c4cd191253aa57f5580592ed9bf471d9efac97f40b3",
+    "portal-state.json": "4116838b98c7af586e2feeb85a241aca11a8b780ad725293b8c8db5925864708",
+    "cache-reuse.json": "db137c50436f806f51117baf302a7762798e31e70b0ebaa7656d130576008e40",
+    "freshness-probe.json": "e9344b626c45c09a447c7514c106adf3ea0fe11b9c6f4180806a0ddf989d061f",
+    "timing.json": "82bc6f0b63201fe2f2a4cf152d0da0150c3e610930f35fa40fc3a2be5c2bd7cd",
+    "run.log": "064df17da321ddea464773334a5ff8c8455420aca35828de5c547088f022be69"
+  },
+  "privacy": {
+    "absolute_paths_included": false,
+    "credentials_included": false,
+    "login_state_included": false
+  }
+}

@@ -1,0 +1,635 @@
+{
+  "pairCount": 34,
+  "lightCount": 17,
+  "darkCount": 17,
+  "skipped": 0,
+  "skippedPairs": [],
+  "minLight": {
+    "component": "brass-tag-light",
+    "ratio": 4.65,
+    "background": "brass-soft",
+    "text": "brass"
+  },
+  "minDark": {
+    "component": "caption-dark",
+    "ratio": 7.11,
+    "background": "dark-paper",
+    "text": "dark-muted"
+  },
+  "minimum": 4.654976554446044,
+  "allPassAA": true,
+  "pairs": [
+    {
+      "component": "canvas-light",
+      "theme": "light",
+      "background": {
+        "token": "paper",
+        "value": "#f3eee2",
+        "hex": "#f3eee2"
+      },
+      "text": {
+        "token": "ink",
+        "value": "#15251e",
+        "hex": "#15251e"
+      },
+      "ratio": 13.79,
+      "ratioRaw": 13.791145180132643,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "canvas-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-paper",
+        "value": "#0c1612",
+        "hex": "#0c1612"
+      },
+      "text": {
+        "token": "dark-ink",
+        "value": "#eff3e9",
+        "hex": "#eff3e9"
+      },
+      "ratio": 16.39,
+      "ratioRaw": 16.387073493066588,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "page-band-light",
+      "theme": "light",
+      "background": {
+        "token": "paper-deep",
+        "value": "#e9e1d0",
+        "hex": "#e9e1d0"
+      },
+      "text": {
+        "token": "ink-soft",
+        "value": "#3e5249",
+        "hex": "#3e5249"
+      },
+      "ratio": 6.44,
+      "ratioRaw": 6.437773849946408,
+      "aa": true,
+      "aaa": false
+    },
+    {
+      "component": "page-band-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-paper-deep",
+        "value": "#09120e",
+        "hex": "#09120e"
+      },
+      "text": {
+        "token": "dark-ink-soft",
+        "value": "#c3d1c9",
+        "hex": "#c3d1c9"
+      },
+      "ratio": 12.03,
+      "ratioRaw": 12.027402858616046,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "sheet-light",
+      "theme": "light",
+      "background": {
+        "token": "surface",
+        "value": "#fcf9f1",
+        "hex": "#fcf9f1"
+      },
+      "text": {
+        "token": "ink",
+        "value": "#15251e",
+        "hex": "#15251e"
+      },
+      "ratio": 15.18,
+      "ratioRaw": 15.175348409509422,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "sheet-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-surface",
+        "value": "#13211b",
+        "hex": "#13211b"
+      },
+      "text": {
+        "token": "dark-ink",
+        "value": "#eff3e9",
+        "hex": "#eff3e9"
+      },
+      "ratio": 14.8,
+      "ratioRaw": 14.802661087165985,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "inset-light",
+      "theme": "light",
+      "background": {
+        "token": "surface-2",
+        "value": "#f6f0e3",
+        "hex": "#f6f0e3"
+      },
+      "text": {
+        "token": "ink-soft",
+        "value": "#3e5249",
+        "hex": "#3e5249"
+      },
+      "ratio": 7.37,
+      "ratioRaw": 7.373272371376411,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "inset-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-surface-2",
+        "value": "#182a22",
+        "hex": "#182a22"
+      },
+      "text": {
+        "token": "dark-ink-soft",
+        "value": "#c3d1c9",
+        "hex": "#c3d1c9"
+      },
+      "ratio": 9.54,
+      "ratioRaw": 9.535425736778274,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "raised-light",
+      "theme": "light",
+      "background": {
+        "token": "surface-3",
+        "value": "#eee6d5",
+        "hex": "#eee6d5"
+      },
+      "text": {
+        "token": "ink",
+        "value": "#15251e",
+        "hex": "#15251e"
+      },
+      "ratio": 12.86,
+      "ratioRaw": 12.860549799630226,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "raised-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-surface-3",
+        "value": "#1e342a",
+        "hex": "#1e342a"
+      },
+      "text": {
+        "token": "dark-ink",
+        "value": "#eff3e9",
+        "hex": "#eff3e9"
+      },
+      "ratio": 11.82,
+      "ratioRaw": 11.815811538223603,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "caption-light",
+      "theme": "light",
+      "background": {
+        "token": "paper",
+        "value": "#f3eee2",
+        "hex": "#f3eee2"
+      },
+      "text": {
+        "token": "muted",
+        "value": "#58655e",
+        "hex": "#58655e"
+      },
+      "ratio": 5.28,
+      "ratioRaw": 5.275950221401763,
+      "aa": true,
+      "aaa": false
+    },
+    {
+      "component": "caption-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-paper",
+        "value": "#0c1612",
+        "hex": "#0c1612"
+      },
+      "text": {
+        "token": "dark-muted",
+        "value": "#93a59b",
+        "hex": "#93a59b"
+      },
+      "ratio": 7.11,
+      "ratioRaw": 7.1071504264218355,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "button-primary-light",
+      "theme": "light",
+      "background": {
+        "token": "primary",
+        "value": "#0b6048",
+        "hex": "#0b6048"
+      },
+      "text": {
+        "token": "on-accent",
+        "value": "#f9f5e9",
+        "hex": "#f9f5e9"
+      },
+      "ratio": 6.93,
+      "ratioRaw": 6.927676694790439,
+      "aa": true,
+      "aaa": false
+    },
+    {
+      "component": "button-primary-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-primary",
+        "value": "#82d8b2",
+        "hex": "#82d8b2"
+      },
+      "text": {
+        "token": "dark-on-accent",
+        "value": "#082018",
+        "hex": "#082018"
+      },
+      "ratio": 10.09,
+      "ratioRaw": 10.092016760573852,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "button-primary-hover-light",
+      "theme": "light",
+      "background": {
+        "token": "primary-strong",
+        "value": "#084635",
+        "hex": "#084635"
+      },
+      "text": {
+        "token": "on-accent",
+        "value": "#f9f5e9",
+        "hex": "#f9f5e9"
+      },
+      "ratio": 9.94,
+      "ratioRaw": 9.941987016999386,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "button-primary-hover-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-primary-strong",
+        "value": "#a5e9ce",
+        "hex": "#a5e9ce"
+      },
+      "text": {
+        "token": "dark-on-accent",
+        "value": "#082018",
+        "hex": "#082018"
+      },
+      "ratio": 12.31,
+      "ratioRaw": 12.313180303340472,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "button-secondary-light",
+      "theme": "light",
+      "background": {
+        "token": "primary-soft",
+        "value": "#dcecdf",
+        "hex": "#dcecdf"
+      },
+      "text": {
+        "token": "primary-ink",
+        "value": "#0b4b38",
+        "hex": "#0b4b38"
+      },
+      "ratio": 8.23,
+      "ratioRaw": 8.233294962229127,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "button-secondary-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-primary-soft",
+        "value": "#173b2e",
+        "hex": "#173b2e"
+      },
+      "text": {
+        "token": "dark-primary-ink",
+        "value": "#b9eed8",
+        "hex": "#b9eed8"
+      },
+      "ratio": 9.57,
+      "ratioRaw": 9.57069825946495,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "button-danger-light",
+      "theme": "light",
+      "background": {
+        "token": "danger",
+        "value": "#9d4033",
+        "hex": "#9d4033"
+      },
+      "text": {
+        "token": "on-danger",
+        "value": "#fff8ed",
+        "hex": "#fff8ed"
+      },
+      "ratio": 6.19,
+      "ratioRaw": 6.190730786168146,
+      "aa": true,
+      "aaa": false
+    },
+    {
+      "component": "button-danger-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-danger",
+        "value": "#f0a394",
+        "hex": "#f0a394"
+      },
+      "text": {
+        "token": "dark-on-danger",
+        "value": "#2b100c",
+        "hex": "#2b100c"
+      },
+      "ratio": 8.77,
+      "ratioRaw": 8.773514712478754,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "badge-good-light",
+      "theme": "light",
+      "background": {
+        "token": "good-soft",
+        "value": "#dcece1",
+        "hex": "#dcece1"
+      },
+      "text": {
+        "token": "good",
+        "value": "#2f6a4f",
+        "hex": "#2f6a4f"
+      },
+      "ratio": 5.2,
+      "ratioRaw": 5.197743087533207,
+      "aa": true,
+      "aaa": false
+    },
+    {
+      "component": "badge-good-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-good-soft",
+        "value": "#173b2c",
+        "hex": "#173b2c"
+      },
+      "text": {
+        "token": "dark-good",
+        "value": "#8edbb3",
+        "hex": "#8edbb3"
+      },
+      "ratio": 7.62,
+      "ratioRaw": 7.615281875192882,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "badge-warn-light",
+      "theme": "light",
+      "background": {
+        "token": "warn-soft",
+        "value": "#f3e7cd",
+        "hex": "#f3e7cd"
+      },
+      "text": {
+        "token": "warn",
+        "value": "#7d5619",
+        "hex": "#7d5619"
+      },
+      "ratio": 5.32,
+      "ratioRaw": 5.322372620496605,
+      "aa": true,
+      "aaa": false
+    },
+    {
+      "component": "badge-warn-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-warn-soft",
+        "value": "#342815",
+        "hex": "#342815"
+      },
+      "text": {
+        "token": "dark-warn",
+        "value": "#e9c281",
+        "hex": "#e9c281"
+      },
+      "ratio": 8.56,
+      "ratioRaw": 8.558474348711341,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "badge-danger-light",
+      "theme": "light",
+      "background": {
+        "token": "danger-soft",
+        "value": "#f2dfd7",
+        "hex": "#f2dfd7"
+      },
+      "text": {
+        "token": "danger",
+        "value": "#9d4033",
+        "hex": "#9d4033"
+      },
+      "ratio": 5.07,
+      "ratioRaw": 5.073993330897224,
+      "aa": true,
+      "aaa": false
+    },
+    {
+      "component": "badge-danger-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-danger-soft",
+        "value": "#3a201c",
+        "hex": "#3a201c"
+      },
+      "text": {
+        "token": "dark-danger",
+        "value": "#f0a394",
+        "hex": "#f0a394"
+      },
+      "ratio": 7.39,
+      "ratioRaw": 7.390931847330355,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "brass-tag-light",
+      "theme": "light",
+      "background": {
+        "token": "brass-soft",
+        "value": "#f1e3c9",
+        "hex": "#f1e3c9"
+      },
+      "text": {
+        "token": "brass",
+        "value": "#8a5a1c",
+        "hex": "#8a5a1c"
+      },
+      "ratio": 4.65,
+      "ratioRaw": 4.654976554446044,
+      "aa": true,
+      "aaa": false
+    },
+    {
+      "component": "brass-tag-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-brass-soft",
+        "value": "#352a17",
+        "hex": "#352a17"
+      },
+      "text": {
+        "token": "dark-brass",
+        "value": "#e0b372",
+        "hex": "#e0b372"
+      },
+      "ratio": 7.26,
+      "ratioRaw": 7.264851097172397,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "swatch-danger-line-light",
+      "theme": "light",
+      "background": {
+        "token": "danger-line",
+        "value": "#dcb8ab",
+        "hex": "#dcb8ab"
+      },
+      "text": {
+        "token": "ink",
+        "value": "#15251e",
+        "hex": "#15251e"
+      },
+      "ratio": 8.73,
+      "ratioRaw": 8.733919442303264,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "swatch-danger-line-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-danger-line",
+        "value": "#633c33",
+        "hex": "#633c33"
+      },
+      "text": {
+        "token": "dark-ink",
+        "value": "#eff3e9",
+        "hex": "#eff3e9"
+      },
+      "ratio": 8.39,
+      "ratioRaw": 8.390891707351217,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "deep-panel-light",
+      "theme": "light",
+      "background": {
+        "token": "deep-panel",
+        "value": "#0b4535",
+        "hex": "#0b4535"
+      },
+      "text": {
+        "token": "deep-panel-ink",
+        "value": "#f6f0e1",
+        "hex": "#f6f0e1"
+      },
+      "ratio": 9.64,
+      "ratioRaw": 9.63533819019118,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "deep-panel-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-deep-panel",
+        "value": "#132e25",
+        "hex": "#132e25"
+      },
+      "text": {
+        "token": "dark-deep-panel-ink",
+        "value": "#eef4e9",
+        "hex": "#eef4e9"
+      },
+      "ratio": 12.98,
+      "ratioRaw": 12.975586490838165,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "deep-panel-note-light",
+      "theme": "light",
+      "background": {
+        "token": "deep-panel",
+        "value": "#0b4535",
+        "hex": "#0b4535"
+      },
+      "text": {
+        "token": "deep-panel-muted",
+        "value": "#c1d6ca",
+        "hex": "#c1d6ca"
+      },
+      "ratio": 7.17,
+      "ratioRaw": 7.1673370614249,
+      "aa": true,
+      "aaa": true
+    },
+    {
+      "component": "deep-panel-note-dark",
+      "theme": "dark",
+      "background": {
+        "token": "dark-deep-panel",
+        "value": "#132e25",
+        "hex": "#132e25"
+      },
+      "text": {
+        "token": "dark-deep-panel-muted",
+        "value": "#abc5b7",
+        "hex": "#abc5b7"
+      },
+      "ratio": 7.89,
+      "ratioRaw": 7.889462976863691,
+      "aa": true,
+      "aaa": true
+    }
+  ]
+}

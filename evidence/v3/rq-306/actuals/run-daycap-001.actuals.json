@@ -1,0 +1,13 @@
+{
+  "run_id": "run-daycap-001",
+  "items": [
+    {
+      "item_id": "hero",
+      "amount_usd": 0.4
+    },
+    {
+      "item_id": "export",
+      "amount_usd": 0
+    }
+  ]
+}

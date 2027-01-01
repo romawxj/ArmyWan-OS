@@ -1,0 +1,1229 @@
+{
+  "template": {
+    "schema": "armywan.shot-selection.v1",
+    "mode": "template",
+    "status": "ready",
+    "production_allowed": true,
+    "decision": "library",
+    "decision_authority": "template-anchor",
+    "content_type": null,
+    "content_type_input": null,
+    "selection_route": "template",
+    "locked": true,
+    "selected": {
+      "decision": "library",
+      "is_self_created": false,
+      "card": "brand-ink-open",
+      "name": "brand-ink-open",
+      "category": "opening",
+      "category_label": "开场与品牌",
+      "file": "skills/pipelines/shot-library/shots/opening/brand-ink-open.md",
+      "style_key": "brand-ink-open",
+      "style_label": "brand-ink-open",
+      "sample_url": "./media/brand-ink-open.mp4?v=1790980736778",
+      "sample_media_type": "mp4",
+      "energy": {
+        "raw": "低（起步位，为后续镜头留爬升空间）",
+        "level": "low",
+        "score": 0.2,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "energy_raw": "低（起步位，为后续镜头留爬升空间）",
+      "duration": {
+        "seconds": 2.8,
+        "frames": 84,
+        "raw": "约 2.8s（83f）"
+      },
+      "reference_implementation": {
+        "paths": [
+          "demos/typography/brand-ink-open/BrandInkOpen.tsx"
+        ],
+        "links": [
+          {
+            "path": "demos/typography/brand-ink-open/BrandInkOpen.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/typography/brand-ink-open/BrandInkOpen.tsx"
+          }
+        ]
+      },
+      "source_url": "./source/brand-ink-open.md",
+      "gallery_source": "references/shots/opening/brand-ink-open.md",
+      "why": "Ink Press slot 1（block 1，0–220f，7.3s）锚定 \"brand-ink-open\"；模板复刻不改卡。",
+      "role": "preferred"
+    },
+    "backup": null,
+    "candidates": [
+      {
+        "card": "brand-ink-open",
+        "role": "preferred",
+        "score": 100,
+        "eligible": true,
+        "why": "Ink Press slot 1（block 1，0–220f，7.3s）锚定 \"brand-ink-open\"；模板复刻不改卡。",
+        "style_key": "brand-ink-open",
+        "energy": {
+          "raw": "低（起步位，为后续镜头留爬升空间）",
+          "level": "low",
+          "score": 0.2,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      }
+    ],
+    "candidate_scan": {
+      "considered": 1,
+      "eligible": 1,
+      "excluded": [],
+      "already_used": []
+    },
+    "self_created": null,
+    "template": {
+      "name": "Ink Press",
+      "style": "纸墨晨读风产品宣传片",
+      "block": 1,
+      "slot": 1,
+      "order": 1,
+      "start_frame": 0,
+      "end_frame": 220,
+      "seconds": 7.3,
+      "scene": "live/SceneOpen.tsx",
+      "phase": "品牌开场",
+      "shared_block": true,
+      "note": "墨线描画 + 字标压印开场 → dashboard 全景 → 聚光主角卡",
+      "locked": true,
+      "invariants": [
+        "只换素材、文案、坐标；不改缓动曲线、时长配比、hold 帧预算与 SFX 钉帧结构",
+        "文字在推近后必须锐利：2x 纹理 + CSS zoom，特写镜头另做 4x 裁切",
+        "飞入的元素必须落进真实槽位，不允许悬空后凭空消失",
+        "一种动效手法全片只当一次主角",
+        "SFX 用电影系词汇；结尾按 riser → impact → sparkle 钉帧",
+        "确定性渲染：禁止 Math.random / Date.now 参与画面"
+      ]
+    },
+    "decision_log": [
+      {
+        "step": "mode-gate",
+        "decision": "template",
+        "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+        "data": {
+          "mode": "template",
+          "authority": "template-anchor",
+          "requires_user_confirmation": false
+        }
+      },
+      {
+        "step": "template-anchor",
+        "decision": "locked",
+        "detail": "模板复刻：Ink Press block 1 / slot 1 → brand-ink-open（0–220f，7.3s，live/SceneOpen.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+        "data": {
+          "block": 1,
+          "slot": 1,
+          "card": "brand-ink-open",
+          "frames": [
+            0,
+            220
+          ],
+          "scene": "live/SceneOpen.tsx"
+        }
+      },
+      {
+        "step": "selection",
+        "decision": "library",
+        "detail": "锁定模板锚点 brand-ink-open（style brand-ink-open，能量 低（起步位，为后续镜头留爬升空间））。",
+        "data": {
+          "card": "brand-ink-open",
+          "style_key": "brand-ink-open"
+        }
+      }
+    ],
+    "requirements": {
+      "user_confirmation_required": false,
+      "confirmation_gate": null,
+      "design_spec_must_document": [
+        "模板替换映射：素材/文案/坐标（逐 slot）",
+        "hold 帧预算保持不变（字标 ≥30f；批量收尾 ≥15f）"
+      ],
+      "self_created_allowed": false,
+      "awaiting": false,
+      "template_locked": true
+    }
+  },
+  "autonomous": {
+    "schema": "armywan.shot-selection.v1",
+    "mode": "autonomous",
+    "status": "ready",
+    "production_allowed": true,
+    "decision": "library",
+    "decision_authority": "agent",
+    "content_type": {
+      "id": "ending-cta",
+      "label": "结尾行动卡",
+      "purpose": "最后 3–5 秒把全片收到一个峰值：品牌落版 + 一句行动词，字标 hold 足够久。"
+    },
+    "content_type_input": "ending-cta",
+    "selection_route": "library",
+    "locked": false,
+    "selected": {
+      "decision": "library",
+      "is_self_created": false,
+      "card": "outro-group-photo-launch",
+      "name": "outro-group-photo-launch",
+      "category": "outro",
+      "category_label": "收尾",
+      "file": "skills/pipelines/shot-library/shots/outro/outro-group-photo-launch.md",
+      "style_key": "outro-group-photo-launch",
+      "style_label": "outro-group-photo-launch",
+      "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839",
+      "sample_media_type": "mp4",
+      "energy": {
+        "raw": "峰值（全片最高点）",
+        "level": "peak",
+        "score": 1,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "energy_raw": "峰值（全片最高点）",
+      "duration": {
+        "seconds": 4.8,
+        "frames": 144,
+        "raw": "约 4.8s（145f）"
+      },
+      "reference_implementation": {
+        "paths": [
+          "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+        ],
+        "links": [
+          {
+            "path": "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+          }
+        ]
+      },
+      "source_url": "./source/outro-group-photo-launch.md",
+      "gallery_source": "references/shots/outro/outro-group-photo-launch.md",
+      "why": "元素合影组装 → 铅印字标砸落（4.8s、峰值），Ink Press 第 10 行锚点。",
+      "role": "preferred"
+    },
+    "backup": null,
+    "candidates": [
+      {
+        "card": "outro-group-photo-launch",
+        "role": "preferred",
+        "score": 100,
+        "eligible": true,
+        "why": "元素合影组装 → 铅印字标砸落（4.8s、峰值），Ink Press 第 10 行锚点。",
+        "style_key": "outro-group-photo-launch",
+        "energy": {
+          "raw": "峰值（全片最高点）",
+          "level": "peak",
+          "score": 1,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "logo-shrink-wordmark-lockup",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "字标收拢锁定（4.4s、中能量），更克制的品牌落版。",
+        "style_key": "logo-shrink-wordmark-lockup",
+        "energy": {
+          "raw": "中（收束段有冲击力，整体是沉稳的落定节奏）",
+          "level": "mid",
+          "score": 0.55,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "ui-to-brand-morph",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "UI 元素变形成品牌标志（约 4.3s、中高），\"你用的东西就是品牌\"。",
+        "style_key": "icon-flip-bloom",
+        "energy": {
+          "raw": "中高（收尾点睛，一次完整变形讲完）",
+          "level": "mid_high",
+          "score": 0.75,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "ui-strip-away-outro",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "减法式收尾：UI 层层褪去只留按钮与字标（4.8s、中能量）。",
+        "style_key": "ui-strip-away-outro",
+        "energy": {
+          "raw": "中（前段安静操作，中段持续退场，无瞬时冲击）",
+          "level": "mid",
+          "score": 0.55,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "grain-dissolve",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "颗粒溶解落版（2s、中高），短促的质感收尾。",
+        "style_key": "grain-dissolve",
+        "energy": {
+          "raw": "中高（短促、一次性的能量脉冲，天然的 outro 卡点）",
+          "level": "mid_high",
+          "score": 0.75,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "neon-triple-marquee",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "霓虹三连 marquee（5s、中高），高调的能量收尾。",
+        "style_key": "neon-triple-marquee",
+        "energy": {
+          "raw": "中高（持续流动 + 逐行脉冲，无瞬时冲击）",
+          "level": "mid_high",
+          "score": 0.75,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      }
+    ],
+    "candidate_scan": {
+      "considered": 6,
+      "eligible": 6,
+      "excluded": [],
+      "already_used": []
+    },
+    "self_created": null,
+    "template": null,
+    "decision_log": [
+      {
+        "step": "content-type",
+        "decision": "resolved",
+        "detail": "内容类型 ending-cta（结尾行动卡）：最后 3–5 秒把全片收到一个峰值：品牌落版 + 一句行动词，字标 hold 足够久。",
+        "data": {
+          "content_type": "ending-cta",
+          "label": "结尾行动卡",
+          "input": "ending-cta"
+        }
+      },
+      {
+        "step": "mode-gate",
+        "decision": "autonomous",
+        "detail": "自主自由创作：自主自由创作：Agent 按 pipeline 阶段 0–3 自行决策并记录，不逐阶段等待用户确认，然后连续进入阶段 4–7；没有合适卡可新写，但必须在设计 spec 说明范围与验证风险。",
+        "data": {
+          "mode": "autonomous",
+          "authority": "agent",
+          "requires_user_confirmation": false
+        }
+      },
+      {
+        "step": "candidate-scan",
+        "decision": "library-candidates",
+        "detail": "按内容类型 ending-cta 扫描 6 张候选卡：可用 6 张。",
+        "data": {
+          "content_type": "ending-cta",
+          "considered": 6,
+          "eligible": [
+            {
+              "card": "outro-group-photo-launch",
+              "role": "preferred",
+              "score": 100,
+              "style_key": "outro-group-photo-launch"
+            },
+            {
+              "card": "logo-shrink-wordmark-lockup",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "logo-shrink-wordmark-lockup"
+            },
+            {
+              "card": "ui-to-brand-morph",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "icon-flip-bloom"
+            },
+            {
+              "card": "ui-strip-away-outro",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "ui-strip-away-outro"
+            },
+            {
+              "card": "grain-dissolve",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "grain-dissolve"
+            },
+            {
+              "card": "neon-triple-marquee",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "neon-triple-marquee"
+            }
+          ],
+          "excluded": [],
+          "used": []
+        }
+      },
+      {
+        "step": "selection",
+        "decision": "library",
+        "detail": "选卡 outro-group-photo-launch（style outro-group-photo-launch，能量 峰值（全片最高点））；首选卡：元素合影组装 → 铅印字标砸落（4.8s、峰值），Ink Press 第 10 行锚点。",
+        "data": {
+          "card": "outro-group-photo-launch",
+          "category": "outro",
+          "style_key": "outro-group-photo-launch",
+          "role": "preferred",
+          "score": 100,
+          "energy": {
+            "raw": "峰值（全片最高点）",
+            "level": "peak",
+            "score": 1,
+            "shape": null,
+            "from": null,
+            "to": null,
+            "curve": false,
+            "variant_key": null,
+            "variant_raw": null
+          },
+          "energy_target": null,
+          "already_used": false
+        }
+      }
+    ],
+    "requirements": {
+      "mode": "autonomous",
+      "user_confirmation_required": false,
+      "confirmation_gate": null,
+      "design_spec_must_document": [
+        "能量曲线与帧级时间轴（阶段3）",
+        "镜头卡 → 参考实现 demo TSX 的映射"
+      ],
+      "self_created_allowed": true,
+      "awaiting": false,
+      "template_locked": false
+    }
+  },
+  "co-creation.pending": {
+    "schema": "armywan.shot-selection.v1",
+    "mode": "co-creation",
+    "status": "awaiting_confirmation",
+    "production_allowed": false,
+    "decision": "library",
+    "decision_authority": "user",
+    "content_type": {
+      "id": "ending-cta",
+      "label": "结尾行动卡",
+      "purpose": "最后 3–5 秒把全片收到一个峰值：品牌落版 + 一句行动词，字标 hold 足够久。"
+    },
+    "content_type_input": "ending-cta",
+    "selection_route": "library",
+    "locked": false,
+    "selected": {
+      "decision": "library",
+      "is_self_created": false,
+      "card": "outro-group-photo-launch",
+      "name": "outro-group-photo-launch",
+      "category": "outro",
+      "category_label": "收尾",
+      "file": "skills/pipelines/shot-library/shots/outro/outro-group-photo-launch.md",
+      "style_key": "outro-group-photo-launch",
+      "style_label": "outro-group-photo-launch",
+      "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839",
+      "sample_media_type": "mp4",
+      "energy": {
+        "raw": "峰值（全片最高点）",
+        "level": "peak",
+        "score": 1,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "energy_raw": "峰值（全片最高点）",
+      "duration": {
+        "seconds": 4.8,
+        "frames": 144,
+        "raw": "约 4.8s（145f）"
+      },
+      "reference_implementation": {
+        "paths": [
+          "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+        ],
+        "links": [
+          {
+            "path": "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+          }
+        ]
+      },
+      "source_url": "./source/outro-group-photo-launch.md",
+      "gallery_source": "references/shots/outro/outro-group-photo-launch.md",
+      "why": "元素合影组装 → 铅印字标砸落（4.8s、峰值），Ink Press 第 10 行锚点。",
+      "role": "preferred"
+    },
+    "backup": {
+      "decision": "library",
+      "is_self_created": false,
+      "card": "logo-shrink-wordmark-lockup",
+      "name": "logo-shrink-wordmark-lockup",
+      "category": "outro",
+      "category_label": "收尾",
+      "file": "skills/pipelines/shot-library/shots/outro/logo-shrink-wordmark-lockup.md",
+      "style_key": "logo-shrink-wordmark-lockup",
+      "style_label": "logo-shrink-wordmark-lockup",
+      "sample_url": "./media/logo-shrink-wordmark-lockup.mp4?v=1790980736830",
+      "sample_media_type": "mp4",
+      "energy": {
+        "raw": "中（收束段有冲击力，整体是沉稳的落定节奏）",
+        "level": "mid",
+        "score": 0.55,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "energy_raw": "中（收束段有冲击力，整体是沉稳的落定节奏）",
+      "duration": {
+        "seconds": 4.4,
+        "frames": 132,
+        "raw": "约 4.4s（132f@30fps；收束 0.1–1.2s · 让位 1.5–2.1s · 字母 2–2.7s · 标语 3.2–3.7s）"
+      },
+      "reference_implementation": {
+        "paths": [
+          "demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx"
+        ],
+        "links": [
+          {
+            "path": "demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx"
+          }
+        ]
+      },
+      "source_url": "./source/logo-shrink-wordmark-lockup.md",
+      "gallery_source": "references/shots/outro/logo-shrink-wordmark-lockup.md",
+      "why": "字标收拢锁定（4.4s、中能量），更克制的品牌落版。",
+      "role": "alternative"
+    },
+    "candidates": [
+      {
+        "card": "outro-group-photo-launch",
+        "role": "preferred",
+        "score": 100,
+        "eligible": true,
+        "why": "元素合影组装 → 铅印字标砸落（4.8s、峰值），Ink Press 第 10 行锚点。",
+        "style_key": "outro-group-photo-launch",
+        "energy": {
+          "raw": "峰值（全片最高点）",
+          "level": "peak",
+          "score": 1,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "logo-shrink-wordmark-lockup",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "字标收拢锁定（4.4s、中能量），更克制的品牌落版。",
+        "style_key": "logo-shrink-wordmark-lockup",
+        "energy": {
+          "raw": "中（收束段有冲击力，整体是沉稳的落定节奏）",
+          "level": "mid",
+          "score": 0.55,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "ui-to-brand-morph",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "UI 元素变形成品牌标志（约 4.3s、中高），\"你用的东西就是品牌\"。",
+        "style_key": "icon-flip-bloom",
+        "energy": {
+          "raw": "中高（收尾点睛，一次完整变形讲完）",
+          "level": "mid_high",
+          "score": 0.75,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "ui-strip-away-outro",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "减法式收尾：UI 层层褪去只留按钮与字标（4.8s、中能量）。",
+        "style_key": "ui-strip-away-outro",
+        "energy": {
+          "raw": "中（前段安静操作，中段持续退场，无瞬时冲击）",
+          "level": "mid",
+          "score": 0.55,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "grain-dissolve",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "颗粒溶解落版（2s、中高），短促的质感收尾。",
+        "style_key": "grain-dissolve",
+        "energy": {
+          "raw": "中高（短促、一次性的能量脉冲，天然的 outro 卡点）",
+          "level": "mid_high",
+          "score": 0.75,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "neon-triple-marquee",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "霓虹三连 marquee（5s、中高），高调的能量收尾。",
+        "style_key": "neon-triple-marquee",
+        "energy": {
+          "raw": "中高（持续流动 + 逐行脉冲，无瞬时冲击）",
+          "level": "mid_high",
+          "score": 0.75,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      }
+    ],
+    "candidate_scan": {
+      "considered": 6,
+      "eligible": 6,
+      "excluded": [],
+      "already_used": []
+    },
+    "self_created": null,
+    "template": null,
+    "decision_log": [
+      {
+        "step": "content-type",
+        "decision": "resolved",
+        "detail": "内容类型 ending-cta（结尾行动卡）：最后 3–5 秒把全片收到一个峰值：品牌落版 + 一句行动词，字标 hold 足够久。",
+        "data": {
+          "content_type": "ending-cta",
+          "label": "结尾行动卡",
+          "input": "ending-cta"
+        }
+      },
+      {
+        "step": "mode-gate",
+        "decision": "co-creation",
+        "detail": "共同创作：共同创作：先给每个功能\"首选卡 + 备选卡\"并附带 Gallery 名称/预览，等用户在分镜确认（制作放行）时确认后才制作；不跳过确认直接开工。",
+        "data": {
+          "mode": "co-creation",
+          "authority": "user",
+          "requires_user_confirmation": true
+        }
+      },
+      {
+        "step": "candidate-scan",
+        "decision": "library-candidates",
+        "detail": "按内容类型 ending-cta 扫描 6 张候选卡：可用 6 张。",
+        "data": {
+          "content_type": "ending-cta",
+          "considered": 6,
+          "eligible": [
+            {
+              "card": "outro-group-photo-launch",
+              "role": "preferred",
+              "score": 100,
+              "style_key": "outro-group-photo-launch"
+            },
+            {
+              "card": "logo-shrink-wordmark-lockup",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "logo-shrink-wordmark-lockup"
+            },
+            {
+              "card": "ui-to-brand-morph",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "icon-flip-bloom"
+            },
+            {
+              "card": "ui-strip-away-outro",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "ui-strip-away-outro"
+            },
+            {
+              "card": "grain-dissolve",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "grain-dissolve"
+            },
+            {
+              "card": "neon-triple-marquee",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "neon-triple-marquee"
+            }
+          ],
+          "excluded": [],
+          "used": []
+        }
+      },
+      {
+        "step": "selection",
+        "decision": "library",
+        "detail": "选卡 outro-group-photo-launch（style outro-group-photo-launch，能量 峰值（全片最高点））；首选卡：元素合影组装 → 铅印字标砸落（4.8s、峰值），Ink Press 第 10 行锚点。",
+        "data": {
+          "card": "outro-group-photo-launch",
+          "category": "outro",
+          "style_key": "outro-group-photo-launch",
+          "role": "preferred",
+          "score": 100,
+          "energy": {
+            "raw": "峰值（全片最高点）",
+            "level": "peak",
+            "score": 1,
+            "shape": null,
+            "from": null,
+            "to": null,
+            "curve": false,
+            "variant_key": null,
+            "variant_raw": null
+          },
+          "energy_target": null,
+          "already_used": false
+        }
+      },
+      {
+        "step": "gate",
+        "decision": "awaiting_user_confirmation",
+        "detail": "共同创作：已备好首选卡 outro-group-photo-launch + 备选卡 logo-shrink-wordmark-lockup；在用户确认\"分镜确认（制作放行）\"（分镜表 + 设计 spec）之前不进入素材采集与制作，production_allowed=false。",
+        "data": {
+          "gate": "分镜确认（制作放行）",
+          "production_allowed": false,
+          "proposals": [
+            {
+              "role": "primary",
+              "card": "outro-group-photo-launch",
+              "style_key": "outro-group-photo-launch",
+              "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839"
+            },
+            {
+              "role": "backup",
+              "card": "logo-shrink-wordmark-lockup",
+              "style_key": "logo-shrink-wordmark-lockup",
+              "sample_url": "./media/logo-shrink-wordmark-lockup.mp4?v=1790980736830"
+            }
+          ]
+        }
+      }
+    ],
+    "requirements": {
+      "mode": "co-creation",
+      "user_confirmation_required": true,
+      "confirmation_gate": "分镜确认（制作放行）",
+      "design_spec_must_document": [
+        "能量曲线与帧级时间轴（阶段3）",
+        "镜头卡 → 参考实现 demo TSX 的映射"
+      ],
+      "self_created_allowed": true,
+      "awaiting": true,
+      "template_locked": false,
+      "confirmation": {
+        "gate": "分镜确认（制作放行）",
+        "required": true,
+        "production_allowed": false,
+        "question": "请确认分镜表与设计 spec（含每镜首选卡/备选卡与 Gallery 预览）；确认后才进入素材采集与制作。",
+        "approve_with": "再次调用 selectShot / planStoryboard，传入 confirmed: true（需要用户明确同意）"
+      }
+    }
+  },
+  "co-creation.confirmed": {
+    "schema": "armywan.shot-selection.v1",
+    "mode": "co-creation",
+    "status": "confirmed",
+    "production_allowed": true,
+    "decision": "library",
+    "decision_authority": "user",
+    "content_type": {
+      "id": "ending-cta",
+      "label": "结尾行动卡",
+      "purpose": "最后 3–5 秒把全片收到一个峰值：品牌落版 + 一句行动词，字标 hold 足够久。"
+    },
+    "content_type_input": "ending-cta",
+    "selection_route": "library",
+    "locked": false,
+    "selected": {
+      "decision": "library",
+      "is_self_created": false,
+      "card": "outro-group-photo-launch",
+      "name": "outro-group-photo-launch",
+      "category": "outro",
+      "category_label": "收尾",
+      "file": "skills/pipelines/shot-library/shots/outro/outro-group-photo-launch.md",
+      "style_key": "outro-group-photo-launch",
+      "style_label": "outro-group-photo-launch",
+      "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839",
+      "sample_media_type": "mp4",
+      "energy": {
+        "raw": "峰值（全片最高点）",
+        "level": "peak",
+        "score": 1,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "energy_raw": "峰值（全片最高点）",
+      "duration": {
+        "seconds": 4.8,
+        "frames": 144,
+        "raw": "约 4.8s（145f）"
+      },
+      "reference_implementation": {
+        "paths": [
+          "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+        ],
+        "links": [
+          {
+            "path": "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+          }
+        ]
+      },
+      "source_url": "./source/outro-group-photo-launch.md",
+      "gallery_source": "references/shots/outro/outro-group-photo-launch.md",
+      "why": "元素合影组装 → 铅印字标砸落（4.8s、峰值），Ink Press 第 10 行锚点。",
+      "role": "preferred"
+    },
+    "backup": {
+      "decision": "library",
+      "is_self_created": false,
+      "card": "logo-shrink-wordmark-lockup",
+      "name": "logo-shrink-wordmark-lockup",
+      "category": "outro",
+      "category_label": "收尾",
+      "file": "skills/pipelines/shot-library/shots/outro/logo-shrink-wordmark-lockup.md",
+      "style_key": "logo-shrink-wordmark-lockup",
+      "style_label": "logo-shrink-wordmark-lockup",
+      "sample_url": "./media/logo-shrink-wordmark-lockup.mp4?v=1790980736830",
+      "sample_media_type": "mp4",
+      "energy": {
+        "raw": "中（收束段有冲击力，整体是沉稳的落定节奏）",
+        "level": "mid",
+        "score": 0.55,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "energy_raw": "中（收束段有冲击力，整体是沉稳的落定节奏）",
+      "duration": {
+        "seconds": 4.4,
+        "frames": 132,
+        "raw": "约 4.4s（132f@30fps；收束 0.1–1.2s · 让位 1.5–2.1s · 字母 2–2.7s · 标语 3.2–3.7s）"
+      },
+      "reference_implementation": {
+        "paths": [
+          "demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx"
+        ],
+        "links": [
+          {
+            "path": "demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx"
+          }
+        ]
+      },
+      "source_url": "./source/logo-shrink-wordmark-lockup.md",
+      "gallery_source": "references/shots/outro/logo-shrink-wordmark-lockup.md",
+      "why": "字标收拢锁定（4.4s、中能量），更克制的品牌落版。",
+      "role": "alternative"
+    },
+    "candidates": [
+      {
+        "card": "outro-group-photo-launch",
+        "role": "preferred",
+        "score": 100,
+        "eligible": true,
+        "why": "元素合影组装 → 铅印字标砸落（4.8s、峰值），Ink Press 第 10 行锚点。",
+        "style_key": "outro-group-photo-launch",
+        "energy": {
+          "raw": "峰值（全片最高点）",
+          "level": "peak",
+          "score": 1,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "logo-shrink-wordmark-lockup",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "字标收拢锁定（4.4s、中能量），更克制的品牌落版。",
+        "style_key": "logo-shrink-wordmark-lockup",
+        "energy": {
+          "raw": "中（收束段有冲击力，整体是沉稳的落定节奏）",
+          "level": "mid",
+          "score": 0.55,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "ui-to-brand-morph",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "UI 元素变形成品牌标志（约 4.3s、中高），\"你用的东西就是品牌\"。",
+        "style_key": "icon-flip-bloom",
+        "energy": {
+          "raw": "中高（收尾点睛，一次完整变形讲完）",
+          "level": "mid_high",
+          "score": 0.75,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "ui-strip-away-outro",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "减法式收尾：UI 层层褪去只留按钮与字标（4.8s、中能量）。",
+        "style_key": "ui-strip-away-outro",
+        "energy": {
+          "raw": "中（前段安静操作，中段持续退场，无瞬时冲击）",
+          "level": "mid",
+          "score": 0.55,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "grain-dissolve",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "颗粒溶解落版（2s、中高），短促的质感收尾。",
+        "style_key": "grain-dissolve",
+        "energy": {
+          "raw": "中高（短促、一次性的能量脉冲，天然的 outro 卡点）",
+          "level": "mid_high",
+          "score": 0.75,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      },
+      {
+        "card": "neon-triple-marquee",
+        "role": "alternative",
+        "score": 72,
+        "eligible": true,
+        "why": "霓虹三连 marquee（5s、中高），高调的能量收尾。",
+        "style_key": "neon-triple-marquee",
+        "energy": {
+          "raw": "中高（持续流动 + 逐行脉冲，无瞬时冲击）",
+          "level": "mid_high",
+          "score": 0.75,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "already_used": false
+      }
+    ],
+    "candidate_scan": {
+      "considered": 6,
+      "eligible": 6,
+      "excluded": [],
+      "already_used": []
+    },
+    "self_created": null,
+    "template": null,
+    "decision_log": [
+      {
+        "step": "content-type",
+        "decision": "resolved",
+        "detail": "内容类型 ending-cta（结尾行动卡）：最后 3–5 秒把全片收到一个峰值：品牌落版 + 一句行动词，字标 hold 足够久。",
+        "data": {
+          "content_type": "ending-cta",
+          "label": "结尾行动卡",
+          "input": "ending-cta"
+        }
+      },
+      {
+        "step": "mode-gate",
+        "decision": "co-creation",
+        "detail": "共同创作：共同创作：先给每个功能\"首选卡 + 备选卡\"并附带 Gallery 名称/预览，等用户在分镜确认（制作放行）时确认后才制作；不跳过确认直接开工。",
+        "data": {
+          "mode": "co-creation",
+          "authority": "user",
+          "requires_user_confirmation": true
+        }
+      },
+      {
+        "step": "candidate-scan",
+        "decision": "library-candidates",
+        "detail": "按内容类型 ending-cta 扫描 6 张候选卡：可用 6 张。",
+        "data": {
+          "content_type": "ending-cta",
+          "considered": 6,
+          "eligible": [
+            {
+              "card": "outro-group-photo-launch",
+              "role": "preferred",
+              "score": 100,
+              "style_key": "outro-group-photo-launch"
+            },
+            {
+              "card": "logo-shrink-wordmark-lockup",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "logo-shrink-wordmark-lockup"
+            },
+            {
+              "card": "ui-to-brand-morph",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "icon-flip-bloom"
+            },
+            {
+              "card": "ui-strip-away-outro",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "ui-strip-away-outro"
+            },
+            {
+              "card": "grain-dissolve",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "grain-dissolve"
+            },
+            {
+              "card": "neon-triple-marquee",
+              "role": "alternative",
+              "score": 72,
+              "style_key": "neon-triple-marquee"
+            }
+          ],
+          "excluded": [],
+          "used": []
+        }
+      },
+      {
+        "step": "selection",
+        "decision": "library",
+        "detail": "选卡 outro-group-photo-launch（style outro-group-photo-launch，能量 峰值（全片最高点））；首选卡：元素合影组装 → 铅印字标砸落（4.8s、峰值），Ink Press 第 10 行锚点。",
+        "data": {
+          "card": "outro-group-photo-launch",
+          "category": "outro",
+          "style_key": "outro-group-photo-launch",
+          "role": "preferred",
+          "score": 100,
+          "energy": {
+            "raw": "峰值（全片最高点）",
+            "level": "peak",
+            "score": 1,
+            "shape": null,
+            "from": null,
+            "to": null,
+            "curve": false,
+            "variant_key": null,
+            "variant_raw": null
+          },
+          "energy_target": null,
+          "already_used": false
+        }
+      },
+      {
+        "step": "gate",
+        "decision": "user_confirmed",
+        "detail": "共同创作：用户已在\"分镜确认（制作放行）\"确认（request.confirmed=true），进入阶段 4 素材采集与制作。",
+        "data": {
+          "gate": "分镜确认（制作放行）",
+          "production_allowed": true
+        }
+      }
+    ],
+    "requirements": {
+      "mode": "co-creation",
+      "user_confirmation_required": false,
+      "confirmation_gate": "分镜确认（制作放行）",
+      "design_spec_must_document": [
+        "能量曲线与帧级时间轴（阶段3）",
+        "镜头卡 → 参考实现 demo TSX 的映射"
+      ],
+      "self_created_allowed": true,
+      "awaiting": false,
+      "template_locked": false
+    }
+  },
+  "rejections": {
+    "template_swap_rejected": {
+      "ok": false,
+      "code": "TEMPLATE_CARD_LOCKED",
+      "message": "模板 slot 1 锁定为 \"brand-ink-open\"（brand-ink-open）；不能替换成别的卡。",
+      "details": {
+        "slot": 1,
+        "card": "brand-ink-open",
+        "cause": "STYLE_KEY_NOT_FOUND"
+      }
+    },
+    "template_self_created_rejected": {
+      "ok": false,
+      "code": "TEMPLATE_MODE_LOCKED",
+      "message": "模板复刻模式不允许新写镜头：Ink Press 的 12 个 slot 已锁定卡片，只换素材/文案/坐标。",
+      "details": {
+        "mode": "template",
+        "remedy": "改用 autonomous 或 co-creation 模式，或在模板 slot 内换卡（需同步改 template/TEMPLATE.md）。"
+      }
+    },
+    "template_bad_slot": {
+      "ok": false,
+      "code": "TEMPLATE_SLOT_NOT_FOUND",
+      "message": "Ink Press has no template slot 99 (valid: 1–12)",
+      "details": {
+        "slot": 99,
+        "valid_slots": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    }
+  }
+}

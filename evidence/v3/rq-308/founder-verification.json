@@ -1,0 +1,8 @@
+{
+  "schema": "armywan.founder-verification-ledger.v1",
+  "quest": "RQ-308",
+  "status": "UNVERIFIED",
+  "real_device_verified": false,
+  "records": [],
+  "note": "Founder real-device verification has NOT been performed. This ledger must stay empty until the founder tests the draft in JianYing Pro on Windows and records the result."
+}

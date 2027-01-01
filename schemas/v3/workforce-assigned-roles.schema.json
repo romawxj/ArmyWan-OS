@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/workforce-assigned-roles.schema.json",
+  "title": "ArmyWan workforce assigned_roles and policy (RQ-310)",
+  "description": "Validates the additive top-level assigned_roles map and assigned_roles_policy in integrations/dsh-settings/model-registry.yaml. All roles are staging-only: production_available=false and production_available_roles=[]. A role is displayed as available only when its model is runtime_verified, status has no UNVALIDATED token, production_available=true and the role is listed in production_available_roles. UNVALIDATED models are never assigned and never shown as available. Producer is media-only (never planning/review/judging). Researcher has no validated cheap model (model=null, available=false).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assigned_roles", "assigned_roles_policy"],
+  "properties": {
+    "assigned_roles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["steward", "engineer", "researcher", "screenwriter", "producer", "qa", "accountant"],
+      "properties": {
+        "steward": { "$ref": "#/$defs/steward" },
+        "engineer": { "$ref": "#/$defs/engineer" },
+        "researcher": { "$ref": "#/$defs/researcher" },
+        "screenwriter": { "$ref": "#/$defs/screenwriter" },
+        "producer": { "$ref": "#/$defs/producer" },
+        "qa": { "$ref": "#/$defs/qa" },
+        "accountant": { "$ref": "#/$defs/accountant" }
+      }
+    },
+    "assigned_roles_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "status", "assigned_at", "source", "dimensions", "difficulty_tiers", "availability_rule", "unvalidated_models_never_available", "production_available_roles", "trial_evidence_dir", "trial_evidence_kind", "real_provider_trials_completed", "real_provider_trial_requirement", "advisor_default", "advisor_allowed_triggers", "advisor_registry", "baseline_role_assignments_preserved", "note"],
+      "properties": {
+        "schema": { "const": "armywan.assigned-roles-policy.v1" },
+        "status": { "const": "STAGING_ASSIGNMENTS_NOT_RELEASED" },
+        "assigned_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "source": { "type": "string", "minLength": 4 },
+        "dimensions": { "type": "array", "minItems": 2, "items": { "enum": ["difficulty", "modality"] }, "uniqueItems": true },
+        "difficulty_tiers": { "type": "array", "minItems": 4, "items": { "enum": ["strong", "mid", "media_specialist", "deterministic_first"] }, "uniqueItems": true },
+        "availability_rule": { "type": "string", "minLength": 20 },
+        "unvalidated_models_never_available": { "const": true },
+        "production_available_roles": { "type": "array", "maxItems": 0, "items": { "enum": ["steward", "engineer", "researcher", "screenwriter", "producer", "qa", "accountant"] } },
+        "trial_evidence_dir": { "const": "evidence/v3/rq-310/trials" },
+        "trial_evidence_kind": { "const": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING" },
+        "real_provider_trials_completed": { "const": false },
+        "real_provider_trial_requirement": { "type": "string", "minLength": 20 },
+        "advisor_default": { "const": "off" },
+        "advisor_allowed_triggers": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "enum": ["founder_request", "qa_conditional_pass"] }, "uniqueItems": true },
+        "advisor_registry": { "const": "packages/workforce/advisors/registry.yaml" },
+        "baseline_role_assignments_preserved": { "const": true },
+        "note": { "type": "string", "minLength": 20 }
+      }
+    }
+  },
+  "$defs": {
+    "roleBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "profile", "modality", "difficulty", "model", "required_capabilities", "routing", "constraints", "advisor_default", "trial_evidence", "trial_evidence_kind", "binding_status", "production_available"],
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "profile": { "type": "string", "pattern": "^roles/profiles/[a-z]+\\.md$" },
+        "modality": { "enum": ["text_reasoning", "media", "hybrid_deterministic_text"] },
+        "difficulty": { "enum": ["strong", "mid", "media_specialist", "deterministic_first"] },
+        "model": { "type": ["string", "null"] },
+        "required_capabilities": { "type": "array", "minItems": 1, "items": { "enum": ["text", "tool_call", "structured_output", "video_generation"] }, "uniqueItems": true },
+        "routing": { "$ref": "#/$defs/routing" },
+        "constraints": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 4 }, "uniqueItems": true },
+        "advisor_default": { "const": "off" },
+        "trial_evidence": { "type": "string", "pattern": "^evidence/v3/rq-310/trials/[a-z]+\\.json$" },
+        "trial_evidence_kind": { "const": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING" },
+        "binding_status": { "const": "STAGING_VERIFIED_NOT_RELEASED" },
+        "production_available": { "const": false },
+        "allowed_categories": { "type": "array", "items": { "const": "video" }, "minItems": 1, "maxItems": 1 },
+        "disallowed_capabilities": { "type": "array", "items": { "enum": ["function_calling", "structured_output"] } },
+        "planning_allowed": { "const": false },
+        "review_allowed": { "const": false },
+        "judging_allowed": { "const": false },
+        "budget_gate_required_for_paid": { "const": true },
+        "cost_status": { "const": "NOT_CONFIRMED" },
+        "deterministic_first": { "const": true },
+        "deterministic_checks": { "type": "array", "minItems": 4, "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy"],
+      "properties": {
+        "strategy": { "enum": ["single_strong_model", "single_mid_model", "cheap_first_escalate_on_failure", "local_free_first_then_budget_gated_paid", "deterministic_checks_then_independent_text_judge"] },
+        "note": { "type": "string", "minLength": 8 },
+        "long_context": { "type": "boolean" },
+        "context_window_tier": { "enum": ["long"] },
+        "cheap_extraction": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target_tier", "model", "status", "available", "escalate_on"],
+          "properties": {
+            "target_tier": { "const": "cheap" },
+            "model": { "type": "null" },
+            "status": { "const": "UNVALIDATED" },
+            "available": { "const": false },
+            "escalate_on": { "type": "array", "minItems": 1, "items": { "enum": ["schema_invalid", "citation_missing", "low_confidence"] }, "uniqueItems": true }
+          }
+        },
+        "synthesis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["target_tier", "model"],
+          "properties": { "target_tier": { "const": "strong" }, "model": { "type": "string", "minLength": 2 } }
+        },
+        "local_free_channels": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 2 }, "uniqueItems": true },
+        "paid_video_model": { "type": "string", "minLength": 2 },
+        "unvalidated_media_gaps": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["modality", "model", "status", "available"],
+            "properties": {
+              "modality": { "enum": ["image_generation", "speech_generation"] },
+              "model": { "type": "null" },
+              "status": { "const": "UNVALIDATED" },
+              "available": { "const": false }
+            }
+          }
+        },
+        "text_final_judge_model": { "type": "string", "minLength": 2 },
+        "judge_must_be_independent_from_maker": { "const": true }
+      }
+    },
+    "steward": {
+      "allOf": [
+        { "$ref": "#/$defs/roleBase" },
+        { "properties": { "profile": { "const": "roles/profiles/steward.md" }, "difficulty": { "const": "strong" }, "modality": { "const": "text_reasoning" }, "model": { "const": "deepseek-v4.1-flash-1214" }, "required_capabilities": { "const": ["text", "tool_call", "structured_output"] }, "trial_evidence": { "const": "evidence/v3/rq-310/trials/steward.json" }, "routing": { "properties": { "strategy": { "const": "single_strong_model" } } } } },
+        { "required": ["title", "profile", "modality", "difficulty", "model", "required_capabilities", "routing", "constraints", "advisor_default", "trial_evidence", "trial_evidence_kind", "binding_status", "production_available"] }
+      ]
+    },
+    "engineer": {
+      "allOf": [
+        { "$ref": "#/$defs/roleBase" },
+        { "properties": { "profile": { "const": "roles/profiles/engineer.md" }, "difficulty": { "const": "strong" }, "modality": { "const": "text_reasoning" }, "model": { "const": "deepseek-v4.1-flash-1214" }, "required_capabilities": { "const": ["text", "tool_call", "structured_output"] }, "trial_evidence": { "const": "evidence/v3/rq-310/trials/engineer.json" }, "routing": { "properties": { "strategy": { "const": "single_strong_model" } } } } },
+        { "required": ["title", "profile", "modality", "difficulty", "model", "required_capabilities", "routing", "constraints", "advisor_default", "trial_evidence", "trial_evidence_kind", "binding_status", "production_available"] }
+      ]
+    },
+    "researcher": {
+      "allOf": [
+        { "$ref": "#/$defs/roleBase" },
+        { "properties": { "profile": { "const": "roles/profiles/researcher.md" }, "difficulty": { "const": "mid" }, "modality": { "const": "text_reasoning" }, "model": { "const": "deepseek-v4.1-flash-1214" }, "required_capabilities": { "const": ["text", "structured_output"] }, "trial_evidence": { "const": "evidence/v3/rq-310/trials/researcher.json" }, "routing": { "required": ["strategy", "cheap_extraction", "synthesis"], "properties": { "strategy": { "const": "cheap_first_escalate_on_failure" } } } } },
+        { "required": ["title", "profile", "modality", "difficulty", "model", "required_capabilities", "routing", "constraints", "advisor_default", "trial_evidence", "trial_evidence_kind", "binding_status", "production_available"] }
+      ]
+    },
+    "screenwriter": {
+      "allOf": [
+        { "$ref": "#/$defs/roleBase" },
+        { "properties": { "profile": { "const": "roles/profiles/screenwriter.md" }, "difficulty": { "const": "mid" }, "modality": { "const": "text_reasoning" }, "model": { "const": "deepseek-v4.1-flash-1214" }, "required_capabilities": { "const": ["text", "structured_output"] }, "trial_evidence": { "const": "evidence/v3/rq-310/trials/screenwriter.json" }, "routing": { "properties": { "strategy": { "const": "single_mid_model" } } } } },
+        { "required": ["title", "profile", "modality", "difficulty", "model", "required_capabilities", "routing", "constraints", "advisor_default", "trial_evidence", "trial_evidence_kind", "binding_status", "production_available"] }
+      ]
+    },
+    "producer": {
+      "allOf": [
+        { "$ref": "#/$defs/roleBase" },
+        { "properties": { "profile": { "const": "roles/profiles/producer.md" }, "difficulty": { "const": "media_specialist" }, "modality": { "const": "media" }, "model": { "const": "happywan" }, "required_capabilities": { "const": ["video_generation"] }, "allowed_categories": { "const": ["video"] }, "disallowed_capabilities": { "type": "array", "minItems": 2, "items": { "enum": ["function_calling", "structured_output"] }, "uniqueItems": true }, "trial_evidence": { "const": "evidence/v3/rq-310/trials/producer.json" }, "routing": { "required": ["strategy", "local_free_channels", "paid_video_model", "unvalidated_media_gaps"], "properties": { "strategy": { "const": "local_free_first_then_budget_gated_paid" }, "paid_video_model": { "const": "happywan" } } } } },
+        {
+          "required": ["title", "profile", "modality", "difficulty", "model", "allowed_categories", "required_capabilities", "disallowed_capabilities", "routing", "planning_allowed", "review_allowed", "judging_allowed", "budget_gate_required_for_paid", "cost_status", "constraints", "advisor_default", "trial_evidence", "trial_evidence_kind", "binding_status", "production_available"],
+          "properties": { "planning_allowed": { "const": false }, "review_allowed": { "const": false }, "judging_allowed": { "const": false }, "budget_gate_required_for_paid": { "const": true }, "cost_status": { "const": "NOT_CONFIRMED" } }
+        }
+      ]
+    },
+    "qa": {
+      "allOf": [
+        { "$ref": "#/$defs/roleBase" },
+        { "properties": { "profile": { "const": "roles/profiles/qa.md" }, "difficulty": { "const": "deterministic_first" }, "modality": { "const": "hybrid_deterministic_text" }, "model": { "const": "deepseek-v4.1-flash-1214" }, "required_capabilities": { "const": ["text", "structured_output"] }, "trial_evidence": { "const": "evidence/v3/rq-310/trials/qa.json" }, "deterministic_first": { "const": true }, "routing": { "required": ["strategy", "text_final_judge_model", "judge_must_be_independent_from_maker"], "properties": { "strategy": { "const": "deterministic_checks_then_independent_text_judge" }, "text_final_judge_model": { "const": "deepseek-v4.1-flash-1214" }, "judge_must_be_independent_from_maker": { "const": true } } } } },
+        { "required": ["title", "profile", "modality", "difficulty", "model", "required_capabilities", "deterministic_first", "deterministic_checks", "routing", "constraints", "advisor_default", "trial_evidence", "trial_evidence_kind", "binding_status", "production_available"], "properties": { "deterministic_checks": { "allOf": [{ "contains": { "const": "ffprobe" } }, { "contains": { "const": "frame_sampling" } }, { "contains": { "const": "audio_loudness" } }, { "contains": { "const": "subtitle_coverage" } }, { "contains": { "const": "schema_validation" } }] } } }
+      ]
+    },
+    "accountant": {
+      "allOf": [
+        { "$ref": "#/$defs/roleBase" },
+        { "properties": { "profile": { "const": "roles/profiles/accountant.md" }, "difficulty": { "const": "strong" }, "modality": { "const": "text_reasoning" }, "model": { "const": "deepseek-v4.1-flash-1214" }, "required_capabilities": { "const": ["text", "structured_output"] }, "trial_evidence": { "const": "evidence/v3/rq-310/trials/accountant.json" }, "routing": { "properties": { "strategy": { "const": "single_strong_model" } } } } },
+        { "required": ["title", "profile", "modality", "difficulty", "model", "required_capabilities", "routing", "constraints", "advisor_default", "trial_evidence", "trial_evidence_kind", "binding_status", "production_available"] }
+      ]
+    }
+  }
+}

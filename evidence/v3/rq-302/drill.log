@@ -1,0 +1,13 @@
+﻿[start] RQ-302 research drill · topic="智能睡眠抱枕：七类知识源内容证据简报"
+[step] load policy + channel switches (14.08 ms)
+[step] write synthetic fixture corpus (0.034 ms)
+[step] pass 1: 7-channel read-only discovery + read (24.676 ms)
+[step] attempt 2 platform write actions + 1 credential param (must be refused) (6.65 ms)
+[step] build brief: evidence + auto-downgraded hypotheses (114.321 ms)
+[step] register brief in 7-category knowledge-source registry (33.593 ms)
+[step] portal state: channels + fresh brief (21.276 ms)
+[step] pass 2: identical read-only calls reuse cache (0 adapter calls) (27.334 ms)
+[step] freshness probe at now + 40d: expired reminders without mutating state (36.319 ms)
+[done] ok=true checks=58/58 elapsed_ms=320
+[evidence] evidence/v3/rq-302/drill-result.json
+

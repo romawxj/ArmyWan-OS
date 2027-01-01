@@ -1,0 +1,82 @@
+# RQ-310 advisor skills registry.
+# Advisors are DEFAULT OFF. They load only when the founder explicitly names an
+# advisor in the current request, or when QA returns CONDITIONAL_PASS. They are
+# advisory only and can never approve release.
+schema: armywan.advisor-registry.v1
+default: "off"
+default_when_unspecified: "off"
+release_approval: false
+
+load_only_on_triggers:
+  - founder_request
+  - qa_conditional_pass
+
+triggers:
+  founder_request:
+    description: "Founder (the user) explicitly names an advisor or asks for that advisor's review in the current request."
+    explicit_user_intent_required: true
+    requires_named_advisor: true
+  qa_conditional_pass:
+    description: "QA returns CONDITIONAL_PASS (conditional pass); advisors may be consulted once to help resolve the named conditions."
+    explicit_user_intent_required: false
+    requires_named_advisor: false
+
+forbidden_triggers:
+  - routine_default
+  - title_or_role_match
+  - model_self_invocation
+  - budget_pressure
+  - deadline_pressure
+  - qa_pass
+  - qa_fail
+  - founder_silence_or_absence
+
+advisors:
+  - id: review-film
+    name: "电影评审顾问"
+    skill: advisors/review-film/SKILL.md
+    focus: "电影感：故事结构、节奏、镜头语言、画面与声音风格的一致性审片意见"
+    base: "agency-agents/design/design-visual-storyteller.md"
+    triggers:
+      - founder_request
+      - qa_conditional_pass
+    allowed_qa_verdicts:
+      - CONDITIONAL_PASS
+    max_rounds: 1
+    output_contract: "findings[] (severity, scene_or_shot, issue, evidence, suggestion) + top_3 + advisory_only=true + release_approval=false"
+    not_allowed:
+      - "release approval"
+      - "rewriting the deliverable or editing the timeline"
+      - "replacing QA verdicts"
+  - id: review-positioning
+    name: "定位评审顾问"
+    skill: advisors/review-positioning/SKILL.md
+    focus: "定位与受众：价值主张、目标受众、差异点、平台/渠道匹配与商业表达的一致性"
+    base: "agency-agents/marketing/marketing-content-creator.md"
+    triggers:
+      - founder_request
+      - qa_conditional_pass
+    allowed_qa_verdicts:
+      - CONDITIONAL_PASS
+    max_rounds: 1
+    output_contract: "findings[] (severity, audience_or_claim, issue, evidence, suggestion) + top_3 + advisory_only=true + release_approval=false"
+    not_allowed:
+      - "release approval"
+      - "rewriting the deliverable or editing the timeline"
+      - "replacing QA verdicts"
+  - id: review-tech
+    name: "技术评审顾问"
+    skill: advisors/review-tech/SKILL.md
+    focus: "技术方案：架构选择、接口/数据契约、失败与恢复路径、测试与可维护性风险"
+    base: "agency-agents/engineering/engineering-software-architect.md"
+    triggers:
+      - founder_request
+      - qa_conditional_pass
+    allowed_qa_verdicts:
+      - CONDITIONAL_PASS
+    max_rounds: 1
+    output_contract: "findings[] (severity, component_or_contract, issue, evidence, suggestion) + top_3 + advisory_only=true + release_approval=false"
+    not_allowed:
+      - "release approval"
+      - "writing code or changing the deliverable"
+      - "replacing QA verdicts"

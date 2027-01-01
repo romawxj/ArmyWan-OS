@@ -1,0 +1,1419 @@
+{
+  "schema": "armywan.shot-storyboard.v1",
+  "idea": "给一款 AI 会议纪要硬件做 30 秒发布片",
+  "mode": "template",
+  "mode_label": "模板复刻（Ink Press）",
+  "decision_authority": "template-anchor",
+  "status": "ready",
+  "production_allowed": true,
+  "storyboard_shots": 6,
+  "all_library_hits": true,
+  "library_hits": "6/6",
+  "self_created_shots": 0,
+  "total_seconds": 36.2,
+  "total_frames": 1085,
+  "timing_note": "Ink Press 全片 1085f@30fps=36.2s；本表取 6 个模板 beat（slot 1, 2, 3, 4, 8, 12），前两镜共享 block 1；完整 10 block / 12 slot 见 describeTemplate()。",
+  "shots": [
+    {
+      "index": 1,
+      "purpose": "品牌开场 · 墨线描画 + 字标压印开场 → dashboard 全景 → 聚光主角卡",
+      "content_type": "hook-open",
+      "content_type_label": "开场钩子",
+      "energy_target": 0.2,
+      "proposed_seconds": 7.3,
+      "proposed_frames": 220,
+      "timing": {
+        "block": 1,
+        "start_frame": 0,
+        "end_frame": 220,
+        "seconds": 7.3,
+        "shared_block": true
+      },
+      "card": "brand-ink-open",
+      "style_key": "brand-ink-open",
+      "sample_url": "./media/brand-ink-open.mp4?v=1790980736778",
+      "energy": {
+        "raw": "低（起步位，为后续镜头留爬升空间）",
+        "level": "low",
+        "score": 0.2,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library",
+      "selection": {
+        "decision": "library",
+        "status": "ready",
+        "production_allowed": true,
+        "selected_card": "brand-ink-open",
+        "style_key": "brand-ink-open",
+        "sample_url": "./media/brand-ink-open.mp4?v=1790980736778",
+        "reference_paths": [
+          "demos/typography/brand-ink-open/BrandInkOpen.tsx"
+        ],
+        "reference_links": [
+          {
+            "path": "demos/typography/brand-ink-open/BrandInkOpen.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/typography/brand-ink-open/BrandInkOpen.tsx"
+          }
+        ],
+        "energy": {
+          "raw": "低（起步位，为后续镜头留爬升空间）",
+          "level": "low",
+          "score": 0.2,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "why": "Ink Press slot 1（block 1，0–220f，7.3s）锚定 \"brand-ink-open\"；模板复刻不改卡。",
+        "backup": null,
+        "candidates": [
+          {
+            "card": "brand-ink-open",
+            "role": "preferred",
+            "score": 100,
+            "eligible": true,
+            "why": "Ink Press slot 1（block 1，0–220f，7.3s）锚定 \"brand-ink-open\"；模板复刻不改卡。",
+            "style_key": "brand-ink-open",
+            "energy": {
+              "raw": "低（起步位，为后续镜头留爬升空间）",
+              "level": "low",
+              "score": 0.2,
+              "shape": null,
+              "from": null,
+              "to": null,
+              "curve": false,
+              "variant_key": null,
+              "variant_raw": null
+            },
+            "already_used": false
+          }
+        ],
+        "decision_log": [
+          {
+            "step": "content-type",
+            "decision": "resolved",
+            "detail": "内容类型 hook-open（开场钩子）：开场 0–3 秒抓住注意力，把品牌或主张先钉在屏幕上；能量低，给后面的爬升留空间。",
+            "data": {
+              "content_type": "hook-open",
+              "label": "开场钩子",
+              "input": "hook-open"
+            }
+          },
+          {
+            "step": "mode-gate",
+            "decision": "template",
+            "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "mode": "template",
+              "authority": "template-anchor",
+              "requires_user_confirmation": false
+            }
+          },
+          {
+            "step": "template-anchor",
+            "decision": "locked",
+            "detail": "模板复刻：Ink Press block 1 / slot 1 → brand-ink-open（0–220f，7.3s，live/SceneOpen.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "block": 1,
+              "slot": 1,
+              "card": "brand-ink-open",
+              "frames": [
+                0,
+                220
+              ],
+              "scene": "live/SceneOpen.tsx"
+            }
+          },
+          {
+            "step": "selection",
+            "decision": "library",
+            "detail": "锁定模板锚点 brand-ink-open（style brand-ink-open，能量 低（起步位，为后续镜头留爬升空间））。",
+            "data": {
+              "card": "brand-ink-open",
+              "style_key": "brand-ink-open"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "purpose": "品牌开场 · 墨线描画 + 字标压印开场 → dashboard 全景 → 聚光主角卡",
+      "content_type": "product-hero",
+      "content_type_label": "产品特写",
+      "energy_target": 0.55,
+      "proposed_seconds": 7.3,
+      "proposed_frames": 220,
+      "timing": {
+        "block": 1,
+        "start_frame": 0,
+        "end_frame": 220,
+        "seconds": 7.3,
+        "shared_block": true
+      },
+      "card": "spotlight-hero-card",
+      "style_key": "spotlight-hero-card",
+      "sample_url": "./media/spotlight-hero-card.mp4?v=1790980736873",
+      "energy": {
+        "raw": "中（质感最高的一镜，节奏慢而稳）",
+        "level": "mid",
+        "score": 0.55,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library",
+      "selection": {
+        "decision": "library",
+        "status": "ready",
+        "production_allowed": true,
+        "selected_card": "spotlight-hero-card",
+        "style_key": "spotlight-hero-card",
+        "sample_url": "./media/spotlight-hero-card.mp4?v=1790980736873",
+        "reference_paths": [
+          "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx"
+        ],
+        "reference_links": [
+          {
+            "path": "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx"
+          }
+        ],
+        "energy": {
+          "raw": "中（质感最高的一镜，节奏慢而稳）",
+          "level": "mid",
+          "score": 0.55,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "why": "Ink Press slot 2（block 1，0–220f，7.3s）锚定 \"spotlight-hero-card\"；模板复刻不改卡。",
+        "backup": null,
+        "candidates": [
+          {
+            "card": "spotlight-hero-card",
+            "role": "preferred",
+            "score": 100,
+            "eligible": true,
+            "why": "Ink Press slot 2（block 1，0–220f，7.3s）锚定 \"spotlight-hero-card\"；模板复刻不改卡。",
+            "style_key": "spotlight-hero-card",
+            "energy": {
+              "raw": "中（质感最高的一镜，节奏慢而稳）",
+              "level": "mid",
+              "score": 0.55,
+              "shape": null,
+              "from": null,
+              "to": null,
+              "curve": false,
+              "variant_key": null,
+              "variant_raw": null
+            },
+            "already_used": false
+          }
+        ],
+        "decision_log": [
+          {
+            "step": "content-type",
+            "decision": "resolved",
+            "detail": "内容类型 product-hero（产品特写）：主角产品第一次清晰、体面地亮相：给足可读性，镜头的荣誉归产品。",
+            "data": {
+              "content_type": "product-hero",
+              "label": "产品特写",
+              "input": "product-hero"
+            }
+          },
+          {
+            "step": "mode-gate",
+            "decision": "template",
+            "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "mode": "template",
+              "authority": "template-anchor",
+              "requires_user_confirmation": false
+            }
+          },
+          {
+            "step": "template-anchor",
+            "decision": "locked",
+            "detail": "模板复刻：Ink Press block 1 / slot 2 → spotlight-hero-card（0–220f，7.3s，live/SceneOpen.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "block": 1,
+              "slot": 2,
+              "card": "spotlight-hero-card",
+              "frames": [
+                0,
+                220
+              ],
+              "scene": "live/SceneOpen.tsx"
+            }
+          },
+          {
+            "step": "selection",
+            "decision": "library",
+            "detail": "锁定模板锚点 spotlight-hero-card（style spotlight-hero-card，能量 中（质感最高的一镜，节奏慢而稳））。",
+            "data": {
+              "card": "spotlight-hero-card",
+              "style_key": "spotlight-hero-card"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "purpose": "字卡① · 字卡呼吸位 ①",
+      "content_type": "selling-point-caption",
+      "content_type_label": "卖点字幕卡",
+      "energy_target": 0.2,
+      "proposed_seconds": 1.8,
+      "proposed_frames": 55,
+      "timing": {
+        "block": 2,
+        "start_frame": 220,
+        "end_frame": 275,
+        "seconds": 1.8,
+        "shared_block": false
+      },
+      "card": "paper-title-card",
+      "style_key": "paper-title-card",
+      "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+      "energy": {
+        "raw": "低（呼吸位，隔开两段高能镜头）",
+        "level": "low",
+        "score": 0.2,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library",
+      "selection": {
+        "decision": "library",
+        "status": "ready",
+        "production_allowed": true,
+        "selected_card": "paper-title-card",
+        "style_key": "paper-title-card",
+        "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+        "reference_paths": [
+          "demos/typography/paper-title-card/PaperTitleCard.tsx"
+        ],
+        "reference_links": [
+          {
+            "path": "demos/typography/paper-title-card/PaperTitleCard.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/typography/paper-title-card/PaperTitleCard.tsx"
+          }
+        ],
+        "energy": {
+          "raw": "低（呼吸位，隔开两段高能镜头）",
+          "level": "low",
+          "score": 0.2,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "why": "Ink Press slot 3（block 2，220–275f，1.8s）锚定 \"paper-title-card\"；模板复刻不改卡。",
+        "backup": null,
+        "candidates": [
+          {
+            "card": "paper-title-card",
+            "role": "preferred",
+            "score": 100,
+            "eligible": true,
+            "why": "Ink Press slot 3（block 2，220–275f，1.8s）锚定 \"paper-title-card\"；模板复刻不改卡。",
+            "style_key": "paper-title-card",
+            "energy": {
+              "raw": "低（呼吸位，隔开两段高能镜头）",
+              "level": "low",
+              "score": 0.2,
+              "shape": null,
+              "from": null,
+              "to": null,
+              "curve": false,
+              "variant_key": null,
+              "variant_raw": null
+            },
+            "already_used": false
+          }
+        ],
+        "decision_log": [
+          {
+            "step": "content-type",
+            "decision": "resolved",
+            "detail": "内容类型 selling-point-caption（卖点字幕卡）：把一句卖点钉进观众脑子里；低能量呼吸位，或自带时间性的短字幕卡。",
+            "data": {
+              "content_type": "selling-point-caption",
+              "label": "卖点字幕卡",
+              "input": "selling-point-caption"
+            }
+          },
+          {
+            "step": "mode-gate",
+            "decision": "template",
+            "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "mode": "template",
+              "authority": "template-anchor",
+              "requires_user_confirmation": false
+            }
+          },
+          {
+            "step": "template-anchor",
+            "decision": "locked",
+            "detail": "模板复刻：Ink Press block 2 / slot 3 → paper-title-card（220–275f，1.8s，PaperTitleCard）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "block": 2,
+              "slot": 3,
+              "card": "paper-title-card",
+              "frames": [
+                220,
+                275
+              ],
+              "scene": "PaperTitleCard"
+            }
+          },
+          {
+            "step": "selection",
+            "decision": "library",
+            "detail": "锁定模板锚点 paper-title-card（style paper-title-card，能量 低（呼吸位，隔开两段高能镜头））。",
+            "data": {
+              "card": "paper-title-card",
+              "style_key": "paper-title-card"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "purpose": "功能阵列 · 牌堆特写环绕 → 发牌飞入网格 → 滚动 → 搜索打字 → 筛选 → 点击推近",
+      "content_type": "feature-list",
+      "content_type_label": "功能阵列",
+      "energy_target": 0.9,
+      "proposed_seconds": 6.3,
+      "proposed_frames": 190,
+      "timing": {
+        "block": 3,
+        "start_frame": 275,
+        "end_frame": 465,
+        "seconds": 6.3,
+        "shared_block": true
+      },
+      "card": "deck-deal-flyin",
+      "style_key": "deck-deal-flyin",
+      "sample_url": "./media/deck-deal-flyin.mp4?v=1790980736797",
+      "energy": {
+        "raw": "高（节奏爬升段主力，不放开场第一镜）",
+        "level": "high",
+        "score": 0.9,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library",
+      "selection": {
+        "decision": "library",
+        "status": "ready",
+        "production_allowed": true,
+        "selected_card": "deck-deal-flyin",
+        "style_key": "deck-deal-flyin",
+        "sample_url": "./media/deck-deal-flyin.mp4?v=1790980736797",
+        "reference_paths": [
+          "demos/ui-entrance/deck-deal-flyin/DeckDealFlyin.tsx"
+        ],
+        "reference_links": [
+          {
+            "path": "demos/ui-entrance/deck-deal-flyin/DeckDealFlyin.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/ui-entrance/deck-deal-flyin/DeckDealFlyin.tsx"
+          }
+        ],
+        "energy": {
+          "raw": "高（节奏爬升段主力，不放开场第一镜）",
+          "level": "high",
+          "score": 0.9,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "why": "Ink Press slot 4（block 3，275–465f，6.3s）锚定 \"deck-deal-flyin\"；模板复刻不改卡。",
+        "backup": null,
+        "candidates": [
+          {
+            "card": "deck-deal-flyin",
+            "role": "preferred",
+            "score": 100,
+            "eligible": true,
+            "why": "Ink Press slot 4（block 3，275–465f，6.3s）锚定 \"deck-deal-flyin\"；模板复刻不改卡。",
+            "style_key": "deck-deal-flyin",
+            "energy": {
+              "raw": "高（节奏爬升段主力，不放开场第一镜）",
+              "level": "high",
+              "score": 0.9,
+              "shape": null,
+              "from": null,
+              "to": null,
+              "curve": false,
+              "variant_key": null,
+              "variant_raw": null
+            },
+            "already_used": false
+          }
+        ],
+        "decision_log": [
+          {
+            "step": "content-type",
+            "decision": "resolved",
+            "detail": "内容类型 feature-list（功能阵列）：把 N 个功能/卖点铺成一屏阵列：看清楚\"有这么多\"，又不能让观众读不过来。",
+            "data": {
+              "content_type": "feature-list",
+              "label": "功能阵列",
+              "input": "feature-list"
+            }
+          },
+          {
+            "step": "mode-gate",
+            "decision": "template",
+            "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "mode": "template",
+              "authority": "template-anchor",
+              "requires_user_confirmation": false
+            }
+          },
+          {
+            "step": "template-anchor",
+            "decision": "locked",
+            "detail": "模板复刻：Ink Press block 3 / slot 4 → deck-deal-flyin（275–465f，6.3s，live/SceneFlyIn.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "block": 3,
+              "slot": 4,
+              "card": "deck-deal-flyin",
+              "frames": [
+                275,
+                465
+              ],
+              "scene": "live/SceneFlyIn.tsx"
+            }
+          },
+          {
+            "step": "selection",
+            "decision": "library",
+            "detail": "锁定模板锚点 deck-deal-flyin（style deck-deal-flyin，能量 高（节奏爬升段主力，不放开场第一镜））。",
+            "data": {
+              "card": "deck-deal-flyin",
+              "style_key": "deck-deal-flyin"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "purpose": "证据阵列 · 论文雷达列表堆叠压入 + 计数器",
+      "content_type": "feature-list",
+      "content_type_label": "功能阵列",
+      "energy_target": 0.55,
+      "proposed_seconds": 3.5,
+      "proposed_frames": 105,
+      "timing": {
+        "block": 6,
+        "start_frame": 620,
+        "end_frame": 725,
+        "seconds": 3.5,
+        "shared_block": false
+      },
+      "card": "list-stack-press",
+      "style_key": "list-stack-press",
+      "sample_url": "./media/list-stack-press.mp4?v=1790980736829",
+      "energy": {
+        "raw": "中",
+        "level": "mid",
+        "score": 0.55,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library",
+      "selection": {
+        "decision": "library",
+        "status": "ready",
+        "production_allowed": true,
+        "selected_card": "list-stack-press",
+        "style_key": "list-stack-press",
+        "sample_url": "./media/list-stack-press.mp4?v=1790980736829",
+        "reference_paths": [
+          "demos/ui-entrance/list-stack-press/ListStackPress.tsx"
+        ],
+        "reference_links": [
+          {
+            "path": "demos/ui-entrance/list-stack-press/ListStackPress.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/ui-entrance/list-stack-press/ListStackPress.tsx"
+          }
+        ],
+        "energy": {
+          "raw": "中",
+          "level": "mid",
+          "score": 0.55,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "why": "Ink Press slot 8（block 6，620–725f，3.5s）锚定 \"list-stack-press\"；模板复刻不改卡。",
+        "backup": null,
+        "candidates": [
+          {
+            "card": "list-stack-press",
+            "role": "preferred",
+            "score": 100,
+            "eligible": true,
+            "why": "Ink Press slot 8（block 6，620–725f，3.5s）锚定 \"list-stack-press\"；模板复刻不改卡。",
+            "style_key": "list-stack-press",
+            "energy": {
+              "raw": "中",
+              "level": "mid",
+              "score": 0.55,
+              "shape": null,
+              "from": null,
+              "to": null,
+              "curve": false,
+              "variant_key": null,
+              "variant_raw": null
+            },
+            "already_used": false
+          }
+        ],
+        "decision_log": [
+          {
+            "step": "content-type",
+            "decision": "resolved",
+            "detail": "内容类型 feature-list（功能阵列）：把 N 个功能/卖点铺成一屏阵列：看清楚\"有这么多\"，又不能让观众读不过来。",
+            "data": {
+              "content_type": "feature-list",
+              "label": "功能阵列",
+              "input": "feature-list"
+            }
+          },
+          {
+            "step": "mode-gate",
+            "decision": "template",
+            "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "mode": "template",
+              "authority": "template-anchor",
+              "requires_user_confirmation": false
+            }
+          },
+          {
+            "step": "template-anchor",
+            "decision": "locked",
+            "detail": "模板复刻：Ink Press block 6 / slot 8 → list-stack-press（620–725f，3.5s，live/ScenePapers.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "block": 6,
+              "slot": 8,
+              "card": "list-stack-press",
+              "frames": [
+                620,
+                725
+              ],
+              "scene": "live/ScenePapers.tsx"
+            }
+          },
+          {
+            "step": "selection",
+            "decision": "library",
+            "detail": "锁定模板锚点 list-stack-press（style list-stack-press，能量 中）。",
+            "data": {
+              "card": "list-stack-press",
+              "style_key": "list-stack-press"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "purpose": "结尾峰值 · 虚焦 → 元素合影组装 → 铅印字标砸落 → 1s hold",
+      "content_type": "ending-cta",
+      "content_type_label": "结尾行动卡",
+      "energy_target": 1,
+      "proposed_seconds": 4.8,
+      "proposed_frames": 145,
+      "timing": {
+        "block": 10,
+        "start_frame": 940,
+        "end_frame": 1085,
+        "seconds": 4.8,
+        "shared_block": false
+      },
+      "card": "outro-group-photo-launch",
+      "style_key": "outro-group-photo-launch",
+      "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839",
+      "energy": {
+        "raw": "峰值（全片最高点）",
+        "level": "peak",
+        "score": 1,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library",
+      "selection": {
+        "decision": "library",
+        "status": "ready",
+        "production_allowed": true,
+        "selected_card": "outro-group-photo-launch",
+        "style_key": "outro-group-photo-launch",
+        "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839",
+        "reference_paths": [
+          "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+        ],
+        "reference_links": [
+          {
+            "path": "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx",
+            "url": "https://github.com/Vincentwei1021/video-shotcraft/blob/7c8f06b6720833a48809f2201d8085b78fa4a486/demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+          }
+        ],
+        "energy": {
+          "raw": "峰值（全片最高点）",
+          "level": "peak",
+          "score": 1,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "why": "Ink Press slot 12（block 10，940–1085f，4.8s）锚定 \"outro-group-photo-launch\"；模板复刻不改卡。",
+        "backup": null,
+        "candidates": [
+          {
+            "card": "outro-group-photo-launch",
+            "role": "preferred",
+            "score": 100,
+            "eligible": true,
+            "why": "Ink Press slot 12（block 10，940–1085f，4.8s）锚定 \"outro-group-photo-launch\"；模板复刻不改卡。",
+            "style_key": "outro-group-photo-launch",
+            "energy": {
+              "raw": "峰值（全片最高点）",
+              "level": "peak",
+              "score": 1,
+              "shape": null,
+              "from": null,
+              "to": null,
+              "curve": false,
+              "variant_key": null,
+              "variant_raw": null
+            },
+            "already_used": false
+          }
+        ],
+        "decision_log": [
+          {
+            "step": "content-type",
+            "decision": "resolved",
+            "detail": "内容类型 ending-cta（结尾行动卡）：最后 3–5 秒把全片收到一个峰值：品牌落版 + 一句行动词，字标 hold 足够久。",
+            "data": {
+              "content_type": "ending-cta",
+              "label": "结尾行动卡",
+              "input": "ending-cta"
+            }
+          },
+          {
+            "step": "mode-gate",
+            "decision": "template",
+            "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "mode": "template",
+              "authority": "template-anchor",
+              "requires_user_confirmation": false
+            }
+          },
+          {
+            "step": "template-anchor",
+            "decision": "locked",
+            "detail": "模板复刻：Ink Press block 10 / slot 12 → outro-group-photo-launch（940–1085f，4.8s，live/SceneOutroLive.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+            "data": {
+              "block": 10,
+              "slot": 12,
+              "card": "outro-group-photo-launch",
+              "frames": [
+                940,
+                1085
+              ],
+              "scene": "live/SceneOutroLive.tsx"
+            }
+          },
+          {
+            "step": "selection",
+            "decision": "library",
+            "detail": "锁定模板锚点 outro-group-photo-launch（style outro-group-photo-launch，能量 峰值（全片最高点））。",
+            "data": {
+              "card": "outro-group-photo-launch",
+              "style_key": "outro-group-photo-launch"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "library_sources": [
+    {
+      "shot": 1,
+      "purpose": "品牌开场 · 墨线描画 + 字标压印开场 → dashboard 全景 → 聚光主角卡",
+      "card": "brand-ink-open",
+      "file": "skills/pipelines/shot-library/shots/opening/brand-ink-open.md",
+      "reference_paths": [
+        "demos/typography/brand-ink-open/BrandInkOpen.tsx"
+      ],
+      "style_key": "brand-ink-open",
+      "sample_url": "./media/brand-ink-open.mp4?v=1790980736778",
+      "energy": {
+        "raw": "低（起步位，为后续镜头留爬升空间）",
+        "level": "low",
+        "score": 0.2,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    },
+    {
+      "shot": 2,
+      "purpose": "品牌开场 · 墨线描画 + 字标压印开场 → dashboard 全景 → 聚光主角卡",
+      "card": "spotlight-hero-card",
+      "file": "skills/pipelines/shot-library/shots/opening/spotlight-hero-card.md",
+      "reference_paths": [
+        "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx"
+      ],
+      "style_key": "spotlight-hero-card",
+      "sample_url": "./media/spotlight-hero-card.mp4?v=1790980736873",
+      "energy": {
+        "raw": "中（质感最高的一镜，节奏慢而稳）",
+        "level": "mid",
+        "score": 0.55,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    },
+    {
+      "shot": 3,
+      "purpose": "字卡① · 字卡呼吸位 ①",
+      "card": "paper-title-card",
+      "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+      "reference_paths": [
+        "demos/typography/paper-title-card/PaperTitleCard.tsx"
+      ],
+      "style_key": "paper-title-card",
+      "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+      "energy": {
+        "raw": "低（呼吸位，隔开两段高能镜头）",
+        "level": "low",
+        "score": 0.2,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    },
+    {
+      "shot": 4,
+      "purpose": "功能阵列 · 牌堆特写环绕 → 发牌飞入网格 → 滚动 → 搜索打字 → 筛选 → 点击推近",
+      "card": "deck-deal-flyin",
+      "file": "skills/pipelines/shot-library/shots/ui-entrance/deck-deal-flyin.md",
+      "reference_paths": [
+        "demos/ui-entrance/deck-deal-flyin/DeckDealFlyin.tsx"
+      ],
+      "style_key": "deck-deal-flyin",
+      "sample_url": "./media/deck-deal-flyin.mp4?v=1790980736797",
+      "energy": {
+        "raw": "高（节奏爬升段主力，不放开场第一镜）",
+        "level": "high",
+        "score": 0.9,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    },
+    {
+      "shot": 5,
+      "purpose": "证据阵列 · 论文雷达列表堆叠压入 + 计数器",
+      "card": "list-stack-press",
+      "file": "skills/pipelines/shot-library/shots/ui-entrance/list-stack-press.md",
+      "reference_paths": [
+        "demos/ui-entrance/list-stack-press/ListStackPress.tsx"
+      ],
+      "style_key": "list-stack-press",
+      "sample_url": "./media/list-stack-press.mp4?v=1790980736829",
+      "energy": {
+        "raw": "中",
+        "level": "mid",
+        "score": 0.55,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    },
+    {
+      "shot": 6,
+      "purpose": "结尾峰值 · 虚焦 → 元素合影组装 → 铅印字标砸落 → 1s hold",
+      "card": "outro-group-photo-launch",
+      "file": "skills/pipelines/shot-library/shots/outro/outro-group-photo-launch.md",
+      "reference_paths": [
+        "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx"
+      ],
+      "style_key": "outro-group-photo-launch",
+      "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839",
+      "energy": {
+        "raw": "峰值（全片最高点）",
+        "level": "peak",
+        "score": 1,
+        "shape": null,
+        "from": null,
+        "to": null,
+        "curve": false,
+        "variant_key": null,
+        "variant_raw": null
+      },
+      "decision": "library"
+    }
+  ],
+  "energy_curve": {
+    "schema": "armywan.shot-energy-curve.v1",
+    "points": [
+      {
+        "index": 1,
+        "shot": "品牌开场 · 墨线描画 + 字标压印开场 → dashboard 全景 → 聚光主角卡",
+        "card": "brand-ink-open",
+        "level": "low",
+        "bin": "low",
+        "score": 0.2,
+        "shape": null,
+        "curve": null,
+        "raw": "低（起步位，为后续镜头留爬升空间）",
+        "variant_key": null
+      },
+      {
+        "index": 2,
+        "shot": "品牌开场 · 墨线描画 + 字标压印开场 → dashboard 全景 → 聚光主角卡",
+        "card": "spotlight-hero-card",
+        "level": "mid",
+        "bin": "mid",
+        "score": 0.55,
+        "shape": null,
+        "curve": null,
+        "raw": "中（质感最高的一镜，节奏慢而稳）",
+        "variant_key": null
+      },
+      {
+        "index": 3,
+        "shot": "字卡① · 字卡呼吸位 ①",
+        "card": "paper-title-card",
+        "level": "low",
+        "bin": "low",
+        "score": 0.2,
+        "shape": null,
+        "curve": null,
+        "raw": "低（呼吸位，隔开两段高能镜头）",
+        "variant_key": null
+      },
+      {
+        "index": 4,
+        "shot": "功能阵列 · 牌堆特写环绕 → 发牌飞入网格 → 滚动 → 搜索打字 → 筛选 → 点击推近",
+        "card": "deck-deal-flyin",
+        "level": "high",
+        "bin": "high",
+        "score": 0.9,
+        "shape": null,
+        "curve": null,
+        "raw": "高（节奏爬升段主力，不放开场第一镜）",
+        "variant_key": null
+      },
+      {
+        "index": 5,
+        "shot": "证据阵列 · 论文雷达列表堆叠压入 + 计数器",
+        "card": "list-stack-press",
+        "level": "mid",
+        "bin": "mid",
+        "score": 0.55,
+        "shape": null,
+        "curve": null,
+        "raw": "中",
+        "variant_key": null
+      },
+      {
+        "index": 6,
+        "shot": "结尾峰值 · 虚焦 → 元素合影组装 → 铅印字标砸落 → 1s hold",
+        "card": "outro-group-photo-launch",
+        "level": "peak",
+        "bin": "peak",
+        "score": 1,
+        "shape": null,
+        "curve": null,
+        "raw": "峰值（全片最高点）",
+        "variant_key": null
+      }
+    ],
+    "levels": [
+      "low",
+      "mid",
+      "low",
+      "high",
+      "mid",
+      "peak"
+    ],
+    "shape": "low→mid→low→high→mid→peak",
+    "start": {
+      "index": 1,
+      "card": "brand-ink-open",
+      "score": 0.2,
+      "bin": "low"
+    },
+    "peak": {
+      "index": 6,
+      "card": "outro-group-photo-launch",
+      "score": 1,
+      "bin": "peak"
+    },
+    "end": {
+      "index": 6,
+      "card": "outro-group-photo-launch",
+      "score": 1,
+      "bin": "peak"
+    },
+    "breathing_slots": [
+      3
+    ],
+    "passes": {
+      "opens_low": true,
+      "climax_high": true,
+      "closes_at_peak": true,
+      "breathing_between_peaks": true
+    },
+    "hold_budget": {
+      "wordmark_hold_frames_min": 30,
+      "batch_finish_hold_frames_min": 15,
+      "opening_subject_action_frames_min": 90
+    },
+    "reference_arc": {
+      "source": "skills/pipelines/shot-library/sequences/promo-energy-arc.md",
+      "segments": [
+        {
+          "id": "brand-open",
+          "label": "品牌开场",
+          "share": "8–12%",
+          "energy": "低",
+          "card": "brand-ink-open"
+        },
+        {
+          "id": "single-hero",
+          "label": "单主角立传",
+          "share": "12–15%",
+          "energy": "中",
+          "card": "spotlight-hero-card"
+        },
+        {
+          "id": "feature-climb",
+          "label": "功能爬升段",
+          "share": "55–65%",
+          "energy": "中高 ⇄ 低交替",
+          "cards": [
+            "deck-deal-flyin",
+            "type-and-filter",
+            "list-stack-press",
+            "row-embed",
+            "document-typewriter-reveal"
+          ]
+        },
+        {
+          "id": "launch-finale",
+          "label": "发布会收场",
+          "share": "13–16%",
+          "energy": "峰值",
+          "card": "outro-group-photo-launch"
+        }
+      ],
+      "breathing_rule": "每 1–2 个功能镜头插 1 张字卡，约 50–55f（~1.8s），全片 2–4 张"
+    }
+  },
+  "gate": null,
+  "template": {
+    "name": "Ink Press",
+    "style": "纸墨晨读风产品宣传片",
+    "slots": [
+      1,
+      2,
+      3,
+      4,
+      8,
+      12
+    ],
+    "total_blocks": 10,
+    "locked": true,
+    "invariants": [
+      "只换素材、文案、坐标；不改缓动曲线、时长配比、hold 帧预算与 SFX 钉帧结构",
+      "文字在推近后必须锐利：2x 纹理 + CSS zoom，特写镜头另做 4x 裁切",
+      "飞入的元素必须落进真实槽位，不允许悬空后凭空消失",
+      "一种动效手法全片只当一次主角",
+      "SFX 用电影系词汇；结尾按 riser → impact → sparkle 钉帧",
+      "确定性渲染：禁止 Math.random / Date.now 参与画面"
+    ]
+  },
+  "decision_log": [
+    {
+      "shot": 1,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 hook-open（开场钩子）：开场 0–3 秒抓住注意力，把品牌或主张先钉在屏幕上；能量低，给后面的爬升留空间。",
+      "data": {
+        "content_type": "hook-open",
+        "label": "开场钩子",
+        "input": "hook-open"
+      }
+    },
+    {
+      "shot": 1,
+      "step": "mode-gate",
+      "decision": "template",
+      "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "mode": "template",
+        "authority": "template-anchor",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 1,
+      "step": "template-anchor",
+      "decision": "locked",
+      "detail": "模板复刻：Ink Press block 1 / slot 1 → brand-ink-open（0–220f，7.3s，live/SceneOpen.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "block": 1,
+        "slot": 1,
+        "card": "brand-ink-open",
+        "frames": [
+          0,
+          220
+        ],
+        "scene": "live/SceneOpen.tsx"
+      }
+    },
+    {
+      "shot": 1,
+      "step": "selection",
+      "decision": "library",
+      "detail": "锁定模板锚点 brand-ink-open（style brand-ink-open，能量 低（起步位，为后续镜头留爬升空间））。",
+      "data": {
+        "card": "brand-ink-open",
+        "style_key": "brand-ink-open"
+      }
+    },
+    {
+      "shot": 2,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 product-hero（产品特写）：主角产品第一次清晰、体面地亮相：给足可读性，镜头的荣誉归产品。",
+      "data": {
+        "content_type": "product-hero",
+        "label": "产品特写",
+        "input": "product-hero"
+      }
+    },
+    {
+      "shot": 2,
+      "step": "mode-gate",
+      "decision": "template",
+      "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "mode": "template",
+        "authority": "template-anchor",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 2,
+      "step": "template-anchor",
+      "decision": "locked",
+      "detail": "模板复刻：Ink Press block 1 / slot 2 → spotlight-hero-card（0–220f，7.3s，live/SceneOpen.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "block": 1,
+        "slot": 2,
+        "card": "spotlight-hero-card",
+        "frames": [
+          0,
+          220
+        ],
+        "scene": "live/SceneOpen.tsx"
+      }
+    },
+    {
+      "shot": 2,
+      "step": "selection",
+      "decision": "library",
+      "detail": "锁定模板锚点 spotlight-hero-card（style spotlight-hero-card，能量 中（质感最高的一镜，节奏慢而稳））。",
+      "data": {
+        "card": "spotlight-hero-card",
+        "style_key": "spotlight-hero-card"
+      }
+    },
+    {
+      "shot": 3,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 selling-point-caption（卖点字幕卡）：把一句卖点钉进观众脑子里；低能量呼吸位，或自带时间性的短字幕卡。",
+      "data": {
+        "content_type": "selling-point-caption",
+        "label": "卖点字幕卡",
+        "input": "selling-point-caption"
+      }
+    },
+    {
+      "shot": 3,
+      "step": "mode-gate",
+      "decision": "template",
+      "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "mode": "template",
+        "authority": "template-anchor",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 3,
+      "step": "template-anchor",
+      "decision": "locked",
+      "detail": "模板复刻：Ink Press block 2 / slot 3 → paper-title-card（220–275f，1.8s，PaperTitleCard）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "block": 2,
+        "slot": 3,
+        "card": "paper-title-card",
+        "frames": [
+          220,
+          275
+        ],
+        "scene": "PaperTitleCard"
+      }
+    },
+    {
+      "shot": 3,
+      "step": "selection",
+      "decision": "library",
+      "detail": "锁定模板锚点 paper-title-card（style paper-title-card，能量 低（呼吸位，隔开两段高能镜头））。",
+      "data": {
+        "card": "paper-title-card",
+        "style_key": "paper-title-card"
+      }
+    },
+    {
+      "shot": 4,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 feature-list（功能阵列）：把 N 个功能/卖点铺成一屏阵列：看清楚\"有这么多\"，又不能让观众读不过来。",
+      "data": {
+        "content_type": "feature-list",
+        "label": "功能阵列",
+        "input": "feature-list"
+      }
+    },
+    {
+      "shot": 4,
+      "step": "mode-gate",
+      "decision": "template",
+      "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "mode": "template",
+        "authority": "template-anchor",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 4,
+      "step": "template-anchor",
+      "decision": "locked",
+      "detail": "模板复刻：Ink Press block 3 / slot 4 → deck-deal-flyin（275–465f，6.3s，live/SceneFlyIn.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "block": 3,
+        "slot": 4,
+        "card": "deck-deal-flyin",
+        "frames": [
+          275,
+          465
+        ],
+        "scene": "live/SceneFlyIn.tsx"
+      }
+    },
+    {
+      "shot": 4,
+      "step": "selection",
+      "decision": "library",
+      "detail": "锁定模板锚点 deck-deal-flyin（style deck-deal-flyin，能量 高（节奏爬升段主力，不放开场第一镜））。",
+      "data": {
+        "card": "deck-deal-flyin",
+        "style_key": "deck-deal-flyin"
+      }
+    },
+    {
+      "shot": 5,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 feature-list（功能阵列）：把 N 个功能/卖点铺成一屏阵列：看清楚\"有这么多\"，又不能让观众读不过来。",
+      "data": {
+        "content_type": "feature-list",
+        "label": "功能阵列",
+        "input": "feature-list"
+      }
+    },
+    {
+      "shot": 5,
+      "step": "mode-gate",
+      "decision": "template",
+      "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "mode": "template",
+        "authority": "template-anchor",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 5,
+      "step": "template-anchor",
+      "decision": "locked",
+      "detail": "模板复刻：Ink Press block 6 / slot 8 → list-stack-press（620–725f，3.5s，live/ScenePapers.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "block": 6,
+        "slot": 8,
+        "card": "list-stack-press",
+        "frames": [
+          620,
+          725
+        ],
+        "scene": "live/ScenePapers.tsx"
+      }
+    },
+    {
+      "shot": 5,
+      "step": "selection",
+      "decision": "library",
+      "detail": "锁定模板锚点 list-stack-press（style list-stack-press，能量 中）。",
+      "data": {
+        "card": "list-stack-press",
+        "style_key": "list-stack-press"
+      }
+    },
+    {
+      "shot": 6,
+      "step": "content-type",
+      "decision": "resolved",
+      "detail": "内容类型 ending-cta（结尾行动卡）：最后 3–5 秒把全片收到一个峰值：品牌落版 + 一句行动词，字标 hold 足够久。",
+      "data": {
+        "content_type": "ending-cta",
+        "label": "结尾行动卡",
+        "input": "ending-cta"
+      }
+    },
+    {
+      "shot": 6,
+      "step": "mode-gate",
+      "decision": "template",
+      "detail": "模板复刻（Ink Press）：模板复刻走 Ink Press 替换流：卡片由模板 10 个 block / 12 个 slot 锁定，只换素材、文案、坐标，不动缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "mode": "template",
+        "authority": "template-anchor",
+        "requires_user_confirmation": false
+      }
+    },
+    {
+      "shot": 6,
+      "step": "template-anchor",
+      "decision": "locked",
+      "detail": "模板复刻：Ink Press block 10 / slot 12 → outro-group-photo-launch（940–1085f，4.8s，live/SceneOutroLive.tsx）。只换素材、文案、坐标；不改缓动、时长配比、hold 与 SFX 钉帧结构。",
+      "data": {
+        "block": 10,
+        "slot": 12,
+        "card": "outro-group-photo-launch",
+        "frames": [
+          940,
+          1085
+        ],
+        "scene": "live/SceneOutroLive.tsx"
+      }
+    },
+    {
+      "shot": 6,
+      "step": "selection",
+      "decision": "library",
+      "detail": "锁定模板锚点 outro-group-photo-launch（style outro-group-photo-launch，能量 峰值（全片最高点））。",
+      "data": {
+        "card": "outro-group-photo-launch",
+        "style_key": "outro-group-photo-launch"
+      }
+    }
+  ],
+  "requirements": {
+    "mode": "template",
+    "user_confirmation_required": false,
+    "confirmation_gate": null,
+    "self_created_allowed": false,
+    "design_spec_must_document": [
+      "能量曲线与帧级时间轴",
+      "每镜选卡/换卡理由与参考实现"
+    ],
+    "hold_rules": {
+      "wordmark_hold_frames_min": 30,
+      "batch_finish_hold_frames_min": 15,
+      "opening_subject_action_frames_min": 90
+    },
+    "awaiting": false
+  }
+}

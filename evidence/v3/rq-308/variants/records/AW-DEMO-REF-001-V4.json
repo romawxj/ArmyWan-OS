@@ -1,0 +1,419 @@
+{
+  "schema": "armywan.refine-variant.v1",
+  "quest": "RQ-308",
+  "variant_id": "AW-DEMO-REF-001-V4",
+  "parent_variant_id": "AW-DEMO-REF-001-V2",
+  "deliverable_id": "AW-DEMO-REF-001",
+  "origin": "human_edit",
+  "title": "V4 — human-edited return with an invalid plan (bad)",
+  "provenance": {
+    "source": "human_edit_demo: dropped a scene (2 shots left)",
+    "edited_by": "human editor (drill simulation)",
+    "edited_at": "2027-01-01T02:58:47.877Z"
+  },
+  "created_at": "2027-01-01T02:58:53.676Z",
+  "video": {
+    "path": "shot-01.mp4",
+    "sha256": null,
+    "bytes": null
+  },
+  "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+  "qa_conclusion": "FAIL",
+  "qa_failed_gates": [
+    "pre_compose"
+  ],
+  "archived": false,
+  "archive_status": "returned_to_stage",
+  "target_stage": "scene_plan",
+  "return_ticket": {
+    "schema": "armywan.qa-return-ticket.v1",
+    "quest": "RQ-304",
+    "ticket_id": "RET-AW-DEMO-REF-001-a1",
+    "report_id": "QA-AW-DEMO-REF-001-a1",
+    "deliverable_id": "AW-DEMO-REF-001",
+    "created_at": "2027-01-01T02:58:53.676Z",
+    "conclusion": "FAIL",
+    "auto_return": true,
+    "target_stage": "scene_plan",
+    "reason_codes": [
+      "SHOTS_TOO_FEW",
+      "TOTAL_DURATION_OUT_OF_RANGE"
+    ],
+    "reasons": [
+      {
+        "gate": "pre_compose",
+        "code": "SHOTS_TOO_FEW",
+        "message": "plan has 2 shot(s); at least 3 are required",
+        "return_stage": "scene_plan",
+        "measured": {
+          "shots": 2
+        },
+        "limit": {
+          "min_shots": 3
+        }
+      },
+      {
+        "gate": "pre_compose",
+        "code": "TOTAL_DURATION_OUT_OF_RANGE",
+        "message": "total shot duration 2.6s is outside [3, 60]s",
+        "return_stage": "scene_plan",
+        "measured": {
+          "total_duration_s": 2.6,
+          "shots_with_duration": 2
+        },
+        "limit": {
+          "min_s": 3,
+          "max_s": 60
+        }
+      }
+    ],
+    "failed_gates": [
+      "pre_compose"
+    ],
+    "policy": {
+      "path": "policies/qa-policy.yaml",
+      "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+      "version": 1,
+      "schema": "armywan.qa-policy.v1",
+      "id": "armywan-qa-policy-v1"
+    },
+    "status": "open"
+  },
+  "archive_record": null,
+  "archive": {
+    "archived": false,
+    "status": "returned_to_stage",
+    "archived_at": null,
+    "ledger": "evidence/v3/rq-308/variants/archive-ledger.json",
+    "record": null,
+    "target_stage": "scene_plan",
+    "return_ticket": {
+      "schema": "armywan.qa-return-ticket.v1",
+      "quest": "RQ-304",
+      "ticket_id": "RET-AW-DEMO-REF-001-a1",
+      "report_id": "QA-AW-DEMO-REF-001-a1",
+      "deliverable_id": "AW-DEMO-REF-001",
+      "created_at": "2027-01-01T02:58:53.676Z",
+      "conclusion": "FAIL",
+      "auto_return": true,
+      "target_stage": "scene_plan",
+      "reason_codes": [
+        "SHOTS_TOO_FEW",
+        "TOTAL_DURATION_OUT_OF_RANGE"
+      ],
+      "reasons": [
+        {
+          "gate": "pre_compose",
+          "code": "SHOTS_TOO_FEW",
+          "message": "plan has 2 shot(s); at least 3 are required",
+          "return_stage": "scene_plan",
+          "measured": {
+            "shots": 2
+          },
+          "limit": {
+            "min_shots": 3
+          }
+        },
+        {
+          "gate": "pre_compose",
+          "code": "TOTAL_DURATION_OUT_OF_RANGE",
+          "message": "total shot duration 2.6s is outside [3, 60]s",
+          "return_stage": "scene_plan",
+          "measured": {
+            "total_duration_s": 2.6,
+            "shots_with_duration": 2
+          },
+          "limit": {
+            "min_s": 3,
+            "max_s": 60
+          }
+        }
+      ],
+      "failed_gates": [
+        "pre_compose"
+      ],
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      },
+      "status": "open"
+    }
+  },
+  "report": {
+    "schema": "armywan.qa-report.v1",
+    "report_id": "QA-AW-DEMO-REF-001-a1",
+    "quest": "RQ-304",
+    "deliverable_id": "AW-DEMO-REF-001",
+    "title": "ArmyWan refinement demo — variant V4",
+    "order_id": "ORD-AW-DEMO-REF-001-V4",
+    "generated_at": "2027-01-01T02:58:53.676Z",
+    "attempt": 1,
+    "conclusion": "FAIL",
+    "gates": {
+      "pre_compose": {
+        "schema": "armywan.qa-pre-compose-result.v1",
+        "quest": "RQ-304",
+        "gate": "pre_compose",
+        "deliverable_id": "AW-DEMO-REF-001",
+        "title": "ArmyWan refinement demo — variant V4",
+        "input_sha256": "079f6d9e764a5ec2ae053f83bd9859ff86d43329ddc797f18e5431caaeff6f41",
+        "conclusion": "FAIL",
+        "render_blocked": true,
+        "checks": [
+          {
+            "id": "min_shots",
+            "status": "FAIL",
+            "measured": {
+              "shots": 2
+            },
+            "limit": {
+              "min_shots": 3
+            }
+          },
+          {
+            "id": "shot_ids",
+            "status": "PASS",
+            "measured": {
+              "unique_shot_ids": 2,
+              "duplicate_ids": []
+            }
+          },
+          {
+            "id": "shot_durations",
+            "status": "PASS",
+            "measured": {
+              "valid_durations": 2
+            },
+            "limit": {
+              "min_s": 0.8,
+              "max_s": 8
+            }
+          },
+          {
+            "id": "total_duration",
+            "status": "FAIL",
+            "measured": {
+              "total_duration_s": 2.6
+            },
+            "limit": {
+              "min_s": 3,
+              "max_s": 60
+            }
+          },
+          {
+            "id": "asset_references",
+            "status": "PASS",
+            "measured": {
+              "shots_with_asset_check": 2,
+              "asset_root_verified": true
+            }
+          },
+          {
+            "id": "renderer_registered",
+            "status": "PASS",
+            "measured": {
+              "renderer_id": "local-ffmpeg",
+              "registry_entry_kind": "local_ffmpeg"
+            }
+          },
+          {
+            "id": "delivery_fields",
+            "status": "PASS",
+            "measured": {
+              "missing": [],
+              "required": [
+                "report_html",
+                "report_pdf",
+                "report_md",
+                "raw_media",
+                "manifest",
+                "index"
+              ]
+            }
+          }
+        ],
+        "violations": [
+          {
+            "code": "SHOTS_TOO_FEW",
+            "message": "plan has 2 shot(s); at least 3 are required",
+            "return_stage": "scene_plan",
+            "measured": {
+              "shots": 2
+            },
+            "limit": {
+              "min_shots": 3
+            }
+          },
+          {
+            "code": "TOTAL_DURATION_OUT_OF_RANGE",
+            "message": "total shot duration 2.6s is outside [3, 60]s",
+            "return_stage": "scene_plan",
+            "measured": {
+              "total_duration_s": 2.6,
+              "shots_with_duration": 2
+            },
+            "limit": {
+              "min_s": 3,
+              "max_s": 60
+            }
+          }
+        ],
+        "limits": {
+          "min_shots": 3,
+          "shot_duration_s": {
+            "min": 0.8,
+            "max": 8
+          },
+          "total_duration_s": {
+            "min": 3,
+            "max": 60
+          },
+          "required_delivery_fields": [
+            "report_html",
+            "report_pdf",
+            "report_md",
+            "raw_media",
+            "manifest",
+            "index"
+          ]
+        },
+        "policy": {
+          "path": "policies/qa-policy.yaml",
+          "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+          "version": 1,
+          "schema": "armywan.qa-policy.v1",
+          "id": "armywan-qa-policy-v1"
+        },
+        "checked_at": "2027-01-01T02:58:53.676Z",
+        "elapsed_ms": 0.81
+      },
+      "post_render": null
+    },
+    "failed_gates": [
+      "pre_compose"
+    ],
+    "render": {
+      "called": false,
+      "blocked_by_pre_compose": true,
+      "video_path_label": "shot-01.mp4",
+      "video_sha256": null
+    },
+    "frame_evidence": null,
+    "warnings": [],
+    "conditions": [],
+    "return_ticket": {
+      "schema": "armywan.qa-return-ticket.v1",
+      "quest": "RQ-304",
+      "ticket_id": "RET-AW-DEMO-REF-001-a1",
+      "report_id": "QA-AW-DEMO-REF-001-a1",
+      "deliverable_id": "AW-DEMO-REF-001",
+      "created_at": "2027-01-01T02:58:53.676Z",
+      "conclusion": "FAIL",
+      "auto_return": true,
+      "target_stage": "scene_plan",
+      "reason_codes": [
+        "SHOTS_TOO_FEW",
+        "TOTAL_DURATION_OUT_OF_RANGE"
+      ],
+      "reasons": [
+        {
+          "gate": "pre_compose",
+          "code": "SHOTS_TOO_FEW",
+          "message": "plan has 2 shot(s); at least 3 are required",
+          "return_stage": "scene_plan",
+          "measured": {
+            "shots": 2
+          },
+          "limit": {
+            "min_shots": 3
+          }
+        },
+        {
+          "gate": "pre_compose",
+          "code": "TOTAL_DURATION_OUT_OF_RANGE",
+          "message": "total shot duration 2.6s is outside [3, 60]s",
+          "return_stage": "scene_plan",
+          "measured": {
+            "total_duration_s": 2.6,
+            "shots_with_duration": 2
+          },
+          "limit": {
+            "min_s": 3,
+            "max_s": 60
+          }
+        }
+      ],
+      "failed_gates": [
+        "pre_compose"
+      ],
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      },
+      "status": "open"
+    },
+    "decision_log_entry": {
+      "schema": "armywan.qa-decision.v1",
+      "quest": "RQ-304",
+      "ts": "2027-01-01T02:58:53.676Z",
+      "actor": "qa-gate",
+      "action": "FAIL_AUTO_RETURN",
+      "report_id": "QA-AW-DEMO-REF-001-a1",
+      "deliverable_id": "AW-DEMO-REF-001",
+      "attempt": 1,
+      "conclusion": "FAIL",
+      "target_stage": "scene_plan",
+      "reason_codes": [
+        "SHOTS_TOO_FEW",
+        "TOTAL_DURATION_OUT_OF_RANGE"
+      ],
+      "ticket_id": "RET-AW-DEMO-REF-001-a1",
+      "failed_gates": [
+        "pre_compose"
+      ],
+      "conditions": [],
+      "gates": {
+        "pre_compose": "FAIL",
+        "post_render": "NOT_RUN"
+      },
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      }
+    },
+    "policy": {
+      "path": "policies/qa-policy.yaml",
+      "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+      "version": 1,
+      "schema": "armywan.qa-policy.v1",
+      "id": "armywan-qa-policy-v1"
+    },
+    "elapsed_ms": 1.28,
+    "decision_log": "evidence/v3/rq-308/variants/decision-log.json"
+  },
+  "policy": {
+    "refine": {
+      "path": "policies/refine-policy.yaml",
+      "sha256": "24c2db83252b64bdab8a551983f57a9a070c618cc5393b75ed9308e480b3da7a",
+      "version": 1,
+      "schema": "armywan.refine-policy.v1",
+      "id": "armywan-refine-policy-v1"
+    },
+    "qa": {
+      "path": "policies/qa-policy.yaml",
+      "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+      "version": 1,
+      "schema": "armywan.qa-policy.v1",
+      "id": "armywan-qa-policy-v1"
+    }
+  }
+}

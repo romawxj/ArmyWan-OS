@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/director-proposal.schema.json",
+  "title": "ArmyWan director pipeline artifact: founder-facing proposal and upfront cost estimate (stage proposal)",
+  "description": "Stage 2 output. This is the last free exit: the pipeline must not run script or later stages until the founder approval record (see director-approval.schema.json) references this exact artifact hash.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "run_id", "pipeline_id", "title", "created_at", "founder_summary", "concept_options", "selected_option_id", "selection_rationale", "cost_estimate", "execution_plan", "approval", "stop_conditions"],
+  "properties": {
+    "schema": { "const": "armywan.director.proposal.v1" },
+    "run_id": { "$ref": "#/$defs/id" },
+    "pipeline_id": { "type": "string", "minLength": 2 },
+    "title": { "type": "string", "minLength": 2 },
+    "created_at": { "$ref": "#/$defs/timestamp" },
+    "founder_summary": { "type": "string", "minLength": 60 },
+    "concept_options": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "hook", "angle", "format", "estimated_cost_usd", "risk", "tradeoff"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^opt-[a-z0-9-]+$" },
+          "title": { "type": "string", "minLength": 2 },
+          "hook": { "type": "string", "minLength": 4 },
+          "angle": { "type": "string", "minLength": 4 },
+          "format": { "type": "string", "minLength": 2 },
+          "estimated_cost_usd": { "type": "number", "minimum": 0 },
+          "risk": { "enum": ["low", "medium", "high"] },
+          "tradeoff": { "type": "string", "minLength": 8 }
+        }
+      }
+    },
+    "selected_option_id": { "type": "string", "pattern": "^opt-[a-z0-9-]+$" },
+    "selection_rationale": { "type": "string", "minLength": 20 },
+    "cost_estimate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "line_items", "estimated_total_usd", "budget_cap_usd", "within_budget", "paid_calls", "external_calls"],
+      "properties": {
+        "currency": { "const": "USD" },
+        "line_items": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["stage", "tool_id", "quantity", "unit_cost_usd", "subtotal_usd", "paid"],
+            "properties": {
+              "stage": { "enum": ["research", "proposal", "script", "scene_plan", "assets", "compose", "qa"] },
+              "tool_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.]+$" },
+              "quantity": { "type": "integer", "minimum": 1 },
+              "unit_cost_usd": { "type": "number", "minimum": 0 },
+              "subtotal_usd": { "type": "number", "minimum": 0 },
+              "paid": { "type": "boolean" }
+            }
+          }
+        },
+        "estimated_total_usd": { "type": "number", "minimum": 0 },
+        "budget_cap_usd": { "type": "number", "minimum": 0 },
+        "within_budget": { "type": "boolean" },
+        "paid_calls": { "type": "integer", "minimum": 0 },
+        "external_calls": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "execution_plan": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["order", "stage", "tool_id", "output", "cost_usd"],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1, "maximum": 7 },
+          "stage": { "enum": ["research", "proposal", "script", "scene_plan", "assets", "compose", "qa"] },
+          "tool_id": { "type": "string", "pattern": "^[a-z][a-z0-9_.]+$" },
+          "output": { "type": "string", "pattern": "^artifacts/[a-z_]+\\.json$" },
+          "cost_usd": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "status", "requested_from", "gate"],
+      "properties": {
+        "required": { "const": true },
+        "status": { "const": "pending" },
+        "requested_from": { "const": "founder" },
+        "gate": { "const": "proposal" }
+      }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "type": "string", "minLength": 6 }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,79}$" },
+    "timestamp": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" }
+  }
+}

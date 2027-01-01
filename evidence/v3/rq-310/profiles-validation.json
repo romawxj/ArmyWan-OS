@@ -1,0 +1,278 @@
+{
+  "schema": "armywan.workforce-profiles-validation.v1",
+  "rq": "RQ-310",
+  "generated_at": "2027-01-01T02:55:25.070Z",
+  "ok": true,
+  "profile_count": 7,
+  "required_roles": [
+    "steward",
+    "engineer",
+    "researcher",
+    "screenwriter",
+    "producer",
+    "qa",
+    "accountant"
+  ],
+  "files": [
+    {
+      "id": "accountant",
+      "expected_id": "accountant",
+      "file": "roles/profiles/accountant.md",
+      "sha256": "7ad6b1da2ec180117d885b46528a3352b3074a33eed37599099c25eea6d3b5e4",
+      "ok": true,
+      "errors": [],
+      "section_keys": [
+        "personality",
+        "mission",
+        "workflow",
+        "deliverables",
+        "success_metrics"
+      ],
+      "section_chars": {
+        "personality": 411,
+        "mission": 324,
+        "workflow": 991,
+        "deliverables": 1815,
+        "success_metrics": 678
+      },
+      "section_headings": [
+        "一、人格",
+        "二、使命",
+        "三、工作流",
+        "四、交付标准（带示例）",
+        "五、成功指标"
+      ],
+      "example_count": 2,
+      "metric_keys": [
+        "qa_first_pass_rate",
+        "avg_rework_count",
+        "recovery_success_rate",
+        "per_order_cost",
+        "citation_coverage"
+      ]
+    },
+    {
+      "id": "engineer",
+      "expected_id": "engineer",
+      "file": "roles/profiles/engineer.md",
+      "sha256": "f0d57f926c552405d6057f69b7258cef8d0d830d0d18c8559a308c8232f00fc1",
+      "ok": true,
+      "errors": [],
+      "section_keys": [
+        "personality",
+        "mission",
+        "workflow",
+        "deliverables",
+        "success_metrics"
+      ],
+      "section_chars": {
+        "personality": 333,
+        "mission": 267,
+        "workflow": 591,
+        "deliverables": 1169,
+        "success_metrics": 686
+      },
+      "section_headings": [
+        "一、人格",
+        "二、使命",
+        "三、工作流",
+        "四、交付标准（带示例）",
+        "五、成功指标"
+      ],
+      "example_count": 1,
+      "metric_keys": [
+        "qa_first_pass_rate",
+        "avg_rework_count",
+        "recovery_success_rate",
+        "per_order_cost",
+        "citation_coverage"
+      ]
+    },
+    {
+      "id": "producer",
+      "expected_id": "producer",
+      "file": "roles/profiles/producer.md",
+      "sha256": "5512a95fbf16d7e622c6f809fb2b680fc21ae47c635d3131c91cb3ad5c5a5396",
+      "ok": true,
+      "errors": [],
+      "section_keys": [
+        "personality",
+        "mission",
+        "workflow",
+        "deliverables",
+        "success_metrics"
+      ],
+      "section_chars": {
+        "personality": 414,
+        "mission": 360,
+        "workflow": 923,
+        "deliverables": 1470,
+        "success_metrics": 705
+      },
+      "section_headings": [
+        "一、人格",
+        "二、使命",
+        "三、工作流",
+        "四、交付标准（带示例）",
+        "五、成功指标"
+      ],
+      "example_count": 1,
+      "metric_keys": [
+        "qa_first_pass_rate",
+        "avg_rework_count",
+        "recovery_success_rate",
+        "per_order_cost",
+        "citation_coverage"
+      ]
+    },
+    {
+      "id": "qa",
+      "expected_id": "qa",
+      "file": "roles/profiles/qa.md",
+      "sha256": "eec21be581f1740e0c6f2d4d39714860ce1612a2226d527e4491753a17d133db",
+      "ok": true,
+      "errors": [],
+      "section_keys": [
+        "personality",
+        "mission",
+        "workflow",
+        "deliverables",
+        "success_metrics"
+      ],
+      "section_chars": {
+        "personality": 435,
+        "mission": 365,
+        "workflow": 1398,
+        "deliverables": 2374,
+        "success_metrics": 822
+      },
+      "section_headings": [
+        "一、人格",
+        "二、使命",
+        "三、工作流",
+        "四、交付标准（带示例）",
+        "五、成功指标"
+      ],
+      "example_count": 1,
+      "metric_keys": [
+        "qa_first_pass_rate",
+        "avg_rework_count",
+        "recovery_success_rate",
+        "per_order_cost",
+        "citation_coverage"
+      ]
+    },
+    {
+      "id": "researcher",
+      "expected_id": "researcher",
+      "file": "roles/profiles/researcher.md",
+      "sha256": "bbca96dd743a4c2e9bcc742388114e7311e72d59ad2f0f6e46db8a711f5d7ef9",
+      "ok": true,
+      "errors": [],
+      "section_keys": [
+        "personality",
+        "mission",
+        "workflow",
+        "deliverables",
+        "success_metrics"
+      ],
+      "section_chars": {
+        "personality": 328,
+        "mission": 264,
+        "workflow": 723,
+        "deliverables": 1635,
+        "success_metrics": 696
+      },
+      "section_headings": [
+        "一、人格",
+        "二、使命",
+        "三、工作流",
+        "四、交付标准（带示例）",
+        "五、成功指标"
+      ],
+      "example_count": 1,
+      "metric_keys": [
+        "qa_first_pass_rate",
+        "avg_rework_count",
+        "recovery_success_rate",
+        "per_order_cost",
+        "citation_coverage"
+      ]
+    },
+    {
+      "id": "screenwriter",
+      "expected_id": "screenwriter",
+      "file": "roles/profiles/screenwriter.md",
+      "sha256": "7efee163b4dc14eed1bb87650d8b20ef72d26e6ee59047d178b2024de0f1033c",
+      "ok": true,
+      "errors": [],
+      "section_keys": [
+        "personality",
+        "mission",
+        "workflow",
+        "deliverables",
+        "success_metrics"
+      ],
+      "section_chars": {
+        "personality": 371,
+        "mission": 291,
+        "workflow": 929,
+        "deliverables": 1369,
+        "success_metrics": 716
+      },
+      "section_headings": [
+        "一、人格",
+        "二、使命",
+        "三、工作流",
+        "四、交付标准（带示例）",
+        "五、成功指标"
+      ],
+      "example_count": 1,
+      "metric_keys": [
+        "qa_first_pass_rate",
+        "avg_rework_count",
+        "recovery_success_rate",
+        "per_order_cost",
+        "citation_coverage"
+      ]
+    },
+    {
+      "id": "steward",
+      "expected_id": "steward",
+      "file": "roles/profiles/steward.md",
+      "sha256": "c483bfbb4fc8ff4147d05a9eacdb2a7be63dee245ae431cfd01eebe552c4a733",
+      "ok": true,
+      "errors": [],
+      "section_keys": [
+        "personality",
+        "mission",
+        "workflow",
+        "deliverables",
+        "success_metrics"
+      ],
+      "section_chars": {
+        "personality": 359,
+        "mission": 303,
+        "workflow": 1023,
+        "deliverables": 1245,
+        "success_metrics": 731
+      },
+      "section_headings": [
+        "一、人格",
+        "二、使命",
+        "三、工作流",
+        "四、交付标准（带示例）",
+        "五、成功指标"
+      ],
+      "example_count": 1,
+      "metric_keys": [
+        "qa_first_pass_rate",
+        "avg_rework_count",
+        "recovery_success_rate",
+        "per_order_cost",
+        "citation_coverage"
+      ]
+    }
+  ],
+  "errors": []
+}

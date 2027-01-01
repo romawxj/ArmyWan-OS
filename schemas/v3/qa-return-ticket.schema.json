@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/qa-return-ticket.schema.json",
+  "title": "ArmyWan RQ-304 QA auto-return ticket (FAIL only)",
+  "description": "Standalone return ticket emitted for every FAIL report by packages/qa/decision-log.mjs createQaReturnTicket(). The target stage is the EARLIEST stage in policy.stages among all failing violations; reasons carry gate, code, message, return_stage, measured and limit. Tickets are self-contained so the director's rework loop does not need the whole report.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "quest", "ticket_id", "report_id", "deliverable_id", "created_at", "conclusion", "auto_return", "target_stage", "reason_codes", "reasons", "failed_gates", "policy", "status"],
+  "properties": {
+    "schema": { "const": "armywan.qa-return-ticket.v1" },
+    "quest": { "const": "RQ-304" },
+    "ticket_id": { "type": "string", "pattern": "^RET-.+-a[0-9]+$" },
+    "report_id": { "type": "string", "pattern": "^QA-.+-a[0-9]+$" },
+    "deliverable_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 10 },
+    "conclusion": { "const": "FAIL" },
+    "auto_return": { "const": true },
+    "target_stage": { "enum": ["research", "proposal", "script", "scene_plan", "assets", "compose", "qa"] },
+    "reason_codes": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]+$" } },
+    "reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["gate", "code", "message", "return_stage"],
+        "properties": {
+          "gate": { "enum": ["pre_compose", "post_render"] },
+          "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]+$" },
+          "message": { "type": "string", "minLength": 1 },
+          "return_stage": { "type": "string" },
+          "measured": {},
+          "limit": {}
+        }
+      }
+    },
+    "failed_gates": { "type": "array", "minItems": 1, "items": { "enum": ["pre_compose", "post_render"] } },
+    "policy": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["path", "sha256"],
+      "properties": { "path": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" } }
+    },
+    "status": { "const": "open" }
+  }
+}

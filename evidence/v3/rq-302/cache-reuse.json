@@ -1,0 +1,93 @@
+{
+  "schema": "armywan.research-cache-reuse.v1",
+  "generated_at": "2027-01-01T02:40:51.455Z",
+  "dispatches": 13,
+  "cache_hits": 13,
+  "cache_misses": 0,
+  "adapter_invocations": 0,
+  "adapter_calls_stat": 0,
+  "cache_writes": 0,
+  "all_hits": true,
+  "identical_content_hashes": true,
+  "content_hashes": [
+    "063b7248a5ab3259542aab26232fc56ec715c0c02f5c5d2a3ee41ff981d00dea",
+    "1eef76d43a8a05448938f204933e398fb9c6af8bed0189ec36a1a27003764294",
+    "55dde9f8201bbcc08c37f27f29f0a1f5f67b707e56998f5d67a5ac19164bfb75",
+    "683209f9762a8a5eab5f0ef6800a5f4f299b427b6bb67738a85bc3feb31fc78e",
+    "74fa62d232477278b561208243990c7349c7483e441afafbe5ada71cd4e9a54c",
+    "b6dce0f708ea7ab461923332f8c550858688b34800e3827175d9f3927fa3ee4a",
+    "c85c4abfb85f49eecfb5f9a9bd152c8c2ca6590ecb476ee1d236891d109e2bdf"
+  ],
+  "items": [
+    {
+      "channel": "bilibili",
+      "category": "product",
+      "discovery_action": "search",
+      "discovery_cache": "hit",
+      "read_cache": "hit",
+      "content_hash": "55dde9f8201bbcc08c37f27f29f0a1f5f67b707e56998f5d67a5ac19164bfb75",
+      "fetched_at": "2027-01-01T02:40:51.233Z",
+      "cached_at": "2027-01-01T02:40:51.228Z"
+    },
+    {
+      "channel": "xiaohongshu",
+      "category": "brand",
+      "discovery_action": "search",
+      "discovery_cache": "hit",
+      "read_cache": "hit",
+      "content_hash": "683209f9762a8a5eab5f0ef6800a5f4f299b427b6bb67738a85bc3feb31fc78e",
+      "fetched_at": "2027-01-01T02:40:51.236Z",
+      "cached_at": "2027-01-01T02:40:51.234Z"
+    },
+    {
+      "channel": "v2ex",
+      "category": "audience",
+      "discovery_action": "hot",
+      "discovery_cache": "hit",
+      "read_cache": "hit",
+      "content_hash": "b6dce0f708ea7ab461923332f8c550858688b34800e3827175d9f3927fa3ee4a",
+      "fetched_at": "2027-01-01T02:40:51.242Z",
+      "cached_at": "2027-01-01T02:40:51.240Z"
+    },
+    {
+      "channel": "youtube",
+      "category": "evidence",
+      "discovery_action": "search",
+      "discovery_cache": "hit",
+      "read_cache": "hit",
+      "content_hash": "74fa62d232477278b561208243990c7349c7483e441afafbe5ada71cd4e9a54c",
+      "fetched_at": "2027-01-01T02:40:51.244Z",
+      "cached_at": "2027-01-01T02:40:51.243Z"
+    },
+    {
+      "channel": "xueqiu",
+      "category": "business-goal",
+      "discovery_action": "hot_posts",
+      "discovery_cache": "hit",
+      "read_cache": "not-applicable",
+      "content_hash": "063b7248a5ab3259542aab26232fc56ec715c0c02f5c5d2a3ee41ff981d00dea",
+      "fetched_at": "2027-01-01T02:40:51.245Z",
+      "cached_at": "2027-01-01T02:40:51.245Z"
+    },
+    {
+      "channel": "github",
+      "category": "material",
+      "discovery_action": "search",
+      "discovery_cache": "hit",
+      "read_cache": "hit",
+      "content_hash": "c85c4abfb85f49eecfb5f9a9bd152c8c2ca6590ecb476ee1d236891d109e2bdf",
+      "fetched_at": "2027-01-01T02:40:51.247Z",
+      "cached_at": "2027-01-01T02:40:51.246Z"
+    },
+    {
+      "channel": "web",
+      "category": "platform-rule",
+      "discovery_action": "search",
+      "discovery_cache": "hit",
+      "read_cache": "hit",
+      "content_hash": "1eef76d43a8a05448938f204933e398fb9c6af8bed0189ec36a1a27003764294",
+      "fetched_at": "2027-01-01T02:40:51.250Z",
+      "cached_at": "2027-01-01T02:40:51.248Z"
+    }
+  ]
+}

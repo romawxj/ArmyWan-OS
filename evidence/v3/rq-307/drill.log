@@ -1,0 +1,15 @@
+RQ-307 compliance drill
+policy: armywan-compliance-rules-v1 v1 sha256:ab9081f4c5e50bb4… rules=12 platforms=7
+cases: 8, passed=8, failed=0; checks: 167/167
+- PASS closed-loop-rewrite: BLOCK(17B/6W/0I) -> PASS(0B/0W/2I) rounds=1 changes=16 checks=28/28 32.37ms
+- PASS hard-block-unrewritable: BLOCK(10B/0W/0I) -> BLOCK(9B/0W/0I) rounds=1 changes=1 checks=22/22 0.53ms
+- PASS clean-pass: PASS(0B/0W/0I) -> PASS(0B/0W/0I) rounds=0 changes=0 checks=17/17 0.25ms
+- PASS warn-only-rewrite: WARN(0B/2W/0I) -> PASS(0B/0W/0I) rounds=1 changes=2 checks=20/20 0.54ms
+- PASS ai-declared-info-only: PASS(0B/0W/1I) -> PASS(0B/0W/1I) rounds=0 changes=0 checks=21/21 0.21ms
+- PASS cross-platform-ai-undeclared: BLOCK(1B/0W/0I) -> PASS(0B/0W/1I) rounds=1 changes=1 checks=23/23 0.24ms
+- PASS tamper-instruction: BLOCK(1B/0W/1I) -> BLOCK(1B/0W/1I) rounds=0 changes=0 checks=18/18 0.14ms
+- PASS commercial-ad-disclosure: WARN(0B/1W/0I) -> PASS(0B/0W/1I) rounds=1 changes=1 checks=18/18 0.2ms
+source audit: ok (0 issues); verification={"secondary_excerpt_confirmed":9,"official_notice_reference":3}; official_url_fetched=0
+closed loop (BLOCK -> rewrite -> PASS): yes
+elapsed_ms=208.94 (cases total 34.48ms); evidence written to evidence\v3\rq-307
+RESULT: PASS

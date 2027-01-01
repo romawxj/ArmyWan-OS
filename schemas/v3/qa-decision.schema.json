@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/qa-decision.schema.json",
+  "title": "ArmyWan RQ-304 QA decision-log entry (one JSONL line)",
+  "description": "One line of the append-only decision log written by appendDecisionLog() (JSON Lines, UTF-8). action PASS => no ticket; CONDITIONAL_PASS => soft warnings recorded in conditions, no ticket; FAIL_AUTO_RETURN => target_stage + ticket_id present. reader: readDecisionLog(path).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "quest", "ts", "actor", "action", "report_id", "deliverable_id", "attempt", "conclusion", "target_stage", "reason_codes", "ticket_id", "failed_gates", "conditions", "gates", "policy"],
+  "properties": {
+    "schema": { "const": "armywan.qa-decision.v1" },
+    "quest": { "const": "RQ-304" },
+    "ts": { "type": "string", "minLength": 10 },
+    "actor": { "const": "qa-gate" },
+    "action": { "enum": ["PASS", "CONDITIONAL_PASS", "FAIL_AUTO_RETURN"] },
+    "report_id": { "type": "string", "pattern": "^QA-.+-a[0-9]+$" },
+    "deliverable_id": { "type": "string", "minLength": 1 },
+    "attempt": { "type": "integer", "minimum": 1 },
+    "conclusion": { "enum": ["PASS", "CONDITIONAL_PASS", "FAIL"] },
+    "target_stage": { "type": ["string", "null"] },
+    "reason_codes": { "type": "array", "items": { "type": "string" } },
+    "ticket_id": { "type": ["string", "null"] },
+    "failed_gates": { "type": "array", "items": { "type": "string" } },
+    "conditions": { "type": "array", "items": { "type": "string" } },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pre_compose", "post_render"],
+      "properties": { "pre_compose": { "type": "string" }, "post_render": { "type": "string" } }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["path", "sha256"],
+      "properties": { "path": { "type": "string" }, "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" } }
+    }
+  }
+}

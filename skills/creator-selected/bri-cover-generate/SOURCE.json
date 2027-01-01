@@ -1,0 +1,21 @@
+{
+  "skill": "bri-cover-generate",
+  "workflow": "cover",
+  "source_repo": "bridge-wang/creator-skills",
+  "source_url": "https://github.com/bridge-wang/creator-skills",
+  "source_commit": "c31a289a3d5a25944e4f61847eb081f067b5594a",
+  "license": "MIT",
+  "upstream_path": "skills/bri-cover-generate/SKILL.md",
+  "copied": "2027-01-01, from local clone",
+  "copied_files": "23 files; assets/fonts/ (约 43MB 的 NotoSansSC/SourceHanSerifSC 字体) 未复制，见本文件 omitted 说明",
+  "screening_record": "docs/v3/skill-screening.md",
+  "trial_evidence": "evidence/v3/rq-312/cover",
+  "omitted": [
+    "assets/fonts/NotoSansSC-Variable.ttf",
+    "assets/fonts/SourceHanSerifSC-Bold.otf",
+    "assets/fonts/LICENSE.txt",
+    "assets/fonts/NotoSansSC-OFL.txt",
+    "assets/fonts/provenance.json"
+  ],
+  "note": "脚本与规范文本已复制；字体未复制，本地未运行 Python 封面渲染，试跑为规范级。"
+}

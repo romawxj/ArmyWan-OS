@@ -59,11 +59,11 @@ DSH 把模型、能力与执行权限分开管理：
 
 ## 当前已验证与仍然阻断
 
-截至 2026-12-30 的独立 staging 快照：
+截至 2027-01-01 的独立 staging 快照（含 v3 的 RQ-301..RQ-312 交付）：
 
-- `npm.cmd test`：**83/83 passed**（含模块化 DAG、恢复、交付、路径安全正负例、手工发布工作单、DSH HTML 设置页、内置 Skill/媒体模型目录与归档安装）
-- `npm run verify`：**PASS 11/11**（新增分支基线、旧路径残留、声明式登记表与模块化运行时）
-- 全新干净克隆复测：以本快照实际的 `main` 提交和其 GitHub Actions `verify` 结果为准；历史 `01cdec5` 的 50/50 记录不替代本次复测
+- `npm.cmd test`：**236/236 passed**（含模块化 DAG、恢复、交付、路径安全正负例、手工发布工作单、DSH HTML 设置页、内置 Skill/媒体模型目录与归档安装，以及 v3 的 12 项交付测试）
+- `npm run verify`：**PASS 18/18**（分支基线、旧路径残留、声明式登记表、模块化运行时、隐私/秘密卫生，以及 6 项 v3 交付门）
+- 全新干净克隆复测：以本快照实际的 `main` 提交和其 GitHub Actions `verify` 结果为准；v3 的干净克隆记录见 `docs/v3/delivery-ledger.json` 的 `verification.clean_clone`；历史 `01cdec5` 的 50/50 记录不替代本次复测
 - 最终要求检查器：`configuration_valid=true`、`ready=false`、`verdict=BLOCKED`（放行结论仍为 `BLOCKED_NO_GO`）
 - DSH 设置健康门：**4 PASS / 7 BLOCKED**；`effective-settings-fingerprint` 目前为 `NOT_COLLECTED`，不能当成已采集的脱敏指纹
 - 真实外部发布、付费动作、生产账号改动：**0**
@@ -84,12 +84,14 @@ DSH 把模型、能力与执行权限分开管理：
 
 ```powershell
 npm ci
+npm run deliver   # 生成本地 staging 富媒体交付包（Git 忽略）；再做全量测试时用
 npm test
 npm run verify
 node tools/check-final-requirements.mjs
+node tools/check-v3-delivery.mjs
 ```
 
-说明：在前述 staging 快照下，最后一条应输出 `configuration_valid=true ready=false verdict=BLOCKED` 并以 0 退出，表示控制面自洽且**仍未 ready**；加 `--require-ready` 才会把任何阻断升级为失败。`npm run verify` 只有全部硬门通过才退出 0，缺失或阻断项不得写成 PASS。内部演练可用 `npm run drill`、`npm run recovery` 单独运行。
+说明：在前述 staging 快照下，`check-final-requirements.mjs` 应输出 `configuration_valid=true ready=false verdict=BLOCKED` 并以 0 退出，表示控制面自洽且**仍未 ready**；加 `--require-ready` 才会把任何阻断升级为失败。`npm run verify` 只有全部硬门通过才退出 0，缺失或阻断项不得写成 PASS；其中的 `v3-delivery-ledger` 门会运行 `check-v3-delivery.mjs`。内部演练可用 `npm run drill`、`npm run recovery` 单独运行。
 
 ## 本地 HTML 控制台（staging）
 
@@ -122,6 +124,39 @@ node --test tests/modular-runtime.test.mjs
 ```
 
 详细的模块边界、状态模型、安全门与 DSH 呈现边界见 [`docs/modular-runtime-and-rich-delivery.md`](docs/modular-runtime-and-rich-delivery.md)。该演示只产生内部 preview、待审稿与离线交付证据，不调用付费模型、不发布、不切 live；放行矩阵仍全部为 `false`。
+
+## v3 交付：RQ-301..RQ-312（本地 staging）
+
+本轮 12 个 RQ 已把能力、代码/入口、测试、演练证据和逐项说明落盘。交付级索引是 [`docs/v3/delivery-ledger.json`](docs/v3/delivery-ledger.json)：它逐项列出交付内容、证据路径、测试/演练结果、8 个指标及样本口径、未验证声明和保持 `false` 的发布旗标；`node tools/check-v3-delivery.mjs` 会校验索引结构与所有证据文件是否存在。**所有结论仅限本地 staging 样本，不改变生产派发/迁移/外部发布/付费动作旗标，不构成生产放行。**
+
+| RQ | 本地已交付能力 | 说明文档 |
+|---|---|---|
+| RQ-301 | 工程图谱提速：代码索引、查询与依赖追踪 | [`docs/v3/rq-301.md`](docs/v3/rq-301.md) |
+| RQ-302 | Agent-Reach 只读取证与带出处的事实/引用简报 | [`docs/v3/rq-302.md`](docs/v3/rq-302.md) |
+| RQ-303 | 导演流水线七阶段、创始人批准门与检查点 | [`docs/v3/rq-303.md`](docs/v3/rq-303.md) |
+| RQ-304 | 双门质检：预合成结构门 + 渲染后成片门 | [`docs/v3/rq-304.md`](docs/v3/rq-304.md) |
+| RQ-305 | 镜头卡库与内容选卡（自主/共同创作/按类型三种模式） | [`docs/v3/rq-305.md`](docs/v3/rq-305.md) |
+| RQ-306 | 渲染前预算：估价、限额冻结、批准、恢复与偏差台账 | [`docs/v3/rq-306.md`](docs/v3/rq-306.md) |
+| RQ-307 | 发布合规预检：BLOCK/WARN/INFO 分级与改写复检 | [`docs/v3/rq-307.md`](docs/v3/rq-307.md) |
+| RQ-308 | 创始人精修通道：剪映结构导出、锁定登记、回流重过双门 | [`docs/v3/rq-308.md`](docs/v3/rq-308.md) |
+| RQ-309 | `DESIGN.md` 视觉宪法、设计 token 与对比度验证 | [`docs/v3/rq-309.md`](docs/v3/rq-309.md) |
+| RQ-310 | 员工档案、角色能力和分模型绑定 | [`docs/v3/rq-310.md`](docs/v3/rq-310.md) |
+| RQ-311 | Portal 创作台与 `index.html` 提速（本地 loopback） | [`docs/v3/rq-311.md`](docs/v3/rq-311.md) |
+| RQ-312 | 中文创作者技能筛选：同题 staging 试跑，只保留有效者 | [`docs/v3/rq-312.md`](docs/v3/rq-312.md) |
+
+**v3 验证步骤（在本机 Windows / PowerShell，仓库根目录）：**
+
+```powershell
+npm ci
+npm run deliver                      # 重建 Git 忽略的本地产物，使交付生成门参与全量测试
+npm test                             # 236/236；覆盖 24 个测试文件，含全部 v3 用例
+npm run verify                       # 18/18；包含 v3-delivery-ledger 等 v3 门
+node tools/check-v3-delivery.mjs     # PASS：12 RQs / 4 milestones / 8 metrics
+node tools/check-final-requirements.mjs   # exit 0；configuration_valid=true ready=false BLOCKED
+node --test tests/design.test.mjs tests/portal-v3.test.mjs tests/creator-skills.test.mjs  # 代表性聚焦复验
+```
+
+逐项演练可用 `node tools/director-drill.mjs`、`qa-drill.mjs`、`shot-drill.mjs`、`budget-drill.mjs`、`compliance-drill.mjs`、`refine-drill.mjs`、`research-drill.mjs`、`workforce-drill.mjs`、`portal-drill.mjs`、`creator-skills-drill.mjs` 等脚本重跑；它们只写本机 staging/证据/忽略目录，不会发布或调用付费动作。若只审计交付诚实性，优先看 `npm run verify` 与 `check-v3-delivery.mjs`，不要通过重复跑演练去改变既有证据。
 
 GitHub 上的 [`verify`](.github/workflows/verify.yml) 工作流在 `windows-latest` 上以只读令牌运行测试、验证、最终要求检查器、内部演练并上传脱敏测试证据。默认工作流权限与仓库最小权限是外部 GitHub 设置，不由 YAML 自己声明完成。
 

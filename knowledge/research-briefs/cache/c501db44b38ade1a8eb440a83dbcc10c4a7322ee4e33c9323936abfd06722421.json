@@ -1,0 +1,27 @@
+{
+  "schema": "armywan.research-cache.v1",
+  "key": "c501db44b38ade1a8eb440a83dbcc10c4a7322ee4e33c9323936abfd06722421",
+  "channel": "xueqiu",
+  "action": "hot_posts",
+  "params": {
+    "limit": 3
+  },
+  "cached_at": "2027-01-01T02:40:51.245Z",
+  "fetched_at": "2027-01-01T02:40:51.245Z",
+  "backend": "local-fixture",
+  "items": [
+    {
+      "id": "xq-001",
+      "channel": "xueqiu",
+      "title": "睡眠抱枕品类季度经营目标纪要（合成纪要）",
+      "url": "https://fixture.armywan.local/xueqiu/status/7001005",
+      "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 雪球经营纪要摘要：睡眠抱枕本季度内容种草目标 GMV 80 万元，毛利率不低于 45%，重点投放渠道为小红书与 B 站；内容节奏为每周 3 篇笔记 + 2 条视频，预算上限 12 万元。",
+      "content_hash": "063b7248a5ab3259542aab26232fc56ec715c0c02f5c5d2a3ee41ff981d00dea",
+      "content_chars": 128,
+      "fetched_at": "2027-01-01T02:40:51.245Z",
+      "published_at": "2026-12-22T09:00:00.000Z",
+      "cached": false,
+      "backend": "local-fixture"
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "schema": "armywan.qa-report.v1",
+  "report_id": "QA-AW-QA-DEMO-PASS-a1",
+  "quest": "RQ-304",
+  "deliverable_id": "AW-QA-DEMO-PASS",
+  "title": "ArmyWan QA demo — PASS",
+  "order_id": "ORD-AW-QA-DEMO-PASS",
+  "generated_at": "2027-01-01T02:59:03.804Z",
+  "attempt": 1,
+  "conclusion": "PASS",
+  "gates": {
+    "pre_compose": {
+      "schema": "armywan.qa-pre-compose-result.v1",
+      "quest": "RQ-304",
+      "gate": "pre_compose",
+      "deliverable_id": "AW-QA-DEMO-PASS",
+      "title": "ArmyWan QA demo — PASS",
+      "input_sha256": "ad8618c180a314fc5c389ebd58cb1a8e6306b5d4408ad12691e2cb77e1c09f07",
+      "conclusion": "PASS",
+      "render_blocked": false,
+      "checks": [
+        {
+          "id": "min_shots",
+          "status": "PASS",
+          "measured": {
+            "shots": 3
+          },
+          "limit": {
+            "min_shots": 3
+          }
+        },
+        {
+          "id": "shot_ids",
+          "status": "PASS",
+          "measured": {
+            "unique_shot_ids": 3,
+            "duplicate_ids": []
+          }
+        },
+        {
+          "id": "shot_durations",
+          "status": "PASS",
+          "measured": {
+            "valid_durations": 3
+          },
+          "limit": {
+            "min_s": 0.8,
+            "max_s": 8
+          }
+        },
+        {
+          "id": "total_duration",
+          "status": "PASS",
+          "measured": {
+            "total_duration_s": 4
+          },
+          "limit": {
+            "min_s": 3,
+            "max_s": 60
+          }
+        },
+        {
+          "id": "asset_references",
+          "status": "PASS",
+          "measured": {
+            "shots_with_asset_check": 3,
+            "asset_root_verified": true
+          }
+        },
+        {
+          "id": "renderer_registered",
+          "status": "PASS",
+          "measured": {
+            "renderer_id": "local-ffmpeg",
+            "registry_entry_kind": "local_ffmpeg"
+          }
+        },
+        {
+          "id": "delivery_fields",
+          "status": "PASS",
+          "measured": {
+            "missing": [],
+            "required": [
+              "report_html",
+              "report_pdf",
+              "report_md",
+              "raw_media",
+              "manifest",
+              "index"
+            ]
+          }
+        }
+      ],
+      "violations": [],
+      "limits": {
+        "min_shots": 3,
+        "shot_duration_s": {
+          "min": 0.8,
+          "max": 8
+        },
+        "total_duration_s": {
+          "min": 3,
+          "max": 60
+        },
+        "required_delivery_fields": [
+          "report_html",
+          "report_pdf",
+          "report_md",
+          "raw_media",
+          "manifest",
+          "index"
+        ]
+      },
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      },
+      "checked_at": "2027-01-01T02:59:01.721Z",
+      "elapsed_ms": 2.11
+    },
+    "post_render": {
+      "schema": "armywan.qa-post-render-result.v1",
+      "quest": "RQ-304",
+      "gate": "post_render",
+      "deliverable_id": "AW-QA-DEMO-PASS",
+      "video": {
+        "path": "media/good.mp4",
+        "sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b",
+        "bytes": 128565,
+        "duration_s": 4,
+        "width": 320,
+        "height": 180,
+        "fps": 24,
+        "fps_raw": "24/1",
+        "codec": "h264",
+        "audio_codec": "aac",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "audio_duration_s": 4,
+        "container": "mov,mp4,m4a,3gp,3g2,mj2"
+      },
+      "expected": {
+        "width": 320,
+        "height": 180,
+        "fps": 24,
+        "duration_s": 4,
+        "fps_tolerance": 0.05,
+        "duration_tolerance_s": 0.35,
+        "allowed_resolutions": [
+          {
+            "width": 320,
+            "height": 180
+          }
+        ],
+        "allowed_fps": [
+          24
+        ]
+      },
+      "frames": {
+        "sample_count": 6,
+        "extracted": 6,
+        "black": 0,
+        "corrupt": 0,
+        "frames_dir": "frames/pass",
+        "timestamps_s": [
+          0.333,
+          1,
+          1.667,
+          2.333,
+          3,
+          3.667
+        ],
+        "items": [
+          {
+            "index": 1,
+            "timestamp_s": 0.333,
+            "file": "frames/pass/frame-01.jpg",
+            "width": 320,
+            "height": 180,
+            "pixels": 57600,
+            "mean_luma": 122.51,
+            "luma_std": 80.94,
+            "luma_range": 235.38,
+            "edge_energy": 3.1549,
+            "color_buckets": 2523,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 7744,
+            "sha256": "8343ffff4aa4ecb60bb7eef2569b855278c2b4204d59e6b9c2c1742a50ae56ed"
+          },
+          {
+            "index": 2,
+            "timestamp_s": 1,
+            "file": "frames/pass/frame-02.jpg",
+            "width": 320,
+            "height": 180,
+            "pixels": 57600,
+            "mean_luma": 123.28,
+            "luma_std": 81.36,
+            "luma_range": 235.3,
+            "edge_energy": 3.1929,
+            "color_buckets": 2619,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 7812,
+            "sha256": "0f068198e3111146e1c8694340c65ff472dec18aaadcc0daeaffed6fd0e472df"
+          },
+          {
+            "index": 3,
+            "timestamp_s": 1.667,
+            "file": "frames/pass/frame-03.jpg",
+            "width": 320,
+            "height": 180,
+            "pixels": 57600,
+            "mean_luma": 122.47,
+            "luma_std": 81.12,
+            "luma_range": 235.44,
+            "edge_energy": 3.2418,
+            "color_buckets": 2669,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 8080,
+            "sha256": "68ff679d805ee8ae7d8523000f7c42725fe35f73f5bd9448774e6e41d66d97ce"
+          },
+          {
+            "index": 4,
+            "timestamp_s": 2.333,
+            "file": "frames/pass/frame-04.jpg",
+            "width": 320,
+            "height": 180,
+            "pixels": 57600,
+            "mean_luma": 122.14,
+            "luma_std": 80.55,
+            "luma_range": 234.43,
+            "edge_energy": 3.3999,
+            "color_buckets": 2658,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 8480,
+            "sha256": "fec9a522662e5874e4f4c485aaa5c039942fc49a84486c54a8be5e9fd402a537"
+          },
+          {
+            "index": 5,
+            "timestamp_s": 3,
+            "file": "frames/pass/frame-05.jpg",
+            "width": 320,
+            "height": 180,
+            "pixels": 57600,
+            "mean_luma": 123.85,
+            "luma_std": 81.33,
+            "luma_range": 235.32,
+            "edge_energy": 3.319,
+            "color_buckets": 2860,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 8502,
+            "sha256": "f035332f84ae75bc2cd2a030bf4a86851325f72d856f328dc1ff96217dea39ca"
+          },
+          {
+            "index": 6,
+            "timestamp_s": 3.667,
+            "file": "frames/pass/frame-06.jpg",
+            "width": 320,
+            "height": 180,
+            "pixels": 57600,
+            "mean_luma": 119.78,
+            "luma_std": 79.8,
+            "luma_range": 237.84,
+            "edge_energy": 3.3771,
+            "color_buckets": 2978,
+            "black": false,
+            "corrupt": false,
+            "verdict": "ok",
+            "bytes": 8250,
+            "sha256": "57cdf496f8e5c8279de47973888a1796915d75d5a638e3e7457840eab724c375"
+          }
+        ]
+      },
+      "audio": {
+        "mean_volume_dbfs": -21.4,
+        "max_volume_dbfs": -16.3,
+        "integrated_lufs": -22.1,
+        "true_peak_dbfs": -16.3,
+        "silence_intervals": [
+          [
+            1.621,
+            1.92
+          ]
+        ],
+        "voiced_intervals": [
+          [
+            0,
+            1.621
+          ],
+          [
+            1.92,
+            4
+          ]
+        ],
+        "voiced_total_s": 3.701,
+        "voiced_ratio": 0.9254,
+        "thresholds": {
+          "silence_noise_db": -45,
+          "silence_min_duration_s": 0.2,
+          "loudness_target_min_lufs": -24,
+          "loudness_target_max_lufs": -12
+        },
+        "codec": "aac",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "audio_duration_s": 4,
+        "duration_ratio": 1
+      },
+      "subtitles": {
+        "cue_count": 2,
+        "valid_cue_count": 2,
+        "voice_total_s": 3.701,
+        "subtitle_total_s": 3.7,
+        "covered_s": 3.68,
+        "voice_coverage": 0.9943,
+        "subtitle_coverage": 0.9946,
+        "thresholds": {
+          "target_voice_coverage_min": 0.98,
+          "hard_voice_coverage_min": 0.9,
+          "target_subtitle_coverage_min": 0.98,
+          "hard_subtitle_coverage_min": 0.9
+        }
+      },
+      "checks": [
+        {
+          "id": "video_stream",
+          "status": "PASS",
+          "note": "codec=h264"
+        },
+        {
+          "id": "resolution",
+          "status": "PASS",
+          "note": "320x180"
+        },
+        {
+          "id": "fps",
+          "status": "PASS",
+          "note": "fps=24"
+        },
+        {
+          "id": "duration",
+          "status": "PASS",
+          "note": "4s"
+        },
+        {
+          "id": "frames_extracted",
+          "status": "PASS",
+          "note": "6/6 frames analyzed"
+        },
+        {
+          "id": "frames_black",
+          "status": "PASS",
+          "note": "0 black frame(s)"
+        },
+        {
+          "id": "frames_corrupt",
+          "status": "PASS",
+          "note": "0 corrupt frame(s)"
+        },
+        {
+          "id": "audio_stream",
+          "status": "PASS",
+          "note": "codec=aac 48000Hz 1ch"
+        },
+        {
+          "id": "audio_sample_rate",
+          "status": "PASS",
+          "note": "48000Hz"
+        },
+        {
+          "id": "audio_duration",
+          "status": "PASS",
+          "note": "1 of video"
+        },
+        {
+          "id": "audio_silence",
+          "status": "PASS",
+          "note": "mean -21.4 dBFS, voiced_ratio=0.9254"
+        },
+        {
+          "id": "audio_loudness",
+          "status": "PASS",
+          "note": "-22.1 LUFS"
+        },
+        {
+          "id": "audio_peak",
+          "status": "PASS",
+          "note": "-16.3 dBFS"
+        },
+        {
+          "id": "subtitle_cues",
+          "status": "PASS",
+          "note": "2 cue(s), 2 with valid timing"
+        },
+        {
+          "id": "subtitle_voice_coverage",
+          "status": "PASS",
+          "note": "voice_coverage=0.9943"
+        },
+        {
+          "id": "subtitle_subtitle_coverage",
+          "status": "PASS",
+          "note": "subtitle_coverage=0.9946"
+        }
+      ],
+      "violations": [],
+      "warnings": [],
+      "conditions": [],
+      "conclusion": "PASS",
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      },
+      "checked_at": "2027-01-01T02:59:03.804Z",
+      "elapsed_ms": 2080.9
+    }
+  },
+  "failed_gates": [],
+  "render": {
+    "called": false,
+    "blocked_by_pre_compose": false,
+    "video_path_label": "media/good.mp4",
+    "video_sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b"
+  },
+  "frame_evidence": {
+    "frames_dir": "frames/pass",
+    "sample_count": 6,
+    "extracted": 6
+  },
+  "warnings": [],
+  "conditions": [],
+  "return_ticket": null,
+  "decision_log_entry": {
+    "schema": "armywan.qa-decision.v1",
+    "quest": "RQ-304",
+    "ts": "2027-01-01T02:59:03.805Z",
+    "actor": "qa-gate",
+    "action": "PASS",
+    "report_id": "QA-AW-QA-DEMO-PASS-a1",
+    "deliverable_id": "AW-QA-DEMO-PASS",
+    "attempt": 1,
+    "conclusion": "PASS",
+    "target_stage": null,
+    "reason_codes": [],
+    "ticket_id": null,
+    "failed_gates": [],
+    "conditions": [],
+    "gates": {
+      "pre_compose": "PASS",
+      "post_render": "PASS"
+    },
+    "policy": {
+      "path": "policies/qa-policy.yaml",
+      "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+      "version": 1,
+      "schema": "armywan.qa-policy.v1",
+      "id": "armywan-qa-policy-v1"
+    }
+  },
+  "policy": {
+    "path": "policies/qa-policy.yaml",
+    "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+    "version": 1,
+    "schema": "armywan.qa-policy.v1",
+    "id": "armywan-qa-policy-v1"
+  },
+  "elapsed_ms": 2108.2,
+  "decision_log": "evidence/v3/rq-304/decision-log.json"
+}

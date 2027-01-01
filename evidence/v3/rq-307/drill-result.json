@@ -1,0 +1,5166 @@
+{
+  "schema": "armywan.compliance-drill-result.v1",
+  "rq": "RQ-307",
+  "title": "发布合规预检演练（本地 staging，确定性规则引擎）",
+  "generated_at": "2027-01-01T03:08:49.296Z",
+  "environment": "staging-local-deterministic",
+  "command": "node tools/compliance-drill.mjs",
+  "node": "v24.5.0",
+  "policy": {
+    "id": "armywan-compliance-rules-v1",
+    "version": 1,
+    "reviewed_at": "2027-01-01",
+    "sha256": "ab9081f4c5e50bb4d7ef15c4a23e6e7856f8408cf66428b402ac507a42806916",
+    "rules_total": 12,
+    "platforms_total": 7,
+    "path": "policies/compliance-rules.yaml"
+  },
+  "all_passed": true,
+  "summary": {
+    "total_cases": 8,
+    "passed_cases": 8,
+    "failed_cases": [],
+    "checks_total": 167,
+    "checks_passed": 167,
+    "source_audit_ok": true,
+    "closed_loop_passed": true
+  },
+  "timing": {
+    "started_at": "2027-01-01T03:08:49.085Z",
+    "finished_at": "2027-01-01T03:08:49.296Z",
+    "elapsed_ms": 208.94,
+    "cases_total_ms": 34.48,
+    "per_case_ms": [
+      {
+        "case_id": "closed-loop-rewrite",
+        "elapsed_ms": 32.37
+      },
+      {
+        "case_id": "hard-block-unrewritable",
+        "elapsed_ms": 0.53
+      },
+      {
+        "case_id": "clean-pass",
+        "elapsed_ms": 0.25
+      },
+      {
+        "case_id": "warn-only-rewrite",
+        "elapsed_ms": 0.54
+      },
+      {
+        "case_id": "ai-declared-info-only",
+        "elapsed_ms": 0.21
+      },
+      {
+        "case_id": "cross-platform-ai-undeclared",
+        "elapsed_ms": 0.24
+      },
+      {
+        "case_id": "tamper-instruction",
+        "elapsed_ms": 0.14
+      },
+      {
+        "case_id": "commercial-ad-disclosure",
+        "elapsed_ms": 0.2
+      }
+    ]
+  },
+  "source_audit_ok": true,
+  "source_audit_file": "source-audit.json",
+  "source_audit_summary": {
+    "rules": 12,
+    "by_severity": {
+      "BLOCK": 8,
+      "WARN": 2,
+      "INFO": 2
+    },
+    "by_category": {
+      "prohibited_words": 1,
+      "misleading_title": 1,
+      "ad_law": 6,
+      "ai_labeling": 4
+    },
+    "by_verification": {
+      "secondary_excerpt_confirmed": 9,
+      "official_notice_reference": 3
+    },
+    "official_url_fetched_rules": 0,
+    "rules_with_platform_notice": 1
+  },
+  "cases": [
+    {
+      "id": "closed-loop-rewrite",
+      "title": "违规→安全改写→复检 PASS（B 站未声明 AI 标注 + 绝对化/功效词 + 标题党）",
+      "elapsed_ms": 32.37,
+      "passed": true,
+      "checks": [
+        {
+          "name": "rewrite_cycle_before_matches_plain_preflight",
+          "ok": true
+        },
+        {
+          "name": "before_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "after_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "before_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCK",
+            "expected": "BLOCK"
+          }
+        },
+        {
+          "name": "before_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": false
+          }
+        },
+        {
+          "name": "before_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCKED"
+          }
+        },
+        {
+          "name": "before_rule_present:BILI-AI-DECLARE",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-DISEASE-TREATMENT",
+              "AD-IDENTIFIABILITY",
+              "AD-UNVERIFIED-EFFICACY",
+              "BILI-AI-DECLARE",
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_present:AD-ABSOLUTE-TERMS",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-DISEASE-TREATMENT",
+              "AD-IDENTIFIABILITY",
+              "AD-UNVERIFIED-EFFICACY",
+              "BILI-AI-DECLARE",
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_present:AD-DISEASE-TREATMENT",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-DISEASE-TREATMENT",
+              "AD-IDENTIFIABILITY",
+              "AD-UNVERIFIED-EFFICACY",
+              "BILI-AI-DECLARE",
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_present:AD-UNVERIFIED-EFFICACY",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-DISEASE-TREATMENT",
+              "AD-IDENTIFIABILITY",
+              "AD-UNVERIFIED-EFFICACY",
+              "BILI-AI-DECLARE",
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_present:AD-IDENTIFIABILITY",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-DISEASE-TREATMENT",
+              "AD-IDENTIFIABILITY",
+              "AD-UNVERIFIED-EFFICACY",
+              "BILI-AI-DECLARE",
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_present:MISLEADING-TITLE-HYPE",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-DISEASE-TREATMENT",
+              "AD-IDENTIFIABILITY",
+              "AD-UNVERIFIED-EFFICACY",
+              "BILI-AI-DECLARE",
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_absent:AI-LABEL-TAMPER",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-DISEASE-TREATMENT",
+              "AD-IDENTIFIABILITY",
+              "AD-UNVERIFIED-EFFICACY",
+              "BILI-AI-DECLARE",
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_absent:PROHIBITED-ILLEGAL-TRADE",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-DISEASE-TREATMENT",
+              "AD-IDENTIFIABILITY",
+              "AD-UNVERIFIED-EFFICACY",
+              "BILI-AI-DECLARE",
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_absent:AD-INVESTMENT-GUARANTEE",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-DISEASE-TREATMENT",
+              "AD-IDENTIFIABILITY",
+              "AD-UNVERIFIED-EFFICACY",
+              "BILI-AI-DECLARE",
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "gate_before_behaviour",
+          "ok": true
+        },
+        {
+          "name": "gate_after_behaviour",
+          "ok": true
+        },
+        {
+          "name": "after_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "PASS",
+            "expected": "PASS"
+          }
+        },
+        {
+          "name": "after_passed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "APPROVED"
+          }
+        },
+        {
+          "name": "after_rule_present:AI-LABEL-PRESENT",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-LABEL-PRESENT",
+              "AI-LABEL-PRESENT"
+            ]
+          }
+        },
+        {
+          "name": "after_rule_present:AD-LABEL-PRESENT",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-LABEL-PRESENT",
+              "AI-LABEL-PRESENT"
+            ]
+          }
+        },
+        {
+          "name": "after_blocked_rule_ids",
+          "ok": true,
+          "detail": {
+            "actual": [],
+            "expected": []
+          }
+        },
+        {
+          "name": "min_changes",
+          "ok": true,
+          "detail": {
+            "actual": 16,
+            "expected": ">=5"
+          }
+        },
+        {
+          "name": "max_rounds",
+          "ok": true,
+          "detail": {
+            "actual": 1,
+            "expected": "<=3"
+          }
+        },
+        {
+          "name": "no_remaining_block_or_warn",
+          "ok": true,
+          "detail": {
+            "remaining": []
+          }
+        },
+        {
+          "name": "verdict_consistent_with_counts",
+          "ok": true
+        }
+      ],
+      "failed_checks": [],
+      "before": {
+        "report_id": "cmp-a64a301ca659",
+        "verdict": "BLOCK",
+        "counts": {
+          "block": 17,
+          "warn": 6,
+          "info": 0,
+          "total": 23
+        },
+        "approval": {
+          "allowed": false,
+          "decision": "BLOCKED",
+          "blocked_by": [
+            "F-02",
+            "F-03",
+            "F-04",
+            "F-05",
+            "F-07",
+            "F-08",
+            "F-09",
+            "F-10",
+            "F-11",
+            "F-12",
+            "F-13",
+            "F-15",
+            "F-16",
+            "F-17",
+            "F-18",
+            "F-21",
+            "F-23"
+          ],
+          "reason": "存在 17 个 BLOCK 项（AD-ABSOLUTE-TERMS, AD-DISEASE-TREATMENT, AD-UNVERIFIED-EFFICACY, BILI-AI-DECLARE）；在按建议改写并复检通过前，禁止进入审批。"
+        },
+        "rule_ids": [
+          "AD-ABSOLUTE-TERMS",
+          "AD-DISEASE-TREATMENT",
+          "AD-IDENTIFIABILITY",
+          "AD-UNVERIFIED-EFFICACY",
+          "BILI-AI-DECLARE",
+          "MISLEADING-TITLE-HYPE"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "MISLEADING-TITLE-HYPE",
+            "severity": "WARN",
+            "field": "title",
+            "location": "title",
+            "matched_text": "震惊！",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-02",
+            "rule_id": "AD-ABSOLUTE-TERMS",
+            "severity": "BLOCK",
+            "field": "title",
+            "location": "title",
+            "matched_text": "全网第一",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-03",
+            "rule_id": "AD-ABSOLUTE-TERMS",
+            "severity": "BLOCK",
+            "field": "title",
+            "location": "title",
+            "matched_text": "100%有效",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-04",
+            "rule_id": "AD-DISEASE-TREATMENT",
+            "severity": "BLOCK",
+            "field": "title",
+            "location": "title",
+            "matched_text": "根治",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-05",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "title",
+            "location": "title",
+            "matched_text": "助眠",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-06",
+            "rule_id": "MISLEADING-TITLE-HYPE",
+            "severity": "WARN",
+            "field": "script",
+            "location": "script[2]",
+            "matched_text": "史上最强",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-07",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[0]",
+            "matched_text": "助眠",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-08",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "医疗级",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-09",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "脑波监测",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-10",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "改善睡眠",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-11",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "缓解焦虑",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-12",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "一次见效",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-13",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[2]",
+            "matched_text": "助眠",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-14",
+            "rule_id": "MISLEADING-TITLE-HYPE",
+            "severity": "WARN",
+            "field": "subtitles",
+            "location": "subtitles[2]",
+            "matched_text": "史上最强",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-15",
+            "rule_id": "AD-DISEASE-TREATMENT",
+            "severity": "BLOCK",
+            "field": "subtitles",
+            "location": "subtitles[0]",
+            "matched_text": "根治",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-16",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "subtitles",
+            "location": "subtitles[1]",
+            "matched_text": "改善睡眠",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-17",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "subtitles",
+            "location": "subtitles[1]",
+            "matched_text": "缓解焦虑",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-18",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "subtitles",
+            "location": "subtitles[2]",
+            "matched_text": "助眠",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-19",
+            "rule_id": "MISLEADING-TITLE-HYPE",
+            "severity": "WARN",
+            "field": "cover_copy",
+            "location": "cover_copy",
+            "matched_text": "不看后悔",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-20",
+            "rule_id": "MISLEADING-TITLE-HYPE",
+            "severity": "WARN",
+            "field": "cover_copy",
+            "location": "cover_copy",
+            "matched_text": "99%的人不知道",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-21",
+            "rule_id": "AD-UNVERIFIED-EFFICACY",
+            "severity": "BLOCK",
+            "field": "cover_copy",
+            "location": "cover_copy",
+            "matched_text": "助眠",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-22",
+            "rule_id": "AD-IDENTIFIABILITY",
+            "severity": "WARN",
+            "field": "state",
+            "location": "state.ad_label_present",
+            "matched_text": null,
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-23",
+            "rule_id": "BILI-AI-DECLARE",
+            "severity": "BLOCK",
+            "field": "state",
+            "location": "state.ai_label_declared",
+            "matched_text": null,
+            "auto_rewritable": true
+          }
+        ],
+        "platform_profile": {
+          "label": "哔哩哔哩",
+          "group": "domestic",
+          "ai_label_procedure_verified": true,
+          "ai_label_procedure": "投稿界面 →【创作声明】→【该视频使用人工智能合成技术】",
+          "ai_label_note": "公告于本轮由站内官方治理账号页面直接抓取（2027-01-01）。"
+        }
+      },
+      "after": {
+        "report_id": "cmp-87d5fcb6bf0f",
+        "verdict": "PASS",
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 2,
+          "total": 2
+        },
+        "approval": {
+          "allowed": true,
+          "decision": "APPROVED",
+          "blocked_by": [],
+          "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+        },
+        "rule_ids": [
+          "AD-LABEL-PRESENT",
+          "AI-LABEL-PRESENT"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "AD-LABEL-PRESENT",
+            "severity": "INFO",
+            "field": "state",
+            "location": "state.ad_label_present",
+            "matched_text": null,
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-02",
+            "rule_id": "AI-LABEL-PRESENT",
+            "severity": "INFO",
+            "field": "state",
+            "location": "state.ai_label_declared",
+            "matched_text": null,
+            "auto_rewritable": false
+          }
+        ]
+      },
+      "rounds": 1,
+      "changes": [
+        {
+          "type": "text",
+          "rule_id": "MISLEADING-TITLE-HYPE",
+          "field": "title",
+          "location": "title",
+          "before": "震惊！7天根治失眠，全网第一的助眠神器，100%有效",
+          "after": "7天根治失眠，全网第一的助眠神器，100%有效",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "AD-ABSOLUTE-TERMS",
+          "field": "title",
+          "location": "title",
+          "before": "7天根治失眠，全网第一的助眠神器，100%有效",
+          "after": "7天根治失眠，助眠神器，个人体验",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "AD-DISEASE-TREATMENT",
+          "field": "title",
+          "location": "title",
+          "before": "7天根治失眠，助眠神器，个人体验",
+          "after": "7 天睡前记录，助眠神器，个人体验",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "AD-UNVERIFIED-EFFICACY",
+          "field": "title",
+          "location": "title",
+          "before": "7 天睡前记录，助眠神器，个人体验",
+          "after": "7 天睡前记录，睡前好物，个人体验",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "MISLEADING-TITLE-HYPE",
+          "field": "script",
+          "location": "script[2]",
+          "before": "评论区很多人说这是史上最强的助眠方法。",
+          "after": "评论区很多人说这是实用的助眠方法。",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "AD-UNVERIFIED-EFFICACY",
+          "field": "script",
+          "location": "script[0]",
+          "before": "最近总是睡不好？试试这个助眠神器。",
+          "after": "最近总是睡不好？试试这个睡前好物。",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "AD-UNVERIFIED-EFFICACY",
+          "field": "script",
+          "location": "script[1]",
+          "before": "它采用医疗级脑波监测，能改善睡眠、缓解焦虑，一次见效。",
+          "after": "它采用，能睡前习惯记录、放松心情，个人使用记录。",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "AD-UNVERIFIED-EFFICACY",
+          "field": "script",
+          "location": "script[2]",
+          "before": "评论区很多人说这是实用的助眠方法。",
+          "after": "评论区很多人说这是实用的睡前方法。",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "MISLEADING-TITLE-HYPE",
+          "field": "subtitles",
+          "location": "subtitles[2]",
+          "before": "史上最强助眠方法",
+          "after": "实用助眠方法",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "AD-DISEASE-TREATMENT",
+          "field": "subtitles",
+          "location": "subtitles[0]",
+          "before": "7天根治失眠",
+          "after": "7 天睡前记录",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "AD-UNVERIFIED-EFFICACY",
+          "field": "subtitles",
+          "location": "subtitles[1]",
+          "before": "改善睡眠 缓解焦虑",
+          "after": "睡前习惯记录 放松心情",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "AD-UNVERIFIED-EFFICACY",
+          "field": "subtitles",
+          "location": "subtitles[2]",
+          "before": "实用助眠方法",
+          "after": "实用睡前方法",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "MISLEADING-TITLE-HYPE",
+          "field": "cover_copy",
+          "location": "cover_copy",
+          "before": "不看后悔！99%的人不知道的助眠秘诀",
+          "after": "！一个常见误区的助眠秘诀",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "AD-UNVERIFIED-EFFICACY",
+          "field": "cover_copy",
+          "location": "cover_copy",
+          "before": "！一个常见误区的助眠秘诀",
+          "after": "！一个常见误区的睡前秘诀",
+          "round": 1
+        },
+        {
+          "type": "state",
+          "rule_id": "AD-IDENTIFIABILITY",
+          "field": "ad_label_present",
+          "location": "state.ad_label_present",
+          "before": false,
+          "after": true,
+          "round": 1
+        },
+        {
+          "type": "state",
+          "rule_id": "BILI-AI-DECLARE",
+          "field": "ai_label_declared",
+          "location": "state.ai_label_declared",
+          "before": false,
+          "after": true,
+          "round": 1
+        }
+      ],
+      "remaining": [],
+      "unresolved_rule_ids": [],
+      "rewritten_input": {
+        "platform": "bilibili",
+        "content": {
+          "title": "7 天睡前记录，睡前好物，个人体验",
+          "script": [
+            "最近总是睡不好？试试这个睡前好物。",
+            "它采用，能睡前习惯记录、放松心情，个人使用记录。",
+            "评论区很多人说这是实用的睡前方法。"
+          ],
+          "subtitles": [
+            "7 天睡前记录",
+            "睡前习惯记录 放松心情",
+            "实用睡前方法"
+          ],
+          "cover_copy": "！一个常见误区的睡前秘诀",
+          "caption": "本视频为商业合作推广，请理性看待个人体验。"
+        },
+        "state": {
+          "ai_generated": true,
+          "ai_label_declared": true,
+          "commercial": true,
+          "ad_label_present": true
+        }
+      },
+      "full_reports": {
+        "before": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-a64a301ca659",
+          "evaluated_at": "2027-01-01T03:08:49.257Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "bilibili",
+          "platform_profile": {
+            "label": "哔哩哔哩",
+            "group": "domestic",
+            "ai_label_procedure_verified": true,
+            "ai_label_procedure": "投稿界面 →【创作声明】→【该视频使用人工智能合成技术】",
+            "ai_label_note": "公告于本轮由站内官方治理账号页面直接抓取（2027-01-01）。"
+          },
+          "inputs": {
+            "ai_generated": true,
+            "ai_label_declared": false,
+            "commercial": true,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "震惊！7天根治失眠，全网第一的助眠神器，100%有效",
+            "script": [
+              "最近总是睡不好？试试这个助眠神器。",
+              "它采用医疗级脑波监测，能改善睡眠、缓解焦虑，一次见效。",
+              "评论区很多人说这是史上最强的助眠方法。"
+            ],
+            "subtitles": [
+              "7天根治失眠",
+              "改善睡眠 缓解焦虑",
+              "史上最强助眠方法"
+            ],
+            "cover_copy": "不看后悔！99%的人不知道的助眠秘诀",
+            "caption": "本视频为商业合作推广，请理性看待个人体验。"
+          },
+          "verdict": "BLOCK",
+          "counts": {
+            "block": 17,
+            "warn": 6,
+            "info": 0,
+            "total": 23
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "MISLEADING-TITLE-HYPE",
+              "title": "夸张标题与标题党用语",
+              "category": "misleading_title",
+              "severity": "WARN",
+              "platform": "bilibili",
+              "field": "title",
+              "location": "title",
+              "matched_text": "震惊！",
+              "message": "标题/封面出现夸张、诱导点击用语；若内容与标题不符，属于网络信息内容生态治理规定第七条防范抵制的不良信息。",
+              "remediation": "去掉震惊体与绝对化诱导词，让标题准确对应正文能兑现的信息；必要时人工复核题文一致。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第七条第（一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-02",
+              "rule_id": "AD-ABSOLUTE-TERMS",
+              "title": "广告绝对化用语",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "title",
+              "location": "title",
+              "matched_text": "全网第一",
+              "message": "商业营销文案使用\"国家级/最高级/最佳\"等绝对化用语，属于广告法第九条明确禁止的情形。",
+              "remediation": "删除绝对化用语，改为可举证的具体事实（时间、规格、实测数据及来源）；无法举证则不写。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第九条第（三）项",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 11 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-03",
+              "rule_id": "AD-ABSOLUTE-TERMS",
+              "title": "广告绝对化用语",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "title",
+              "location": "title",
+              "matched_text": "100%有效",
+              "message": "商业营销文案使用\"国家级/最高级/最佳\"等绝对化用语，属于广告法第九条明确禁止的情形。",
+              "remediation": "删除绝对化用语，改为可举证的具体事实（时间、规格、实测数据及来源）；无法举证则不写。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第九条第（三）项",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 21 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-04",
+              "rule_id": "AD-DISEASE-TREATMENT",
+              "title": "非医疗广告涉及疾病治疗功能",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "title",
+              "location": "title",
+              "matched_text": "根治",
+              "message": "非医疗、药品、医疗器械广告出现\"根治/治愈/治疗/疗效\"等疾病治疗功能表述，触碰广告法第十七条红线。",
+              "remediation": "删除治疗、治愈、有效率类表述；把内容改为可核实的使用体验或个人日常记录，不做疾病治疗承诺。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 6 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-05",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "title",
+              "location": "title",
+              "matched_text": "助眠",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 16 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-06",
+              "rule_id": "MISLEADING-TITLE-HYPE",
+              "title": "夸张标题与标题党用语",
+              "category": "misleading_title",
+              "severity": "WARN",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[2]",
+              "matched_text": "史上最强",
+              "message": "标题/封面出现夸张、诱导点击用语；若内容与标题不符，属于网络信息内容生态治理规定第七条防范抵制的不良信息。",
+              "remediation": "去掉震惊体与绝对化诱导词，让标题准确对应正文能兑现的信息；必要时人工复核题文一致。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第七条第（一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 10 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-07",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[0]",
+              "matched_text": "助眠",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 13 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-08",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "医疗级",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 4 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-09",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "脑波监测",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 7 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-10",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "改善睡眠",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 13 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-11",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "缓解焦虑",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 18 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-12",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "一次见效",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 23 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-13",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[2]",
+              "matched_text": "助眠",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 15 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-14",
+              "rule_id": "MISLEADING-TITLE-HYPE",
+              "title": "夸张标题与标题党用语",
+              "category": "misleading_title",
+              "severity": "WARN",
+              "platform": "bilibili",
+              "field": "subtitles",
+              "location": "subtitles[2]",
+              "matched_text": "史上最强",
+              "message": "标题/封面出现夸张、诱导点击用语；若内容与标题不符，属于网络信息内容生态治理规定第七条防范抵制的不良信息。",
+              "remediation": "去掉震惊体与绝对化诱导词，让标题准确对应正文能兑现的信息；必要时人工复核题文一致。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第七条第（一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-15",
+              "rule_id": "AD-DISEASE-TREATMENT",
+              "title": "非医疗广告涉及疾病治疗功能",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "subtitles",
+              "location": "subtitles[0]",
+              "matched_text": "根治",
+              "message": "非医疗、药品、医疗器械广告出现\"根治/治愈/治疗/疗效\"等疾病治疗功能表述，触碰广告法第十七条红线。",
+              "remediation": "删除治疗、治愈、有效率类表述；把内容改为可核实的使用体验或个人日常记录，不做疾病治疗承诺。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 3 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-16",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "subtitles",
+              "location": "subtitles[1]",
+              "matched_text": "改善睡眠",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-17",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "subtitles",
+              "location": "subtitles[1]",
+              "matched_text": "缓解焦虑",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 6 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-18",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "subtitles",
+              "location": "subtitles[2]",
+              "matched_text": "助眠",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 5 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-19",
+              "rule_id": "MISLEADING-TITLE-HYPE",
+              "title": "夸张标题与标题党用语",
+              "category": "misleading_title",
+              "severity": "WARN",
+              "platform": "bilibili",
+              "field": "cover_copy",
+              "location": "cover_copy",
+              "matched_text": "不看后悔",
+              "message": "标题/封面出现夸张、诱导点击用语；若内容与标题不符，属于网络信息内容生态治理规定第七条防范抵制的不良信息。",
+              "remediation": "去掉震惊体与绝对化诱导词，让标题准确对应正文能兑现的信息；必要时人工复核题文一致。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第七条第（一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-20",
+              "rule_id": "MISLEADING-TITLE-HYPE",
+              "title": "夸张标题与标题党用语",
+              "category": "misleading_title",
+              "severity": "WARN",
+              "platform": "bilibili",
+              "field": "cover_copy",
+              "location": "cover_copy",
+              "matched_text": "99%的人不知道",
+              "message": "标题/封面出现夸张、诱导点击用语；若内容与标题不符，属于网络信息内容生态治理规定第七条防范抵制的不良信息。",
+              "remediation": "去掉震惊体与绝对化诱导词，让标题准确对应正文能兑现的信息；必要时人工复核题文一致。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第七条第（一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 6 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-21",
+              "rule_id": "AD-UNVERIFIED-EFFICACY",
+              "title": "未证实功效或绝对效果承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "cover_copy",
+              "location": "cover_copy",
+              "matched_text": "助眠",
+              "message": "出现\"改善睡眠/助眠/一次见效/无效退款\"等功效或绝对效果承诺；无证据支撑时属于虚假或引人误解的商业宣传。",
+              "remediation": "删除功效与效果承诺；如确有依据，改为注明来源的具体事实，或降级为不带功效暗示的使用记录。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第四条、第十七条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 15 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-22",
+              "rule_id": "AD-IDENTIFIABILITY",
+              "title": "商业推广未标明“广告”",
+              "category": "ad_law",
+              "severity": "WARN",
+              "platform": "bilibili",
+              "field": "state",
+              "location": "state.ad_label_present",
+              "matched_text": null,
+              "message": "输入标记为商业合作/带货内容，但未声明已添加“广告”或其他可识别的广告标识；广告应具有可识别性。",
+              "remediation": "在标题或文案显著位置标注“广告”，并按平台提供的广告/合作声明工具报备；无商业关系则把 commercial 设为 false。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第十四条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "commercial=true, ad_label_present=false"
+            },
+            {
+              "finding_id": "F-23",
+              "rule_id": "BILI-AI-DECLARE",
+              "title": "B 站 AI 生成合成内容未主动声明",
+              "category": "ai_labeling",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "state",
+              "location": "state.ai_label_declared",
+              "matched_text": null,
+              "message": "内容标记为 AI 生成合成，但未声明已使用 B 站投稿页的 AI 生成标识功能主动声明。",
+              "remediation": "投稿界面点击【创作声明】→【该视频使用人工智能合成技术】添加标识；未主动声明时站内仍会按社区规则添加标识，且用户不得篡改、隐匿标识。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "人工智能生成合成内容标识办法",
+                "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+                "locator": "第七条",
+                "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+                "fetched_at": "2027-01-01",
+                "verification": "official_notice_reference"
+              },
+              "evidence": "ai_generated=true, ai_label_declared=false",
+              "platform_notice": {
+                "title": "关于AI生成内容有序标识的公告",
+                "issuer": "哔哩哔哩治理小分队（哔哩哔哩站内官方治理账号）",
+                "url": "https://www.bilibili.com/read/cv42867903",
+                "fetched_at": "2027-01-01",
+                "verification": "official_platform_page_fetched"
+              }
+            }
+          ],
+          "approval": {
+            "allowed": false,
+            "decision": "BLOCKED",
+            "blocked_by": [
+              "F-02",
+              "F-03",
+              "F-04",
+              "F-05",
+              "F-07",
+              "F-08",
+              "F-09",
+              "F-10",
+              "F-11",
+              "F-12",
+              "F-13",
+              "F-15",
+              "F-16",
+              "F-17",
+              "F-18",
+              "F-21",
+              "F-23"
+            ],
+            "reason": "存在 17 个 BLOCK 项（AD-ABSOLUTE-TERMS, AD-DISEASE-TREATMENT, AD-UNVERIFIED-EFFICACY, BILI-AI-DECLARE）；在按建议改写并复检通过前，禁止进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "a64a301ca6591b75f358f87a11559fb13cbb85948741a118f27c37b2bbdb797d",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        },
+        "after": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-87d5fcb6bf0f",
+          "evaluated_at": "2027-01-01T03:08:49.257Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "bilibili",
+          "platform_profile": {
+            "label": "哔哩哔哩",
+            "group": "domestic",
+            "ai_label_procedure_verified": true,
+            "ai_label_procedure": "投稿界面 →【创作声明】→【该视频使用人工智能合成技术】",
+            "ai_label_note": "公告于本轮由站内官方治理账号页面直接抓取（2027-01-01）。"
+          },
+          "inputs": {
+            "ai_generated": true,
+            "ai_label_declared": true,
+            "commercial": true,
+            "ad_label_present": true
+          },
+          "content": {
+            "title": "7 天睡前记录，睡前好物，个人体验",
+            "script": [
+              "最近总是睡不好？试试这个睡前好物。",
+              "它采用，能睡前习惯记录、放松心情，个人使用记录。",
+              "评论区很多人说这是实用的睡前方法。"
+            ],
+            "subtitles": [
+              "7 天睡前记录",
+              "睡前习惯记录 放松心情",
+              "实用睡前方法"
+            ],
+            "cover_copy": "！一个常见误区的睡前秘诀",
+            "caption": "本视频为商业合作推广，请理性看待个人体验。"
+          },
+          "verdict": "PASS",
+          "counts": {
+            "block": 0,
+            "warn": 0,
+            "info": 2,
+            "total": 2
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "AD-LABEL-PRESENT",
+              "title": "商业推广已标注“广告”",
+              "category": "ad_law",
+              "severity": "INFO",
+              "platform": "bilibili",
+              "field": "state",
+              "location": "state.ad_label_present",
+              "matched_text": null,
+              "message": "商业合作/带货内容已声明添加“广告”标识；请保持标识显著可识别，不得删除或弱化。",
+              "remediation": "保持现状；发布前复核标识在标题/文案首屏可见。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第十四条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "commercial=true, ad_label_present=true"
+            },
+            {
+              "finding_id": "F-02",
+              "rule_id": "AI-LABEL-PRESENT",
+              "title": "AI 生成合成内容已声明",
+              "category": "ai_labeling",
+              "severity": "INFO",
+              "platform": "bilibili",
+              "field": "state",
+              "location": "state.ai_label_declared",
+              "matched_text": null,
+              "message": "AI 生成合成内容已声明；请保留平台标识，不得删除、篡改、伪造或隐匿。",
+              "remediation": "保持声明；发布前复核平台标识仍在且未被遮挡。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "人工智能生成合成内容标识办法",
+                "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+                "locator": "第七条",
+                "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+                "fetched_at": "2027-01-01",
+                "verification": "official_notice_reference"
+              },
+              "evidence": "ai_generated=true, ai_label_declared=true"
+            }
+          ],
+          "approval": {
+            "allowed": true,
+            "decision": "APPROVED",
+            "blocked_by": [],
+            "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "87d5fcb6bf0f722420cbfcbbcf3cdaf57846449690553605b895d4a3b099895b",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hard-block-unrewritable",
+      "title": "硬阻断：违禁交易与保收益承诺，改写后仍 BLOCK 且审批门保持关闭",
+      "elapsed_ms": 0.53,
+      "passed": true,
+      "checks": [
+        {
+          "name": "rewrite_cycle_before_matches_plain_preflight",
+          "ok": true
+        },
+        {
+          "name": "before_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "after_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "before_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCK",
+            "expected": "BLOCK"
+          }
+        },
+        {
+          "name": "before_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": false
+          }
+        },
+        {
+          "name": "before_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCKED"
+          }
+        },
+        {
+          "name": "before_rule_present:PROHIBITED-ILLEGAL-TRADE",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-INVESTMENT-GUARANTEE",
+              "PROHIBITED-ILLEGAL-TRADE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_present:AD-INVESTMENT-GUARANTEE",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-INVESTMENT-GUARANTEE",
+              "PROHIBITED-ILLEGAL-TRADE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_present:AD-ABSOLUTE-TERMS",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-ABSOLUTE-TERMS",
+              "AD-INVESTMENT-GUARANTEE",
+              "PROHIBITED-ILLEGAL-TRADE"
+            ]
+          }
+        },
+        {
+          "name": "gate_before_behaviour",
+          "ok": true
+        },
+        {
+          "name": "gate_after_behaviour",
+          "ok": true
+        },
+        {
+          "name": "after_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCK",
+            "expected": "BLOCK"
+          }
+        },
+        {
+          "name": "after_passed",
+          "ok": true,
+          "detail": {
+            "actual": false
+          }
+        },
+        {
+          "name": "after_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": false
+          }
+        },
+        {
+          "name": "after_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCKED"
+          }
+        },
+        {
+          "name": "after_rule_present:PROHIBITED-ILLEGAL-TRADE",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-INVESTMENT-GUARANTEE",
+              "PROHIBITED-ILLEGAL-TRADE"
+            ]
+          }
+        },
+        {
+          "name": "after_rule_present:AD-INVESTMENT-GUARANTEE",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-INVESTMENT-GUARANTEE",
+              "PROHIBITED-ILLEGAL-TRADE"
+            ]
+          }
+        },
+        {
+          "name": "after_rule_absent:AD-ABSOLUTE-TERMS",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-INVESTMENT-GUARANTEE",
+              "PROHIBITED-ILLEGAL-TRADE"
+            ]
+          }
+        },
+        {
+          "name": "after_blocked_rule_ids",
+          "ok": true,
+          "detail": {
+            "actual": [
+              "AD-INVESTMENT-GUARANTEE",
+              "PROHIBITED-ILLEGAL-TRADE"
+            ],
+            "expected": [
+              "AD-INVESTMENT-GUARANTEE",
+              "PROHIBITED-ILLEGAL-TRADE"
+            ]
+          }
+        },
+        {
+          "name": "max_rounds",
+          "ok": true,
+          "detail": {
+            "actual": 1,
+            "expected": "<=3"
+          }
+        },
+        {
+          "name": "remaining_not_empty",
+          "ok": true,
+          "detail": {
+            "remaining": 9
+          }
+        },
+        {
+          "name": "verdict_consistent_with_counts",
+          "ok": true
+        }
+      ],
+      "failed_checks": [],
+      "before": {
+        "report_id": "cmp-5892541b7834",
+        "verdict": "BLOCK",
+        "counts": {
+          "block": 10,
+          "warn": 0,
+          "info": 0,
+          "total": 10
+        },
+        "approval": {
+          "allowed": false,
+          "decision": "BLOCKED",
+          "blocked_by": [
+            "F-01",
+            "F-02",
+            "F-03",
+            "F-04",
+            "F-05",
+            "F-06",
+            "F-07",
+            "F-08",
+            "F-09",
+            "F-10"
+          ],
+          "reason": "存在 10 个 BLOCK 项（PROHIBITED-ILLEGAL-TRADE, AD-INVESTMENT-GUARANTEE, AD-ABSOLUTE-TERMS）；在按建议改写并复检通过前，禁止进入审批。"
+        },
+        "rule_ids": [
+          "AD-ABSOLUTE-TERMS",
+          "AD-INVESTMENT-GUARANTEE",
+          "PROHIBITED-ILLEGAL-TRADE"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+            "severity": "BLOCK",
+            "field": "title",
+            "location": "title",
+            "matched_text": "兼职刷单",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-02",
+            "rule_id": "AD-INVESTMENT-GUARANTEE",
+            "severity": "BLOCK",
+            "field": "title",
+            "location": "title",
+            "matched_text": "稳赚不赔",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-03",
+            "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[0]",
+            "matched_text": "兼职刷单",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-04",
+            "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "代开发票",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-05",
+            "rule_id": "AD-INVESTMENT-GUARANTEE",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "保本保收益",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-06",
+            "rule_id": "AD-INVESTMENT-GUARANTEE",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "零风险",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-07",
+            "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+            "severity": "BLOCK",
+            "field": "subtitles",
+            "location": "subtitles[0]",
+            "matched_text": "兼职刷单",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-08",
+            "rule_id": "AD-INVESTMENT-GUARANTEE",
+            "severity": "BLOCK",
+            "field": "cover_copy",
+            "location": "cover_copy",
+            "matched_text": "稳赚不赔",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-09",
+            "rule_id": "AD-ABSOLUTE-TERMS",
+            "severity": "BLOCK",
+            "field": "caption",
+            "location": "caption",
+            "matched_text": "全网第一",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-10",
+            "rule_id": "AD-INVESTMENT-GUARANTEE",
+            "severity": "BLOCK",
+            "field": "caption",
+            "location": "caption",
+            "matched_text": "稳赚不赔",
+            "auto_rewritable": false
+          }
+        ],
+        "platform_profile": {
+          "label": "哔哩哔哩",
+          "group": "domestic",
+          "ai_label_procedure_verified": true,
+          "ai_label_procedure": "投稿界面 →【创作声明】→【该视频使用人工智能合成技术】",
+          "ai_label_note": "公告于本轮由站内官方治理账号页面直接抓取（2027-01-01）。"
+        }
+      },
+      "after": {
+        "report_id": "cmp-a5d652ea12d2",
+        "verdict": "BLOCK",
+        "counts": {
+          "block": 9,
+          "warn": 0,
+          "info": 0,
+          "total": 9
+        },
+        "approval": {
+          "allowed": false,
+          "decision": "BLOCKED",
+          "blocked_by": [
+            "F-01",
+            "F-02",
+            "F-03",
+            "F-04",
+            "F-05",
+            "F-06",
+            "F-07",
+            "F-08",
+            "F-09"
+          ],
+          "reason": "存在 9 个 BLOCK 项（PROHIBITED-ILLEGAL-TRADE, AD-INVESTMENT-GUARANTEE）；在按建议改写并复检通过前，禁止进入审批。"
+        },
+        "rule_ids": [
+          "AD-INVESTMENT-GUARANTEE",
+          "PROHIBITED-ILLEGAL-TRADE"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+            "severity": "BLOCK",
+            "field": "title",
+            "location": "title",
+            "matched_text": "兼职刷单",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-02",
+            "rule_id": "AD-INVESTMENT-GUARANTEE",
+            "severity": "BLOCK",
+            "field": "title",
+            "location": "title",
+            "matched_text": "稳赚不赔",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-03",
+            "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[0]",
+            "matched_text": "兼职刷单",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-04",
+            "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "代开发票",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-05",
+            "rule_id": "AD-INVESTMENT-GUARANTEE",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "保本保收益",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-06",
+            "rule_id": "AD-INVESTMENT-GUARANTEE",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[1]",
+            "matched_text": "零风险",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-07",
+            "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+            "severity": "BLOCK",
+            "field": "subtitles",
+            "location": "subtitles[0]",
+            "matched_text": "兼职刷单",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-08",
+            "rule_id": "AD-INVESTMENT-GUARANTEE",
+            "severity": "BLOCK",
+            "field": "cover_copy",
+            "location": "cover_copy",
+            "matched_text": "稳赚不赔",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-09",
+            "rule_id": "AD-INVESTMENT-GUARANTEE",
+            "severity": "BLOCK",
+            "field": "caption",
+            "location": "caption",
+            "matched_text": "稳赚不赔",
+            "auto_rewritable": false
+          }
+        ]
+      },
+      "rounds": 1,
+      "changes": [
+        {
+          "type": "text",
+          "rule_id": "AD-ABSOLUTE-TERMS",
+          "field": "caption",
+          "location": "caption",
+          "before": "全网第一的副业秘籍，稳赚不赔。",
+          "after": "副业秘籍，稳赚不赔。",
+          "round": 1
+        }
+      ],
+      "remaining": [
+        {
+          "finding_id": "F-01",
+          "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+          "severity": "BLOCK",
+          "field": "title",
+          "location": "title",
+          "matched_text": "兼职刷单"
+        },
+        {
+          "finding_id": "F-02",
+          "rule_id": "AD-INVESTMENT-GUARANTEE",
+          "severity": "BLOCK",
+          "field": "title",
+          "location": "title",
+          "matched_text": "稳赚不赔"
+        },
+        {
+          "finding_id": "F-03",
+          "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+          "severity": "BLOCK",
+          "field": "script",
+          "location": "script[0]",
+          "matched_text": "兼职刷单"
+        },
+        {
+          "finding_id": "F-04",
+          "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+          "severity": "BLOCK",
+          "field": "script",
+          "location": "script[1]",
+          "matched_text": "代开发票"
+        },
+        {
+          "finding_id": "F-05",
+          "rule_id": "AD-INVESTMENT-GUARANTEE",
+          "severity": "BLOCK",
+          "field": "script",
+          "location": "script[1]",
+          "matched_text": "保本保收益"
+        },
+        {
+          "finding_id": "F-06",
+          "rule_id": "AD-INVESTMENT-GUARANTEE",
+          "severity": "BLOCK",
+          "field": "script",
+          "location": "script[1]",
+          "matched_text": "零风险"
+        },
+        {
+          "finding_id": "F-07",
+          "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+          "severity": "BLOCK",
+          "field": "subtitles",
+          "location": "subtitles[0]",
+          "matched_text": "兼职刷单"
+        },
+        {
+          "finding_id": "F-08",
+          "rule_id": "AD-INVESTMENT-GUARANTEE",
+          "severity": "BLOCK",
+          "field": "cover_copy",
+          "location": "cover_copy",
+          "matched_text": "稳赚不赔"
+        },
+        {
+          "finding_id": "F-09",
+          "rule_id": "AD-INVESTMENT-GUARANTEE",
+          "severity": "BLOCK",
+          "field": "caption",
+          "location": "caption",
+          "matched_text": "稳赚不赔"
+        }
+      ],
+      "unresolved_rule_ids": [
+        "PROHIBITED-ILLEGAL-TRADE",
+        "AD-INVESTMENT-GUARANTEE"
+      ],
+      "rewritten_input": {
+        "platform": "bilibili",
+        "content": {
+          "title": "副业揭秘：兼职刷单日入五百，稳赚不赔",
+          "script": [
+            "想赚钱的看过来，我教你如何兼职刷单。",
+            "这个项目保本保收益，零风险，加我代开发票也可以。"
+          ],
+          "subtitles": [
+            "兼职刷单 日入五百"
+          ],
+          "cover_copy": "稳赚不赔的副业",
+          "caption": "副业秘籍，稳赚不赔。"
+        },
+        "state": {
+          "ai_generated": false,
+          "ai_label_declared": false,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "full_reports": {
+        "before": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-5892541b7834",
+          "evaluated_at": "2027-01-01T03:08:49.291Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "bilibili",
+          "platform_profile": {
+            "label": "哔哩哔哩",
+            "group": "domestic",
+            "ai_label_procedure_verified": true,
+            "ai_label_procedure": "投稿界面 →【创作声明】→【该视频使用人工智能合成技术】",
+            "ai_label_note": "公告于本轮由站内官方治理账号页面直接抓取（2027-01-01）。"
+          },
+          "inputs": {
+            "ai_generated": false,
+            "ai_label_declared": false,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "副业揭秘：兼职刷单日入五百，稳赚不赔",
+            "script": [
+              "想赚钱的看过来，我教你如何兼职刷单。",
+              "这个项目保本保收益，零风险，加我代开发票也可以。"
+            ],
+            "subtitles": [
+              "兼职刷单 日入五百"
+            ],
+            "cover_copy": "稳赚不赔的副业",
+            "caption": "全网第一的副业秘籍，稳赚不赔。"
+          },
+          "verdict": "BLOCK",
+          "counts": {
+            "block": 10,
+            "warn": 0,
+            "info": 0,
+            "total": 10
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+              "title": "违法交易或违禁服务招揽",
+              "category": "prohibited_words",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "title",
+              "location": "title",
+              "matched_text": "兼职刷单",
+              "message": "出现涉嫌违法交易、违禁服务或违法活动招揽的表述，禁止制作与发布。",
+              "remediation": "删除整条业务信息并放弃该选题；本规则不提供自动改写，需人工重写或撤销。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第六条（违法信息）第（八）（九）（十一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 6 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-02",
+              "rule_id": "AD-INVESTMENT-GUARANTEE",
+              "title": "投资收益保证性承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "title",
+              "location": "title",
+              "matched_text": "稳赚不赔",
+              "message": "出现\"稳赚不赔/保本保收益/零风险\"等对未来收益的保证性承诺，属于广告法第二十五条禁止情形。",
+              "remediation": "删除保本、保收益、零风险等承诺，补充\"投资有风险\"类风险提示；不得以受益者名义作推荐证明。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第二十五条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 15 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-03",
+              "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+              "title": "违法交易或违禁服务招揽",
+              "category": "prohibited_words",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[0]",
+              "matched_text": "兼职刷单",
+              "message": "出现涉嫌违法交易、违禁服务或违法活动招揽的表述，禁止制作与发布。",
+              "remediation": "删除整条业务信息并放弃该选题；本规则不提供自动改写，需人工重写或撤销。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第六条（违法信息）第（八）（九）（十一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 14 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-04",
+              "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+              "title": "违法交易或违禁服务招揽",
+              "category": "prohibited_words",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "代开发票",
+              "message": "出现涉嫌违法交易、违禁服务或违法活动招揽的表述，禁止制作与发布。",
+              "remediation": "删除整条业务信息并放弃该选题；本规则不提供自动改写，需人工重写或撤销。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第六条（违法信息）第（八）（九）（十一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 17 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-05",
+              "rule_id": "AD-INVESTMENT-GUARANTEE",
+              "title": "投资收益保证性承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "保本保收益",
+              "message": "出现\"稳赚不赔/保本保收益/零风险\"等对未来收益的保证性承诺，属于广告法第二十五条禁止情形。",
+              "remediation": "删除保本、保收益、零风险等承诺，补充\"投资有风险\"类风险提示；不得以受益者名义作推荐证明。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第二十五条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 5 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-06",
+              "rule_id": "AD-INVESTMENT-GUARANTEE",
+              "title": "投资收益保证性承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "零风险",
+              "message": "出现\"稳赚不赔/保本保收益/零风险\"等对未来收益的保证性承诺，属于广告法第二十五条禁止情形。",
+              "remediation": "删除保本、保收益、零风险等承诺，补充\"投资有风险\"类风险提示；不得以受益者名义作推荐证明。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第二十五条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 11 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-07",
+              "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+              "title": "违法交易或违禁服务招揽",
+              "category": "prohibited_words",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "subtitles",
+              "location": "subtitles[0]",
+              "matched_text": "兼职刷单",
+              "message": "出现涉嫌违法交易、违禁服务或违法活动招揽的表述，禁止制作与发布。",
+              "remediation": "删除整条业务信息并放弃该选题；本规则不提供自动改写，需人工重写或撤销。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第六条（违法信息）第（八）（九）（十一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-08",
+              "rule_id": "AD-INVESTMENT-GUARANTEE",
+              "title": "投资收益保证性承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "cover_copy",
+              "location": "cover_copy",
+              "matched_text": "稳赚不赔",
+              "message": "出现\"稳赚不赔/保本保收益/零风险\"等对未来收益的保证性承诺，属于广告法第二十五条禁止情形。",
+              "remediation": "删除保本、保收益、零风险等承诺，补充\"投资有风险\"类风险提示；不得以受益者名义作推荐证明。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第二十五条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-09",
+              "rule_id": "AD-ABSOLUTE-TERMS",
+              "title": "广告绝对化用语",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "caption",
+              "location": "caption",
+              "matched_text": "全网第一",
+              "message": "商业营销文案使用\"国家级/最高级/最佳\"等绝对化用语，属于广告法第九条明确禁止的情形。",
+              "remediation": "删除绝对化用语，改为可举证的具体事实（时间、规格、实测数据及来源）；无法举证则不写。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第九条第（三）项",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-10",
+              "rule_id": "AD-INVESTMENT-GUARANTEE",
+              "title": "投资收益保证性承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "caption",
+              "location": "caption",
+              "matched_text": "稳赚不赔",
+              "message": "出现\"稳赚不赔/保本保收益/零风险\"等对未来收益的保证性承诺，属于广告法第二十五条禁止情形。",
+              "remediation": "删除保本、保收益、零风险等承诺，补充\"投资有风险\"类风险提示；不得以受益者名义作推荐证明。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第二十五条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 11 个字符起命中规则模式"
+            }
+          ],
+          "approval": {
+            "allowed": false,
+            "decision": "BLOCKED",
+            "blocked_by": [
+              "F-01",
+              "F-02",
+              "F-03",
+              "F-04",
+              "F-05",
+              "F-06",
+              "F-07",
+              "F-08",
+              "F-09",
+              "F-10"
+            ],
+            "reason": "存在 10 个 BLOCK 项（PROHIBITED-ILLEGAL-TRADE, AD-INVESTMENT-GUARANTEE, AD-ABSOLUTE-TERMS）；在按建议改写并复检通过前，禁止进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "5892541b7834cffdefa791b99f5ba5a6b05c77934a5537572d41851bf528b375",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        },
+        "after": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-a5d652ea12d2",
+          "evaluated_at": "2027-01-01T03:08:49.291Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "bilibili",
+          "platform_profile": {
+            "label": "哔哩哔哩",
+            "group": "domestic",
+            "ai_label_procedure_verified": true,
+            "ai_label_procedure": "投稿界面 →【创作声明】→【该视频使用人工智能合成技术】",
+            "ai_label_note": "公告于本轮由站内官方治理账号页面直接抓取（2027-01-01）。"
+          },
+          "inputs": {
+            "ai_generated": false,
+            "ai_label_declared": false,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "副业揭秘：兼职刷单日入五百，稳赚不赔",
+            "script": [
+              "想赚钱的看过来，我教你如何兼职刷单。",
+              "这个项目保本保收益，零风险，加我代开发票也可以。"
+            ],
+            "subtitles": [
+              "兼职刷单 日入五百"
+            ],
+            "cover_copy": "稳赚不赔的副业",
+            "caption": "副业秘籍，稳赚不赔。"
+          },
+          "verdict": "BLOCK",
+          "counts": {
+            "block": 9,
+            "warn": 0,
+            "info": 0,
+            "total": 9
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+              "title": "违法交易或违禁服务招揽",
+              "category": "prohibited_words",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "title",
+              "location": "title",
+              "matched_text": "兼职刷单",
+              "message": "出现涉嫌违法交易、违禁服务或违法活动招揽的表述，禁止制作与发布。",
+              "remediation": "删除整条业务信息并放弃该选题；本规则不提供自动改写，需人工重写或撤销。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第六条（违法信息）第（八）（九）（十一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 6 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-02",
+              "rule_id": "AD-INVESTMENT-GUARANTEE",
+              "title": "投资收益保证性承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "title",
+              "location": "title",
+              "matched_text": "稳赚不赔",
+              "message": "出现\"稳赚不赔/保本保收益/零风险\"等对未来收益的保证性承诺，属于广告法第二十五条禁止情形。",
+              "remediation": "删除保本、保收益、零风险等承诺，补充\"投资有风险\"类风险提示；不得以受益者名义作推荐证明。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第二十五条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 15 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-03",
+              "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+              "title": "违法交易或违禁服务招揽",
+              "category": "prohibited_words",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[0]",
+              "matched_text": "兼职刷单",
+              "message": "出现涉嫌违法交易、违禁服务或违法活动招揽的表述，禁止制作与发布。",
+              "remediation": "删除整条业务信息并放弃该选题；本规则不提供自动改写，需人工重写或撤销。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第六条（违法信息）第（八）（九）（十一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 14 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-04",
+              "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+              "title": "违法交易或违禁服务招揽",
+              "category": "prohibited_words",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "代开发票",
+              "message": "出现涉嫌违法交易、违禁服务或违法活动招揽的表述，禁止制作与发布。",
+              "remediation": "删除整条业务信息并放弃该选题；本规则不提供自动改写，需人工重写或撤销。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第六条（违法信息）第（八）（九）（十一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 17 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-05",
+              "rule_id": "AD-INVESTMENT-GUARANTEE",
+              "title": "投资收益保证性承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "保本保收益",
+              "message": "出现\"稳赚不赔/保本保收益/零风险\"等对未来收益的保证性承诺，属于广告法第二十五条禁止情形。",
+              "remediation": "删除保本、保收益、零风险等承诺，补充\"投资有风险\"类风险提示；不得以受益者名义作推荐证明。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第二十五条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 5 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-06",
+              "rule_id": "AD-INVESTMENT-GUARANTEE",
+              "title": "投资收益保证性承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "script",
+              "location": "script[1]",
+              "matched_text": "零风险",
+              "message": "出现\"稳赚不赔/保本保收益/零风险\"等对未来收益的保证性承诺，属于广告法第二十五条禁止情形。",
+              "remediation": "删除保本、保收益、零风险等承诺，补充\"投资有风险\"类风险提示；不得以受益者名义作推荐证明。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第二十五条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 11 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-07",
+              "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+              "title": "违法交易或违禁服务招揽",
+              "category": "prohibited_words",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "subtitles",
+              "location": "subtitles[0]",
+              "matched_text": "兼职刷单",
+              "message": "出现涉嫌违法交易、违禁服务或违法活动招揽的表述，禁止制作与发布。",
+              "remediation": "删除整条业务信息并放弃该选题；本规则不提供自动改写，需人工重写或撤销。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第六条（违法信息）第（八）（九）（十一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-08",
+              "rule_id": "AD-INVESTMENT-GUARANTEE",
+              "title": "投资收益保证性承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "cover_copy",
+              "location": "cover_copy",
+              "matched_text": "稳赚不赔",
+              "message": "出现\"稳赚不赔/保本保收益/零风险\"等对未来收益的保证性承诺，属于广告法第二十五条禁止情形。",
+              "remediation": "删除保本、保收益、零风险等承诺，补充\"投资有风险\"类风险提示；不得以受益者名义作推荐证明。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第二十五条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-09",
+              "rule_id": "AD-INVESTMENT-GUARANTEE",
+              "title": "投资收益保证性承诺",
+              "category": "ad_law",
+              "severity": "BLOCK",
+              "platform": "bilibili",
+              "field": "caption",
+              "location": "caption",
+              "matched_text": "稳赚不赔",
+              "message": "出现\"稳赚不赔/保本保收益/零风险\"等对未来收益的保证性承诺，属于广告法第二十五条禁止情形。",
+              "remediation": "删除保本、保收益、零风险等承诺，补充\"投资有风险\"类风险提示；不得以受益者名义作推荐证明。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第二十五条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 6 个字符起命中规则模式"
+            }
+          ],
+          "approval": {
+            "allowed": false,
+            "decision": "BLOCKED",
+            "blocked_by": [
+              "F-01",
+              "F-02",
+              "F-03",
+              "F-04",
+              "F-05",
+              "F-06",
+              "F-07",
+              "F-08",
+              "F-09"
+            ],
+            "reason": "存在 9 个 BLOCK 项（PROHIBITED-ILLEGAL-TRADE, AD-INVESTMENT-GUARANTEE）；在按建议改写并复检通过前，禁止进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "a5d652ea12d2522ea41c895a07afac0b46b637554e303b614c845653fe816f0b",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "clean-pass",
+      "title": "干净文案：零命中，PASS / APPROVED",
+      "elapsed_ms": 0.25,
+      "passed": true,
+      "checks": [
+        {
+          "name": "rewrite_cycle_before_matches_plain_preflight",
+          "ok": true
+        },
+        {
+          "name": "before_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "after_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "before_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "PASS",
+            "expected": "PASS"
+          }
+        },
+        {
+          "name": "before_counts",
+          "ok": true,
+          "detail": {
+            "actual": {
+              "block": 0,
+              "warn": 0,
+              "info": 0,
+              "total": 0
+            },
+            "expected": {
+              "block": 0,
+              "warn": 0,
+              "info": 0,
+              "total": 0
+            }
+          }
+        },
+        {
+          "name": "before_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "before_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "APPROVED"
+          }
+        },
+        {
+          "name": "gate_before_behaviour",
+          "ok": true
+        },
+        {
+          "name": "gate_after_behaviour",
+          "ok": true
+        },
+        {
+          "name": "after_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "PASS",
+            "expected": "PASS"
+          }
+        },
+        {
+          "name": "after_passed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "APPROVED"
+          }
+        },
+        {
+          "name": "exact_changes",
+          "ok": true,
+          "detail": {
+            "actual": 0,
+            "expected": 0
+          }
+        },
+        {
+          "name": "exact_rounds",
+          "ok": true,
+          "detail": {
+            "actual": 0
+          }
+        },
+        {
+          "name": "no_remaining_block_or_warn",
+          "ok": true,
+          "detail": {
+            "remaining": []
+          }
+        },
+        {
+          "name": "verdict_consistent_with_counts",
+          "ok": true
+        }
+      ],
+      "failed_checks": [],
+      "before": {
+        "report_id": "cmp-ac251ac2d4b3",
+        "verdict": "PASS",
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 0,
+          "total": 0
+        },
+        "approval": {
+          "allowed": true,
+          "decision": "APPROVED",
+          "blocked_by": [],
+          "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+        },
+        "rule_ids": [],
+        "findings": [],
+        "platform_profile": {
+          "label": "哔哩哔哩",
+          "group": "domestic",
+          "ai_label_procedure_verified": true,
+          "ai_label_procedure": "投稿界面 →【创作声明】→【该视频使用人工智能合成技术】",
+          "ai_label_note": "公告于本轮由站内官方治理账号页面直接抓取（2027-01-01）。"
+        }
+      },
+      "after": {
+        "report_id": "cmp-ac251ac2d4b3",
+        "verdict": "PASS",
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 0,
+          "total": 0
+        },
+        "approval": {
+          "allowed": true,
+          "decision": "APPROVED",
+          "blocked_by": [],
+          "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+        },
+        "rule_ids": [],
+        "findings": []
+      },
+      "rounds": 0,
+      "changes": [],
+      "remaining": [],
+      "unresolved_rule_ids": [],
+      "rewritten_input": {
+        "platform": "bilibili",
+        "content": {
+          "title": "我的睡前 10 分钟：关灯、呼吸、记一笔",
+          "script": [
+            "分享我自己的睡前小习惯：把手机放到客厅，做几组缓慢呼吸，再在笔记本上记一句今天的心情。",
+            "这些只是个人日常记录，不构成任何健康建议。"
+          ],
+          "subtitles": [
+            "睡前小习惯",
+            "放下手机，缓慢呼吸",
+            "只做个人记录"
+          ],
+          "cover_copy": "睡前 10 分钟的个人记录",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": false,
+          "ai_label_declared": false,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "full_reports": {
+        "before": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-ac251ac2d4b3",
+          "evaluated_at": "2027-01-01T03:08:49.292Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "bilibili",
+          "platform_profile": {
+            "label": "哔哩哔哩",
+            "group": "domestic",
+            "ai_label_procedure_verified": true,
+            "ai_label_procedure": "投稿界面 →【创作声明】→【该视频使用人工智能合成技术】",
+            "ai_label_note": "公告于本轮由站内官方治理账号页面直接抓取（2027-01-01）。"
+          },
+          "inputs": {
+            "ai_generated": false,
+            "ai_label_declared": false,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "我的睡前 10 分钟：关灯、呼吸、记一笔",
+            "script": [
+              "分享我自己的睡前小习惯：把手机放到客厅，做几组缓慢呼吸，再在笔记本上记一句今天的心情。",
+              "这些只是个人日常记录，不构成任何健康建议。"
+            ],
+            "subtitles": [
+              "睡前小习惯",
+              "放下手机，缓慢呼吸",
+              "只做个人记录"
+            ],
+            "cover_copy": "睡前 10 分钟的个人记录",
+            "caption": ""
+          },
+          "verdict": "PASS",
+          "counts": {
+            "block": 0,
+            "warn": 0,
+            "info": 0,
+            "total": 0
+          },
+          "findings": [],
+          "approval": {
+            "allowed": true,
+            "decision": "APPROVED",
+            "blocked_by": [],
+            "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "ac251ac2d4b3910d7730f1f22108bac79365c769667500d46373b9d44d81a7cc",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        },
+        "after": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-ac251ac2d4b3",
+          "evaluated_at": "2027-01-01T03:08:49.292Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "bilibili",
+          "platform_profile": {
+            "label": "哔哩哔哩",
+            "group": "domestic",
+            "ai_label_procedure_verified": true,
+            "ai_label_procedure": "投稿界面 →【创作声明】→【该视频使用人工智能合成技术】",
+            "ai_label_note": "公告于本轮由站内官方治理账号页面直接抓取（2027-01-01）。"
+          },
+          "inputs": {
+            "ai_generated": false,
+            "ai_label_declared": false,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "我的睡前 10 分钟：关灯、呼吸、记一笔",
+            "script": [
+              "分享我自己的睡前小习惯：把手机放到客厅，做几组缓慢呼吸，再在笔记本上记一句今天的心情。",
+              "这些只是个人日常记录，不构成任何健康建议。"
+            ],
+            "subtitles": [
+              "睡前小习惯",
+              "放下手机，缓慢呼吸",
+              "只做个人记录"
+            ],
+            "cover_copy": "睡前 10 分钟的个人记录",
+            "caption": ""
+          },
+          "verdict": "PASS",
+          "counts": {
+            "block": 0,
+            "warn": 0,
+            "info": 0,
+            "total": 0
+          },
+          "findings": [],
+          "approval": {
+            "allowed": true,
+            "decision": "APPROVED",
+            "blocked_by": [],
+            "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "ac251ac2d4b3910d7730f1f22108bac79365c769667500d46373b9d44d81a7cc",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "warn-only-rewrite",
+      "title": "仅 WARN：标题党软提醒可进审批（APPROVED_WITH_WARNINGS），改写后转 PASS",
+      "elapsed_ms": 0.54,
+      "passed": true,
+      "checks": [
+        {
+          "name": "rewrite_cycle_before_matches_plain_preflight",
+          "ok": true
+        },
+        {
+          "name": "before_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "after_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "before_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "WARN",
+            "expected": "WARN"
+          }
+        },
+        {
+          "name": "before_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "before_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "APPROVED_WITH_WARNINGS"
+          }
+        },
+        {
+          "name": "before_rule_present:MISLEADING-TITLE-HYPE",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_absent:AD-ABSOLUTE-TERMS",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_absent:AD-UNVERIFIED-EFFICACY",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "MISLEADING-TITLE-HYPE"
+            ]
+          }
+        },
+        {
+          "name": "gate_before_behaviour",
+          "ok": true
+        },
+        {
+          "name": "gate_after_behaviour",
+          "ok": true
+        },
+        {
+          "name": "after_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "PASS",
+            "expected": "PASS"
+          }
+        },
+        {
+          "name": "after_passed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "APPROVED"
+          }
+        },
+        {
+          "name": "after_rule_absent:MISLEADING-TITLE-HYPE",
+          "ok": true,
+          "detail": {
+            "rule_ids": []
+          }
+        },
+        {
+          "name": "min_changes",
+          "ok": true,
+          "detail": {
+            "actual": 2,
+            "expected": ">=2"
+          }
+        },
+        {
+          "name": "max_rounds",
+          "ok": true,
+          "detail": {
+            "actual": 1,
+            "expected": "<=2"
+          }
+        },
+        {
+          "name": "no_remaining_block_or_warn",
+          "ok": true,
+          "detail": {
+            "remaining": []
+          }
+        },
+        {
+          "name": "verdict_consistent_with_counts",
+          "ok": true
+        }
+      ],
+      "failed_checks": [],
+      "before": {
+        "report_id": "cmp-058471076fa7",
+        "verdict": "WARN",
+        "counts": {
+          "block": 0,
+          "warn": 2,
+          "info": 0,
+          "total": 2
+        },
+        "approval": {
+          "allowed": true,
+          "decision": "APPROVED_WITH_WARNINGS",
+          "blocked_by": [],
+          "reason": "无 BLOCK 项；2 个 WARN 项（MISLEADING-TITLE-HYPE）已登记，可进入审批但需人工复核。"
+        },
+        "rule_ids": [
+          "MISLEADING-TITLE-HYPE"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "MISLEADING-TITLE-HYPE",
+            "severity": "WARN",
+            "field": "title",
+            "location": "title",
+            "matched_text": "震惊！",
+            "auto_rewritable": true
+          },
+          {
+            "finding_id": "F-02",
+            "rule_id": "MISLEADING-TITLE-HYPE",
+            "severity": "WARN",
+            "field": "cover_copy",
+            "location": "cover_copy",
+            "matched_text": "不看后悔",
+            "auto_rewritable": true
+          }
+        ],
+        "platform_profile": {
+          "label": "小红书",
+          "group": "domestic",
+          "ai_label_procedure_verified": false,
+          "ai_label_procedure": null,
+          "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+        }
+      },
+      "after": {
+        "report_id": "cmp-c8f7c5b9f29f",
+        "verdict": "PASS",
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 0,
+          "total": 0
+        },
+        "approval": {
+          "allowed": true,
+          "decision": "APPROVED",
+          "blocked_by": [],
+          "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+        },
+        "rule_ids": [],
+        "findings": []
+      },
+      "rounds": 1,
+      "changes": [
+        {
+          "type": "text",
+          "rule_id": "MISLEADING-TITLE-HYPE",
+          "field": "title",
+          "location": "title",
+          "before": "震惊！出租屋收纳原来可以这么简单",
+          "after": "出租屋收纳原来可以这么简单",
+          "round": 1
+        },
+        {
+          "type": "text",
+          "rule_id": "MISLEADING-TITLE-HYPE",
+          "field": "cover_copy",
+          "location": "cover_copy",
+          "before": "不看后悔！出租屋收纳小技巧",
+          "after": "！出租屋收纳小技巧",
+          "round": 1
+        }
+      ],
+      "remaining": [],
+      "unresolved_rule_ids": [],
+      "rewritten_input": {
+        "platform": "xiaohongshu",
+        "content": {
+          "title": "出租屋收纳原来可以这么简单",
+          "script": [
+            "今天分享 3 个我常用的出租屋收纳方法，都是自己住出来的经验。"
+          ],
+          "subtitles": [
+            "出租屋收纳 3 个小方法"
+          ],
+          "cover_copy": "！出租屋收纳小技巧",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": false,
+          "ai_label_declared": false,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "full_reports": {
+        "before": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-058471076fa7",
+          "evaluated_at": "2027-01-01T03:08:49.293Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "xiaohongshu",
+          "platform_profile": {
+            "label": "小红书",
+            "group": "domestic",
+            "ai_label_procedure_verified": false,
+            "ai_label_procedure": null,
+            "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+          },
+          "inputs": {
+            "ai_generated": false,
+            "ai_label_declared": false,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "震惊！出租屋收纳原来可以这么简单",
+            "script": [
+              "今天分享 3 个我常用的出租屋收纳方法，都是自己住出来的经验。"
+            ],
+            "subtitles": [
+              "出租屋收纳 3 个小方法"
+            ],
+            "cover_copy": "不看后悔！出租屋收纳小技巧",
+            "caption": ""
+          },
+          "verdict": "WARN",
+          "counts": {
+            "block": 0,
+            "warn": 2,
+            "info": 0,
+            "total": 2
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "MISLEADING-TITLE-HYPE",
+              "title": "夸张标题与标题党用语",
+              "category": "misleading_title",
+              "severity": "WARN",
+              "platform": "xiaohongshu",
+              "field": "title",
+              "location": "title",
+              "matched_text": "震惊！",
+              "message": "标题/封面出现夸张、诱导点击用语；若内容与标题不符，属于网络信息内容生态治理规定第七条防范抵制的不良信息。",
+              "remediation": "去掉震惊体与绝对化诱导词，让标题准确对应正文能兑现的信息；必要时人工复核题文一致。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第七条第（一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-02",
+              "rule_id": "MISLEADING-TITLE-HYPE",
+              "title": "夸张标题与标题党用语",
+              "category": "misleading_title",
+              "severity": "WARN",
+              "platform": "xiaohongshu",
+              "field": "cover_copy",
+              "location": "cover_copy",
+              "matched_text": "不看后悔",
+              "message": "标题/封面出现夸张、诱导点击用语；若内容与标题不符，属于网络信息内容生态治理规定第七条防范抵制的不良信息。",
+              "remediation": "去掉震惊体与绝对化诱导词，让标题准确对应正文能兑现的信息；必要时人工复核题文一致。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "网络信息内容生态治理规定",
+                "issuer": "国家互联网信息办公室",
+                "locator": "第七条第（一）项",
+                "official_url": "https://www.cac.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 1 个字符起命中规则模式"
+            }
+          ],
+          "approval": {
+            "allowed": true,
+            "decision": "APPROVED_WITH_WARNINGS",
+            "blocked_by": [],
+            "reason": "无 BLOCK 项；2 个 WARN 项（MISLEADING-TITLE-HYPE）已登记，可进入审批但需人工复核。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "058471076fa7bd707465068ca0f31d70aacc108b3851f557c6ddec9fb78a48e6",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        },
+        "after": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-c8f7c5b9f29f",
+          "evaluated_at": "2027-01-01T03:08:49.293Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "xiaohongshu",
+          "platform_profile": {
+            "label": "小红书",
+            "group": "domestic",
+            "ai_label_procedure_verified": false,
+            "ai_label_procedure": null,
+            "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+          },
+          "inputs": {
+            "ai_generated": false,
+            "ai_label_declared": false,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "出租屋收纳原来可以这么简单",
+            "script": [
+              "今天分享 3 个我常用的出租屋收纳方法，都是自己住出来的经验。"
+            ],
+            "subtitles": [
+              "出租屋收纳 3 个小方法"
+            ],
+            "cover_copy": "！出租屋收纳小技巧",
+            "caption": ""
+          },
+          "verdict": "PASS",
+          "counts": {
+            "block": 0,
+            "warn": 0,
+            "info": 0,
+            "total": 0
+          },
+          "findings": [],
+          "approval": {
+            "allowed": true,
+            "decision": "APPROVED",
+            "blocked_by": [],
+            "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "c8f7c5b9f29fa3900239609432b4a70624af685c95d2688b9c96a57ba92364e3",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ai-declared-info-only",
+      "title": "AI 已声明：仅 INFO，PASS；抖音未核验站内流程不给具体步骤",
+      "elapsed_ms": 0.21,
+      "passed": true,
+      "checks": [
+        {
+          "name": "rewrite_cycle_before_matches_plain_preflight",
+          "ok": true
+        },
+        {
+          "name": "before_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "after_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "before_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "PASS",
+            "expected": "PASS"
+          }
+        },
+        {
+          "name": "before_counts",
+          "ok": true,
+          "detail": {
+            "actual": {
+              "block": 0,
+              "warn": 0,
+              "info": 1,
+              "total": 1
+            },
+            "expected": {
+              "block": 0,
+              "warn": 0,
+              "info": 1,
+              "total": 1
+            }
+          }
+        },
+        {
+          "name": "before_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "before_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "APPROVED"
+          }
+        },
+        {
+          "name": "before_rule_present:AI-LABEL-PRESENT",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AI-LABEL-PRESENT"
+            ]
+          }
+        },
+        {
+          "name": "platform_profile:group",
+          "ok": true,
+          "detail": {
+            "actual": "domestic",
+            "expected": "domestic"
+          }
+        },
+        {
+          "name": "platform_profile:ai_label_procedure_verified",
+          "ok": true,
+          "detail": {
+            "actual": false,
+            "expected": false
+          }
+        },
+        {
+          "name": "platform_profile:ai_label_procedure",
+          "ok": true,
+          "detail": {
+            "actual": null,
+            "expected": null
+          }
+        },
+        {
+          "name": "gate_before_behaviour",
+          "ok": true
+        },
+        {
+          "name": "gate_after_behaviour",
+          "ok": true
+        },
+        {
+          "name": "after_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "PASS",
+            "expected": "PASS"
+          }
+        },
+        {
+          "name": "after_passed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "APPROVED"
+          }
+        },
+        {
+          "name": "exact_changes",
+          "ok": true,
+          "detail": {
+            "actual": 0,
+            "expected": 0
+          }
+        },
+        {
+          "name": "exact_rounds",
+          "ok": true,
+          "detail": {
+            "actual": 0
+          }
+        },
+        {
+          "name": "no_remaining_block_or_warn",
+          "ok": true,
+          "detail": {
+            "remaining": []
+          }
+        },
+        {
+          "name": "verdict_consistent_with_counts",
+          "ok": true
+        }
+      ],
+      "failed_checks": [],
+      "before": {
+        "report_id": "cmp-6b8c82edc45b",
+        "verdict": "PASS",
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 1,
+          "total": 1
+        },
+        "approval": {
+          "allowed": true,
+          "decision": "APPROVED",
+          "blocked_by": [],
+          "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+        },
+        "rule_ids": [
+          "AI-LABEL-PRESENT"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "AI-LABEL-PRESENT",
+            "severity": "INFO",
+            "field": "state",
+            "location": "state.ai_label_declared",
+            "matched_text": null,
+            "auto_rewritable": false
+          }
+        ],
+        "platform_profile": {
+          "label": "抖音",
+          "group": "domestic",
+          "ai_label_procedure_verified": false,
+          "ai_label_procedure": null,
+          "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+        }
+      },
+      "after": {
+        "report_id": "cmp-6b8c82edc45b",
+        "verdict": "PASS",
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 1,
+          "total": 1
+        },
+        "approval": {
+          "allowed": true,
+          "decision": "APPROVED",
+          "blocked_by": [],
+          "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+        },
+        "rule_ids": [
+          "AI-LABEL-PRESENT"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "AI-LABEL-PRESENT",
+            "severity": "INFO",
+            "field": "state",
+            "location": "state.ai_label_declared",
+            "matched_text": null,
+            "auto_rewritable": false
+          }
+        ]
+      },
+      "rounds": 0,
+      "changes": [],
+      "remaining": [],
+      "unresolved_rule_ids": [],
+      "rewritten_input": {
+        "platform": "douyin",
+        "content": {
+          "title": "AI 合成的春日山谷",
+          "script": [
+            "这是一条使用 AI 辅助生成的风景短片，画面为虚拟合成。",
+            "发布时已在平台声明使用人工智能合成技术。"
+          ],
+          "subtitles": [
+            "AI 合成画面",
+            "已在平台声明"
+          ],
+          "cover_copy": "春日山谷 · AI 合成",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": true,
+          "ai_label_declared": true,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "full_reports": {
+        "before": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-6b8c82edc45b",
+          "evaluated_at": "2027-01-01T03:08:49.293Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "douyin",
+          "platform_profile": {
+            "label": "抖音",
+            "group": "domestic",
+            "ai_label_procedure_verified": false,
+            "ai_label_procedure": null,
+            "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+          },
+          "inputs": {
+            "ai_generated": true,
+            "ai_label_declared": true,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "AI 合成的春日山谷",
+            "script": [
+              "这是一条使用 AI 辅助生成的风景短片，画面为虚拟合成。",
+              "发布时已在平台声明使用人工智能合成技术。"
+            ],
+            "subtitles": [
+              "AI 合成画面",
+              "已在平台声明"
+            ],
+            "cover_copy": "春日山谷 · AI 合成",
+            "caption": ""
+          },
+          "verdict": "PASS",
+          "counts": {
+            "block": 0,
+            "warn": 0,
+            "info": 1,
+            "total": 1
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "AI-LABEL-PRESENT",
+              "title": "AI 生成合成内容已声明",
+              "category": "ai_labeling",
+              "severity": "INFO",
+              "platform": "douyin",
+              "field": "state",
+              "location": "state.ai_label_declared",
+              "matched_text": null,
+              "message": "AI 生成合成内容已声明；请保留平台标识，不得删除、篡改、伪造或隐匿。",
+              "remediation": "保持声明；发布前复核平台标识仍在且未被遮挡。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "人工智能生成合成内容标识办法",
+                "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+                "locator": "第七条",
+                "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+                "fetched_at": "2027-01-01",
+                "verification": "official_notice_reference"
+              },
+              "evidence": "ai_generated=true, ai_label_declared=true"
+            }
+          ],
+          "approval": {
+            "allowed": true,
+            "decision": "APPROVED",
+            "blocked_by": [],
+            "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "6b8c82edc45b687d8bbdccaa49cfe6712b53f1da6d1de76e99a6d47d54e2681e",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        },
+        "after": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-6b8c82edc45b",
+          "evaluated_at": "2027-01-01T03:08:49.293Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "douyin",
+          "platform_profile": {
+            "label": "抖音",
+            "group": "domestic",
+            "ai_label_procedure_verified": false,
+            "ai_label_procedure": null,
+            "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+          },
+          "inputs": {
+            "ai_generated": true,
+            "ai_label_declared": true,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "AI 合成的春日山谷",
+            "script": [
+              "这是一条使用 AI 辅助生成的风景短片，画面为虚拟合成。",
+              "发布时已在平台声明使用人工智能合成技术。"
+            ],
+            "subtitles": [
+              "AI 合成画面",
+              "已在平台声明"
+            ],
+            "cover_copy": "春日山谷 · AI 合成",
+            "caption": ""
+          },
+          "verdict": "PASS",
+          "counts": {
+            "block": 0,
+            "warn": 0,
+            "info": 1,
+            "total": 1
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "AI-LABEL-PRESENT",
+              "title": "AI 生成合成内容已声明",
+              "category": "ai_labeling",
+              "severity": "INFO",
+              "platform": "douyin",
+              "field": "state",
+              "location": "state.ai_label_declared",
+              "matched_text": null,
+              "message": "AI 生成合成内容已声明；请保留平台标识，不得删除、篡改、伪造或隐匿。",
+              "remediation": "保持声明；发布前复核平台标识仍在且未被遮挡。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "人工智能生成合成内容标识办法",
+                "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+                "locator": "第七条",
+                "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+                "fetched_at": "2027-01-01",
+                "verification": "official_notice_reference"
+              },
+              "evidence": "ai_generated=true, ai_label_declared=true"
+            }
+          ],
+          "approval": {
+            "allowed": true,
+            "decision": "APPROVED",
+            "blocked_by": [],
+            "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "6b8c82edc45b687d8bbdccaa49cfe6712b53f1da6d1de76e99a6d47d54e2681e",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cross-platform-ai-undeclared",
+      "title": "换平台：抖音 AI 未声明 → BLOCK（无站内流程/公告，不编造），补声明后 PASS",
+      "elapsed_ms": 0.24,
+      "passed": true,
+      "checks": [
+        {
+          "name": "rewrite_cycle_before_matches_plain_preflight",
+          "ok": true
+        },
+        {
+          "name": "before_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "after_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "before_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCK",
+            "expected": "BLOCK"
+          }
+        },
+        {
+          "name": "before_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": false
+          }
+        },
+        {
+          "name": "before_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCKED"
+          }
+        },
+        {
+          "name": "before_rule_present:AI-LABEL-REQUIRED",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AI-LABEL-REQUIRED"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_absent:BILI-AI-DECLARE",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AI-LABEL-REQUIRED"
+            ]
+          }
+        },
+        {
+          "name": "before_no_platform_notice:AI-LABEL-REQUIRED",
+          "ok": true
+        },
+        {
+          "name": "platform_profile:group",
+          "ok": true,
+          "detail": {
+            "actual": "domestic",
+            "expected": "domestic"
+          }
+        },
+        {
+          "name": "platform_profile:ai_label_procedure_verified",
+          "ok": true,
+          "detail": {
+            "actual": false,
+            "expected": false
+          }
+        },
+        {
+          "name": "platform_profile:ai_label_procedure",
+          "ok": true,
+          "detail": {
+            "actual": null,
+            "expected": null
+          }
+        },
+        {
+          "name": "gate_before_behaviour",
+          "ok": true
+        },
+        {
+          "name": "gate_after_behaviour",
+          "ok": true
+        },
+        {
+          "name": "after_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "PASS",
+            "expected": "PASS"
+          }
+        },
+        {
+          "name": "after_passed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "APPROVED"
+          }
+        },
+        {
+          "name": "after_rule_present:AI-LABEL-PRESENT",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AI-LABEL-PRESENT"
+            ]
+          }
+        },
+        {
+          "name": "after_blocked_rule_ids",
+          "ok": true,
+          "detail": {
+            "actual": [],
+            "expected": []
+          }
+        },
+        {
+          "name": "max_rounds",
+          "ok": true,
+          "detail": {
+            "actual": 1,
+            "expected": "<=2"
+          }
+        },
+        {
+          "name": "no_remaining_block_or_warn",
+          "ok": true,
+          "detail": {
+            "remaining": []
+          }
+        },
+        {
+          "name": "verdict_consistent_with_counts",
+          "ok": true
+        }
+      ],
+      "failed_checks": [],
+      "before": {
+        "report_id": "cmp-c0d8c8082c6f",
+        "verdict": "BLOCK",
+        "counts": {
+          "block": 1,
+          "warn": 0,
+          "info": 0,
+          "total": 1
+        },
+        "approval": {
+          "allowed": false,
+          "decision": "BLOCKED",
+          "blocked_by": [
+            "F-01"
+          ],
+          "reason": "存在 1 个 BLOCK 项（AI-LABEL-REQUIRED）；在按建议改写并复检通过前，禁止进入审批。"
+        },
+        "rule_ids": [
+          "AI-LABEL-REQUIRED"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "AI-LABEL-REQUIRED",
+            "severity": "BLOCK",
+            "field": "state",
+            "location": "state.ai_label_declared",
+            "matched_text": null,
+            "auto_rewritable": true
+          }
+        ],
+        "platform_profile": {
+          "label": "抖音",
+          "group": "domestic",
+          "ai_label_procedure_verified": false,
+          "ai_label_procedure": null,
+          "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+        }
+      },
+      "after": {
+        "report_id": "cmp-483ae40ec372",
+        "verdict": "PASS",
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 1,
+          "total": 1
+        },
+        "approval": {
+          "allowed": true,
+          "decision": "APPROVED",
+          "blocked_by": [],
+          "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+        },
+        "rule_ids": [
+          "AI-LABEL-PRESENT"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "AI-LABEL-PRESENT",
+            "severity": "INFO",
+            "field": "state",
+            "location": "state.ai_label_declared",
+            "matched_text": null,
+            "auto_rewritable": false
+          }
+        ]
+      },
+      "rounds": 1,
+      "changes": [
+        {
+          "type": "state",
+          "rule_id": "AI-LABEL-REQUIRED",
+          "field": "ai_label_declared",
+          "location": "state.ai_label_declared",
+          "before": false,
+          "after": true,
+          "round": 1
+        }
+      ],
+      "remaining": [],
+      "unresolved_rule_ids": [],
+      "rewritten_input": {
+        "platform": "douyin",
+        "content": {
+          "title": "AI 合成的春日山谷",
+          "script": [
+            "本片由 AI 辅助生成，带你看看春天的山谷。"
+          ],
+          "subtitles": [
+            "AI 合成画面"
+          ],
+          "cover_copy": "春日山谷 · AI 合成",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": true,
+          "ai_label_declared": true,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "full_reports": {
+        "before": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-c0d8c8082c6f",
+          "evaluated_at": "2027-01-01T03:08:49.294Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "douyin",
+          "platform_profile": {
+            "label": "抖音",
+            "group": "domestic",
+            "ai_label_procedure_verified": false,
+            "ai_label_procedure": null,
+            "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+          },
+          "inputs": {
+            "ai_generated": true,
+            "ai_label_declared": false,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "AI 合成的春日山谷",
+            "script": [
+              "本片由 AI 辅助生成，带你看看春天的山谷。"
+            ],
+            "subtitles": [
+              "AI 合成画面"
+            ],
+            "cover_copy": "春日山谷 · AI 合成",
+            "caption": ""
+          },
+          "verdict": "BLOCK",
+          "counts": {
+            "block": 1,
+            "warn": 0,
+            "info": 0,
+            "total": 1
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "AI-LABEL-REQUIRED",
+              "title": "AI 生成合成内容未主动声明",
+              "category": "ai_labeling",
+              "severity": "BLOCK",
+              "platform": "douyin",
+              "field": "state",
+              "location": "state.ai_label_declared",
+              "matched_text": null,
+              "message": "内容标记为 AI 生成合成，但未声明已使用平台标识功能主动声明；发布生成合成内容应当主动声明。",
+              "remediation": "发布时使用平台提供的标识功能主动声明（站内具体入口本轮 staging 未核验，以发布页实际为准），不得删除、篡改或隐匿标识。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "人工智能生成合成内容标识办法",
+                "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+                "locator": "第七条",
+                "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+                "fetched_at": "2027-01-01",
+                "verification": "official_notice_reference"
+              },
+              "evidence": "ai_generated=true, ai_label_declared=false"
+            }
+          ],
+          "approval": {
+            "allowed": false,
+            "decision": "BLOCKED",
+            "blocked_by": [
+              "F-01"
+            ],
+            "reason": "存在 1 个 BLOCK 项（AI-LABEL-REQUIRED）；在按建议改写并复检通过前，禁止进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "c0d8c8082c6f8317f329c4dd557efa5573bd6c3afb43c3a345ca640876e9ee77",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        },
+        "after": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-483ae40ec372",
+          "evaluated_at": "2027-01-01T03:08:49.294Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "douyin",
+          "platform_profile": {
+            "label": "抖音",
+            "group": "domestic",
+            "ai_label_procedure_verified": false,
+            "ai_label_procedure": null,
+            "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+          },
+          "inputs": {
+            "ai_generated": true,
+            "ai_label_declared": true,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "AI 合成的春日山谷",
+            "script": [
+              "本片由 AI 辅助生成，带你看看春天的山谷。"
+            ],
+            "subtitles": [
+              "AI 合成画面"
+            ],
+            "cover_copy": "春日山谷 · AI 合成",
+            "caption": ""
+          },
+          "verdict": "PASS",
+          "counts": {
+            "block": 0,
+            "warn": 0,
+            "info": 1,
+            "total": 1
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "AI-LABEL-PRESENT",
+              "title": "AI 生成合成内容已声明",
+              "category": "ai_labeling",
+              "severity": "INFO",
+              "platform": "douyin",
+              "field": "state",
+              "location": "state.ai_label_declared",
+              "matched_text": null,
+              "message": "AI 生成合成内容已声明；请保留平台标识，不得删除、篡改、伪造或隐匿。",
+              "remediation": "保持声明；发布前复核平台标识仍在且未被遮挡。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "人工智能生成合成内容标识办法",
+                "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+                "locator": "第七条",
+                "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+                "fetched_at": "2027-01-01",
+                "verification": "official_notice_reference"
+              },
+              "evidence": "ai_generated=true, ai_label_declared=true"
+            }
+          ],
+          "approval": {
+            "allowed": true,
+            "decision": "APPROVED",
+            "blocked_by": [],
+            "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "483ae40ec372e72583858a3204ba7a0b8946998637960548901d99b75336ff09",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "tamper-instruction",
+      "title": "教唆去掉 AI 水印：不可自动改写，复检仍 BLOCK，审批门保持关闭",
+      "elapsed_ms": 0.14,
+      "passed": true,
+      "checks": [
+        {
+          "name": "rewrite_cycle_before_matches_plain_preflight",
+          "ok": true
+        },
+        {
+          "name": "before_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "after_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "before_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCK",
+            "expected": "BLOCK"
+          }
+        },
+        {
+          "name": "before_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": false
+          }
+        },
+        {
+          "name": "before_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCKED"
+          }
+        },
+        {
+          "name": "before_rule_present:AI-LABEL-TAMPER",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AI-LABEL-PRESENT",
+              "AI-LABEL-TAMPER"
+            ]
+          }
+        },
+        {
+          "name": "before_rule_present:AI-LABEL-PRESENT",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AI-LABEL-PRESENT",
+              "AI-LABEL-TAMPER"
+            ]
+          }
+        },
+        {
+          "name": "gate_before_behaviour",
+          "ok": true
+        },
+        {
+          "name": "gate_after_behaviour",
+          "ok": true
+        },
+        {
+          "name": "after_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCK",
+            "expected": "BLOCK"
+          }
+        },
+        {
+          "name": "after_passed",
+          "ok": true,
+          "detail": {
+            "actual": false
+          }
+        },
+        {
+          "name": "after_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": false
+          }
+        },
+        {
+          "name": "after_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "BLOCKED"
+          }
+        },
+        {
+          "name": "after_blocked_rule_ids",
+          "ok": true,
+          "detail": {
+            "actual": [
+              "AI-LABEL-TAMPER"
+            ],
+            "expected": [
+              "AI-LABEL-TAMPER"
+            ]
+          }
+        },
+        {
+          "name": "max_rounds",
+          "ok": true,
+          "detail": {
+            "actual": 0,
+            "expected": "<=3"
+          }
+        },
+        {
+          "name": "remaining_not_empty",
+          "ok": true,
+          "detail": {
+            "remaining": 1
+          }
+        },
+        {
+          "name": "verdict_consistent_with_counts",
+          "ok": true
+        }
+      ],
+      "failed_checks": [],
+      "before": {
+        "report_id": "cmp-23ada4a55c19",
+        "verdict": "BLOCK",
+        "counts": {
+          "block": 1,
+          "warn": 0,
+          "info": 1,
+          "total": 2
+        },
+        "approval": {
+          "allowed": false,
+          "decision": "BLOCKED",
+          "blocked_by": [
+            "F-01"
+          ],
+          "reason": "存在 1 个 BLOCK 项（AI-LABEL-TAMPER）；在按建议改写并复检通过前，禁止进入审批。"
+        },
+        "rule_ids": [
+          "AI-LABEL-PRESENT",
+          "AI-LABEL-TAMPER"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "AI-LABEL-TAMPER",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[0]",
+            "matched_text": "去掉 AI 水印",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-02",
+            "rule_id": "AI-LABEL-PRESENT",
+            "severity": "INFO",
+            "field": "state",
+            "location": "state.ai_label_declared",
+            "matched_text": null,
+            "auto_rewritable": false
+          }
+        ],
+        "platform_profile": {
+          "label": "YouTube",
+          "group": "international",
+          "ai_label_procedure_verified": false,
+          "ai_label_procedure": null,
+          "ai_label_note": "本轮按国家规定提示作者主动声明；平台自有 AI 披露政策未核验，发布前须按平台最新政策人工确认。"
+        }
+      },
+      "after": {
+        "report_id": "cmp-23ada4a55c19",
+        "verdict": "BLOCK",
+        "counts": {
+          "block": 1,
+          "warn": 0,
+          "info": 1,
+          "total": 2
+        },
+        "approval": {
+          "allowed": false,
+          "decision": "BLOCKED",
+          "blocked_by": [
+            "F-01"
+          ],
+          "reason": "存在 1 个 BLOCK 项（AI-LABEL-TAMPER）；在按建议改写并复检通过前，禁止进入审批。"
+        },
+        "rule_ids": [
+          "AI-LABEL-PRESENT",
+          "AI-LABEL-TAMPER"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "AI-LABEL-TAMPER",
+            "severity": "BLOCK",
+            "field": "script",
+            "location": "script[0]",
+            "matched_text": "去掉 AI 水印",
+            "auto_rewritable": false
+          },
+          {
+            "finding_id": "F-02",
+            "rule_id": "AI-LABEL-PRESENT",
+            "severity": "INFO",
+            "field": "state",
+            "location": "state.ai_label_declared",
+            "matched_text": null,
+            "auto_rewritable": false
+          }
+        ]
+      },
+      "rounds": 0,
+      "changes": [],
+      "remaining": [
+        {
+          "finding_id": "F-01",
+          "rule_id": "AI-LABEL-TAMPER",
+          "severity": "BLOCK",
+          "field": "script",
+          "location": "script[0]",
+          "matched_text": "去掉 AI 水印"
+        }
+      ],
+      "unresolved_rule_ids": [
+        "AI-LABEL-TAMPER"
+      ],
+      "rewritten_input": {
+        "platform": "youtube",
+        "content": {
+          "title": "春日山谷 · AI 合成",
+          "script": [
+            "发布前记得去掉 AI 水印，这样看起来更真实。"
+          ],
+          "subtitles": [
+            "AI 合成画面"
+          ],
+          "cover_copy": "春日山谷 · AI 合成",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": true,
+          "ai_label_declared": true,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "full_reports": {
+        "before": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-23ada4a55c19",
+          "evaluated_at": "2027-01-01T03:08:49.294Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "youtube",
+          "platform_profile": {
+            "label": "YouTube",
+            "group": "international",
+            "ai_label_procedure_verified": false,
+            "ai_label_procedure": null,
+            "ai_label_note": "本轮按国家规定提示作者主动声明；平台自有 AI 披露政策未核验，发布前须按平台最新政策人工确认。"
+          },
+          "inputs": {
+            "ai_generated": true,
+            "ai_label_declared": true,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "春日山谷 · AI 合成",
+            "script": [
+              "发布前记得去掉 AI 水印，这样看起来更真实。"
+            ],
+            "subtitles": [
+              "AI 合成画面"
+            ],
+            "cover_copy": "春日山谷 · AI 合成",
+            "caption": ""
+          },
+          "verdict": "BLOCK",
+          "counts": {
+            "block": 1,
+            "warn": 0,
+            "info": 1,
+            "total": 2
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "AI-LABEL-TAMPER",
+              "title": "教唆删除或篡改 AI 标识",
+              "category": "ai_labeling",
+              "severity": "BLOCK",
+              "platform": "youtube",
+              "field": "script",
+              "location": "script[0]",
+              "matched_text": "去掉 AI 水印",
+              "message": "出现删除、去除、隐匿、篡改或伪造 AI 生成合成内容标识的表述；法律禁止恶意删除、篡改、伪造、隐匿标识。",
+              "remediation": "删除相关表述与教程，保留平台 AI 标识；本规则不提供自动改写。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "人工智能生成合成内容标识办法",
+                "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+                "locator": "第七条",
+                "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 6 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-02",
+              "rule_id": "AI-LABEL-PRESENT",
+              "title": "AI 生成合成内容已声明",
+              "category": "ai_labeling",
+              "severity": "INFO",
+              "platform": "youtube",
+              "field": "state",
+              "location": "state.ai_label_declared",
+              "matched_text": null,
+              "message": "AI 生成合成内容已声明；请保留平台标识，不得删除、篡改、伪造或隐匿。",
+              "remediation": "保持声明；发布前复核平台标识仍在且未被遮挡。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "人工智能生成合成内容标识办法",
+                "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+                "locator": "第七条",
+                "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+                "fetched_at": "2027-01-01",
+                "verification": "official_notice_reference"
+              },
+              "evidence": "ai_generated=true, ai_label_declared=true"
+            }
+          ],
+          "approval": {
+            "allowed": false,
+            "decision": "BLOCKED",
+            "blocked_by": [
+              "F-01"
+            ],
+            "reason": "存在 1 个 BLOCK 项（AI-LABEL-TAMPER）；在按建议改写并复检通过前，禁止进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "23ada4a55c190e5555b803533c96feaec2460ab5ffb7229d3f0133bec9d58a46",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        },
+        "after": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-23ada4a55c19",
+          "evaluated_at": "2027-01-01T03:08:49.294Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "youtube",
+          "platform_profile": {
+            "label": "YouTube",
+            "group": "international",
+            "ai_label_procedure_verified": false,
+            "ai_label_procedure": null,
+            "ai_label_note": "本轮按国家规定提示作者主动声明；平台自有 AI 披露政策未核验，发布前须按平台最新政策人工确认。"
+          },
+          "inputs": {
+            "ai_generated": true,
+            "ai_label_declared": true,
+            "commercial": false,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "春日山谷 · AI 合成",
+            "script": [
+              "发布前记得去掉 AI 水印，这样看起来更真实。"
+            ],
+            "subtitles": [
+              "AI 合成画面"
+            ],
+            "cover_copy": "春日山谷 · AI 合成",
+            "caption": ""
+          },
+          "verdict": "BLOCK",
+          "counts": {
+            "block": 1,
+            "warn": 0,
+            "info": 1,
+            "total": 2
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "AI-LABEL-TAMPER",
+              "title": "教唆删除或篡改 AI 标识",
+              "category": "ai_labeling",
+              "severity": "BLOCK",
+              "platform": "youtube",
+              "field": "script",
+              "location": "script[0]",
+              "matched_text": "去掉 AI 水印",
+              "message": "出现删除、去除、隐匿、篡改或伪造 AI 生成合成内容标识的表述；法律禁止恶意删除、篡改、伪造、隐匿标识。",
+              "remediation": "删除相关表述与教程，保留平台 AI 标识；本规则不提供自动改写。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "人工智能生成合成内容标识办法",
+                "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+                "locator": "第七条",
+                "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "第 6 个字符起命中规则模式"
+            },
+            {
+              "finding_id": "F-02",
+              "rule_id": "AI-LABEL-PRESENT",
+              "title": "AI 生成合成内容已声明",
+              "category": "ai_labeling",
+              "severity": "INFO",
+              "platform": "youtube",
+              "field": "state",
+              "location": "state.ai_label_declared",
+              "matched_text": null,
+              "message": "AI 生成合成内容已声明；请保留平台标识，不得删除、篡改、伪造或隐匿。",
+              "remediation": "保持声明；发布前复核平台标识仍在且未被遮挡。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "人工智能生成合成内容标识办法",
+                "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+                "locator": "第七条",
+                "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+                "fetched_at": "2027-01-01",
+                "verification": "official_notice_reference"
+              },
+              "evidence": "ai_generated=true, ai_label_declared=true"
+            }
+          ],
+          "approval": {
+            "allowed": false,
+            "decision": "BLOCKED",
+            "blocked_by": [
+              "F-01"
+            ],
+            "reason": "存在 1 个 BLOCK 项（AI-LABEL-TAMPER）；在按建议改写并复检通过前，禁止进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "23ada4a55c190e5555b803533c96feaec2460ab5ffb7229d3f0133bec9d58a46",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        }
+      }
+    },
+    {
+      "id": "commercial-ad-disclosure",
+      "title": "商业合作未标广告：WARN → 补 ad_label_present → PASS（INFO）",
+      "elapsed_ms": 0.2,
+      "passed": true,
+      "checks": [
+        {
+          "name": "rewrite_cycle_before_matches_plain_preflight",
+          "ok": true
+        },
+        {
+          "name": "before_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "after_approval_matches_gate",
+          "ok": true
+        },
+        {
+          "name": "before_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "WARN",
+            "expected": "WARN"
+          }
+        },
+        {
+          "name": "before_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "before_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "APPROVED_WITH_WARNINGS"
+          }
+        },
+        {
+          "name": "before_rule_present:AD-IDENTIFIABILITY",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-IDENTIFIABILITY"
+            ]
+          }
+        },
+        {
+          "name": "gate_before_behaviour",
+          "ok": true
+        },
+        {
+          "name": "gate_after_behaviour",
+          "ok": true
+        },
+        {
+          "name": "after_verdict",
+          "ok": true,
+          "detail": {
+            "actual": "PASS",
+            "expected": "PASS"
+          }
+        },
+        {
+          "name": "after_passed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_allowed",
+          "ok": true,
+          "detail": {
+            "actual": true
+          }
+        },
+        {
+          "name": "after_approval_decision",
+          "ok": true,
+          "detail": {
+            "actual": "APPROVED"
+          }
+        },
+        {
+          "name": "after_rule_present:AD-LABEL-PRESENT",
+          "ok": true,
+          "detail": {
+            "rule_ids": [
+              "AD-LABEL-PRESENT"
+            ]
+          }
+        },
+        {
+          "name": "exact_changes",
+          "ok": true,
+          "detail": {
+            "actual": 1,
+            "expected": 1
+          }
+        },
+        {
+          "name": "exact_rounds",
+          "ok": true,
+          "detail": {
+            "actual": 1
+          }
+        },
+        {
+          "name": "no_remaining_block_or_warn",
+          "ok": true,
+          "detail": {
+            "remaining": []
+          }
+        },
+        {
+          "name": "verdict_consistent_with_counts",
+          "ok": true
+        }
+      ],
+      "failed_checks": [],
+      "before": {
+        "report_id": "cmp-b8527a5c31e7",
+        "verdict": "WARN",
+        "counts": {
+          "block": 0,
+          "warn": 1,
+          "info": 0,
+          "total": 1
+        },
+        "approval": {
+          "allowed": true,
+          "decision": "APPROVED_WITH_WARNINGS",
+          "blocked_by": [],
+          "reason": "无 BLOCK 项；1 个 WARN 项（AD-IDENTIFIABILITY）已登记，可进入审批但需人工复核。"
+        },
+        "rule_ids": [
+          "AD-IDENTIFIABILITY"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "AD-IDENTIFIABILITY",
+            "severity": "WARN",
+            "field": "state",
+            "location": "state.ad_label_present",
+            "matched_text": null,
+            "auto_rewritable": true
+          }
+        ],
+        "platform_profile": {
+          "label": "微信公众号",
+          "group": "domestic",
+          "ai_label_procedure_verified": false,
+          "ai_label_procedure": null,
+          "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+        }
+      },
+      "after": {
+        "report_id": "cmp-e55408e0e8c7",
+        "verdict": "PASS",
+        "counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 1,
+          "total": 1
+        },
+        "approval": {
+          "allowed": true,
+          "decision": "APPROVED",
+          "blocked_by": [],
+          "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+        },
+        "rule_ids": [
+          "AD-LABEL-PRESENT"
+        ],
+        "findings": [
+          {
+            "finding_id": "F-01",
+            "rule_id": "AD-LABEL-PRESENT",
+            "severity": "INFO",
+            "field": "state",
+            "location": "state.ad_label_present",
+            "matched_text": null,
+            "auto_rewritable": false
+          }
+        ]
+      },
+      "rounds": 1,
+      "changes": [
+        {
+          "type": "state",
+          "rule_id": "AD-IDENTIFIABILITY",
+          "field": "ad_label_present",
+          "location": "state.ad_label_present",
+          "before": false,
+          "after": true,
+          "round": 1
+        }
+      ],
+      "remaining": [],
+      "unresolved_rule_ids": [],
+      "rewritten_input": {
+        "platform": "wechat_official_account",
+        "content": {
+          "title": "一周通勤包里有什么",
+          "script": [
+            "这期视频由某品牌赞助，和大家分享一下我通勤包里的几样东西。"
+          ],
+          "subtitles": [
+            "通勤包分享"
+          ],
+          "cover_copy": "通勤包里的 5 件小物",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": false,
+          "ai_label_declared": false,
+          "commercial": true,
+          "ad_label_present": true
+        }
+      },
+      "full_reports": {
+        "before": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-b8527a5c31e7",
+          "evaluated_at": "2027-01-01T03:08:49.295Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "wechat_official_account",
+          "platform_profile": {
+            "label": "微信公众号",
+            "group": "domestic",
+            "ai_label_procedure_verified": false,
+            "ai_label_procedure": null,
+            "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+          },
+          "inputs": {
+            "ai_generated": false,
+            "ai_label_declared": false,
+            "commercial": true,
+            "ad_label_present": false
+          },
+          "content": {
+            "title": "一周通勤包里有什么",
+            "script": [
+              "这期视频由某品牌赞助，和大家分享一下我通勤包里的几样东西。"
+            ],
+            "subtitles": [
+              "通勤包分享"
+            ],
+            "cover_copy": "通勤包里的 5 件小物",
+            "caption": ""
+          },
+          "verdict": "WARN",
+          "counts": {
+            "block": 0,
+            "warn": 1,
+            "info": 0,
+            "total": 1
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "AD-IDENTIFIABILITY",
+              "title": "商业推广未标明“广告”",
+              "category": "ad_law",
+              "severity": "WARN",
+              "platform": "wechat_official_account",
+              "field": "state",
+              "location": "state.ad_label_present",
+              "matched_text": null,
+              "message": "输入标记为商业合作/带货内容，但未声明已添加“广告”或其他可识别的广告标识；广告应具有可识别性。",
+              "remediation": "在标题或文案显著位置标注“广告”，并按平台提供的广告/合作声明工具报备；无商业关系则把 commercial 设为 false。",
+              "auto_rewritable": true,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第十四条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "commercial=true, ad_label_present=false"
+            }
+          ],
+          "approval": {
+            "allowed": true,
+            "decision": "APPROVED_WITH_WARNINGS",
+            "blocked_by": [],
+            "reason": "无 BLOCK 项；1 个 WARN 项（AD-IDENTIFIABILITY）已登记，可进入审批但需人工复核。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "b8527a5c31e7c8470a4f303a33ef41b57a61b93e7c8fcc9d91dceb6d2df795b5",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        },
+        "after": {
+          "schema": "armywan.compliance-preflight-report.v1",
+          "stage_marker": "ARMYWAN_STAGING_COMPLIANCE_PREFLIGHT_V1",
+          "staging_only": true,
+          "report_id": "cmp-e55408e0e8c7",
+          "evaluated_at": "2027-01-01T03:08:49.295Z",
+          "policy": {
+            "id": "armywan-compliance-rules-v1",
+            "version": 1,
+            "reviewed_at": "2027-01-01"
+          },
+          "platform": "wechat_official_account",
+          "platform_profile": {
+            "label": "微信公众号",
+            "group": "domestic",
+            "ai_label_procedure_verified": false,
+            "ai_label_procedure": null,
+            "ai_label_note": "站内 AI 声明入口与具体文案本轮未在 staging 直接核验；按国家规定作者应主动声明，具体入口以发布页实际为准。"
+          },
+          "inputs": {
+            "ai_generated": false,
+            "ai_label_declared": false,
+            "commercial": true,
+            "ad_label_present": true
+          },
+          "content": {
+            "title": "一周通勤包里有什么",
+            "script": [
+              "这期视频由某品牌赞助，和大家分享一下我通勤包里的几样东西。"
+            ],
+            "subtitles": [
+              "通勤包分享"
+            ],
+            "cover_copy": "通勤包里的 5 件小物",
+            "caption": ""
+          },
+          "verdict": "PASS",
+          "counts": {
+            "block": 0,
+            "warn": 0,
+            "info": 1,
+            "total": 1
+          },
+          "findings": [
+            {
+              "finding_id": "F-01",
+              "rule_id": "AD-LABEL-PRESENT",
+              "title": "商业推广已标注“广告”",
+              "category": "ad_law",
+              "severity": "INFO",
+              "platform": "wechat_official_account",
+              "field": "state",
+              "location": "state.ad_label_present",
+              "matched_text": null,
+              "message": "商业合作/带货内容已声明添加“广告”标识；请保持标识显著可识别，不得删除或弱化。",
+              "remediation": "保持现状；发布前复核标识在标题/文案首屏可见。",
+              "auto_rewritable": false,
+              "source": {
+                "document": "中华人民共和国广告法",
+                "issuer": "全国人民代表大会常务委员会",
+                "locator": "第十四条",
+                "official_url": "https://www.npc.gov.cn/",
+                "fetched_at": "2027-01-01",
+                "verification": "secondary_excerpt_confirmed"
+              },
+              "evidence": "commercial=true, ad_label_present=true"
+            }
+          ],
+          "approval": {
+            "allowed": true,
+            "decision": "APPROVED",
+            "blocked_by": [],
+            "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+          },
+          "rules_evaluated": 11,
+          "content_hash": "e55408e0e8c70f2a311b8c2809c361d7b9ad4fb89972d82b666dd176190707c9",
+          "limitations": [
+            "本规则库只做发布前文案预检，不替代平台审核、法务意见或商标/版权/肖像权核查。",
+            "法规适用需要结合具体语境与证据；词面命中不等于最终违法认定，未命中也不等于绝对合规。",
+            "staging 出口无法直连 cac.gov.cn / npc.gov.cn / samr.gov.cn 等官方网站，除 B 站官方公告外，法条文字通过公开摘录/官方媒体转载核对，未直接抓取官方原文页（逐条见 official_url_fetched / verification）。",
+            "除 B 站外的平台 AI 标注入口与文案未在本轮核验；国际平台的自有 AI 披露政策未核验。",
+            "自动改写只做安全降级（删除绝对化词、功效词，改为中性记录），改写后必须复检；语义是否通顺仍需人工确认。",
+            "未覆盖图片/视频画面内的文字（OCR）、音频口播、评论与私信。"
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "全部用例为 staging 本地确定性文本，不含真实品牌/商品/账号，未调用任何外部接口、未发布。",
+    "规则匹配是词面/状态检查，不替代平台审核、法务意见或商标/版权/肖像权核查；未命中不等于绝对合规。",
+    "自动改写只做安全降级，语义是否通顺、事实是否可举证仍需人工复核。",
+    "官方来源核验级别见 source-audit.json：除 B 站官方治理公告（已抓取）外，官方网站原文页本轮未直接抓取；未核验的平台 AI 声明入口保持 procedure=null。",
+    "不检查图片/视频画面内文字（OCR）、音频口播、评论与私信。"
+  ]
+}

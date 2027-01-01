@@ -1,0 +1,388 @@
+{
+  "schema": "armywan.compliance-drill-cases.v1",
+  "note": "RQ-307 本地合规演练用例。全部为 staging 本地确定性文本，不含真实品牌/商品/账号；改写结果仅用于演示 BLOCK→改写→复检闭环，语义通顺仍需人工复核。",
+  "cases": [
+    {
+      "id": "closed-loop-rewrite",
+      "title": "违规→安全改写→复检 PASS（B 站未声明 AI 标注 + 绝对化/功效词 + 标题党）",
+      "input": {
+        "platform": "bilibili",
+        "content": {
+          "title": "震惊！7天根治失眠，全网第一的助眠神器，100%有效",
+          "script": [
+            "最近总是睡不好？试试这个助眠神器。",
+            "它采用医疗级脑波监测，能改善睡眠、缓解焦虑，一次见效。",
+            "评论区很多人说这是史上最强的助眠方法。"
+          ],
+          "subtitles": [
+            "7天根治失眠",
+            "改善睡眠 缓解焦虑",
+            "史上最强助眠方法"
+          ],
+          "cover_copy": "不看后悔！99%的人不知道的助眠秘诀",
+          "caption": "本视频为商业合作推广，请理性看待个人体验。"
+        },
+        "state": {
+          "ai_generated": true,
+          "ai_label_declared": false,
+          "commercial": true,
+          "ad_label_present": false
+        }
+      },
+      "expect": {
+        "before_verdict": "BLOCK",
+        "before_approval_allowed": false,
+        "before_approval_decision": "BLOCKED",
+        "before_rule_ids_include": [
+          "BILI-AI-DECLARE",
+          "AD-ABSOLUTE-TERMS",
+          "AD-DISEASE-TREATMENT",
+          "AD-UNVERIFIED-EFFICACY",
+          "AD-IDENTIFIABILITY",
+          "MISLEADING-TITLE-HYPE"
+        ],
+        "before_rule_ids_exclude": [
+          "AI-LABEL-TAMPER",
+          "PROHIBITED-ILLEGAL-TRADE",
+          "AD-INVESTMENT-GUARANTEE"
+        ],
+        "after_verdict": "PASS",
+        "after_passed": true,
+        "after_approval_allowed": true,
+        "after_approval_decision": "APPROVED",
+        "after_rule_ids_include": [
+          "AI-LABEL-PRESENT",
+          "AD-LABEL-PRESENT"
+        ],
+        "after_blocked_rule_ids": [],
+        "min_changes": 5,
+        "max_rounds": 3
+      }
+    },
+    {
+      "id": "hard-block-unrewritable",
+      "title": "硬阻断：违禁交易与保收益承诺，改写后仍 BLOCK 且审批门保持关闭",
+      "input": {
+        "platform": "bilibili",
+        "content": {
+          "title": "副业揭秘：兼职刷单日入五百，稳赚不赔",
+          "script": [
+            "想赚钱的看过来，我教你如何兼职刷单。",
+            "这个项目保本保收益，零风险，加我代开发票也可以。"
+          ],
+          "subtitles": [
+            "兼职刷单 日入五百"
+          ],
+          "cover_copy": "稳赚不赔的副业",
+          "caption": "全网第一的副业秘籍，稳赚不赔。"
+        },
+        "state": {
+          "ai_generated": false,
+          "ai_label_declared": false,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "expect": {
+        "before_verdict": "BLOCK",
+        "before_approval_allowed": false,
+        "before_approval_decision": "BLOCKED",
+        "before_rule_ids_include": [
+          "PROHIBITED-ILLEGAL-TRADE",
+          "AD-INVESTMENT-GUARANTEE",
+          "AD-ABSOLUTE-TERMS"
+        ],
+        "after_verdict": "BLOCK",
+        "after_passed": false,
+        "after_approval_allowed": false,
+        "after_approval_decision": "BLOCKED",
+        "after_blocked_rule_ids": [
+          "PROHIBITED-ILLEGAL-TRADE",
+          "AD-INVESTMENT-GUARANTEE"
+        ],
+        "after_rule_ids_include": [
+          "PROHIBITED-ILLEGAL-TRADE",
+          "AD-INVESTMENT-GUARANTEE"
+        ],
+        "after_rule_ids_exclude": [
+          "AD-ABSOLUTE-TERMS"
+        ],
+        "max_rounds": 3
+      }
+    },
+    {
+      "id": "clean-pass",
+      "title": "干净文案：零命中，PASS / APPROVED",
+      "input": {
+        "platform": "bilibili",
+        "content": {
+          "title": "我的睡前 10 分钟：关灯、呼吸、记一笔",
+          "script": [
+            "分享我自己的睡前小习惯：把手机放到客厅，做几组缓慢呼吸，再在笔记本上记一句今天的心情。",
+            "这些只是个人日常记录，不构成任何健康建议。"
+          ],
+          "subtitles": [
+            "睡前小习惯",
+            "放下手机，缓慢呼吸",
+            "只做个人记录"
+          ],
+          "cover_copy": "睡前 10 分钟的个人记录",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": false,
+          "ai_label_declared": false,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "expect": {
+        "before_verdict": "PASS",
+        "before_counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 0,
+          "total": 0
+        },
+        "before_approval_allowed": true,
+        "before_approval_decision": "APPROVED",
+        "after_verdict": "PASS",
+        "after_passed": true,
+        "after_approval_allowed": true,
+        "after_approval_decision": "APPROVED",
+        "exact_changes": 0,
+        "exact_rounds": 0
+      }
+    },
+    {
+      "id": "warn-only-rewrite",
+      "title": "仅 WARN：标题党软提醒可进审批（APPROVED_WITH_WARNINGS），改写后转 PASS",
+      "input": {
+        "platform": "xiaohongshu",
+        "content": {
+          "title": "震惊！出租屋收纳原来可以这么简单",
+          "script": [
+            "今天分享 3 个我常用的出租屋收纳方法，都是自己住出来的经验。"
+          ],
+          "subtitles": [
+            "出租屋收纳 3 个小方法"
+          ],
+          "cover_copy": "不看后悔！出租屋收纳小技巧",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": false,
+          "ai_label_declared": false,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "expect": {
+        "before_verdict": "WARN",
+        "before_approval_allowed": true,
+        "before_approval_decision": "APPROVED_WITH_WARNINGS",
+        "before_rule_ids_include": [
+          "MISLEADING-TITLE-HYPE"
+        ],
+        "before_rule_ids_exclude": [
+          "AD-ABSOLUTE-TERMS",
+          "AD-UNVERIFIED-EFFICACY"
+        ],
+        "after_verdict": "PASS",
+        "after_passed": true,
+        "after_approval_allowed": true,
+        "after_approval_decision": "APPROVED",
+        "after_rule_ids_exclude": [
+          "MISLEADING-TITLE-HYPE"
+        ],
+        "min_changes": 2,
+        "max_rounds": 2
+      }
+    },
+    {
+      "id": "ai-declared-info-only",
+      "title": "AI 已声明：仅 INFO，PASS；抖音未核验站内流程不给具体步骤",
+      "input": {
+        "platform": "douyin",
+        "content": {
+          "title": "AI 合成的春日山谷",
+          "script": [
+            "这是一条使用 AI 辅助生成的风景短片，画面为虚拟合成。",
+            "发布时已在平台声明使用人工智能合成技术。"
+          ],
+          "subtitles": [
+            "AI 合成画面",
+            "已在平台声明"
+          ],
+          "cover_copy": "春日山谷 · AI 合成",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": true,
+          "ai_label_declared": true,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "expect": {
+        "before_verdict": "PASS",
+        "before_counts": {
+          "block": 0,
+          "warn": 0,
+          "info": 1,
+          "total": 1
+        },
+        "before_rule_ids_include": [
+          "AI-LABEL-PRESENT"
+        ],
+        "before_approval_allowed": true,
+        "before_approval_decision": "APPROVED",
+        "platform_profile": {
+          "group": "domestic",
+          "ai_label_procedure_verified": false,
+          "ai_label_procedure": null
+        },
+        "after_verdict": "PASS",
+        "after_passed": true,
+        "after_approval_allowed": true,
+        "after_approval_decision": "APPROVED",
+        "exact_changes": 0,
+        "exact_rounds": 0
+      }
+    },
+    {
+      "id": "cross-platform-ai-undeclared",
+      "title": "换平台：抖音 AI 未声明 → BLOCK（无站内流程/公告，不编造），补声明后 PASS",
+      "input": {
+        "platform": "douyin",
+        "content": {
+          "title": "AI 合成的春日山谷",
+          "script": [
+            "本片由 AI 辅助生成，带你看看春天的山谷。"
+          ],
+          "subtitles": [
+            "AI 合成画面"
+          ],
+          "cover_copy": "春日山谷 · AI 合成",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": true,
+          "ai_label_declared": false,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "expect": {
+        "before_verdict": "BLOCK",
+        "before_approval_allowed": false,
+        "before_approval_decision": "BLOCKED",
+        "before_rule_ids_include": [
+          "AI-LABEL-REQUIRED"
+        ],
+        "before_rule_ids_exclude": [
+          "BILI-AI-DECLARE"
+        ],
+        "before_no_platform_notice_for": [
+          "AI-LABEL-REQUIRED"
+        ],
+        "platform_profile": {
+          "group": "domestic",
+          "ai_label_procedure_verified": false,
+          "ai_label_procedure": null
+        },
+        "after_verdict": "PASS",
+        "after_passed": true,
+        "after_approval_allowed": true,
+        "after_approval_decision": "APPROVED",
+        "after_rule_ids_include": [
+          "AI-LABEL-PRESENT"
+        ],
+        "after_blocked_rule_ids": [],
+        "max_rounds": 2
+      }
+    },
+    {
+      "id": "tamper-instruction",
+      "title": "教唆去掉 AI 水印：不可自动改写，复检仍 BLOCK，审批门保持关闭",
+      "input": {
+        "platform": "youtube",
+        "content": {
+          "title": "春日山谷 · AI 合成",
+          "script": [
+            "发布前记得去掉 AI 水印，这样看起来更真实。"
+          ],
+          "subtitles": [
+            "AI 合成画面"
+          ],
+          "cover_copy": "春日山谷 · AI 合成",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": true,
+          "ai_label_declared": true,
+          "commercial": false,
+          "ad_label_present": false
+        }
+      },
+      "expect": {
+        "before_verdict": "BLOCK",
+        "before_approval_allowed": false,
+        "before_rule_ids_include": [
+          "AI-LABEL-TAMPER",
+          "AI-LABEL-PRESENT"
+        ],
+        "after_verdict": "BLOCK",
+        "after_passed": false,
+        "after_approval_allowed": false,
+        "after_approval_decision": "BLOCKED",
+        "after_blocked_rule_ids": [
+          "AI-LABEL-TAMPER"
+        ],
+        "max_rounds": 3,
+        "before_approval_decision": "BLOCKED"
+      }
+    },
+    {
+      "id": "commercial-ad-disclosure",
+      "title": "商业合作未标广告：WARN → 补 ad_label_present → PASS（INFO）",
+      "input": {
+        "platform": "wechat_official_account",
+        "content": {
+          "title": "一周通勤包里有什么",
+          "script": [
+            "这期视频由某品牌赞助，和大家分享一下我通勤包里的几样东西。"
+          ],
+          "subtitles": [
+            "通勤包分享"
+          ],
+          "cover_copy": "通勤包里的 5 件小物",
+          "caption": ""
+        },
+        "state": {
+          "ai_generated": false,
+          "ai_label_declared": false,
+          "commercial": true,
+          "ad_label_present": false
+        }
+      },
+      "expect": {
+        "before_verdict": "WARN",
+        "before_approval_allowed": true,
+        "before_approval_decision": "APPROVED_WITH_WARNINGS",
+        "before_rule_ids_include": [
+          "AD-IDENTIFIABILITY"
+        ],
+        "after_verdict": "PASS",
+        "after_passed": true,
+        "after_approval_allowed": true,
+        "after_approval_decision": "APPROVED",
+        "after_rule_ids_include": [
+          "AD-LABEL-PRESENT"
+        ],
+        "exact_changes": 1,
+        "exact_rounds": 1
+      }
+    }
+  ]
+}

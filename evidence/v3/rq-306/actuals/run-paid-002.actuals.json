@@ -1,0 +1,21 @@
+{
+  "run_id": "run-paid-002",
+  "items": [
+    {
+      "item_id": "hero",
+      "amount_usd": 0.78
+    },
+    {
+      "item_id": "cover",
+      "amount_usd": 0.09
+    },
+    {
+      "item_id": "voice",
+      "amount_usd": 0
+    },
+    {
+      "item_id": "export",
+      "amount_usd": 0
+    }
+  ]
+}

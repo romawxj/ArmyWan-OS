@@ -1,0 +1,54 @@
+{
+  "schema": "armywan.qa-return-ticket.v1",
+  "quest": "RQ-304",
+  "ticket_id": "RET-AW-DEMO-REF-001-a1",
+  "report_id": "QA-AW-DEMO-REF-001-a1",
+  "deliverable_id": "AW-DEMO-REF-001",
+  "created_at": "2027-01-01T02:58:53.676Z",
+  "conclusion": "FAIL",
+  "auto_return": true,
+  "target_stage": "scene_plan",
+  "reason_codes": [
+    "SHOTS_TOO_FEW",
+    "TOTAL_DURATION_OUT_OF_RANGE"
+  ],
+  "reasons": [
+    {
+      "gate": "pre_compose",
+      "code": "SHOTS_TOO_FEW",
+      "message": "plan has 2 shot(s); at least 3 are required",
+      "return_stage": "scene_plan",
+      "measured": {
+        "shots": 2
+      },
+      "limit": {
+        "min_shots": 3
+      }
+    },
+    {
+      "gate": "pre_compose",
+      "code": "TOTAL_DURATION_OUT_OF_RANGE",
+      "message": "total shot duration 2.6s is outside [3, 60]s",
+      "return_stage": "scene_plan",
+      "measured": {
+        "total_duration_s": 2.6,
+        "shots_with_duration": 2
+      },
+      "limit": {
+        "min_s": 3,
+        "max_s": 60
+      }
+    }
+  ],
+  "failed_gates": [
+    "pre_compose"
+  ],
+  "policy": {
+    "path": "policies/qa-policy.yaml",
+    "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+    "version": 1,
+    "schema": "armywan.qa-policy.v1",
+    "id": "armywan-qa-policy-v1"
+  },
+  "status": "open"
+}

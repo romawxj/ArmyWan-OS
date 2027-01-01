@@ -1,0 +1,62 @@
+schema: armywan.codebase-memory-registry.v1
+id: INT-CODEBASE-MEMORY
+status: installed_local_index_verified
+purpose: "Graph-first symbol, caller and impact lookup for engineers and the steward; reduces repeated file reads."
+source:
+  repository: https://github.com/DeusData/codebase-memory-mcp
+  upstream_commit: eb2ca234c8b4ea9d6f630479ce76250b9f5fd552
+  version: 0.13.0
+  license: MIT
+  copied_code: false
+install:
+  scope: local_user_only
+  binary: "%LOCALAPPDATA%\\Programs\\codebase-memory-mcp\\codebase-memory-mcp.exe"
+  override_env: ARMYWAN_CBM_BIN
+  checksum_verified_by_installer: true
+  live_agent_config_modified: false
+  upgrade_note: "Re-run the upstream installer; record the new version and commit here for rollback and upgrade tracking."
+mcp:
+  transport: stdio
+  command: codebase-memory-mcp
+  args: []
+  tool_count: 17
+  tools:
+    - index_repository
+    - search_graph
+    - query_graph
+    - trace_path
+    - get_code_snippet
+    - get_file_outline
+    - get_graph_schema
+    - compare_graphs
+    - get_architecture
+    - search_code
+    - list_projects
+    - delete_project
+    - index_status
+    - check_index_coverage
+    - detect_changes
+    - manage_adr
+    - ingest_traces
+index:
+  project: armywan-os
+  repo_path_env: ARMYWAN_REPO_ROOT
+  mode: full
+  persistence_in_repo: false
+  indexed_commit: 27c16b209ec35aea6d0d5b0d227217957fdf681f
+  indexed_at: "2027-01-01T10:51:53+08:00"
+  index_elapsed_ms: 25200
+  repo_artifact: .codebase-memory/
+  gitignored: true
+fallback:
+  strategy: local_text_search
+  triggers:
+    - binary-missing
+    - graph-empty
+    - graph-query-failed
+  network_required: false
+  network_or_write_actions: []
+privacy:
+  read_only: true
+  external_writes: false
+  index_committed_to_git: false

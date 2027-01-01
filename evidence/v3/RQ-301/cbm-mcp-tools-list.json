@@ -1,0 +1,280 @@
+{
+  "schema": "armywan.cbm-mcp-tools-probe.v1",
+  "generated_at": "2027-01-01T02:44:29.517Z",
+  "executable": "codebase-memory-mcp.exe",
+  "note": "tools/list ok",
+  "server_info": {
+    "name": "codebase-memory-mcp",
+    "version": "0.13.0"
+  },
+  "protocol_version": "2024-11-05",
+  "tool_count": 17,
+  "tools": [
+    {
+      "name": "index_repository",
+      "description": "Index a repository. full/moderate add semantics; fast omits them; cross-repo-intelligence links services. Reports coverage gaps. Waits for the whole index by default; a large repo ",
+      "input_keys": [
+        "repo_path",
+        "mode",
+        "target_projects",
+        "name",
+        "persistence",
+        "index_worktree",
+        "doc_candidates",
+        "async",
+        "status"
+      ]
+    },
+    {
+      "name": "search_graph",
+      "description": "Find symbols via BM25 query, regex name/qn filters, or semantic_query. Rows keep qn/file/lines and in/out over CALLS/USAGE/CALL_REFERENCE/INHERITS/IMPLEMENTS. Known name, no label:",
+      "input_keys": [
+        "project",
+        "query",
+        "label",
+        "name_pattern",
+        "qn_pattern",
+        "file_pattern",
+        "kind",
+        "namespace",
+        "relationship",
+        "min_degree",
+        "max_degree",
+        "exclude_entry_points",
+        "include_connected",
+        "semantic_query",
+        "semantic_limit",
+        "semantic_offset",
+        "limit",
+        "offset",
+        "max_output_tokens",
+        "format",
+        "fields",
+        "detail"
+      ]
+    },
+    {
+      "name": "query_graph",
+      "description": "Read-only Cypher for multi-hop, aggregation, complexity, or cross-service analysis. Default: 200 visible rows with exact/lower-bound totals and truncation; continue safely with nex",
+      "input_keys": [
+        "query",
+        "project",
+        "graph",
+        "max_rows",
+        "offset",
+        "cursor",
+        "max_output_tokens",
+        "format"
+      ]
+    },
+    {
+      "name": "trace_path",
+      "description": "Trace callers/callees, data flow, or cross-service paths. Defaults exclude tests and resolver evidence. Rows keep qn/hop with explicit totals, relations, and continuations.",
+      "input_keys": [
+        "function_name",
+        "project",
+        "direction",
+        "depth",
+        "limit",
+        "max_output_tokens",
+        "cursor",
+        "mode",
+        "include_overrides",
+        "parameter_name",
+        "edge_types",
+        "risk_labels",
+        "include_tests",
+        "format",
+        "include_evidence"
+      ]
+    },
+    {
+      "name": "get_code_snippet",
+      "description": "Read a search_graph symbol. auto bounds source and outlines large containers; full restores up to 500 lines. Source/outline pages continue; coverage_note marks gaps.",
+      "input_keys": [
+        "qualified_name",
+        "project",
+        "include_neighbors",
+        "source_mode",
+        "member_limit",
+        "member_offset",
+        "start_line",
+        "max_lines",
+        "max_output_tokens",
+        "format"
+      ]
+    },
+    {
+      "name": "get_file_outline",
+      "description": "Declaration outline of one exact repository-relative file: optional exact label filter, source order, exact total/offset/limit paging; file/folder/container nodes excluded.",
+      "input_keys": [
+        "project",
+        "file_path",
+        "labels",
+        "limit",
+        "offset",
+        "format"
+      ]
+    },
+    {
+      "name": "get_graph_schema",
+      "description": "Get node-label and edge-type counts. diagnostics=full also lists queryable properties.",
+      "input_keys": [
+        "project",
+        "format",
+        "diagnostics",
+        "limit",
+        "offset"
+      ]
+    },
+    {
+      "name": "compare_graphs",
+      "description": "Compare two indexed snapshots: deterministic target-only additions and base-only removals of stable node/edge identities; each set capped by limit and a 512 KiB budget with exact t",
+      "input_keys": [
+        "base_project",
+        "target_project",
+        "limit",
+        "scan_limit"
+      ]
+    },
+    {
+      "name": "get_architecture",
+      "description": "Bounded static architecture; poll pending jobs. include_behavior_evidence=true adds indexed call arguments, parameter declarations and return types; not full dataflow or runtime tr",
+      "input_keys": [
+        "project",
+        "path",
+        "aspects",
+        "entry_node_id",
+        "target_node_id",
+        "expected_generation",
+        "include_behavior_evidence",
+        "format"
+      ]
+    },
+    {
+      "name": "search_code",
+      "description": "Graph-ranked text search: compact symbols, full bounded source, or file paths.",
+      "input_keys": [
+        "pattern",
+        "project",
+        "file_pattern",
+        "path_filter",
+        "mode",
+        "context",
+        "regex",
+        "debug",
+        "limit",
+        "result_limit",
+        "result_offset",
+        "raw_limit",
+        "raw_offset",
+        "raw_content_offset",
+        "directory_limit",
+        "directory_offset",
+        "match_limit",
+        "source_max_lines",
+        "max_output_tokens",
+        "format"
+      ]
+    },
+    {
+      "name": "list_projects",
+      "description": "List projects with stable paging. Identity is lean; stats adds graph sizes.",
+      "input_keys": [
+        "format",
+        "detail",
+        "include_details",
+        "limit",
+        "offset",
+        "metadata_only"
+      ]
+    },
+    {
+      "name": "delete_project",
+      "description": "Delete a project from the index, including its ADR store",
+      "input_keys": [
+        "project"
+      ]
+    },
+    {
+      "name": "index_status",
+      "description": "Project readiness, counts, root, watch state, coverage gaps, and doc_links (doc-comment references: MENTIONS edges, unresolved by reason). diagnostics adds coverage rows; verbose a",
+      "input_keys": [
+        "project",
+        "verbose",
+        "diagnostics",
+        "format"
+      ]
+    },
+    {
+      "name": "check_index_coverage",
+      "description": "Best-effort exact-path/scope coverage and freshness; needs paths/scopes. full diagnostics adds raw detail. Clean is not proof of completeness.",
+      "input_keys": [
+        "project",
+        "paths",
+        "path_limit",
+        "path_offset",
+        "scopes",
+        "scope_limit",
+        "scope_offset",
+        "diagnostics",
+        "format"
+      ]
+    },
+    {
+      "name": "detect_changes",
+      "description": "Map a Git diff to files and impact. Page with snapshot cursors.",
+      "input_keys": [
+        "project",
+        "scope",
+        "direction",
+        "depth",
+        "edge_types",
+        "fixpoint",
+        "via",
+        "seeds",
+        "seed_filter",
+        "config_path",
+        "seed_limit",
+        "seed_offset",
+        "seed_cursor",
+        "limit",
+        "impact_offset",
+        "impact_cursor",
+        "changed_limit",
+        "changed_offset",
+        "changed_cursor",
+        "module_limit",
+        "module_offset",
+        "module_cursor",
+        "max_output_tokens",
+        "base_branch",
+        "since",
+        "format"
+      ]
+    },
+    {
+      "name": "manage_adr",
+      "description": "Outline an ADR by default; get reads it; update replaces it",
+      "input_keys": [
+        "project",
+        "mode",
+        "content",
+        "section_updates",
+        "section_limit",
+        "section_offset",
+        "format"
+      ]
+    },
+    {
+      "name": "ingest_traces",
+      "description": "Record observed runtime calls so the graph can distinguish observed from merely possible paths. Each trace is a call path (qualified names, adjacent = caller→callee) or a bare call",
+      "input_keys": [
+        "traces",
+        "label",
+        "project"
+      ]
+    }
+  ],
+  "errors": ""
+}

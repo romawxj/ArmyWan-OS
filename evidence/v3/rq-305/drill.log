@@ -1,0 +1,41 @@
+RQ-305 shot drill — verdict PASS (37/37 checks)
+library: 124 cards · 10 categories · 150 gallery styles · 151 reference TSX · upstream 7c8f06b67208 (clone present: true)
+idea: 给一款 AI 会议纪要硬件做 30 秒发布片
+PASS verify.ok — 57/57 checks; 0 errors
+PASS library.counts — 124 cards / 10 categories / 150 styles / 151 reference paths
+PASS manifest.on_disk — card-manifest.json matches a fresh build (124 cards, names/hashes/energy)
+PASS reconcile.ok — 19/19 reconciliation checks (with upstream clone)
+PASS reconcile.commit — pinned 7c8f06b67208 · 124 card hashes
+PASS reconcile.upstream_identical — 124/124 upstream cards byte-identical + LICENSE/ATTRIBUTION/gallery index match
+PASS taxonomy.ok — 40 taxonomy checks; 0 errors
+PASS select.hook-open — 开场钩子 → brand-ink-open (low 0.2) · ./media/brand-ink-open.mp4?v=1790980736778
+PASS select.talking-head-open — 口播开场 → marker-underline-title (low 0.2) · ./media/marker-underline-title.mp4?v=1790980736832
+PASS select.product-hero — 产品特写 → spotlight-hero-card (mid 0.55) · ./media/spotlight-hero-card.mp4?v=1790980736873
+PASS select.selling-point-caption — 卖点字幕卡 → paper-title-card (low 0.2) · ./media/paper-title-card.mp4?v=1790980736845
+PASS select.feature-demo — 功能演示 → type-and-filter (mid 0.55) · ./media/type-and-filter.mp4?v=1790980736894
+PASS select.feature-detail — 细节特写 → row-embed (mid 0.55) · ./media/row-embed.mp4?v=1790980736857
+PASS select.feature-list — 功能阵列 → deck-deal-flyin (high 0.9) · ./media/deck-deal-flyin.mp4?v=1790980736797
+PASS select.data-proof — 数据佐证 → chart-live-moves (mid_high 0.75) · ./media/oscilloscope-stream.mp4?v=1790980736785
+PASS select.social-proof — 口碑案例 → word-relay-filmstrip (mid_low 0.35) · ./media/word-relay-filmstrip.mp4?v=1790980736912
+PASS select.transition-bridge — 转场衔接 → shot-transitions (na null) · ./media/flash-cut.mp4?v=1784437314733
+PASS select.ending-cta — 结尾行动卡 → outro-group-photo-launch (peak 1) · ./media/outro-group-photo-launch.mp4?v=1790980736839
+PASS select.named.marker-underline-title — 口播开场 → marker-underline-title [marker-underline-title]
+PASS select.named.spotlight-hero-card — 产品特写 → spotlight-hero-card [spotlight-hero-card]
+PASS select.named.paper-title-card — 卖点字幕卡 → paper-title-card [paper-title-card]
+PASS select.named.outro-group-photo-launch — 结尾行动卡 → outro-group-photo-launch [outro-group-photo-launch]
+PASS mode.template — template slot 1 → brand-ink-open (locked, 不改卡/缓动/时长配比/hold/SFX)
+PASS mode.template.rejections — swap → TEMPLATE_CARD_LOCKED · self-created → TEMPLATE_MODE_LOCKED · bad slot → TEMPLATE_SLOT_NOT_FOUND
+PASS mode.autonomous — autonomous → outro-group-photo-launch, no waiting, decisions logged (4 entries)
+PASS mode.co-creation.pending — co-creation → awaiting_confirmation for outro-group-photo-launch, backup logo-shrink-wordmark-lockup, production_allowed=false
+PASS mode.co-creation.confirmed — user confirmed → outro-group-photo-launch, production_allowed=true
+PASS self-created.rejected.no_justification — attempt 1 → SELF_CREATED_NEEDS_JUSTIFICATION (missing why/scope/risk/validation)
+PASS self-created.rejected.library_available — attempt 2 → SELF_CREATED_LIBRARY_AVAILABLE (5 library candidates still available)
+PASS self-created.accepted.with_justification — attempt 3 → accepted "hand-open-detail", decision_log carries why/scope/validation risk/validation plan/library gap; design spec must document scope + validation risk
+PASS storyboard.autonomous.6_of_6 — "给一款 AI 会议纪要硬件做 30 秒发布片" → 6 beats: brand-ink-open → spotlight-hero-card → paper-title-card → type-and-filter → chart-live-moves → outro-group-photo-launch · 15.8s/474f
+PASS storyboard.template.6_of_6 — template beats → brand-ink-open → spotlight-hero-card → paper-title-card → deck-deal-flyin → list-stack-press → outro-group-photo-launch · 1085f@30 = 36.2s
+PASS storyboard.co-creation.gate — proposal carries primary + backup for all 6 beats; awaiting_confirmation (production_allowed=false)
+PASS storyboard.co-creation.confirmed.6_of_6 — after user confirmation → 6/6 library hits
+PASS energy.curve — energy curve low→mid→low→mid→mid_high→peak; start=low peak=peak end=peak; opens_low/climax_high/closes_at_peak/breathing all true (low→mid→low→mid→mid_high→peak)
+PASS template.shape — Ink Press: 10 blocks / 12 slots / 9 unique cards, 0–1085f @ 30fps
+PASS template.sources — every slot resolves to a library card with a sample ref
+evidence: evidence/v3/rq-305/drill-result.json + 10 artifacts

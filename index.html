@@ -7,9 +7,11 @@
   <meta name="description" content="ArmyWan 本地控制台：查看与配置本机 DSH 模型、MCP、Skill 与插件，浏览军团 Git 归档，快速配置工作偏好并查看交付物与升级步骤。">
   <title>ArmyWan 军团 · 本地控制台</title>
   <link rel="icon" href="portal/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="portal/tokens.css">
   <link rel="stylesheet" href="portal/portal.css">
   <link rel="stylesheet" href="portal/dsh.css">
   <link rel="stylesheet" href="portal/deliverables.css">
+  <link rel="stylesheet" href="portal/cover-subtitle.css">
   <script src="portal/portal.js" defer></script>
   <script src="portal/dsh.js" defer></script>
   <script src="portal/deliverables.js" defer></script>
@@ -22,6 +24,7 @@
     <p class="boot-kicker">ARMYWAN · LOCAL COMMAND DESK</p>
     <h1>正在打开你的军团。</h1>
     <p id="boot-message">读取本地登记表与交付状态…</p>
+    <p class="boot-howto">在命令行运行 <code>npm start</code> 后，用浏览器打开 <a href="http://127.0.0.1:4318/">http://127.0.0.1:4318/</a> 即可离线使用；直接双击本文件会一直停在这里。</p>
     <div class="boot-actions">
       <a id="boot-open" class="btn primary" href="http://127.0.0.1:4318/" hidden>打开本地控制台</a>
       <button id="boot-retry" class="btn primary" type="button" hidden>重新读取</button>
@@ -89,6 +92,15 @@
             <p class="eyebrow"><span class="eyebrow-line"></span>LOCAL COMMAND DESK · 你的本地军团</p>
             <h1 id="home-title">把想法交出来，<br><span>让军团先做出成果。</span></h1>
             <p class="lead">不用先配账号、API Key 或平台参数。写下一句话，管家把它变成可评审、可手工发布的本地工作单。</p>
+            <form class="idea-box" id="idea-form" aria-labelledby="idea-label">
+              <label class="idea-label" id="idea-label" for="idea-input"><strong>一句话想法</strong> <span>→ 立即拿到标题、口播稿、封面、字幕与六分镜初稿</span></label>
+              <div class="idea-row">
+                <textarea id="idea-input" rows="2" maxlength="2000" placeholder="例如：给每天通勤两小时的上班族做一款可折叠的助眠眼罩。" spellcheck="false"></textarea>
+                <button id="idea-create-btn" class="btn primary" type="submit">生成口播初稿 <span aria-hidden="true">→</span></button>
+              </div>
+              <p id="idea-error" class="form-status form-status-error" role="alert" hidden></p>
+              <p class="hint">不调用外部模型 · 确定性离线草稿 · 只写本机 <code>var/creative-drafts/</code>；写出批注就能迭代到 v2。</p>
+            </form>
             <div class="hero-actions">
               <button class="btn primary" id="hero-start" type="button">开始第一单 <span aria-hidden="true">↓</span></button>
               <a class="btn ghost" href="#guide">先看 10 分钟上手</a>
@@ -98,8 +110,8 @@
             <svg viewBox="0 0 460 430" role="presentation">
               <defs>
                 <linearGradient id="heroGlow" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="var(--hero-glow-a)"/>
-                  <stop offset="1" stop-color="var(--hero-glow-b)"/>
+                  <stop offset="0" stop-color="var(--glow-a)"/>
+                  <stop offset="1" stop-color="var(--glow-b)"/>
                 </linearGradient>
               </defs>
               <circle cx="238" cy="214" r="184" fill="url(#heroGlow)"/>
@@ -137,6 +149,8 @@
           </div>
         </div>
 
+        <div id="creative-result" class="creative-result panel" aria-live="polite" hidden></div>
+
         <div class="pulse-grid" id="status-board" aria-label="实时状态">
           <article class="pulse-card pulse-card-alert">
             <div class="pulse-top"><span class="pulse-label">自动发布 / 生产派发</span><span class="pulse-signal signal-blocked"></span></div>
@@ -159,6 +173,48 @@
             <p class="pulse-note" id="pulse-platforms-note">还没采集账号资料，也不影响现在起草</p>
           </article>
         </div>
+
+        <section class="ops-status panel" id="ops-status" aria-labelledby="ops-title">
+          <div class="section-head section-head-small">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line"></span>LIVE CONTROL ROOM</p>
+              <h2 id="ops-title">一屏看清：现在能不能发、卡在哪。</h2>
+            </div>
+            <span class="section-note">只读 · 来自本机策略、演练与登记表</span>
+          </div>
+          <div class="ops-grid">
+            <article class="ops-card">
+              <p class="mini-kicker">RELEASE FLAGS</p>
+              <h3>放行旗标</h3>
+              <div id="ops-flags" class="ops-flags"></div>
+            </article>
+            <article class="ops-card">
+              <p class="mini-kicker">BLOCKERS</p>
+              <h3>阻断项 <span id="ops-blockers-count" class="ops-count"></span></h3>
+              <ul id="ops-blockers" class="ops-list ops-list-blockers"></ul>
+            </article>
+            <article class="ops-card">
+              <p class="mini-kicker">QA GATE</p>
+              <h3>质量门</h3>
+              <div id="ops-qa" class="ops-body"></div>
+            </article>
+            <article class="ops-card">
+              <p class="mini-kicker">BUDGET</p>
+              <h3>预算状态</h3>
+              <div id="ops-budget" class="ops-body"></div>
+            </article>
+            <article class="ops-card">
+              <p class="mini-kicker">DELIVERABLES</p>
+              <h3>最新交付物</h3>
+              <div id="ops-deliverables" class="ops-body"></div>
+            </article>
+            <article class="ops-card">
+              <p class="mini-kicker">RESEARCH</p>
+              <h3>研究渠道与简报</h3>
+              <div id="ops-research" class="ops-body"></div>
+            </article>
+          </div>
+        </section>
 
         <section class="workbench panel" id="workbench" aria-labelledby="workbench-title">
           <div class="section-head">

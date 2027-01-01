@@ -1,0 +1,27 @@
+{
+  "schema": "armywan.research-cache.v1",
+  "key": "eb72eb754fca397bfccc722af76072b28ba401d57c8bea0c5d1864f7c4e5182c",
+  "channel": "bilibili",
+  "action": "read",
+  "params": {
+    "target": "https://fixture.armywan.local/bilibili/BV1SYNTH0001"
+  },
+  "cached_at": "2027-01-01T02:40:51.233Z",
+  "fetched_at": "2027-01-01T02:40:51.233Z",
+  "backend": "local-fixture",
+  "items": [
+    {
+      "id": "bili-001",
+      "channel": "bilibili",
+      "title": "睡眠抱枕开箱：可拆洗针织外套与三段式分区支撑实测",
+      "url": "https://fixture.armywan.local/bilibili/BV1SYNTH0001",
+      "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 B 站开箱视频文字稿：这款睡眠抱枕采用可拆洗针织外套，内芯为三段式分区支撑（颈托区 / 侧睡区 / 腿夹区），尺寸 55×35cm。水洗后 30 分钟内回弹，套拆后可机洗。视频结尾提醒：本夹具数据为合成，不代表真实商品实测。",
+      "content_hash": "55dde9f8201bbcc08c37f27f29f0a1f5f67b707e56998f5d67a5ac19164bfb75",
+      "content_chars": 147,
+      "fetched_at": "2027-01-01T02:40:51.233Z",
+      "published_at": "2026-12-18T03:20:00.000Z",
+      "cached": false,
+      "backend": "local-fixture"
+    }
+  ]
+}

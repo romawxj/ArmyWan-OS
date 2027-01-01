@@ -1,0 +1,145 @@
+{
+  "schema": "armywan.research-freshness-probe.v1",
+  "generated_at": "2027-01-01T02:40:51.491Z",
+  "registered_at": "2027-01-01T02:40:51.173Z",
+  "probe_at": "2027-02-10T02:40:51.173Z",
+  "report": {
+    "schema": "armywan.research-freshness.v1",
+    "checked_at": "2027-02-10T02:40:51.173Z",
+    "registry_path": "knowledge/research-sources.yaml",
+    "total_entries": 9,
+    "evidence_entries": 7,
+    "hypothesis_entries": 2,
+    "active_evidence_entries": 1,
+    "expired_evidence_entries": 6,
+    "expired_entries": [
+      {
+        "entry_id": "research:product:rb-e74c5708da82:c1",
+        "brief_id": "rb-e74c5708da82",
+        "claim_id": "c1",
+        "category": "product",
+        "fresh_until": "2027-01-15T02:40:51.173Z",
+        "days_overdue": 26
+      },
+      {
+        "entry_id": "research:brand:rb-e74c5708da82:c2",
+        "brief_id": "rb-e74c5708da82",
+        "claim_id": "c2",
+        "category": "brand",
+        "fresh_until": "2027-01-31T02:40:51.173Z",
+        "days_overdue": 10
+      },
+      {
+        "entry_id": "research:audience:rb-e74c5708da82:c3",
+        "brief_id": "rb-e74c5708da82",
+        "claim_id": "c3",
+        "category": "audience",
+        "fresh_until": "2027-01-31T02:40:51.173Z",
+        "days_overdue": 10
+      },
+      {
+        "entry_id": "research:evidence:rb-e74c5708da82:c4",
+        "brief_id": "rb-e74c5708da82",
+        "claim_id": "c4",
+        "category": "evidence",
+        "fresh_until": "2027-01-15T02:40:51.173Z",
+        "days_overdue": 26
+      },
+      {
+        "entry_id": "research:material:rb-e74c5708da82:c6",
+        "brief_id": "rb-e74c5708da82",
+        "claim_id": "c6",
+        "category": "material",
+        "fresh_until": "2027-01-31T02:40:51.173Z",
+        "days_overdue": 10
+      },
+      {
+        "entry_id": "research:platform-rule:rb-e74c5708da82:c7",
+        "brief_id": "rb-e74c5708da82",
+        "claim_id": "c7",
+        "category": "platform-rule",
+        "fresh_until": "2027-01-08T02:40:51.173Z",
+        "days_overdue": 33
+      }
+    ],
+    "briefs": [
+      {
+        "brief_id": "rb-e74c5708da82",
+        "topic": "智能睡眠抱枕：七类知识源内容证据简报",
+        "valid_until": "2027-01-08T02:40:51.173Z",
+        "status": "expired",
+        "days_remaining": 0,
+        "expired_categories": [
+          "audience",
+          "brand",
+          "evidence",
+          "material",
+          "platform-rule",
+          "product"
+        ]
+      }
+    ],
+    "expired_briefs": [
+      {
+        "brief_id": "rb-e74c5708da82",
+        "topic": "智能睡眠抱枕：七类知识源内容证据简报",
+        "valid_until": "2027-01-08T02:40:51.173Z",
+        "status": "expired",
+        "days_remaining": 0,
+        "expired_categories": [
+          "audience",
+          "brand",
+          "evidence",
+          "material",
+          "platform-rule",
+          "product"
+        ]
+      }
+    ],
+    "reminders": [
+      {
+        "kind": "refetch",
+        "action": "refetch",
+        "brief_id": "rb-e74c5708da82",
+        "topic": "智能睡眠抱枕：七类知识源内容证据简报",
+        "valid_until": "2027-01-08T02:40:51.173Z",
+        "categories": [
+          "audience",
+          "brand",
+          "evidence",
+          "material",
+          "platform-rule",
+          "product"
+        ],
+        "message": "调研简报「智能睡眠抱枕：七类知识源内容证据简报」已过期，请复采 audience、brand、evidence、material、platform-rule、product 知识源后重新登记"
+      }
+    ]
+  },
+  "portal_brief": {
+    "status": "expired",
+    "needs_refetch": true,
+    "days_remaining": 0,
+    "reminders": [
+      {
+        "kind": "refetch",
+        "action": "refetch",
+        "brief_id": "rb-e74c5708da82",
+        "topic": "智能睡眠抱枕：七类知识源内容证据简报",
+        "valid_until": "2027-01-08T02:40:51.173Z",
+        "categories": [
+          "audience",
+          "brand",
+          "evidence",
+          "material",
+          "platform-rule",
+          "product"
+        ],
+        "message": "调研简报「智能睡眠抱枕：七类知识源内容证据简报」已过期，请复采 audience、brand、evidence、material、platform-rule、product 知识源后重新登记"
+      }
+    ]
+  },
+  "mutation": {
+    "registry_unchanged": true,
+    "latest_unchanged": true
+  }
+}

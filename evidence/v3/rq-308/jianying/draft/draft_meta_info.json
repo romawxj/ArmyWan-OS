@@ -1,0 +1,18 @@
+{
+  "draft_id": "AW-AW-DEMO-REF-001",
+  "draft_name": "ArmyWan-AW-DEMO-REF-001",
+  "draft_root_path": "",
+  "draft_fold_path": "",
+  "tm_duration": 4350000,
+  "tm_draft_create": 0,
+  "tm_draft_modified": 0,
+  "canvas_config": {
+    "width": 320,
+    "height": 180,
+    "ratio": "16:9"
+  },
+  "fps": 24,
+  "source": "armywan-os-v3",
+  "verification_status": "UNVERIFIED",
+  "verification_note": "Structure export only. Real JianYing device import/playback is UNVERIFIED until the founder records a real-device test."
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "armywan.director.qa-report.v1",
+  "run_id": "rq303-drill-20270101",
+  "evaluated_at": "2027-01-01T02:36:00.000Z",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "id": "stage_sequence",
+      "status": "PASS",
+      "detail": "checkpoints in strict order: research → proposal → script → scene_plan → assets → compose (6 prior to QA); head 0adff946820d…"
+    },
+    {
+      "id": "artifact_checkpoint_binding",
+      "status": "PASS",
+      "detail": "all 6 checkpointed artifacts and decision logs match their sha256 pins"
+    },
+    {
+      "id": "approval_recorded",
+      "status": "PASS",
+      "detail": "proposal approved by founder-local-drill (drill-auto-approval) at 2027-01-01T02:31:59.999Z; bound to proposal sha256 2b4da9441104…"
+    },
+    {
+      "id": "schemas_valid",
+      "status": "PASS",
+      "detail": "6 artifacts validate against schemas/v3/director-*.schema.json (draft 2020-12)"
+    },
+    {
+      "id": "decision_logs_complete",
+      "status": "PASS",
+      "detail": "7 decisions across 6 stages; each has alternatives, selected∈alternatives, confidence, rationale, cost, timestamp"
+    },
+    {
+      "id": "citation_coverage",
+      "status": "PASS",
+      "detail": "coverage 100% = 6 fact + 2 hypothesis of 8 sentences; 6 distinct facts cited"
+    },
+    {
+      "id": "assets_hash_match",
+      "status": "PASS",
+      "detail": "4 SVG cards exist and match manifest sha256/bytes (sha256 recomputed from disk)"
+    },
+    {
+      "id": "compose_hash_match",
+      "status": "PASS",
+      "detail": "preview artifacts/compose-preview.svg sha256 matches; 4 timeline entries bind verified asset hashes"
+    },
+    {
+      "id": "timeline_coverage",
+      "status": "PASS",
+      "detail": "4 scenes cover 0–45s contiguously; all 8 sentences assigned exactly once"
+    },
+    {
+      "id": "zero_paid_and_external",
+      "status": "PASS",
+      "detail": "7 selected tools are local/free/offline; paid_calls=0 and external_calls=0 in proposal, assets, compose and all decision costs"
+    },
+    {
+      "id": "budget_within_cap",
+      "status": "PASS",
+      "detail": "estimated $0.00 <= cap $0.50 (within_budget=true)"
+    }
+  ],
+  "failed_checks": [],
+  "rework_to": null,
+  "citation_coverage": 1,
+  "artifact_hashes": {
+    "research": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795",
+    "proposal": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+    "script": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f",
+    "scene_plan": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d",
+    "assets": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+    "compose": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001"
+  },
+  "paid_calls": 0,
+  "external_calls": 0,
+  "notes": "Pipeline-level acceptance only (RQ-303): schema, citations, decisions, approval binding, hash chain, timeline coverage, zero spend. RQ-304 post-render media gate (ffprobe, black frames, silence) is separate and not claimed here. Compose output is a local SVG storyboard preview, not an exported MP4."
+}

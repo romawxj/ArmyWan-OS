@@ -1,0 +1,45 @@
+{
+  "schema": "armywan.refine-archive-ledger.v1",
+  "quest": "RQ-308",
+  "records": [
+    {
+      "schema": "armywan.refine-archive-record.v1",
+      "quest": "RQ-308",
+      "variant_id": "AW-DEMO-REF-001-V2",
+      "parent_variant_id": "AW-DEMO-REF-001-V1",
+      "deliverable_id": "AW-DEMO-REF-001",
+      "origin": "human_edit",
+      "archived": true,
+      "archived_at": "2027-01-01T02:58:51.614Z",
+      "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+      "qa_conclusion": "PASS",
+      "qa_conditions": [],
+      "variant_video_sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b",
+      "variant_video_path": "shot-01.mp4",
+      "frames_dir": "variants/frames/v2-pass",
+      "frames_extracted": 6,
+      "provenance": {
+        "source": "human_edit_demo: trimmed shot-02 and retimed subtitles",
+        "edited_by": "human editor (drill simulation)",
+        "edited_at": "2027-01-01T02:58:47.877Z",
+        "notes": "drill: good returned edit"
+      },
+      "policy": {
+        "refine": {
+          "path": "policies/refine-policy.yaml",
+          "sha256": "24c2db83252b64bdab8a551983f57a9a070c618cc5393b75ed9308e480b3da7a",
+          "version": 1,
+          "schema": "armywan.refine-policy.v1",
+          "id": "armywan-refine-policy-v1"
+        },
+        "qa": {
+          "path": "policies/qa-policy.yaml",
+          "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+          "version": 1,
+          "schema": "armywan.qa-policy.v1",
+          "id": "armywan-qa-policy-v1"
+        }
+      }
+    }
+  ]
+}

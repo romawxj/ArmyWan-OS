@@ -1,0 +1,115 @@
+{
+  "schema": "armywan.verify.v1",
+  "started_at": "2027-01-01T02:37:30.758Z",
+  "finished_at": "2027-01-01T02:37:30.758Z",
+  "environment": {
+    "node": "v24.5.0",
+    "platform": "win32",
+    "repo": "E:\\ArmyWan"
+  },
+  "result": "FAIL",
+  "summary": {
+    "passed": 10,
+    "failed": 2
+  },
+  "checks": [
+    {
+      "id": "required-layout",
+      "status": "PASS",
+      "files": "present"
+    },
+    {
+      "id": "merge-baseline-current",
+      "status": "PASS",
+      "ok": true,
+      "code": "BASELINE_CURRENT",
+      "main": "main",
+      "head": "HEAD",
+      "main_commit": "27c16b209ec35aea6d0d5b0d227217957fdf681f",
+      "head_commit": "27c16b209ec35aea6d0d5b0d227217957fdf681f",
+      "merge_base": "27c16b209ec35aea6d0d5b0d227217957fdf681f",
+      "main_is_ancestor_of_head": true,
+      "message": "Candidate contains the latest main commit; baseline check passed."
+    },
+    {
+      "id": "registry-lock-reproducible",
+      "status": "PASS",
+      "counts": {
+        "rules": 16,
+        "approval_actions": 13,
+        "workflows": 4,
+        "skills": 10,
+        "integrations": 5
+      }
+    },
+    {
+      "id": "schema-catalogue-13",
+      "status": "PASS",
+      "schemas": 13
+    },
+    {
+      "id": "declarative-runtime-registries",
+      "status": "PASS",
+      "runtime_schemas": 7,
+      "worker_pools": 9,
+      "capabilities": 8,
+      "adapters": 4,
+      "knowledge_sources": 2,
+      "legacy_paths": 11
+    },
+    {
+      "id": "fail-closed-compatibility",
+      "status": "PASS",
+      "rollout": false,
+      "reason": "On observed 0.3.0-rc.5 and separately on prerelease 0.4.0-rc.2, isolated real-DSH raw probes passed pre-denial, post-dispatch single execution and post-close denial through ctx.tools.execute and the process-local guard. The actual built-in read/write tool bodies were exercised, including a verified post-dispatch filesystem write. On rc.2 only, a deterministic protocol mock and, on 2026-12-30, a real provider text model configured through isolated staging Settings drove guarded built-in read/write loops with error/success feedback and exact one-shot effects. The real model passed 15 model requests over five phases with matching approval, replay, actor, case and close-case controls; a separate request returned parseable JSON. A copy of the verified baseline profile under isolated rc.2 produced only PARTIAL_CONFIG_LOAD_WITH_SKIPPED_INCOMPATIBLE_BUNDLES (six bundles skipped, three patch entries missing, migration_ready=false). Stable 0.4.0 is still absent from npm (E404); only one real text model and read/write tools are verified, other model-driven side-effecting tools and live profile migration/rollback remain unverified; no founder production signature exists. No cutover performed."
+    },
+    {
+      "id": "privacy-and-secret-hygiene",
+      "status": "PASS",
+      "scanned": 809
+    },
+    {
+      "id": "large-binary-git-gate",
+      "status": "PASS",
+      "scanned": 809,
+      "threshold_bytes": 5242880
+    },
+    {
+      "id": "codebase-memory-index-not-in-git",
+      "status": "PASS",
+      "tracked_index_files": 0,
+      "index_candidates": 0,
+      "tools": 17
+    },
+    {
+      "id": "legacy-path-map-and-residue",
+      "status": "FAIL",
+      "error": "Legacy/residue merge gate found 6 violation(s)"
+    },
+    {
+      "id": "core-unit-and-negative-tests",
+      "status": "FAIL",
+      "error": "unit tests failed (exit 1, pass 97, fail 8) "
+    },
+    {
+      "id": "final-requirements-control-plane",
+      "status": "PASS",
+      "verdict": "BLOCKED",
+      "ready": false,
+      "unresolved_blockers": 4,
+      "counts": {
+        "model_categories": 5,
+        "happywan_registered": true,
+        "happywan_staging_runtime_verified": true,
+        "happywan_staging_modes_verified": 2,
+        "knowledge_sources": 0,
+        "platforms": 6,
+        "platforms_staging_verified": 0,
+        "accounts_not_validated": 6,
+        "active_skill_bindings": 1,
+        "content_preflight_rehearsal_passed": true,
+        "owner_action_cards_waiting_for_owner": 7
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "simulation_only": true,
+  "warning": "SIMULATION ONLY. No founder enabled OpenFilm; the committed policy keeps founder_enabled=false. Nothing was installed, launched or fetched.",
+  "activation_ledger": {
+    "schema": "armywan.openfilm-activation-ledger.v1",
+    "quest": "RQ-308",
+    "status": "ACTIVATED_BY_FOUNDER",
+    "founder_enabled": true,
+    "records": [
+      {
+        "record_id": "SIM-OA-1",
+        "role": "founder",
+        "founder_enabled": true,
+        "commit": "ee041e878bc1cf29db6099cd82fbc3411c4a2fd2",
+        "package_pin": "openfilm@0.6.4",
+        "package_version": "0.6.4",
+        "activated_at": "2027-01-01T02:58:47.907Z",
+        "scope": "founder_refinement_session",
+        "notes": "SIMULATION ONLY — founder activation for the drill; the committed policy master switch stays false"
+      }
+    ],
+    "note": "OpenFilm is registered with a pinned upstream commit but stays gated off. The founder must explicitly enable it (policy openfilm.founder_enabled=true plus a matching founder activation record) for a refinement session."
+  },
+  "gate": {
+    "schema": "armywan.openfilm-gate.v1",
+    "quest": "RQ-308",
+    "gate": "openfilm_mcp",
+    "status": "ENABLED",
+    "enabled": true,
+    "founder_enabled": true,
+    "pinned": true,
+    "commit": "ee041e878bc1cf29db6099cd82fbc3411c4a2fd2",
+    "package_pin": "openfilm@0.6.4",
+    "package_version": "0.6.4",
+    "package_name": "openfilm",
+    "repo": "https://github.com/openfilm/openfilm",
+    "role": "founder_refinement_only",
+    "activation_record_id": "SIM-OA-1",
+    "checks": [
+      {
+        "id": "commit_pinned",
+        "status": "PASS",
+        "note": "ee041e878bc1cf29db6099cd82fbc3411c4a2fd2"
+      },
+      {
+        "id": "package_pinned",
+        "status": "PASS",
+        "note": "openfilm@0.6.4 via npx -y openfilm@0.6.4 mcp"
+      },
+      {
+        "id": "founder_master_switch",
+        "status": "PASS",
+        "note": "founder_enabled=true"
+      },
+      {
+        "id": "founder_activation_record",
+        "status": "PASS",
+        "note": "SIM-OA-1"
+      }
+    ],
+    "reasons": [
+      "founder enabled OpenFilm and a matching founder activation record exists for the pinned commit and package"
+    ],
+    "server_launched": false,
+    "network_calls": 0,
+    "policy": {
+      "path": "(in-memory)",
+      "sha256": "2d9479feb6919a98383e712f5eb4adf4fa335f8f627afa68891668443091c0bf",
+      "version": 1,
+      "schema": "armywan.refine-policy.v1",
+      "id": "armywan-refine-policy-v1"
+    }
+  }
+}

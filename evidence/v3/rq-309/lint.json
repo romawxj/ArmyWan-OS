@@ -1,0 +1,50 @@
+{
+  "schema": "armywan.design-lint.v1",
+  "upstream": {
+    "repo": "https://github.com/google-labs-code/design.md",
+    "commit": "326ec860e51fce0241ce4d750df0fe880a374759",
+    "scope": "packages/cli/src/linter/rules/* (11 rules)",
+    "ruleNames": [
+      "broken-ref",
+      "contrast-ratio",
+      "missing-primary",
+      "missing-sections",
+      "missing-typography",
+      "omitted-rules",
+      "orphaned-tokens",
+      "section-order",
+      "token-like-ignored",
+      "token-summary",
+      "unknown-key"
+    ]
+  },
+  "file": "DESIGN.md",
+  "ok": true,
+  "pass": true,
+  "errorCount": 0,
+  "warningCount": 0,
+  "infoCount": 1,
+  "total": 1,
+  "rulesImplemented": 11,
+  "ruleCounts": {
+    "broken-ref": 0,
+    "contrast-ratio": 0,
+    "missing-primary": 0,
+    "missing-sections": 0,
+    "missing-typography": 0,
+    "omitted-rules": 0,
+    "orphaned-tokens": 0,
+    "section-order": 0,
+    "token-like-ignored": 0,
+    "token-summary": 1,
+    "unknown-key": 0
+  },
+  "findings": [
+    {
+      "severity": "info",
+      "rule": "token-summary",
+      "path": "DESIGN.md",
+      "message": "Design system defines 74 colors, 9 typography scales, 8 rounding levels, 12 spacing tokens, 56 components."
+    }
+  ]
+}

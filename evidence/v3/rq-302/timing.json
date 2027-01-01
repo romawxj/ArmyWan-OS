@@ -1,0 +1,42 @@
+{
+  "elapsed_ms": 320,
+  "generated_at": "2027-01-01T02:40:51.494Z",
+  "timings": [
+    {
+      "step": "load policy + channel switches",
+      "ms": 14.08
+    },
+    {
+      "step": "write synthetic fixture corpus",
+      "ms": 0.034
+    },
+    {
+      "step": "pass 1: 7-channel read-only discovery + read",
+      "ms": 24.676
+    },
+    {
+      "step": "attempt 2 platform write actions + 1 credential param (must be refused)",
+      "ms": 6.65
+    },
+    {
+      "step": "build brief: evidence + auto-downgraded hypotheses",
+      "ms": 114.321
+    },
+    {
+      "step": "register brief in 7-category knowledge-source registry",
+      "ms": 33.593
+    },
+    {
+      "step": "portal state: channels + fresh brief",
+      "ms": 21.276
+    },
+    {
+      "step": "pass 2: identical read-only calls reuse cache (0 adapter calls)",
+      "ms": 27.334
+    },
+    {
+      "step": "freshness probe at now + 40d: expired reminders without mutating state",
+      "ms": 36.319
+    }
+  ]
+}

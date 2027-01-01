@@ -1,0 +1,138 @@
+{
+  "schema": "armywan.timing.v1",
+  "task": "RQ-306 budget drill",
+  "generated_at": "2027-01-01T03:08:11.339Z",
+  "total_elapsed_ms": 9415.02,
+  "cli_calls": 32,
+  "cli_elapsed_ms_sum": 9389.14,
+  "steps": [
+    {
+      "step": "policy",
+      "elapsed_ms": 296.98
+    },
+    {
+      "step": "providers",
+      "elapsed_ms": 277.69
+    },
+    {
+      "step": "estimate.run-local-001",
+      "elapsed_ms": 350.38
+    },
+    {
+      "step": "actual.run-local-001",
+      "elapsed_ms": 322.76
+    },
+    {
+      "step": "estimate.run-noreason-001 (expect error)",
+      "elapsed_ms": 269
+    },
+    {
+      "step": "estimate.run-shortreason-001 (expect error)",
+      "elapsed_ms": 326.66
+    },
+    {
+      "step": "estimate.run-paid-001",
+      "elapsed_ms": 293.5
+    },
+    {
+      "step": "actual.run-paid-001",
+      "elapsed_ms": 286.81
+    },
+    {
+      "step": "estimate.run-paid-002",
+      "elapsed_ms": 272.2
+    },
+    {
+      "step": "actual.run-paid-002",
+      "elapsed_ms": 290.5
+    },
+    {
+      "step": "estimate.run-over-001 (forced over-limit)",
+      "elapsed_ms": 268.03
+    },
+    {
+      "step": "approve.self (approver=executor=producer)",
+      "elapsed_ms": 312.85
+    },
+    {
+      "step": "approve.non_founder (accountant)",
+      "elapsed_ms": 321.98
+    },
+    {
+      "step": "approve.amount_too_low (1.00 < 6.32)",
+      "elapsed_ms": 291.38
+    },
+    {
+      "step": "approve.wrong_estimate",
+      "elapsed_ms": 307.71
+    },
+    {
+      "step": "approve.wrong_executor",
+      "elapsed_ms": 322.67
+    },
+    {
+      "step": "resume.before_approval",
+      "elapsed_ms": 377.68
+    },
+    {
+      "step": "actual.before_approval_resume",
+      "elapsed_ms": 294.1
+    },
+    {
+      "step": "show.after_denials",
+      "elapsed_ms": 298.32
+    },
+    {
+      "step": "approve.founder",
+      "elapsed_ms": 289.92
+    },
+    {
+      "step": "approve.duplicate",
+      "elapsed_ms": 266.06
+    },
+    {
+      "step": "resume.wrong_executor",
+      "elapsed_ms": 293.29
+    },
+    {
+      "step": "actual.while_approved_not_resumed",
+      "elapsed_ms": 273.37
+    },
+    {
+      "step": "resume.executor",
+      "elapsed_ms": 257.17
+    },
+    {
+      "step": "actual.run-over-001",
+      "elapsed_ms": 276.07
+    },
+    {
+      "step": "estimate.run-daycap-001 (day-cap over-limit)",
+      "elapsed_ms": 270.77
+    },
+    {
+      "step": "approve.daycap.founder",
+      "elapsed_ms": 269.98
+    },
+    {
+      "step": "resume.daycap",
+      "elapsed_ms": 255.19
+    },
+    {
+      "step": "actual.run-daycap-001",
+      "elapsed_ms": 256.23
+    },
+    {
+      "step": "estimate.run-after-001 (again over-limit)",
+      "elapsed_ms": 375.76
+    },
+    {
+      "step": "ledger.json",
+      "elapsed_ms": 261.61
+    },
+    {
+      "step": "ledger.text",
+      "elapsed_ms": 262.52
+    }
+  ]
+}

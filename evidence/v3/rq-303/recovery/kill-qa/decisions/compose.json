@@ -1,0 +1,38 @@
+{
+  "schema": "armywan.director.decision-log.v1",
+  "run_id": "rq303-drill-20270101",
+  "stage": "compose",
+  "decisions": [
+    {
+      "id": "dec-compose-01",
+      "stage": "compose",
+      "subject": "选择本地合成预览的形态",
+      "alternatives": [
+        {
+          "id": "svg-contact-sheet",
+          "label": "SVG 故事板联系表",
+          "summary": "把四张卡的头条、时间码、素材哈希前 12 位排成 2×2 预览，纯本地、可哈希、可直接查看。"
+        },
+        {
+          "id": "html-preview",
+          "label": "单文件 HTML 预览",
+          "summary": "可交互但依赖浏览器渲染，离屏复算字节较繁琐。"
+        },
+        {
+          "id": "skip-preview",
+          "label": "只出时间线不出预览",
+          "summary": "最省事，但创始人无法直观看到四场故事板，也不利于 QA 验证合成产物。"
+        }
+      ],
+      "selected": "svg-contact-sheet",
+      "confidence": 0.88,
+      "rationale": "RQ-303 只需本地无害的合成预览，不承诺真实 MP4 导出；SVG 联系表既能一眼看到四场故事板，又能把预览字节哈希写入合成报告，满足可检查与可复现。",
+      "cost": {
+        "usd": 0,
+        "kind": "free_local",
+        "note": "local storyboard preview, 0 paid calls, 0 external calls"
+      },
+      "timestamp": "2027-01-01T02:35:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,340 @@
+{
+  "schema": "armywan.refine-variant-drill.v1",
+  "quest": "RQ-308",
+  "archive_ledger_path": "variants/archive-ledger.json",
+  "decision_log_path": "variants/decision-log.json",
+  "archive_ledger": {
+    "schema": "armywan.refine-archive-ledger.v1",
+    "quest": "RQ-308",
+    "records": [
+      {
+        "schema": "armywan.refine-archive-record.v1",
+        "quest": "RQ-308",
+        "variant_id": "AW-DEMO-REF-001-V2",
+        "parent_variant_id": "AW-DEMO-REF-001-V1",
+        "deliverable_id": "AW-DEMO-REF-001",
+        "origin": "human_edit",
+        "archived": true,
+        "archived_at": "2027-01-01T02:58:51.614Z",
+        "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+        "qa_conclusion": "PASS",
+        "qa_conditions": [],
+        "variant_video_sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b",
+        "variant_video_path": "shot-01.mp4",
+        "frames_dir": "variants/frames/v2-pass",
+        "frames_extracted": 6,
+        "provenance": {
+          "source": "human_edit_demo: trimmed shot-02 and retimed subtitles",
+          "edited_by": "human editor (drill simulation)",
+          "edited_at": "2027-01-01T02:58:47.877Z",
+          "notes": "drill: good returned edit"
+        },
+        "policy": {
+          "refine": {
+            "path": "policies/refine-policy.yaml",
+            "sha256": "24c2db83252b64bdab8a551983f57a9a070c618cc5393b75ed9308e480b3da7a",
+            "version": 1,
+            "schema": "armywan.refine-policy.v1",
+            "id": "armywan-refine-policy-v1"
+          },
+          "qa": {
+            "path": "policies/qa-policy.yaml",
+            "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+            "version": 1,
+            "schema": "armywan.qa-policy.v1",
+            "id": "armywan-qa-policy-v1"
+          }
+        }
+      }
+    ]
+  },
+  "decision_log": [
+    {
+      "schema": "armywan.qa-decision.v1",
+      "quest": "RQ-304",
+      "ts": "2027-01-01T02:58:51.613Z",
+      "actor": "qa-gate",
+      "action": "PASS",
+      "report_id": "QA-AW-DEMO-REF-001-a1",
+      "deliverable_id": "AW-DEMO-REF-001",
+      "attempt": 1,
+      "conclusion": "PASS",
+      "target_stage": null,
+      "reason_codes": [],
+      "ticket_id": null,
+      "failed_gates": [],
+      "conditions": [],
+      "gates": {
+        "pre_compose": "PASS",
+        "post_render": "PASS"
+      },
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      }
+    },
+    {
+      "schema": "armywan.qa-decision.v1",
+      "quest": "RQ-304",
+      "ts": "2027-01-01T02:58:53.670Z",
+      "actor": "qa-gate",
+      "action": "FAIL_AUTO_RETURN",
+      "report_id": "QA-AW-DEMO-REF-001-a1",
+      "deliverable_id": "AW-DEMO-REF-001",
+      "attempt": 1,
+      "conclusion": "FAIL",
+      "target_stage": "compose",
+      "reason_codes": [
+        "BLACK_FRAME"
+      ],
+      "ticket_id": "RET-AW-DEMO-REF-001-a1",
+      "failed_gates": [
+        "post_render"
+      ],
+      "conditions": [],
+      "gates": {
+        "pre_compose": "PASS",
+        "post_render": "FAIL"
+      },
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      }
+    },
+    {
+      "schema": "armywan.qa-decision.v1",
+      "quest": "RQ-304",
+      "ts": "2027-01-01T02:58:53.676Z",
+      "actor": "qa-gate",
+      "action": "FAIL_AUTO_RETURN",
+      "report_id": "QA-AW-DEMO-REF-001-a1",
+      "deliverable_id": "AW-DEMO-REF-001",
+      "attempt": 1,
+      "conclusion": "FAIL",
+      "target_stage": "scene_plan",
+      "reason_codes": [
+        "SHOTS_TOO_FEW",
+        "TOTAL_DURATION_OUT_OF_RANGE"
+      ],
+      "ticket_id": "RET-AW-DEMO-REF-001-a1",
+      "failed_gates": [
+        "pre_compose"
+      ],
+      "conditions": [],
+      "gates": {
+        "pre_compose": "FAIL",
+        "post_render": "NOT_RUN"
+      },
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      }
+    }
+  ],
+  "variants": [
+    {
+      "id": "human-edited-good",
+      "description": "human-edited return as NEW variant V2: re-passes pre-compose + post-render, archived with provenance",
+      "variant_id": "AW-DEMO-REF-001-V2",
+      "parent_variant_id": "AW-DEMO-REF-001-V1",
+      "origin": "human_edit",
+      "provenance": {
+        "source": "human_edit_demo: trimmed shot-02 and retimed subtitles",
+        "edited_by": "human editor (drill simulation)",
+        "edited_at": "2027-01-01T02:58:47.877Z",
+        "notes": "drill: good returned edit"
+      },
+      "expected_archived": true,
+      "archived": true,
+      "archive_status": "archived",
+      "qa_conclusion": "PASS",
+      "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+      "record_path": "variants/records/AW-DEMO-REF-001-V2.json",
+      "report_path": "variants/reports/AW-DEMO-REF-001-V2.report.json",
+      "video": {
+        "path": "shot-01.mp4",
+        "sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b",
+        "bytes": 128565
+      },
+      "pre_compose": {
+        "conclusion": "PASS",
+        "violation_codes": [],
+        "render_blocked": false
+      },
+      "post_render": {
+        "conclusion": "PASS",
+        "violation_codes": [],
+        "warning_codes": [],
+        "frames": {
+          "extracted": 6,
+          "black": 0,
+          "corrupt": 0,
+          "frames_dir": "variants/frames/v2-pass"
+        },
+        "audio": {
+          "integrated_lufs": -22.1,
+          "voiced_ratio": 0.9254
+        },
+        "subtitles": {
+          "voice_coverage": 0.9943,
+          "subtitle_coverage": 0.9946
+        },
+        "conditions": []
+      },
+      "render_called": false,
+      "failed_gates": [],
+      "target_stage": null,
+      "return_ticket_id": null,
+      "return_ticket_path": null,
+      "return_ticket_auto_return": null,
+      "decision_log_action": "PASS",
+      "archive_record": {
+        "schema": "armywan.refine-archive-record.v1",
+        "quest": "RQ-308",
+        "variant_id": "AW-DEMO-REF-001-V2",
+        "parent_variant_id": "AW-DEMO-REF-001-V1",
+        "deliverable_id": "AW-DEMO-REF-001",
+        "origin": "human_edit",
+        "archived": true,
+        "archived_at": "2027-01-01T02:58:51.614Z",
+        "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+        "qa_conclusion": "PASS",
+        "qa_conditions": [],
+        "variant_video_sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b",
+        "variant_video_path": "shot-01.mp4",
+        "frames_dir": "variants/frames/v2-pass",
+        "frames_extracted": 6,
+        "policy": {
+          "refine": {
+            "path": "policies/refine-policy.yaml",
+            "sha256": "24c2db83252b64bdab8a551983f57a9a070c618cc5393b75ed9308e480b3da7a",
+            "version": 1,
+            "schema": "armywan.refine-policy.v1",
+            "id": "armywan-refine-policy-v1"
+          },
+          "qa": {
+            "path": "policies/qa-policy.yaml",
+            "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+            "version": 1,
+            "schema": "armywan.qa-policy.v1",
+            "id": "armywan-qa-policy-v1"
+          }
+        }
+      }
+    },
+    {
+      "id": "founder-refined-black",
+      "description": "founder-refined return V3 with a deliberately black cut: post-render re-gate FAILS, auto-returns to compose, NOT archived",
+      "variant_id": "AW-DEMO-REF-001-V3",
+      "parent_variant_id": "AW-DEMO-REF-001-V2",
+      "origin": "founder_refinement",
+      "provenance": {
+        "source": "founder_refinement_demo: replaced render with a black cut",
+        "edited_by": "founder (drill simulation)",
+        "edited_at": "2027-01-01T02:58:47.877Z",
+        "notes": "drill: deliberately bad returned edit"
+      },
+      "expected_archived": false,
+      "archived": false,
+      "archive_status": "returned_to_stage",
+      "qa_conclusion": "FAIL",
+      "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+      "record_path": "variants/records/AW-DEMO-REF-001-V3.json",
+      "report_path": "variants/reports/AW-DEMO-REF-001-V3.report.json",
+      "video": {
+        "path": "bad-black.mp4",
+        "sha256": "788f60ff02eb95c8d46a8c353ff708b60fe2c0d2a7e0546944599bddc637a56b",
+        "bytes": 52866
+      },
+      "pre_compose": {
+        "conclusion": "PASS",
+        "violation_codes": [],
+        "render_blocked": false
+      },
+      "post_render": {
+        "conclusion": "FAIL",
+        "violation_codes": [
+          "BLACK_FRAME"
+        ],
+        "warning_codes": [],
+        "frames": {
+          "extracted": 6,
+          "black": 6,
+          "corrupt": 0,
+          "frames_dir": "variants/frames/v3-black"
+        },
+        "audio": {
+          "integrated_lufs": -22.1,
+          "voiced_ratio": 0.9254
+        },
+        "subtitles": {
+          "voice_coverage": 0.9943,
+          "subtitle_coverage": 0.9946
+        },
+        "conditions": []
+      },
+      "render_called": false,
+      "failed_gates": [
+        "post_render"
+      ],
+      "target_stage": "compose",
+      "return_ticket_id": "RET-AW-DEMO-REF-001-a1",
+      "return_ticket_path": "variants/return-tickets/RET-AW-DEMO-REF-001-a1.json",
+      "return_ticket_auto_return": true,
+      "decision_log_action": "FAIL_AUTO_RETURN",
+      "archive_record": null
+    },
+    {
+      "id": "human-edited-precompose-invalid",
+      "description": "human-edited return V4 whose plan has only 2 shots: pre-compose gate FAILS BEFORE render, auto-returns to scene_plan, NOT archived",
+      "variant_id": "AW-DEMO-REF-001-V4",
+      "parent_variant_id": "AW-DEMO-REF-001-V2",
+      "origin": "human_edit",
+      "provenance": {
+        "source": "human_edit_demo: dropped a scene (2 shots left)",
+        "edited_by": "human editor (drill simulation)",
+        "edited_at": "2027-01-01T02:58:47.877Z"
+      },
+      "expected_archived": false,
+      "archived": false,
+      "archive_status": "returned_to_stage",
+      "qa_conclusion": "FAIL",
+      "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+      "record_path": "variants/records/AW-DEMO-REF-001-V4.json",
+      "report_path": "variants/reports/AW-DEMO-REF-001-V4.report.json",
+      "video": {
+        "path": "shot-01.mp4",
+        "sha256": null,
+        "bytes": null
+      },
+      "pre_compose": {
+        "conclusion": "FAIL",
+        "violation_codes": [
+          "SHOTS_TOO_FEW",
+          "TOTAL_DURATION_OUT_OF_RANGE"
+        ],
+        "render_blocked": true
+      },
+      "post_render": null,
+      "render_called": false,
+      "failed_gates": [
+        "pre_compose"
+      ],
+      "target_stage": "scene_plan",
+      "return_ticket_id": "RET-AW-DEMO-REF-001-a1",
+      "return_ticket_path": "variants/return-tickets/RET-AW-DEMO-REF-001-a1.json",
+      "return_ticket_auto_return": true,
+      "decision_log_action": "FAIL_AUTO_RETURN",
+      "archive_record": null
+    }
+  ]
+}

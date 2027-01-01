@@ -1,0 +1,24 @@
+﻿✔ policy: loads through the JSON schema + semantic validator (12 rules, 7 platforms, stable fingerprint) (33.6782ms)
+✔ policy: every rule carries an official source URL, fetch date and truthful verification level (1.4719ms)
+✔ policy: validator rejects tampered rules (severity, duplicate id, false fetch claim, unverified procedure) (6.9139ms)
+✔ matching: each rule triggers on its positive example with severity, field and source metadata (38.724ms)
+✔ matching: clean control copy yields zero findings on all 7 platforms (PASS, approval allowed) (1.2698ms)
+✔ matching: benign lookalike wording does not trigger (negative controls) (2.8799ms)
+✔ state rules: AI undeclared blocks six platforms with their own rule; Bilibili uses the verified notice rule (3.0425ms)
+✔ approval gate: BLOCK closes approval, WARN/INFO stay allowed; assertApprovalAllowed throws with blocked_by (4.6707ms)
+✔ rewrite -> recheck: closed-loop BLOCK draft becomes PASS, approval opens, loop is deterministic (3.2327ms)
+✔ rewrite: unfixable hard blocks and AI-label tampering stay BLOCKed; no false PASS (1.4612ms)
+✔ rewrite: WARN-only hype and missing ad disclosure are fixed and reopen approval (1.7685ms)
+✔ input validation: rejects malformed drafts with structured issues; normalizes optional fields (1.941ms)
+✔ report schema: validates real reports and rejects tampered verdict/count/gate combinations (2.4169ms)
+✔ content hash + report id: canonical JSON over platform/content/state, independent of key order and timestamp (1.9562ms)
+✔ evidence: saved RQ-307 drill result matches the current policy and reports all checks passing (5.9992ms)
+✔ cli: compliance-preflight.mjs exits 0 allowed / 1 BLOCK / 2 bad input and --rewrite reaches PASS (3853.5185ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4733.404

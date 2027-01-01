@@ -1,0 +1,162 @@
+# ArmyWan-OS v3 — RQ-306 渲染预算先估后花策略。
+#
+# 本文件是预算门唯一的数据来源：供应商单次成本区间、按能力登记的本地免费通道、
+# 单次/单日上限、超限冻结与操作卡、创始人批准（批准人 ≠ 执行人）、估价-实际偏差台账。
+# packages/budget 不内置价格与阈值；改数字请改本文件并同步 version。
+schema: armywan.budget-policy.v1
+version: 1
+id: armywan-budget-policy-v1
+description: >-
+  RQ-306 渲染预算先估后花：渲染前由 tools/estimate-cost.mjs 按供应商成本区间估价，
+  默认走本地免费通道（配音/渲染/素材/合成）；跳过免费通道必须写明理由。
+  估价上界超过单次或单日上限即冻结并生成操作卡；只有创始人（且不是执行人）批准并
+  恢复（resume）后才允许制作。每单结束后登记估价与实际，偏差 ≤20% 进台账。
+
+currency: USD
+pricing_disclaimer: >-
+  付费供应商区间均为“预留估算区间”，不是供应商现价或报价，也不是真实账单；
+  台账里的 actual 在演练中为合成验收值。真实计费以供应商回执为准并另行核对。
+
+routing:
+  strategy: local_free_first
+  # 未指定供应商 / channel 为 auto 时，一律落到该能力的本地免费通道（成本 $0）。
+  prefer_free_by_default: true
+  skip_free_reason_required: true
+  skip_free_reason_min_chars: 8
+  # 冻结超限时不得静默降级为别的通道：只能由创始人批准或人工改单后重估。
+  silent_downgrade_allowed: false
+
+caps:
+  # 按“估价上界（worst case）”判定是否超限：先冻结，再花。
+  comparison: worst_case_upper_bound
+  per_run_usd: 3.00
+  per_day_usd: 5.00
+  note: >-
+    单次上限约束一单（一次渲染作业）的最坏估价；单日上限约束同一自然日已承诺金额之和
+    （已记录的 actual 优先，未结算的已放行单按估价上界预留）。超限只能由创始人针对
+    该 estimate 一次性批准 override，不会抬高这里的全局 caps。
+
+approval:
+  approver_role: founder
+  allowed_approvers: [founder]
+  approver_must_differ_from_executor: true
+  default_executor: producer
+  scope: estimate
+  one_time: true
+  # 批准金额必须 ≥ 该 estimate 的上界（不能只批一个不够花的数）。
+  amount_must_cover: worst_case_upper_bound
+  frozen_status: awaiting_founder_approval
+  # 批准后仍需执行人显式 resume 才恢复生产（批准 ≠ 自动开跑）。
+  resume_requires: founder_approval
+  permit_approval_of_own_request: false
+
+ledger:
+  default_dir: var/budget
+  state_file: budget-ledger.json
+  events_file: budget-events.jsonl
+  variance_tolerance: 0.20
+  variance_basis: midpoint_expected
+  out_of_tolerance_status: variance_review
+  note: >-
+    估价给出区间 [min,max] 与期望点 expected=(min+max)/2；冻结用 max，偏差台账用
+    expected 对 actual：variance_ratio = |expected − actual| / actual（actual=0 时若
+    expected=0 则 0，否则视为越界）。≤0.20 记 completed，>0.20 记 variance_review。
+
+operation_card:
+  schema: armywan.budget-operation-card.v1
+  kind: budget.over_limit
+  approver_role: founder
+  include_estimate_snapshot: true
+  options: [approve, switch_to_free, reduce_scope]
+
+# 供应商成本区间登记：kind=free 的通道区间必须为 0；kind=paid 的区间为预留估算区间。
+# unit 是该供应商的计价单位（second=每秒，image=每张，second 也用于按秒计费的 TTS/配乐）。
+providers:
+  local.tts:
+    label: 本地配音（Piper / 离线 TTS）
+    kind: free
+    unit: second
+    cost_range_usd: {min: 0, max: 0}
+    pricing_status: local_free
+    basis: 本机离线合成，无外部计费。
+  local.render:
+    label: 本地渲染（Remotion / HTML→视频，本机出帧）
+    kind: free
+    unit: second
+    cost_range_usd: {min: 0, max: 0}
+    pricing_status: local_free
+    basis: 本机 CPU/GPU 出帧与合成，无外部计费。
+  local.asset:
+    label: 本地免费素材（自备 / CC0）
+    kind: free
+    unit: call
+    cost_range_usd: {min: 0, max: 0}
+    pricing_status: local_free
+    basis: 自有或 CC0 素材，无外部计费。
+  local.compose:
+    label: 本地合成导出（音轨/字幕/封面封装）
+    kind: free
+    unit: second
+    cost_range_usd: {min: 0, max: 0}
+    pricing_status: local_free
+    basis: 本机 ffmpeg 封装与导出，无外部计费。
+  happywan.video:
+    label: HappyWan 视频生成（480P/5s staging 已验证档）
+    kind: paid
+    unit: second
+    cost_range_usd: {min: 0.05, max: 0.20}
+    pricing_status: UNCONFIRMED_ESTIMATE
+    basis: >-
+      按 staging 已实测能力（480P/5s）的预留区间折算：单条 5s 约 $0.25–$1.00，
+      即每秒 $0.05–$0.20；计费未确认，不是现价。
+  wan.video:
+    label: Wan 3.0 视频生成（480P 预留档）
+    kind: paid
+    unit: second
+    cost_range_usd: {min: 0.08, max: 0.30}
+    pricing_status: UNCONFIRMED_ESTIMATE
+    basis: 按每秒 $0.08–$0.30 的预留区间折算；非现价、非账单。
+  qwen.image:
+    label: 通义图片生成（预留档）
+    kind: paid
+    unit: image
+    cost_range_usd: {min: 0.02, max: 0.08}
+    pricing_status: UNCONFIRMED_ESTIMATE
+    basis: 按每张 $0.02–$0.08 的预留区间折算；非现价、非账单。
+  minimax.tts:
+    label: 云端配音（预留档）
+    kind: paid
+    unit: second
+    cost_range_usd: {min: 0.01, max: 0.05}
+    pricing_status: UNCONFIRMED_ESTIMATE
+    basis: 按每秒 $0.01–$0.05 的预留区间折算；非现价、非账单。
+  minimax.music:
+    label: 云端配乐（预留档）
+    kind: paid
+    unit: second
+    cost_range_usd: {min: 0.005, max: 0.03}
+    pricing_status: UNCONFIRMED_ESTIMATE
+    basis: 按每秒 $0.005–$0.03 的预留区间折算；非现价、非账单。
+
+# 能力 → 通道分流。free_channels 第一项是该能力的默认本地免费通道；paid_providers 是付费候选。
+capabilities:
+  voiceover:
+    label: 配音
+    free_channels: [local.tts]
+    paid_providers: [minimax.tts]
+  video.render:
+    label: 视频镜头渲染
+    free_channels: [local.render]
+    paid_providers: [happywan.video, wan.video]
+  image.generate:
+    label: 图片 / 封面生成
+    free_channels: [local.render, local.asset]
+    paid_providers: [qwen.image]
+  music:
+    label: 配乐 / 音效
+    free_channels: [local.asset]
+    paid_providers: [minimax.music]
+  compose.export:
+    label: 合成与导出
+    free_channels: [local.compose]
+    paid_providers: []

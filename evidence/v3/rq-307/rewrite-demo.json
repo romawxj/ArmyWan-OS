@@ -1,0 +1,227 @@
+{
+  "schema": "armywan.compliance-rewrite-demo.v1",
+  "case_id": "closed-loop-rewrite",
+  "title": "违规→安全改写→复检 PASS（B 站未声明 AI 标注 + 绝对化/功效词 + 标题党）",
+  "note": "自动改写只做词面安全降级（删除绝对化/功效/治疗词、补状态位），不保证语义通顺；发布前仍需人工校对措辞。",
+  "before": {
+    "report_id": "cmp-a64a301ca659",
+    "verdict": "BLOCK",
+    "counts": {
+      "block": 17,
+      "warn": 6,
+      "info": 0,
+      "total": 23
+    },
+    "approval": {
+      "allowed": false,
+      "decision": "BLOCKED",
+      "blocked_by": [
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-21",
+        "F-23"
+      ],
+      "reason": "存在 17 个 BLOCK 项（AD-ABSOLUTE-TERMS, AD-DISEASE-TREATMENT, AD-UNVERIFIED-EFFICACY, BILI-AI-DECLARE）；在按建议改写并复检通过前，禁止进入审批。"
+    }
+  },
+  "after": {
+    "report_id": "cmp-87d5fcb6bf0f",
+    "verdict": "PASS",
+    "counts": {
+      "block": 0,
+      "warn": 0,
+      "info": 2,
+      "total": 2
+    },
+    "approval": {
+      "allowed": true,
+      "decision": "APPROVED",
+      "blocked_by": [],
+      "reason": "无 BLOCK 项，亦无 WARN 项，可进入审批。"
+    }
+  },
+  "rounds": 1,
+  "changes": [
+    {
+      "type": "text",
+      "rule_id": "MISLEADING-TITLE-HYPE",
+      "field": "title",
+      "location": "title",
+      "before": "震惊！7天根治失眠，全网第一的助眠神器，100%有效",
+      "after": "7天根治失眠，全网第一的助眠神器，100%有效",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "AD-ABSOLUTE-TERMS",
+      "field": "title",
+      "location": "title",
+      "before": "7天根治失眠，全网第一的助眠神器，100%有效",
+      "after": "7天根治失眠，助眠神器，个人体验",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "AD-DISEASE-TREATMENT",
+      "field": "title",
+      "location": "title",
+      "before": "7天根治失眠，助眠神器，个人体验",
+      "after": "7 天睡前记录，助眠神器，个人体验",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "AD-UNVERIFIED-EFFICACY",
+      "field": "title",
+      "location": "title",
+      "before": "7 天睡前记录，助眠神器，个人体验",
+      "after": "7 天睡前记录，睡前好物，个人体验",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "MISLEADING-TITLE-HYPE",
+      "field": "script",
+      "location": "script[2]",
+      "before": "评论区很多人说这是史上最强的助眠方法。",
+      "after": "评论区很多人说这是实用的助眠方法。",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "AD-UNVERIFIED-EFFICACY",
+      "field": "script",
+      "location": "script[0]",
+      "before": "最近总是睡不好？试试这个助眠神器。",
+      "after": "最近总是睡不好？试试这个睡前好物。",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "AD-UNVERIFIED-EFFICACY",
+      "field": "script",
+      "location": "script[1]",
+      "before": "它采用医疗级脑波监测，能改善睡眠、缓解焦虑，一次见效。",
+      "after": "它采用，能睡前习惯记录、放松心情，个人使用记录。",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "AD-UNVERIFIED-EFFICACY",
+      "field": "script",
+      "location": "script[2]",
+      "before": "评论区很多人说这是实用的助眠方法。",
+      "after": "评论区很多人说这是实用的睡前方法。",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "MISLEADING-TITLE-HYPE",
+      "field": "subtitles",
+      "location": "subtitles[2]",
+      "before": "史上最强助眠方法",
+      "after": "实用助眠方法",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "AD-DISEASE-TREATMENT",
+      "field": "subtitles",
+      "location": "subtitles[0]",
+      "before": "7天根治失眠",
+      "after": "7 天睡前记录",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "AD-UNVERIFIED-EFFICACY",
+      "field": "subtitles",
+      "location": "subtitles[1]",
+      "before": "改善睡眠 缓解焦虑",
+      "after": "睡前习惯记录 放松心情",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "AD-UNVERIFIED-EFFICACY",
+      "field": "subtitles",
+      "location": "subtitles[2]",
+      "before": "实用助眠方法",
+      "after": "实用睡前方法",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "MISLEADING-TITLE-HYPE",
+      "field": "cover_copy",
+      "location": "cover_copy",
+      "before": "不看后悔！99%的人不知道的助眠秘诀",
+      "after": "！一个常见误区的助眠秘诀",
+      "round": 1
+    },
+    {
+      "type": "text",
+      "rule_id": "AD-UNVERIFIED-EFFICACY",
+      "field": "cover_copy",
+      "location": "cover_copy",
+      "before": "！一个常见误区的助眠秘诀",
+      "after": "！一个常见误区的睡前秘诀",
+      "round": 1
+    },
+    {
+      "type": "state",
+      "rule_id": "AD-IDENTIFIABILITY",
+      "field": "ad_label_present",
+      "location": "state.ad_label_present",
+      "before": false,
+      "after": true,
+      "round": 1
+    },
+    {
+      "type": "state",
+      "rule_id": "BILI-AI-DECLARE",
+      "field": "ai_label_declared",
+      "location": "state.ai_label_declared",
+      "before": false,
+      "after": true,
+      "round": 1
+    }
+  ],
+  "rewritten_input": {
+    "platform": "bilibili",
+    "content": {
+      "title": "7 天睡前记录，睡前好物，个人体验",
+      "script": [
+        "最近总是睡不好？试试这个睡前好物。",
+        "它采用，能睡前习惯记录、放松心情，个人使用记录。",
+        "评论区很多人说这是实用的睡前方法。"
+      ],
+      "subtitles": [
+        "7 天睡前记录",
+        "睡前习惯记录 放松心情",
+        "实用睡前方法"
+      ],
+      "cover_copy": "！一个常见误区的睡前秘诀",
+      "caption": "本视频为商业合作推广，请理性看待个人体验。"
+    },
+    "state": {
+      "ai_generated": true,
+      "ai_label_declared": true,
+      "commercial": true,
+      "ad_label_present": true
+    }
+  }
+}

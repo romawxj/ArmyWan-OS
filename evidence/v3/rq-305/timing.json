@@ -1,0 +1,13 @@
+{
+  "schema": "armywan.rq305.timing.v1",
+  "command": "node tools/shot-drill.mjs",
+  "date": "2027-01-01",
+  "measured_at": "2027-01-01T03:08:39.602Z",
+  "elapsed_ms": 910,
+  "exit_code": 0,
+  "verdict": "PASS",
+  "checks_total": 37,
+  "checks_passed": 37,
+  "checks_failed": 0,
+  "note": "wall-clock elapsed_ms of the real drill process measured by the caller; the drill itself does not embed timing."
+}

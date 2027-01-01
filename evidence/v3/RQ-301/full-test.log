@@ -1,0 +1,306 @@
+﻿
+> armywan-os@0.2.0-internal.1 test
+> node --test tests/*.test.mjs
+
+✔ codebase-memory registry registers all 17 tools, upstream commit and local-only index (42.4715ms)
+✔ fallback case 1: missing binary degrades to local text search without throwing (64.5099ms)
+✔ fallback case 2: empty graph result degrades to local text search (30.1311ms)
+✔ fallback case 3: a broken or timed-out graph query degrades with diagnostic detail (37.7726ms)
+✔ graph hit returns structured symbol rows and never touches fallback (1.4424ms)
+✔ search_graph grouped and connected JSON is normalized with file and caller context (1.1372ms)
+✔ fallback search is bounded, deterministic and returns no false positives (16.0454ms)
+✔ rehearsal is a passed real-model staging record, not a release grant (3.2109ms)
+✔ model actually loaded the Skill and every invoked tool was skill (0.7152ms)
+✔ evidence and Skill hashes bind the tracked record to its inputs (2.2988ms)
+✔ Skill reproduced the strict staged preflight without asserting facts (1.1412ms)
+✔ tracked Skill binding describes only the verified isolated staging use (0.468ms)
+✔ knowledge gap requests remain unverified requests, never facts (0.6721ms)
+✔ owner action cards cover business facts and all six platform authorizations only (3.1346ms)
+✔ the pure requirements guard rejects a rehearsed fact or a tampered draft as evidence (4.5477ms)
+✔ deliverables merges main results, worktree drafts and ledger status without exposing internals (162.7567ms)
+✔ deliverables fails soft with actionable warnings and preview errors (215.3681ms)
+(node:15000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ DSH guard allows explicitly listed read-only tools without a dispatch or database (3.3053ms)
+✔ DSH guard denies write, apply_patch, shell and unknown tools until five-gate dispatch (321.1888ms)
+✔ DSH guard binds actor and case, defaults unknown tools to deny, and revokes after close (87.5538ms)
+✔ DSH adapter registers on the real ToolGuard shape and ctx.tools.checkGuards returns its denial (77.365ms)
+✔ DSH adapter refuses invalid startup configuration instead of loading a permissive guard (2.1783ms)
+✔ title-aware mock routes concurrent-class traffic by system prefix without consuming the other script (317.3398ms)
+✔ title arriving before main does not shift the main script (83.7778ms)
+✔ DSH settings API manages credentials and provider routes without exposing secret values (1621.1897ms)
+✔ DSH settings API adds, edits, toggles and removes custom MCP entries while protecting built-ins (1153.6646ms)
+✔ DSH settings API installs local Skill and plugin archives without overwriting differences (991.4872ms)
+✔ DSH settings reads DSH grant records, maps credential consumers, and allows catalog-inherited Provider fields (529.2488ms)
+✔ DSH settings inventories profile-insert presets and the complete media model catalog (411.78ms)
+✔ portal exposes live corps inventory and keeps historical staging MCP content collapsed (2.8127ms)
+✔ DSH settings marks placeholder-bearing archived plugins as non-installable and refuses installing unresolved paths (380.1492ms)
+✔ builtin skills include packaged skills and statically registered dshmarket skill (62.3977ms)
+✔ DSH settings state reports builtin skills without counting them as installable archive items (407.4211ms)
+✔ profile snapshot exports non-secret config to Git archive and refuses suspected secret values (424.0006ms)
+✔ dsh-settings: sanitized settings fingerprint is stable across volatile fields and binds model identity (16.2757ms)
+✔ dsh-settings: fingerprint rejects raw credential fields, secret values and false collection claims (7.4395ms)
+✔ dsh-settings: committed status is fail-closed and does not confuse placeholder with a real fingerprint (111.9292ms)
+✔ dsh-settings: isolated config acceptance is not promoted to a loaded bundle or migration PASS (39.6746ms)
+✔ dsh-settings: only complete positive evidence passes staging readiness, and production stays denied (55.284ms)
+✔ dsh-settings: secret-material scanner rejects a nested bearer header-like value (1.3125ms)
+✔ dsh-settings: real text-model evidence is staging-only, hides credentials and records bounded tool effects (3.2134ms)
+(node:9376) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ approval signature is key-order independent and binds the exact subject digest (52.2286ms)
+✔ exploration enforces eight opportunities, three to five directions and an actual recommendation (23.0721ms)
+✔ happy path reaches internal dispatch only through five signed one-time receipts (38.3198ms)
+✔ a receipt expires and can never be reused after consumption (28.0934ms)
+✔ forged, wrong-role and wrong-action receipts are rejected (15.1495ms)
+✔ post-approval subject changes, wrong scope and self-approval fail closed (13.3679ms)
+✔ the five-gate dispatch is atomic: a missing founder dispatch leaves all other receipts unused (18.1053ms)
+✔ PXF and DC-12 receipts cannot substitute for the founder production gate (34.8617ms)
+✔ phase and baseline binding prevent skip-ahead execution (11.1181ms)
+✔ audit table is append-only and hash verification detects a trigger-bypassed tamper (47.762ms)
+✔ persistent ledger reopens with valid audit head and unmodified state (51.6084ms)
+✔ manual work order records a real brief without any platform account data (272.7619ms)
+✔ manual work order refuses blank briefs, unsafe ids and collisions without overwriting (29.9471ms)
+✔ manual publishing is a separate operator mode and never releases automated production (104.4625ms)
+(node:4952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ runtime doctor validates configs, migrations and reports every release flag closed (463.5387ms)
+✔ DAG executes independent branches concurrently, joins on dependencies, and rejects cycles (385.9574ms)
+✔ a failed node retries locally while its recorded effect is replayed exactly once (345.1553ms)
+✔ paid and external publish actions are denied while staging flags are false (299.8667ms)
+✔ pause survives a process-like close/open cycle and resumes from completed checkpoints only (646.1354ms)
+✔ a stuck worker times out and a failed pool opens its circuit before draining more work (602.752ms)
+✔ products and accounts have isolated scoped cache entries and cannot share an idempotency key (314.5998ms)
+✔ corrupt SQLite state is detected, quarantined and restored from a verified backup (696.2042ms)
+✔ HTML and path guards reject traversal, unknown or remote resources and embedded documents (5.1829ms)
+✔ manifest verifier is transport-local, hash-sensitive, version-preserving, and detects unsafe content (340.9284ms)
+✔ linked worktree baseline blocks a stale branch until it contains the latest main (6032.4065ms)
+✖ legacy path map and residue gate reject old-family imports and temporary artifacts (676.8807ms)
+✔ generated staging delivery package and offline evidence are present and consistent (209.1923ms)
+✔ preference defaults, validation and YAML round-trip stay narrow and atomic (92.8332ms)
+✔ manual brief composition carries communication preferences but no platform authorization (4.0739ms)
+✔ worker-pool edit changes only allowed limits of existing pools and rejects widening (191.9016ms)
+✔ local HTTP service enforces same-origin, CSRF, JSON and size rules and persists only allowed writes (285.8002ms)
+✔ state endpoint exposes live repository facts without writing or claiming release readiness (717.6308ms)
+✔ onboarding and upgrade entry points are linked from the page and operator docs (9.4747ms)
+✔ recovery drill defaults to evidence, never to argv[0] when --out is omitted (1.7424ms)
+✔ recovery drill resolves an explicit output and rejects an option with no path (8.7818ms)
+✔ RQ-302 policy: 14 channels are read-only, 17 allowed actions, write actions denied (90.1926ms)
+✔ RQ-302 read-only gateway: platform write actions are refused before the adapter (84.0565ms)
+✖ RQ-302 fail-closed: tampered strict policy, non-read-only channel, disabled channel, weak policy (64.1805ms)
+✔ RQ-302 credential params are rejected and never reach adapter or audit log (65.9289ms)
+✖ RQ-302 cache: read-only calls are hashed, cached, reused within 72h and expired afterwards (127.2249ms)
+✖ RQ-302 gateway discover(): search preferred, v2ex falls back to hot, xueqiu to hot_posts (63.9507ms)
+✔ RQ-302 buildBrief: sourced claims become evidence, unsourced/invalid claims auto-downgrade to hypothesis (237.0168ms)
+✖ RQ-302 validation: tampered evidence, stats, ids and source hashes are rejected (170.3164ms)
+✖ RQ-302 registerBrief: 7 active sources + 2 hypotheses, per-category freshness, idempotent re-register (332.296ms)
+✖ RQ-302 freshness: platform-rule expires first; report + portal are read-only (312.1335ms)
+✔ RQ-302 portal state: missing / draft / invalid / policy_invalid degrade without throwing (195.1411ms)
+✖ RQ-302 Agent-Reach CLI adapter: argv mapping, write refusal, envelope parsing, gateway integration (28.443ms)
+✔ actual committed model state assigns the verified text model and keeps HappyWan out of planning (3.7568ms)
+✔ model route requires both capability match and independent configured/runtime health (0.5845ms)
+✔ HappyWan verification fails closed on missing modes, role misuse or invented cost (18.5737ms)
+✔ missing capability/modality returns MODEL_CAPABILITY_BLOCKED, not silent downgrade (0.5147ms)
+✔ proactive capability escalation remains structured and cannot omit its mandatory fields (0.552ms)
+✔ knowledge validator accepts only valid, truth-ready and unexpired traceable sources (0.7434ms)
+✔ fingerprint and idempotency helper are deterministic and change with content or route (5.9192ms)
+✔ publish gate fixture is allowed only as a pure contract result, never as execution evidence (2.0805ms)
+✔ actual platform/account/knowledge registries fail closed with zero real calls (0.58ms)
+✔ gate rejects missing/expired/mismatched/used approvals and public staging attempts (3.0377ms)
+✔ gate rejects unsafe declarations, missing knowledge, unverified platform and scope gaps (8.5532ms)
+✔ gate enforces field and platform limits, browser takeover, fingerprints and idempotency (1.7861ms)
+✔ publish transition table rejects skipping or invented transitions (0.3383ms)
+✔ capability gaps cannot skip validation and missing evidence stays blocked (1.0621ms)
+✔ candidate promoted through isolated, PR and staging evidence only to production candidate (0.3855ms)
+✔ final requirements guard is internally valid but blocked on real evidence and closed release (103.1979ms)
+✔ tampering with a release flag breaks the contract invariant even if everything else is claimed green (7.3098ms)
+ℹ tests 105
+ℹ suites 0
+ℹ pass 97
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12723.0106
+
+✖ failing tests:
+
+test at tests\modular-runtime.test.mjs:429:1
+✖ legacy path map and residue gate reject old-family imports and temporary artifacts (676.8807ms)
+  Error [LegacyPathError]: Legacy/residue merge gate found 7 violation(s)
+      at runLegacyMergeGate (file:///E:/ArmyWan/packages/recovery/legacy-paths.mjs:140:11)
+      at TestContext.<anonymous> (file:///E:/ArmyWan/tests/modular-runtime.test.mjs:430:16)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1081:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+      at Test.postRun (node:internal/test_runner/test:1210:19)
+      at Test.run (node:internal/test_runner/test:1138:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    code: 'LEGACY_RESIDUE_FOUND',
+    details: {
+      violations: [
+        [Object], [Object],
+        [Object], [Object],
+        [Object], [Object],
+        [Object]
+      ]
+    }
+  }
+
+test at tests\research-brief.test.mjs:150:1
+✖ RQ-302 fail-closed: tampered strict policy, non-read-only channel, disabled channel, weak policy (64.1805ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///E:/ArmyWan/tests/research-brief.test.mjs:163:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1081:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+      at Test.postRun (node:internal/test_runner/test:1210:19)
+      at Test.run (node:internal/test_runner/test:1138:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual'
+  }
+
+test at tests\research-brief.test.mjs:211:1
+✖ RQ-302 cache: read-only calls are hashed, cached, reused within 72h and expired afterwards (127.2249ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miss',
+      'miss',
+      'hit',
+      'hit',
+      'miss',
+  +   'miss'
+  -   'expired'
+    ]
+  
+      at TestContext.<anonymous> (file:///E:/ArmyWan/tests/research-brief.test.mjs:261:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1081:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+      at Test.postRun (node:internal/test_runner/test:1210:19)
+      at Test.run (node:internal/test_runner/test:1138:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miss', 'miss', 'hit', 'hit', 'miss', 'miss' ],
+    expected: [ 'miss', 'miss', 'hit', 'hit', 'miss', 'expired' ],
+    operator: 'deepStrictEqual'
+  }
+
+test at tests\research-brief.test.mjs:265:1
+✖ RQ-302 gateway discover(): search preferred, v2ex falls back to hot, xueqiu to hot_posts (63.9507ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///E:/ArmyWan/tests/research-brief.test.mjs:272:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1081:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+      at Test.postRun (node:internal/test_runner/test:1210:19)
+      at Test.run (node:internal/test_runner/test:1138:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual'
+  }
+
+test at tests\research-brief.test.mjs:316:1
+✖ RQ-302 validation: tampered evidence, stats, ids and source hashes are rejected (170.3164ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(statsResult.errors.some((entry) => entry.path === '/stats' && entry.kind === 'consistency'))
+  
+      at TestContext.<anonymous> (file:///E:/ArmyWan/tests/research-brief.test.mjs:324:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1081:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+      at Test.postRun (node:internal/test_runner/test:1210:19)
+      at Test.run (node:internal/test_runner/test:1138:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '=='
+  }
+
+test at tests\research-brief.test.mjs:356:1
+✖ RQ-302 registerBrief: 7 active sources + 2 hypotheses, per-category freshness, idempotent re-register (332.296ms)
+  AssertionError [ERR_ASSERTION]: expected artifact knowledge/research-briefs/cache
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///E:/ArmyWan/tests/research-brief.test.mjs:374:12)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1081:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+      at Test.postRun (node:internal/test_runner/test:1210:19)
+      at Test.run (node:internal/test_runner/test:1138:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual'
+  }
+
+test at tests\research-brief.test.mjs:398:1
+✖ RQ-302 freshness: platform-rule expires first; report + portal are read-only (312.1335ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  6 !== 7
+  
+      at TestContext.<anonymous> (file:///E:/ArmyWan/tests/research-brief.test.mjs:442:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1081:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+      at Test.postRun (node:internal/test_runner/test:1210:19)
+      at Test.run (node:internal/test_runner/test:1138:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 6,
+    expected: 7,
+    operator: 'strictEqual'
+  }
+
+test at tests\research-brief.test.mjs:496:1
+✖ RQ-302 Agent-Reach CLI adapter: argv mapping, write refusal, envelope parsing, gateway integration (28.443ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  ResearchError: Agent-Reach CLI adapter does not map action "post"
+      at TestContext.<anonymous> (file:///E:/ArmyWan/tests/research-brief.test.mjs:501:10)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1081:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+      at Test.postRun (node:internal/test_runner/test:1210:19)
+      at Test.run (node:internal/test_runner/test:1138:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:763:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: ResearchError: Agent-Reach CLI adapter does not map action "post"
+        at buildAgentReachArgv (file:///E:/ArmyWan/packages/research/adapter.mjs:77:11)
+        at assert.throws.buildAgentReachArgv.channel (file:///E:/ArmyWan/tests/research-brief.test.mjs:501:23)
+        at getActual (node:assert:530:5)
+        at strict.throws (node:assert:676:24)
+        at TestContext.<anonymous> (file:///E:/ArmyWan/tests/research-brief.test.mjs:501:10)
+        at Test.runInAsyncScope (node:async_hooks:214:14)
+        at Test.run (node:internal/test_runner/test:1081:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:763:18)
+        at Test.postRun (node:internal/test_runner/test:1210:19)
+        at Test.run (node:internal/test_runner/test:1138:12),
+    operator: 'throws'
+  }

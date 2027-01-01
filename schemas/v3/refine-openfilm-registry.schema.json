@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/refine-openfilm-registry.schema.json",
+  "title": "ArmyWan RQ-308 OpenFilm MCP pinned registry (metadata only, gated off)",
+  "description": "Returned by packages/refine/openfilm.mjs getOpenFilmRegistry(). Pure data: no install, no server launch, no network call. The entry is pinned to an upstream commit + exact package version; founder_enabled stays false in the committed baseline and the gate stays GATED_OFF until a founder switch and a matching activation record both exist.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "quest", "source", "registry", "pins", "pin_sha256", "founder_enabled", "status", "default_gate", "install_or_launch_performed", "policy"],
+  "properties": {
+    "schema": { "const": "armywan.openfilm-registry.v1" },
+    "quest": { "const": "RQ-308" },
+    "source": { "type": "string" },
+    "registry": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "name", "repo", "commit", "package_name", "package_version", "package_pin", "transport", "command", "args", "role", "status"],
+        "properties": {
+          "id": { "const": "openfilm" },
+          "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+          "package_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+          "package_pin": { "type": "string", "pattern": "^openfilm@[0-9]+\\.[0-9]+\\.[0-9]+$" },
+          "transport": { "type": "string" },
+          "command": { "type": "string" },
+          "args": { "type": "array", "items": { "type": "string" } },
+          "role": { "const": "founder_refinement_only" },
+          "status": { "const": "REGISTERED_PINNED_DISABLED" }
+        }
+      }
+    },
+    "pins": { "type": "object", "minProperties": 1, "additionalProperties": true },
+    "pin_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "founder_enabled": { "type": "boolean" },
+    "status": { "enum": ["REGISTERED_PINNED_DISABLED", "ENABLED"] },
+    "default_gate": { "type": "object", "additionalProperties": true, "required": ["status", "enabled"] },
+    "install_or_launch_performed": { "const": false },
+    "policy": { "type": "object", "additionalProperties": true }
+  }
+}

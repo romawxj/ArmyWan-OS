@@ -1,0 +1,72 @@
+{
+  "schema": "armywan.director.compose-report.v1",
+  "run_id": "rq303-drill-20270101",
+  "rendered_at": "2027-01-01T02:35:00.000Z",
+  "renderer": "local.compose.storyboard",
+  "preview": {
+    "path": "artifacts/compose-preview.svg",
+    "sha256": "567198323d95255785c2fa4f807c5a5eeaf1c9c01b57f1a3cb0ebeb73e279e7d",
+    "bytes": 4801,
+    "kind": "svg_contact_sheet"
+  },
+  "timeline": [
+    {
+      "order": 1,
+      "scene_id": "sc-01",
+      "asset_id": "asset-sc-01",
+      "asset_path": "assets/sc-01.svg",
+      "asset_sha256": "b74add584e6fba9d0d844d38cb860a98c6770b93fb014c669db4b450c90ce59a",
+      "start_s": 0,
+      "end_s": 10.5,
+      "sentence_ids": [
+        "s-01",
+        "s-02"
+      ]
+    },
+    {
+      "order": 2,
+      "scene_id": "sc-02",
+      "asset_id": "asset-sc-02",
+      "asset_path": "assets/sc-02.svg",
+      "asset_sha256": "b91774ec7fafd7a09fc4b7b583b75a075d2f290dfbb67b68cbfbe18d91c91b08",
+      "start_s": 10.5,
+      "end_s": 21.5,
+      "sentence_ids": [
+        "s-03",
+        "s-04"
+      ]
+    },
+    {
+      "order": 3,
+      "scene_id": "sc-03",
+      "asset_id": "asset-sc-03",
+      "asset_path": "assets/sc-03.svg",
+      "asset_sha256": "c96ed8e7252adf4d5e9e3362dfa7a6941470dcfef7f7356bcb6c3e0aa8032653",
+      "start_s": 21.5,
+      "end_s": 32,
+      "sentence_ids": [
+        "s-05",
+        "s-06"
+      ]
+    },
+    {
+      "order": 4,
+      "scene_id": "sc-04",
+      "asset_id": "asset-sc-04",
+      "asset_path": "assets/sc-04.svg",
+      "asset_sha256": "8ac1ade7ee94ff84a8b26e1c0965d8249bf3dc2f8d9e17c119ca7ac4090baa4d",
+      "start_s": 32,
+      "end_s": 45,
+      "sentence_ids": [
+        "s-07",
+        "s-08"
+      ]
+    }
+  ],
+  "scene_count": 4,
+  "duration_s": 45,
+  "assets_verified": 4,
+  "total_cost_usd": 0,
+  "paid_calls": 0,
+  "external_calls": 0
+}

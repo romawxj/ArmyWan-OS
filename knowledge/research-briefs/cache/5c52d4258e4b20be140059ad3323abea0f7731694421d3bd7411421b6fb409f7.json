@@ -1,0 +1,27 @@
+{
+  "schema": "armywan.research-cache.v1",
+  "key": "5c52d4258e4b20be140059ad3323abea0f7731694421d3bd7411421b6fb409f7",
+  "channel": "v2ex",
+  "action": "read",
+  "params": {
+    "target": "https://fixture.armywan.local/v2ex/t/9001001"
+  },
+  "cached_at": "2027-01-01T02:40:51.242Z",
+  "fetched_at": "2027-01-01T02:40:51.242Z",
+  "backend": "local-fixture",
+  "items": [
+    {
+      "id": "v2ex-001",
+      "channel": "v2ex",
+      "title": "长期伏案人群吐槽：午休用的睡眠抱枕太软还是太硬？",
+      "url": "https://fixture.armywan.local/v2ex/t/9001001",
+      "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 V2EX 讨论帖摘要：25–35 岁久坐办公人群是睡眠抱枕的主要讨论者，核心痛点是颈部支撑不足、午休后手臂发麻，以及办公室收纳不便。多人表示希望外套可拆洗、体积可压缩。",
+      "content_hash": "b6dce0f708ea7ab461923332f8c550858688b34800e3827175d9f3927fa3ee4a",
+      "content_chars": 119,
+      "fetched_at": "2027-01-01T02:40:51.242Z",
+      "published_at": "2026-12-21T01:30:00.000Z",
+      "cached": false,
+      "backend": "local-fixture"
+    }
+  ]
+}

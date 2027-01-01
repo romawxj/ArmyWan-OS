@@ -1,0 +1,162 @@
+{
+  "schema": "armywan.budget-operation-card.v1",
+  "card_id": "BOC-run-over-001",
+  "kind": "budget.over_limit",
+  "status": "awaiting_founder_approval",
+  "created_at": "2027-01-01T03:08:05.140Z",
+  "run_id": "run-over-001",
+  "estimate_id": "be-d7d68a0d9625",
+  "title": "预算超限 · 需创始人批准（run-over-001）",
+  "title_en": "Budget over limit — founder approval required before rendering",
+  "what_happened": "渲染前估价已算出：Ink Press 30 秒主片 · 超限版 的最坏估价 $6.32（区间 $1.58–$6.32），触发上限，任务已冻结；尚未发生任何付费调用。",
+  "why_frozen": [
+    "估价上界 $6.32 超过单次上限 $3.00（超出 $3.32）",
+    "当日已承诺 $1.77，剩余 $3.23（单日上限 $5.00），估价上界超出当日剩余 $3.09"
+  ],
+  "requested_by": "producer",
+  "executor": "producer",
+  "approver_role": "founder",
+  "approver_must_differ_from_executor": true,
+  "amounts": {
+    "currency": "USD",
+    "estimate_min_usd": 1.58,
+    "estimate_max_usd": 6.32,
+    "estimate_expected_usd": 3.95,
+    "per_run_cap_usd": 3,
+    "per_day_cap_usd": 5,
+    "committed_today_usd": 1.77,
+    "remaining_run_usd": 3,
+    "remaining_day_usd": 3.23,
+    "over_by_per_run_usd": 3.32,
+    "over_by_per_day_usd": 3.09,
+    "approval_amount_required_usd": 6.32
+  },
+  "decision_needed": "请创始人选择：批准本次超限（一次性，仅绑定该 run + estimate），或退回改用本地免费通道 / 缩小范围后重估。不操作 = 继续冻结。",
+  "options": [
+    {
+      "id": "approve",
+      "label": "批准本次超限（一次性，仅此估价）",
+      "detail": "批准金额 $6.32（= 估价上界）。批准人必须是 founder 且不能是执行人 producer；批准后由执行人 resume 才恢复生产。",
+      "command": "node tools/estimate-cost.mjs approve --run run-over-001 --estimate be-d7d68a0d9625 --approver founder --executor producer --amount 6.32 --reason \"<一句话理由>\" --ledger \"evidence/v3/rq-306/ledger\"",
+      "then": "node tools/estimate-cost.mjs resume --run run-over-001 --executor producer --ledger \"evidence/v3/rq-306/ledger\""
+    },
+    {
+      "id": "switch_to_free",
+      "label": "改用本地免费通道重新估价（$0）",
+      "detail": "把 hero:happywan.video、cover:qwen.image 改回本地免费通道（local.render, local.asset），去掉 skip_free_reason 后重新运行 estimate；不会自动降级。"
+    },
+    {
+      "id": "reduce_scope",
+      "label": "缩小范围 / 换更便宜供应商后重新估价",
+      "detail": "减少付费镜头的秒数或张数，或在同一能力的付费候选里换区间更低的供应商，然后重新运行 estimate。"
+    }
+  ],
+  "guard": {
+    "approver_not_executor": true,
+    "one_time": true,
+    "bound_to": {
+      "run_id": "run-over-001",
+      "estimate_id": "be-d7d68a0d9625"
+    },
+    "amount_must_cover_usd": 6.32,
+    "approval_changes_global_caps": false
+  },
+  "how_to_approve": "由创始人（approver=founder，且 ≠ 执行人 producer）执行 approve；随后执行人执行 resume。两条命令都在 tools/estimate-cost.mjs，记录进 ledger。",
+  "estimate_snapshot": {
+    "estimate_id": "be-d7d68a0d9625",
+    "title": "Ink Press 30 秒主片 · 超限版",
+    "date": "2027-01-01",
+    "subtotal": {
+      "min": 1.58,
+      "max": 6.32,
+      "expected": 3.95
+    },
+    "caps": {
+      "comparison": "worst_case_upper_bound",
+      "per_run_usd": 3,
+      "per_day_usd": 5,
+      "committed_today_usd": 1.77,
+      "remaining_run_usd": 3,
+      "remaining_day_usd": 3.23
+    },
+    "items": [
+      {
+        "item_id": "hero",
+        "provider": "happywan.video",
+        "provider_kind": "paid",
+        "quantity": 30,
+        "unit": "second",
+        "estimated_usd": {
+          "min": 1.5,
+          "max": 6,
+          "expected": 3.75
+        },
+        "skip_free": {
+          "skipped": true,
+          "reason": "30 秒主片需要付费视频模型生成连续运镜，本地渲染只能处理 6 秒以内静态镜头",
+          "free_channels_available": [
+            "local.render"
+          ]
+        }
+      },
+      {
+        "item_id": "cover",
+        "provider": "qwen.image",
+        "provider_kind": "paid",
+        "quantity": 4,
+        "unit": "image",
+        "estimated_usd": {
+          "min": 0.08,
+          "max": 0.32,
+          "expected": 0.2
+        },
+        "skip_free": {
+          "skipped": true,
+          "reason": "4 张主视觉需要付费模型的中文标题排版与风格一致性",
+          "free_channels_available": [
+            "local.render",
+            "local.asset"
+          ]
+        }
+      },
+      {
+        "item_id": "voice",
+        "provider": "local.tts",
+        "provider_kind": "free",
+        "quantity": 20,
+        "unit": "second",
+        "estimated_usd": {
+          "min": 0,
+          "max": 0,
+          "expected": 0
+        },
+        "skip_free": {
+          "skipped": false,
+          "reason": null,
+          "free_channels_available": [
+            "local.tts"
+          ]
+        }
+      },
+      {
+        "item_id": "export",
+        "provider": "local.compose",
+        "provider_kind": "free",
+        "quantity": 30,
+        "unit": "second",
+        "estimated_usd": {
+          "min": 0,
+          "max": 0,
+          "expected": 0
+        },
+        "skip_free": {
+          "skipped": false,
+          "reason": null,
+          "free_channels_available": [
+            "local.compose"
+          ]
+        }
+      }
+    ]
+  }
+}

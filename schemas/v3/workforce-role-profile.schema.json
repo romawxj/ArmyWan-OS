@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/workforce-role-profile.schema.json",
+  "title": "ArmyWan v3 workforce role profile (frontmatter contract)",
+  "description": "RQ-310. Contract for the YAML frontmatter (flattened) of roles/profiles/<id>.md. The five-section Chinese body is validated separately by packages/workforce/profiles.mjs: 人格 / 使命 / 工作流 / 交付标准（带示例） / 成功指标. Every role is staging-only until 20-50 real internal samples replace the synthetic fixture evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "name", "english_name", "tier", "reports_to", "upstream", "model_binding", "metrics", "advisor_policy"],
+  "properties": {
+    "schema": { "const": "armywan.role-profile.v1" },
+    "id": { "$ref": "#/$defs/role_id" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "english_name": { "type": "string", "minLength": 2, "maxLength": 120 },
+    "tier": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "reports_to": { "type": "string", "minLength": 2, "maxLength": 120 },
+    "upstream": { "$ref": "#/$defs/upstream" },
+    "model_binding": { "$ref": "#/$defs/model_binding" },
+    "metrics": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": { "$ref": "#/$defs/metric" },
+      "allOf": [
+        { "contains": { "type": "object", "properties": { "key": { "const": "qa_first_pass_rate" } }, "required": ["key"] } },
+        { "contains": { "type": "object", "properties": { "key": { "const": "avg_rework_count" } }, "required": ["key"] } },
+        { "contains": { "type": "object", "properties": { "key": { "const": "recovery_success_rate" } }, "required": ["key"] } },
+        { "contains": { "type": "object", "properties": { "key": { "const": "per_order_cost" } }, "required": ["key"] } },
+        { "contains": { "type": "object", "properties": { "key": { "const": "citation_coverage" } }, "required": ["key"] } }
+      ]
+    },
+    "advisor_policy": { "$ref": "#/$defs/advisor_policy" }
+  },
+  "$defs": {
+    "role_id": { "enum": ["steward", "engineer", "researcher", "screenwriter", "producer", "qa", "accountant"] },
+    "upstream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "commit", "source_paths", "adaptation"],
+      "properties": {
+        "repo": { "const": "agency-agents" },
+        "commit": { "const": "fd23acfd643df79c208da537d94a2ba7afc1fe6a" },
+        "source_paths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": { "type": "string", "minLength": 6, "maxLength": 160 },
+          "uniqueItems": true
+        },
+        "adaptation": { "type": "string", "minLength": 10, "maxLength": 600 }
+      }
+    },
+    "model_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["registry", "assigned_role"],
+      "properties": {
+        "registry": { "const": "integrations/dsh-settings/model-registry.yaml" },
+        "assigned_role": { "$ref": "#/$defs/role_id" }
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "label", "target", "value", "comparator"],
+      "properties": {
+        "key": { "enum": ["qa_first_pass_rate", "avg_rework_count", "recovery_success_rate", "per_order_cost", "citation_coverage"] },
+        "label": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "target": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "value": { "type": "number", "minimum": 0, "maximum": 100 },
+        "comparator": { "enum": ["gte", "lte", "eq"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "key": { "const": "qa_first_pass_rate" } } }, "then": { "properties": { "value": { "const": 0.8 }, "comparator": { "const": "gte" } } } },
+        { "if": { "properties": { "key": { "const": "avg_rework_count" } } }, "then": { "properties": { "value": { "const": 1 }, "comparator": { "const": "lte" } } } },
+        { "if": { "properties": { "key": { "const": "recovery_success_rate" } } }, "then": { "properties": { "value": { "const": 1 }, "comparator": { "const": "eq" } } } },
+        { "if": { "properties": { "key": { "const": "per_order_cost" } } }, "then": { "properties": { "value": { "const": 0.2 }, "comparator": { "const": "lte" } } } },
+        { "if": { "properties": { "key": { "const": "citation_coverage" } } }, "then": { "properties": { "value": { "const": 1 }, "comparator": { "const": "eq" } } } }
+      ]
+    },
+    "advisor_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default", "allowed_triggers", "advisors"],
+      "properties": {
+        "default": { "const": "off" },
+        "allowed_triggers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "enum": ["founder_request", "qa_conditional_pass"] }
+        },
+        "advisors": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "enum": ["review-film", "review-positioning", "review-tech"] }
+        }
+      }
+    }
+  }
+}

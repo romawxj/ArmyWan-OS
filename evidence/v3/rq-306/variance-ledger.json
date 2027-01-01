@@ -1,0 +1,196 @@
+{
+  "ledger": "E:\\ArmyWan\\evidence\\v3\\rq-306\\ledger",
+  "policy": {
+    "id": "armywan-budget-policy-v1",
+    "version": 1
+  },
+  "caps": {
+    "per_run_usd": 3,
+    "per_day_usd": 5
+  },
+  "variance_tolerance": 0.2,
+  "totals": {
+    "runs": 6,
+    "frozen": 1,
+    "approved_waiting_resume": 0,
+    "resumed": 0,
+    "completed": 5,
+    "variance_review": 0,
+    "actual_total_usd": 6.17,
+    "outstanding_reserved_usd": 0
+  },
+  "rows": [
+    {
+      "run_id": "run-local-001",
+      "title": "Ink Press 本地免费预热片",
+      "date": "2027-01-01",
+      "status": "completed",
+      "estimate_id": "be-64c2caa959da",
+      "requested_by": "producer",
+      "estimate_min_usd": 0,
+      "estimate_max_usd": 0,
+      "estimate_expected_usd": 0,
+      "paid_item_count": 0,
+      "free_channel_used": 5,
+      "reasons": [],
+      "approver": null,
+      "approval_amount_usd": null,
+      "resumed_at": null,
+      "actual_usd": 0,
+      "variance_usd": 0,
+      "variance_pct": 0,
+      "within_tolerance": true
+    },
+    {
+      "run_id": "run-paid-001",
+      "title": "Ink Press 发布主片 · 第一版",
+      "date": "2027-01-01",
+      "status": "completed",
+      "estimate_id": "be-6789396509a3",
+      "requested_by": "producer",
+      "estimate_min_usd": 0.34,
+      "estimate_max_usd": 1.36,
+      "estimate_expected_usd": 0.85,
+      "paid_item_count": 2,
+      "free_channel_used": 2,
+      "reasons": [],
+      "approver": null,
+      "approval_amount_usd": null,
+      "resumed_at": null,
+      "actual_usd": 0.9,
+      "variance_usd": 0.05,
+      "variance_pct": 0.055556,
+      "within_tolerance": true
+    },
+    {
+      "run_id": "run-paid-002",
+      "title": "Ink Press 发布主片 · 第二版",
+      "date": "2027-01-01",
+      "status": "completed",
+      "estimate_id": "be-d8d680f10681",
+      "requested_by": "producer",
+      "estimate_min_usd": 0.34,
+      "estimate_max_usd": 1.36,
+      "estimate_expected_usd": 0.85,
+      "paid_item_count": 2,
+      "free_channel_used": 2,
+      "reasons": [],
+      "approver": null,
+      "approval_amount_usd": null,
+      "resumed_at": null,
+      "actual_usd": 0.87,
+      "variance_usd": 0.02,
+      "variance_pct": 0.022989,
+      "within_tolerance": true
+    },
+    {
+      "run_id": "run-over-001",
+      "title": "Ink Press 30 秒主片 · 超限版",
+      "date": "2027-01-01",
+      "status": "completed",
+      "estimate_id": "be-d7d68a0d9625",
+      "requested_by": "producer",
+      "estimate_min_usd": 1.58,
+      "estimate_max_usd": 6.32,
+      "estimate_expected_usd": 3.95,
+      "paid_item_count": 2,
+      "free_channel_used": 2,
+      "reasons": [
+        "per_run_cap_exceeded",
+        "per_day_cap_exceeded"
+      ],
+      "approver": "founder",
+      "approval_amount_usd": 6.32,
+      "resumed_at": "2027-01-01T03:08:09.055Z",
+      "actual_usd": 4,
+      "variance_usd": 0.05,
+      "variance_pct": 0.0125,
+      "within_tolerance": true
+    },
+    {
+      "run_id": "run-daycap-001",
+      "title": "主片花絮 · 日上限触发",
+      "date": "2027-01-01",
+      "status": "completed",
+      "estimate_id": "be-83fecee5c5ee",
+      "requested_by": "producer",
+      "estimate_min_usd": 0.15,
+      "estimate_max_usd": 0.6,
+      "estimate_expected_usd": 0.375,
+      "paid_item_count": 1,
+      "free_channel_used": 1,
+      "reasons": [
+        "per_day_cap_exceeded"
+      ],
+      "approver": "founder",
+      "approval_amount_usd": 0.6,
+      "resumed_at": "2027-01-01T03:08:10.129Z",
+      "actual_usd": 0.4,
+      "variance_usd": 0.025,
+      "variance_pct": 0.0625,
+      "within_tolerance": true
+    },
+    {
+      "run_id": "run-after-001",
+      "title": "批准之后的新增预算单",
+      "date": "2027-01-01",
+      "status": "frozen",
+      "estimate_id": "be-63d229d8cd25",
+      "requested_by": "producer",
+      "estimate_min_usd": 1,
+      "estimate_max_usd": 4,
+      "estimate_expected_usd": 2.5,
+      "paid_item_count": 1,
+      "free_channel_used": 0,
+      "reasons": [
+        "per_run_cap_exceeded",
+        "per_day_cap_exceeded"
+      ],
+      "approver": null,
+      "approval_amount_usd": null,
+      "resumed_at": null,
+      "actual_usd": null,
+      "variance_usd": null,
+      "variance_pct": null,
+      "within_tolerance": null
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "apr-run-over-001",
+      "run_id": "run-over-001",
+      "estimate_id": "be-d7d68a0d9625",
+      "approver": "founder",
+      "approver_role": "founder",
+      "executor": "producer",
+      "amount_usd": 6.32,
+      "required_min_usd": 6.32,
+      "reason": "主片是发布主物料，一次性批准覆盖最坏上界 6.32",
+      "approved_at": "2027-01-01T03:08:07.960Z",
+      "scope": "one_time",
+      "bound_to": {
+        "run_id": "run-over-001",
+        "estimate_id": "be-d7d68a0d9625"
+      },
+      "changes_global_caps": false
+    },
+    {
+      "approval_id": "apr-run-daycap-001",
+      "run_id": "run-daycap-001",
+      "estimate_id": "be-83fecee5c5ee",
+      "approver": "founder",
+      "approver_role": "founder",
+      "executor": "producer",
+      "amount_usd": 0.6,
+      "required_min_usd": 0.6,
+      "reason": "花絮为发布附赠物料，一次性批准日上限超出 0.60",
+      "approved_at": "2027-01-01T03:08:09.871Z",
+      "scope": "one_time",
+      "bound_to": {
+        "run_id": "run-daycap-001",
+        "estimate_id": "be-83fecee5c5ee"
+      },
+      "changes_global_caps": false
+    }
+  ]
+}

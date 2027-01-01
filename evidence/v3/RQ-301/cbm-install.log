@@ -1,0 +1,31 @@
+﻿codebase-memory-mcp installer (Windows)
+  arch:    amd64
+  target:  %LOCALAPPDATA%\Programs\codebase-memory-mcp\codebase-memory-mcp.exe
+
+Downloading codebase-memory-mcp-windows-amd64.zip...
+Checksum verified.
+Extracting...
+Verified candidate: codebase-memory-mcp 0.13.0
+codebase-memory-mcp install 0.13.0
+
+Stopping active CBM sessions and operations for install...
+powershell.exe : level=warn msg=daemon.client.rendezvous_wait status=absent
+所在位置 行:1 字符: 164
++ ... 'Continue'; & powershell.exe -NoProfile -ExecutionPolicy Bypass -File ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (level=warn msg=...t status=absent:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+level=warn msg=daemon.client.connect_deadline status=absent
+Installed binary -> %LOCALAPPDATA%/Programs/codebase-memory-mcp/codebase-memory-mcp.exe
+
+
+Added %LOCALAPPDATA%/Programs/codebase-memory-mcp to the current-user PATH
+
+Install complete. Please restart your coding-agent sessions to properly take this into account.
+Installed updater -> %LOCALAPPDATA%\Programs\codebase-memory-mcp\install.ps1
+Installed: codebase-memory-mcp 0.13.0
+
+Skipping agent configuration (--skip-config)
+
+Done! Restart your terminal and coding agent to start using codebase-memory-mcp.

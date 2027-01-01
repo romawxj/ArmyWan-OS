@@ -1,0 +1,51 @@
+{
+  "generated_at": "2027-01-01T03:29:25.008Z",
+  "portal_and_cover_literal_colors": 0,
+  "files": [
+    {
+      "file": "portal/portal.css",
+      "role": "portal",
+      "colorLiterals": 0,
+      "hex": 0,
+      "colorFunctions": 0,
+      "varUsages": 619,
+      "provenance": "tokens only — zero literal colors"
+    },
+    {
+      "file": "portal/dsh.css",
+      "role": "portal",
+      "colorLiterals": 0,
+      "hex": 0,
+      "colorFunctions": 0,
+      "varUsages": 129,
+      "provenance": "tokens only — zero literal colors"
+    },
+    {
+      "file": "portal/deliverables.css",
+      "role": "portal",
+      "colorLiterals": 0,
+      "hex": 0,
+      "colorFunctions": 0,
+      "varUsages": 97,
+      "provenance": "tokens only — zero literal colors"
+    },
+    {
+      "file": "packages/design/cover-subtitle.css",
+      "role": "cover-subtitle",
+      "colorLiterals": 0,
+      "hex": 0,
+      "colorFunctions": 0,
+      "varUsages": 89,
+      "provenance": "tokens only — zero literal colors"
+    },
+    {
+      "file": "portal/tokens.css",
+      "role": "generated-tokens",
+      "colorLiterals": 111,
+      "hex": 87,
+      "colorFunctions": 24,
+      "varUsages": 2,
+      "provenance": "generated from DESIGN.md (definitions live here only)"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+# Phrases here should not be split across subtitle boundaries.
+# Add one phrase per line.
+# This file is part of the skill's error log (see calibration.md workflow step 8):
+# every real recognition/split mistake gets written back here so it is caught automatically next time.
+ChatGPT
+Codex
+Claude
+Claude Code
+WorkBuddy
+harness engineering
+OpenAI
+Anthropic
+DeepSeek
+Kimi
+Coze
+Chatbot
+Opus
+Perplexity
+Midjourney
+Stable Diffusion
+MacBook
+Mac mini
+Snipaste
+skill
+孙宇晨
+物理AI
+具身智能
+生成式AI
+大语言模型
+包括我在内
+一年时间内
+日更100条
+Stack Overflow
+garbage in,garbage out
+YouTube Download
+强直性脊柱炎
+引体向上
+弹力带克数
+道与术
+可信节点
+复利资产
+知行合一
+Claude Design
+HTML
+PPT 即代码
+干货
+每一页要写什么字
+就地编辑保存
+Sol
+Terra
+Astra
+Ultra
+5.6 Sol
+5.6 Terra
+6 Sol
+推理强度
+预训练
+后训练
+子 Agent
+无关的信息
+干扰信息
+上一代的模型
+模型的整体能力
+知识和表达理解

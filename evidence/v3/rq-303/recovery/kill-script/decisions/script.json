@@ -1,0 +1,38 @@
+{
+  "schema": "armywan.director.decision-log.v1",
+  "run_id": "rq303-drill-20270101",
+  "stage": "script",
+  "decisions": [
+    {
+      "id": "dec-script-01",
+      "stage": "script",
+      "subject": "确定事实句的引用策略",
+      "alternatives": [
+        {
+          "id": "cite-source-and-fact",
+          "label": "知识来源 + 事实双锚",
+          "summary": "事实句同时写 source_id 与 fact_id，验收时可反查到具体知识卡和具体事实。"
+        },
+        {
+          "id": "cite-source-only",
+          "label": "只写知识来源 ID",
+          "summary": "实现最简单，但同一张卡片上的多条事实无法区分。"
+        },
+        {
+          "id": "mark-everything-hypothesis",
+          "label": "全部标为假设",
+          "summary": "规避引用审计，但等于放弃事实性，验收不可接受。"
+        }
+      ],
+      "selected": "cite-source-and-fact",
+      "confidence": 0.95,
+      "rationale": "事实句必须能反查到卡片；带 fact_id 后，QA 可以验证每句文本就是 research.facts 中那条事实的原文，避免“来源在但句子被改写”的假引用。",
+      "cost": {
+        "usd": 0,
+        "kind": "free_local",
+        "note": "local composition, 0 network calls"
+      },
+      "timestamp": "2027-01-01T02:32:00.000Z"
+    }
+  ]
+}

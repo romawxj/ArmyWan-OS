@@ -1,0 +1,108 @@
+{
+  "schema": "armywan.openfilm-registry.v1",
+  "quest": "RQ-308",
+  "source": "policies/refine-policy.yaml",
+  "registry": [
+    {
+      "id": "openfilm",
+      "name": "OpenFilm MCP",
+      "repo": "https://github.com/openfilm/openfilm",
+      "commit": "ee041e878bc1cf29db6099cd82fbc3411c4a2fd2",
+      "package_name": "openfilm",
+      "package_version": "0.6.4",
+      "package_pin": "openfilm@0.6.4",
+      "transport": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "openfilm@0.6.4",
+        "mcp"
+      ],
+      "entry_path": "packages/openfilm/src/mcp-server.mjs",
+      "entry_sha256": "1ca02ff014523f5c6017613743e66654e621d15f5a7ecf7d785e8913c50b89cb",
+      "package_json_sha256": "a4cbcb7f6f8099dc9968ba2f8be631ae3b02a904983fecd166e0e9233e389f1a",
+      "license": "MIT",
+      "capabilities": [
+        "co-edit film.html timeline with the founder",
+        "element-level modifications",
+        "four editor surfaces (point / timeline / canvas / subtitles)",
+        "open project, read skills, inspect frames, export"
+      ],
+      "role": "founder_refinement_only",
+      "status": "REGISTERED_PINNED_DISABLED"
+    }
+  ],
+  "pins": {
+    "openfilm": {
+      "repo": "https://github.com/openfilm/openfilm",
+      "commit": "ee041e878bc1cf29db6099cd82fbc3411c4a2fd2",
+      "package_version": "0.6.4",
+      "package_pin": "openfilm@0.6.4",
+      "entry_path": "packages/openfilm/src/mcp-server.mjs",
+      "entry_sha256": "1ca02ff014523f5c6017613743e66654e621d15f5a7ecf7d785e8913c50b89cb",
+      "package_json_sha256": "a4cbcb7f6f8099dc9968ba2f8be631ae3b02a904983fecd166e0e9233e389f1a"
+    }
+  },
+  "pin_sha256": "011b6afcc1404af5db010824465d6dce2ed9c10474a5ebed2d882b48866aaeb3",
+  "founder_enabled": false,
+  "status": "REGISTERED_PINNED_DISABLED",
+  "default_gate": {
+    "schema": "armywan.openfilm-gate.v1",
+    "quest": "RQ-308",
+    "gate": "openfilm_mcp",
+    "status": "GATED_OFF",
+    "enabled": false,
+    "founder_enabled": false,
+    "pinned": true,
+    "commit": "ee041e878bc1cf29db6099cd82fbc3411c4a2fd2",
+    "package_pin": "openfilm@0.6.4",
+    "package_version": "0.6.4",
+    "package_name": "openfilm",
+    "repo": "https://github.com/openfilm/openfilm",
+    "role": "founder_refinement_only",
+    "activation_record_id": null,
+    "checks": [
+      {
+        "id": "commit_pinned",
+        "status": "PASS",
+        "note": "ee041e878bc1cf29db6099cd82fbc3411c4a2fd2"
+      },
+      {
+        "id": "package_pinned",
+        "status": "PASS",
+        "note": "openfilm@0.6.4 via npx -y openfilm@0.6.4 mcp"
+      },
+      {
+        "id": "founder_master_switch",
+        "status": "GATED",
+        "note": "founder_enabled=false"
+      },
+      {
+        "id": "founder_activation_record",
+        "status": "GATED",
+        "note": "no matching founder activation record"
+      }
+    ],
+    "reasons": [
+      "founder_master_switch: founder_enabled=false",
+      "founder_activation_record: no matching founder activation record"
+    ],
+    "server_launched": false,
+    "network_calls": 0,
+    "policy": {
+      "path": "policies/refine-policy.yaml",
+      "sha256": "24c2db83252b64bdab8a551983f57a9a070c618cc5393b75ed9308e480b3da7a",
+      "version": 1,
+      "schema": "armywan.refine-policy.v1",
+      "id": "armywan-refine-policy-v1"
+    }
+  },
+  "install_or_launch_performed": false,
+  "policy": {
+    "path": "policies/refine-policy.yaml",
+    "sha256": "24c2db83252b64bdab8a551983f57a9a070c618cc5393b75ed9308e480b3da7a",
+    "version": 1,
+    "schema": "armywan.refine-policy.v1",
+    "id": "armywan-refine-policy-v1"
+  }
+}

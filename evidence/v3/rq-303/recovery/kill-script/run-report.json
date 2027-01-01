@@ -1,0 +1,90 @@
+{
+  "schema": "armywan.director.run-report.v1",
+  "run_id": "rq303-drill-20270101",
+  "pipeline_id": "armywan-seven-stage",
+  "pipeline_version": "1.0.0",
+  "status": "complete",
+  "completed_at": "2027-01-01T02:36:00.000Z",
+  "stages": [
+    {
+      "stage": "research",
+      "checkpoint_hash": "d422360fa29e65bb73f060fcd15eca91fb83f30059620173fea39d3b95aa6885",
+      "artifact_sha256": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795",
+      "decisions_sha256": "20f6b6fe8c8bcb547f231ab2e63c1a1285618b4af8c4c6bca32952d574f4118b",
+      "artifact_path": "artifacts/research.json",
+      "decisions_path": "decisions/research.json",
+      "decision_count": 2
+    },
+    {
+      "stage": "proposal",
+      "checkpoint_hash": "780d5eb565a782710a7dd709a16cb6c3b8a5118e936201e63c697f017e3592fd",
+      "artifact_sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+      "decisions_sha256": "0d4702e82d459d2f2e4b68e90a2b8d70a0a2067002b063ffb3d17d944ea57c81",
+      "artifact_path": "artifacts/proposal.json",
+      "decisions_path": "decisions/proposal.json",
+      "decision_count": 1
+    },
+    {
+      "stage": "script",
+      "checkpoint_hash": "c14c5c15540da6edc0b27b8375ef0d534d8be865dde86f8e1dc605d9b0e3cda1",
+      "artifact_sha256": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f",
+      "decisions_sha256": "6568ba63564dab59604ee52af21b9668b7a392e7265d6c53db2c686b62a7f0a3",
+      "artifact_path": "artifacts/script.json",
+      "decisions_path": "decisions/script.json",
+      "decision_count": 1
+    },
+    {
+      "stage": "scene_plan",
+      "checkpoint_hash": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+      "artifact_sha256": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d",
+      "decisions_sha256": "6559740f2c38eda362fbf1e6bb8783e08f79276e0f22f643094cd1faed49ded2",
+      "artifact_path": "artifacts/scene_plan.json",
+      "decisions_path": "decisions/scene_plan.json",
+      "decision_count": 1
+    },
+    {
+      "stage": "assets",
+      "checkpoint_hash": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267",
+      "artifact_sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+      "decisions_sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001",
+      "artifact_path": "artifacts/assets.json",
+      "decisions_path": "decisions/assets.json",
+      "decision_count": 1
+    },
+    {
+      "stage": "compose",
+      "checkpoint_hash": "0adff946820d168a71a62d67bb10e372100042a98682048fb9bb61dd44dd6b85",
+      "artifact_sha256": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001",
+      "decisions_sha256": "bc7b49e615e9eec650ab9e92dd4271d75ccdfa91e5ce55600171194543877907",
+      "artifact_path": "artifacts/compose.json",
+      "decisions_path": "decisions/compose.json",
+      "decision_count": 1
+    },
+    {
+      "stage": "qa",
+      "checkpoint_hash": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+      "artifact_sha256": "1f60879b74f0097390a3c558b6e84d8eaeb88f04f6c0ad9554901f4d7eddb28a",
+      "decisions_sha256": "61a092a14de971b64f1816ab791abc894524ab46b69c5aa93b48289e51005aae",
+      "artifact_path": "artifacts/qa.json",
+      "decisions_path": "decisions/qa.json",
+      "decision_count": 1
+    }
+  ],
+  "final_checkpoint_hash": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+  "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+  "decision_count": 8,
+  "qa": {
+    "verdict": "PASS",
+    "checks_total": 11,
+    "passed_checks": 11,
+    "failed_checks": []
+  },
+  "outputs": {
+    "approval": "approvals/proposal.json",
+    "manifest": "artifacts/assets.json",
+    "preview": "artifacts/compose-preview.svg",
+    "qa_report": "artifacts/qa.json",
+    "report": "run-report.json"
+  },
+  "note": "Local storyboard preview only (SVG). No MP4 is exported and no RQ-304 post-render media gate is performed."
+}

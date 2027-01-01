@@ -1,0 +1,334 @@
+{
+  "schema": "armywan.shot-library-verify.v1",
+  "ok": true,
+  "checks": [
+    {
+      "id": "counts.cards",
+      "ok": true,
+      "detail": "124/124 cards"
+    },
+    {
+      "id": "counts.categories",
+      "ok": true,
+      "detail": "10 categories cover all cards"
+    },
+    {
+      "id": "counts.categories_per_category",
+      "ok": true,
+      "detail": "opening:11 typography:22 ui-entrance:21 camera:10 data:5 interaction:11 transition:15 rhythm:8 effects:15 outro:6"
+    },
+    {
+      "id": "counts.styles",
+      "ok": true,
+      "detail": "150/150 gallery styles"
+    },
+    {
+      "id": "counts.samples",
+      "ok": true,
+      "detail": "150/150 sample media refs"
+    },
+    {
+      "id": "counts.reference_paths",
+      "ok": true,
+      "detail": "151/151 reference implementation paths"
+    },
+    {
+      "id": "cards.sample_refs",
+      "ok": true,
+      "detail": "all 124 cards expose ≥1 gallery sample URL"
+    },
+    {
+      "id": "cards.sample_urls_wellformed",
+      "ok": true,
+      "detail": "150 sample URLs are gallery-relative ./media/<style>.mp4 refs"
+    },
+    {
+      "id": "cards.sample_urls_match_gallery",
+      "ok": true,
+      "detail": "124 gallery records: style keys + sample URLs match the parsed markdown cards 1:1"
+    },
+    {
+      "id": "cards.reference_paths",
+      "ok": true,
+      "detail": "all 124 cards link ≥1 参考实现 demo path"
+    },
+    {
+      "id": "cards.reference_demo_files",
+      "ok": true,
+      "detail": "all referenced demo TSX files exist locally"
+    },
+    {
+      "id": "cards.required_sections",
+      "ok": true,
+      "detail": "all 124 cards carry ## 意图 / ## 已知坑 / ## 参考实现 (upstream-variable others kept as-is: 动效核心 84, 参数表 123, 声音 9)"
+    },
+    {
+      "id": "cards.reference_section_parsed",
+      "ok": true,
+      "detail": "## 参考实现 parsed into demo TSX paths + commit-pinned links for all cards"
+    },
+    {
+      "id": "cards.energy_parsed",
+      "ok": true,
+      "detail": "124/124 energy strings parsed into levels (incl. curves/variants/na)"
+    },
+    {
+      "id": "cards.sample_media_urls",
+      "ok": true,
+      "detail": "every card keeps samples[] (style key + media URL)"
+    },
+    {
+      "id": "cards.name_matches_file",
+      "ok": true,
+      "detail": "frontmatter name === markdown basename for all cards"
+    },
+    {
+      "id": "taxonomy.content_types",
+      "ok": true,
+      "detail": "11 content types; 40 taxonomy checks pass"
+    },
+    {
+      "id": "taxonomy.type.hook-open.cards",
+      "ok": true,
+      "detail": "5 candidates present"
+    },
+    {
+      "id": "taxonomy.type.hook-open.preferred",
+      "ok": true,
+      "detail": "preferred: brand-ink-open"
+    },
+    {
+      "id": "taxonomy.type.hook-open.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.type.talking-head-open.cards",
+      "ok": true,
+      "detail": "5 candidates present"
+    },
+    {
+      "id": "taxonomy.type.talking-head-open.preferred",
+      "ok": true,
+      "detail": "preferred: marker-underline-title"
+    },
+    {
+      "id": "taxonomy.type.talking-head-open.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.type.product-hero.cards",
+      "ok": true,
+      "detail": "5 candidates present"
+    },
+    {
+      "id": "taxonomy.type.product-hero.preferred",
+      "ok": true,
+      "detail": "preferred: spotlight-hero-card"
+    },
+    {
+      "id": "taxonomy.type.product-hero.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.type.selling-point-caption.cards",
+      "ok": true,
+      "detail": "6 candidates present"
+    },
+    {
+      "id": "taxonomy.type.selling-point-caption.preferred",
+      "ok": true,
+      "detail": "preferred: paper-title-card"
+    },
+    {
+      "id": "taxonomy.type.selling-point-caption.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.type.feature-demo.cards",
+      "ok": true,
+      "detail": "5 candidates present"
+    },
+    {
+      "id": "taxonomy.type.feature-demo.preferred",
+      "ok": true,
+      "detail": "preferred: type-and-filter"
+    },
+    {
+      "id": "taxonomy.type.feature-demo.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.type.feature-detail.cards",
+      "ok": true,
+      "detail": "4 candidates present"
+    },
+    {
+      "id": "taxonomy.type.feature-detail.preferred",
+      "ok": true,
+      "detail": "preferred: row-embed"
+    },
+    {
+      "id": "taxonomy.type.feature-detail.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.type.feature-list.cards",
+      "ok": true,
+      "detail": "6 candidates present"
+    },
+    {
+      "id": "taxonomy.type.feature-list.preferred",
+      "ok": true,
+      "detail": "preferred: deck-deal-flyin"
+    },
+    {
+      "id": "taxonomy.type.feature-list.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.type.data-proof.cards",
+      "ok": true,
+      "detail": "5 candidates present"
+    },
+    {
+      "id": "taxonomy.type.data-proof.preferred",
+      "ok": true,
+      "detail": "preferred: chart-live-moves"
+    },
+    {
+      "id": "taxonomy.type.data-proof.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.type.social-proof.cards",
+      "ok": true,
+      "detail": "5 candidates present"
+    },
+    {
+      "id": "taxonomy.type.social-proof.preferred",
+      "ok": true,
+      "detail": "preferred: word-relay-filmstrip"
+    },
+    {
+      "id": "taxonomy.type.social-proof.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.type.transition-bridge.cards",
+      "ok": true,
+      "detail": "5 candidates present"
+    },
+    {
+      "id": "taxonomy.type.transition-bridge.preferred",
+      "ok": true,
+      "detail": "preferred: shot-transitions"
+    },
+    {
+      "id": "taxonomy.type.transition-bridge.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.type.ending-cta.cards",
+      "ok": true,
+      "detail": "6 candidates present"
+    },
+    {
+      "id": "taxonomy.type.ending-cta.preferred",
+      "ok": true,
+      "detail": "preferred: outro-group-photo-launch"
+    },
+    {
+      "id": "taxonomy.type.ending-cta.hints",
+      "ok": true,
+      "detail": "style/variant hints valid"
+    },
+    {
+      "id": "taxonomy.content_types.unique",
+      "ok": true,
+      "detail": "11 content types"
+    },
+    {
+      "id": "taxonomy.template.slots_sequential",
+      "ok": true,
+      "detail": "12 slots"
+    },
+    {
+      "id": "taxonomy.template.cards_exist",
+      "ok": true,
+      "detail": "brand-ink-open, spotlight-hero-card, paper-title-card, deck-deal-flyin, type-and-filter, row-embed, list-stack-press, document-typewriter-reveal, outro-group-photo-launch"
+    },
+    {
+      "id": "taxonomy.template.frames_cover_total",
+      "ok": true,
+      "detail": "0–1085f / 1085f"
+    },
+    {
+      "id": "taxonomy.template.storyboard_slots_exist",
+      "ok": true,
+      "detail": "1, 2, 3, 4, 8, 12"
+    },
+    {
+      "id": "taxonomy.storyboard.beats",
+      "ok": true,
+      "detail": "6 beats, all content types resolve"
+    },
+    {
+      "id": "taxonomy.modes",
+      "ok": true,
+      "detail": "template, autonomous, co-creation"
+    }
+  ],
+  "errors": [],
+  "counts": {
+    "cards": 124,
+    "categories": 10,
+    "styles": 150,
+    "samples": 150,
+    "reference_paths": 151,
+    "category_counts": {
+      "opening": 11,
+      "typography": 22,
+      "ui-entrance": 21,
+      "camera": 10,
+      "data": 5,
+      "interaction": 11,
+      "transition": 15,
+      "rhythm": 8,
+      "effects": 15,
+      "outro": 6
+    }
+  },
+  "notes": {
+    "sample_media_local": "gallery sample MP4s on disk: 0/150; upstream ships posters only (54/150 poster JPGs), so sample URLs stay as preserved gallery-relative refs.",
+    "section_coverage": {
+      "意图": 124,
+      "动效核心": 84,
+      "参数表": 123,
+      "声音": 9,
+      "已知坑": 124,
+      "参考实现": 124,
+      "动作阶段": 4,
+      "三式选型": 6,
+      "做法": 4,
+      "两式选型": 11,
+      "式": 3,
+      "选型": 4,
+      "参数表（demo 为 1920×1080 原生坐标）": 1,
+      "单式选型": 3,
+      "选型表": 1,
+      "式选型": 1,
+      "两式选型表": 1
+    },
+    "upstream_demos": "151 demo TSX files copied under demos/ (9.1 MB) so ## 参考实现 paths resolve locally."
+  }
+}

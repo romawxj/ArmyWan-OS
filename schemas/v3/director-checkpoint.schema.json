@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/director-checkpoint.schema.json",
+  "title": "ArmyWan director pipeline checkpoint (one per completed stage)",
+  "description": "checkpoints/<NN>-<stage>.json. checkpoint_hash = sha256(canonical(checkpoint without checkpoint_hash)); previous_checkpoint_hash links to the prior checkpoint (64 zeros for the first stage). artifact.sha256 and decisions.sha256 pin the bytes of the stage artifact and its decision log, so editing either file or the checkpoint is detected on resume.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "run_id", "pipeline_id", "stage", "stage_index", "previous_checkpoint_hash", "completed_at", "artifact", "decisions", "checkpoint_hash"],
+  "properties": {
+    "schema": { "const": "armywan.director.checkpoint.v1" },
+    "run_id": { "$ref": "#/$defs/id" },
+    "pipeline_id": { "type": "string", "minLength": 2 },
+    "stage": { "enum": ["research", "proposal", "script", "scene_plan", "assets", "compose", "qa"] },
+    "stage_index": { "type": "integer", "minimum": 0, "maximum": 6 },
+    "previous_checkpoint_hash": {
+      "anyOf": [
+        { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        { "type": "null" }
+      ]
+    },
+    "completed_at": { "$ref": "#/$defs/timestamp" },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "path", "sha256", "bytes"],
+      "properties": {
+        "name": { "enum": ["research", "proposal", "script", "scene_plan", "assets", "compose", "qa"] },
+        "path": { "type": "string", "pattern": "^artifacts/[a-z_]+\\.json$" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "decisions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "count"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^decisions/[a-z_]+\\.json$" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "count": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "checkpoint_hash": { "$ref": "#/$defs/sha256" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,79}$" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "timestamp": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" }
+  }
+}

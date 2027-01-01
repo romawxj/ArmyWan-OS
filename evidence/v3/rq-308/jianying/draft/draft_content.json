@@ -1,0 +1,429 @@
+{
+  "id": "AW-AW-DEMO-REF-001",
+  "name": "ArmyWan-AW-DEMO-REF-001",
+  "canvas_config": {
+    "width": 320,
+    "height": 180,
+    "ratio": "16:9"
+  },
+  "fps": 24,
+  "duration": 4350000,
+  "tracks": [
+    {
+      "id": "video-main",
+      "type": "video",
+      "name": "video-main",
+      "attribute": 0,
+      "segments": [
+        {
+          "id": "video-seg-01-REF-SH-01",
+          "material_id": "video-mat-01-REF-SH-01",
+          "section_index": 0,
+          "shot_id": "REF-SH-01",
+          "target_timerange": {
+            "start": 0,
+            "duration": 1200000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 1200000
+          },
+          "speed": 1,
+          "volume": 1,
+          "visible": true,
+          "clip": {
+            "alpha": 1,
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            },
+            "rotation": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "transform": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "common_keyframes": [],
+          "enable_adjust": true
+        },
+        {
+          "id": "video-seg-02-REF-SH-02",
+          "material_id": "video-mat-02-REF-SH-02",
+          "section_index": 1,
+          "shot_id": "REF-SH-02",
+          "target_timerange": {
+            "start": 1200000,
+            "duration": 850000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 850000
+          },
+          "speed": 1,
+          "volume": 1,
+          "visible": true,
+          "clip": {
+            "alpha": 1,
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            },
+            "rotation": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "transform": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "common_keyframes": [],
+          "enable_adjust": true
+        },
+        {
+          "id": "video-seg-03-REF-SH-03",
+          "material_id": "video-mat-03-REF-SH-03",
+          "section_index": 2,
+          "shot_id": "REF-SH-03",
+          "target_timerange": {
+            "start": 2050000,
+            "duration": 1400000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 1400000
+          },
+          "speed": 1,
+          "volume": 1,
+          "visible": true,
+          "clip": {
+            "alpha": 1,
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            },
+            "rotation": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "transform": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "common_keyframes": [],
+          "enable_adjust": true
+        },
+        {
+          "id": "video-seg-04-REF-SH-04",
+          "material_id": "video-mat-04-REF-SH-04",
+          "section_index": 3,
+          "shot_id": "REF-SH-04",
+          "target_timerange": {
+            "start": 3450000,
+            "duration": 900000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 900000
+          },
+          "speed": 1,
+          "volume": 1,
+          "visible": true,
+          "clip": {
+            "alpha": 1,
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            },
+            "rotation": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "transform": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "common_keyframes": [],
+          "enable_adjust": true
+        }
+      ]
+    },
+    {
+      "id": "subtitle-native",
+      "type": "text",
+      "name": "subtitle-native",
+      "attribute": 0,
+      "segments": [
+        {
+          "id": "text-seg-01",
+          "material_id": "text-mat-01",
+          "target_timerange": {
+            "start": 200000,
+            "duration": 1000000
+          },
+          "clip": {
+            "alpha": 1,
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            },
+            "rotation": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "transform": {
+              "x": 0,
+              "y": -0.75
+            }
+          },
+          "render_index": 1000,
+          "visible": true
+        },
+        {
+          "id": "text-seg-02",
+          "material_id": "text-mat-02",
+          "target_timerange": {
+            "start": 1500000,
+            "duration": 1100000
+          },
+          "clip": {
+            "alpha": 1,
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            },
+            "rotation": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "transform": {
+              "x": 0,
+              "y": -0.75
+            }
+          },
+          "render_index": 1000,
+          "visible": true
+        },
+        {
+          "id": "text-seg-03",
+          "material_id": "text-mat-03",
+          "target_timerange": {
+            "start": 2900000,
+            "duration": 1000000
+          },
+          "clip": {
+            "alpha": 1,
+            "flip": {
+              "horizontal": false,
+              "vertical": false
+            },
+            "rotation": 0,
+            "scale": {
+              "x": 1,
+              "y": 1
+            },
+            "transform": {
+              "x": 0,
+              "y": -0.75
+            }
+          },
+          "render_index": 1000,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "audio-voice",
+      "type": "audio",
+      "name": "audio-voice",
+      "attribute": 0,
+      "segments": [
+        {
+          "id": "voice-clip-01",
+          "material_id": "voice-mat-01",
+          "target_timerange": {
+            "start": 0,
+            "duration": 4350000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4350000
+          },
+          "speed": 1,
+          "volume": 1,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "audio-sfx",
+      "type": "audio",
+      "name": "audio-sfx",
+      "attribute": 0,
+      "segments": [
+        {
+          "id": "sfx-clip-01",
+          "material_id": "sfx-mat-01",
+          "target_timerange": {
+            "start": 400000,
+            "duration": 300000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 300000
+          },
+          "speed": 1,
+          "volume": 0.8,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "audio-bgm",
+      "type": "audio",
+      "name": "audio-bgm",
+      "attribute": 0,
+      "segments": [
+        {
+          "id": "bgm-clip-01",
+          "material_id": "bgm-mat-01",
+          "target_timerange": {
+            "start": 0,
+            "duration": 4350000
+          },
+          "source_timerange": {
+            "start": 0,
+            "duration": 4350000
+          },
+          "speed": 1,
+          "volume": 0.25,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "materials": {
+    "videos": [
+      {
+        "id": "video-mat-01-REF-SH-01",
+        "type": "video",
+        "name": "shot-01.mp4",
+        "path": "assets/AW-DEMO-REF-001/shot-01.mp4",
+        "material_name": "REF-SH-01",
+        "duration": 1200000,
+        "width": 320,
+        "height": 180,
+        "has_audio": false
+      },
+      {
+        "id": "video-mat-02-REF-SH-02",
+        "type": "video",
+        "name": "shot-02.mp4",
+        "path": "assets/AW-DEMO-REF-001/shot-02.mp4",
+        "material_name": "REF-SH-02",
+        "duration": 850000,
+        "width": 320,
+        "height": 180,
+        "has_audio": false
+      },
+      {
+        "id": "video-mat-03-REF-SH-03",
+        "type": "video",
+        "name": "shot-03.mp4",
+        "path": "assets/AW-DEMO-REF-001/shot-03.mp4",
+        "material_name": "REF-SH-03",
+        "duration": 1400000,
+        "width": 320,
+        "height": 180,
+        "has_audio": false
+      },
+      {
+        "id": "video-mat-04-REF-SH-04",
+        "type": "video",
+        "name": "shot-04.mp4",
+        "path": "assets/AW-DEMO-REF-001/shot-04.mp4",
+        "material_name": "REF-SH-04",
+        "duration": 900000,
+        "width": 320,
+        "height": 180,
+        "has_audio": false
+      }
+    ],
+    "texts": [
+      {
+        "id": "text-mat-01",
+        "type": "text",
+        "name": "text-seg-01",
+        "content": "{\"text\":\"这是精修通道的结构化字幕轨道\",\"styles\":[{\"font_size\":6.5,\"font_id\":\"\",\"alignment\":1,\"line_spacing\":1,\"auto_wrap\":true}]}",
+        "font_size": 6.5,
+        "alignment": 1,
+        "line_spacing": 1,
+        "auto_wrap": true,
+        "text": "这是精修通道的结构化字幕轨道"
+      },
+      {
+        "id": "text-mat-02",
+        "type": "text",
+        "name": "text-seg-02",
+        "content": "{\"text\":\"Native subtitle track, editable\",\"styles\":[{\"font_size\":6.5,\"font_id\":\"\",\"alignment\":1,\"line_spacing\":1,\"auto_wrap\":true}]}",
+        "font_size": 6.5,
+        "alignment": 1,
+        "line_spacing": 1,
+        "auto_wrap": true,
+        "text": "Native subtitle track, editable"
+      },
+      {
+        "id": "text-mat-03",
+        "type": "text",
+        "name": "text-seg-03",
+        "content": "{\"text\":\"BGM 与 SFX 分轨独立\",\"styles\":[{\"font_size\":6.5,\"font_id\":\"\",\"alignment\":1,\"line_spacing\":1,\"auto_wrap\":true}]}",
+        "font_size": 6.5,
+        "alignment": 1,
+        "line_spacing": 1,
+        "auto_wrap": true,
+        "text": "BGM 与 SFX 分轨独立"
+      }
+    ],
+    "audios": [
+      {
+        "id": "voice-mat-01",
+        "type": "audio",
+        "name": "voice.m4a",
+        "path": "assets/AW-DEMO-REF-001/voice.m4a",
+        "duration": 4350000
+      },
+      {
+        "id": "sfx-mat-01",
+        "type": "audio",
+        "name": "sfx-hit.wav",
+        "path": "assets/AW-DEMO-REF-001/sfx-hit.wav",
+        "duration": 300000
+      },
+      {
+        "id": "bgm-mat-01",
+        "type": "audio",
+        "name": "bgm-loop.mp3",
+        "path": "assets/AW-DEMO-REF-001/bgm-loop.mp3",
+        "duration": 4350000
+      }
+    ]
+  },
+  "extra_info": {
+    "source": "armywan-os-v3",
+    "quest": "RQ-308",
+    "deliverable_id": "AW-DEMO-REF-001",
+    "structure_only": true,
+    "verification_status": "UNVERIFIED"
+  }
+}

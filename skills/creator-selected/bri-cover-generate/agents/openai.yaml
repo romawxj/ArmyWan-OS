@@ -1,0 +1,4 @@
+interface:
+  display_name: "bri-cover-generate"
+  short_description: "生成观点输出型（含知识型）或实操型四比例视频封面，未指定类型时先弹出单选题"
+  default_prompt: "使用 $bri-cover-generate 生成视频封面。知识型和观点输出型共用米白撕纸、黑字、朱红轮廓和红笔触。已指定类型就直接进入对应分支，新任务没指定就先弹出观点输出型和实操型的单选题。同一作品续做沿用已选类型。"

@@ -10,6 +10,7 @@ import {
 import { createManualWorkOrder, ManualIntakeError } from '../../packages/manual-delivery/index.mjs';
 import { createDshSettings, DshSettingsError } from './dsh-settings.mjs';
 import { createDeliverables, DeliverablesError } from './deliverables.mjs';
+import { createDraftStore, DraftError, normalizeIdea } from '../../packages/creative-drafts/index.mjs';
 
 const PORTAL_DIR = fileURLToPath(new URL('../../portal/', import.meta.url));
 const ROOT_DIR = path.resolve(PORTAL_DIR, '..');
@@ -20,6 +21,8 @@ const STATIC_FILES = new Map([
   ['/', { file: path.join(ROOT_DIR, 'index.html'), type: 'text/html; charset=utf-8' }],
   ['/index.html', { file: path.join(ROOT_DIR, 'index.html'), type: 'text/html; charset=utf-8' }],
   ['/portal/portal.css', { file: 'portal.css', type: 'text/css; charset=utf-8' }],
+  ['/portal/tokens.css', { file: 'tokens.css', type: 'text/css; charset=utf-8' }],
+  ['/portal/cover-subtitle.css', { file: path.join(ROOT_DIR, 'packages', 'design', 'cover-subtitle.css'), type: 'text/css; charset=utf-8' }],
   ['/portal/portal.js', { file: 'portal.js', type: 'text/javascript; charset=utf-8' }],
   ['/portal/favicon.svg', { file: 'favicon.svg', type: 'image/svg+xml' }],
   ['/portal/dsh.css', { file: 'dsh.css', type: 'text/css; charset=utf-8' }],
@@ -96,6 +99,7 @@ function isSameOriginWrite(req) {
   try {
     const parsed = new URL(origin);
     return parsed.protocol === 'http:' && parsed.host === req.headers.host
+      && parsed.username === '' && parsed.password === ''
       && LOOPBACK_HOSTS.has(parsed.hostname);
   } catch {
     return false;
@@ -173,6 +177,7 @@ export function createPortalServer({
   dshArchiveRoot = path.join(root, 'corps-archive'),
   dshInstallDir = undefined,
   deliverablesReader = undefined,
+  creativeDraftsDir = process.env.ARMYWAN_CREATIVE_DRAFT_DIR || path.join(root, 'var', 'creative-drafts'),
   orgRoot = undefined,
   worktreesRoot = undefined,
   now = () => new Date(),
@@ -186,6 +191,7 @@ export function createPortalServer({
   const repositoryInfo = repository ?? detectRepository(root, { detectGit });
   const dshSettings = createDshSettings({ dshHome, archiveRoot: dshArchiveRoot, dshInstallDir, now });
   const liveDeliverables = deliverablesReader ?? createDeliverables({ root, orgRoot, worktreesRoot, now });
+  const creativeDrafts = createDraftStore({ dir: creativeDraftsDir, now });
 
   const stateNow = () => collectPortalState({
     root, workOrdersDir, runtime: runtimeInfo, repository: repositoryInfo, now: now(),
@@ -237,6 +243,36 @@ export function createPortalServer({
         if (pathname === '/api/work-orders') {
           if (method !== 'POST') { sendJson(res, 405, { ok: false, error: { code: 'METHOD_NOT_ALLOWED', message: '仅支持 POST。' } }, { Allow: 'POST' }); return; }
           const body = requirePlainObject(await readJsonBody(req));
+          // RQ-311: the same existing write endpoint also drives the hero idea -> draft -> annotation -> v2 chain.
+          // No new write endpoint is added. A legacy {brief} body keeps its original work-order behavior.
+          const hasIdea = Object.prototype.hasOwnProperty.call(body, 'idea');
+          const hasDraftId = Object.prototype.hasOwnProperty.call(body, 'draft_id');
+          if (hasIdea || hasDraftId) {
+            const allowed = new Set(['idea', 'draft_id', 'base_version', 'annotation']);
+            if (Object.keys(body).some((key) => !allowed.has(key))) {
+              throw new PortalHttpError(400, 'INVALID_REQUEST', '创意草稿接口只接受 idea、draft_id、base_version、annotation 字段。');
+            }
+            if (hasDraftId) {
+              if (hasIdea) throw new PortalHttpError(400, 'INVALID_REQUEST', '标注修订只接受 draft_id、base_version、annotation。');
+              const revised = creativeDrafts.annotate({
+                draftId: body.draft_id,
+                baseVersion: body.base_version,
+                annotation: body.annotation,
+              });
+              sendJson(res, 200, { ok: true, draft: revised });
+              return;
+            }
+            if (body.draft_id !== undefined || body.base_version !== undefined || body.annotation !== undefined) {
+              throw new PortalHttpError(400, 'INVALID_REQUEST', '新建草稿只接受 idea；标注请传 draft_id、base_version、annotation。');
+            }
+            const idea = normalizeIdea(body.idea);
+            const preferences = readPreferences(root);
+            const composed = composeBrief(idea, preferences);
+            const order = createManualWorkOrder({ brief: composed, root: workOrdersDir, createdAt: now() });
+            const draft = creativeDrafts.createFromIdea({ idea, workOrderId: order.work_order_id });
+            sendJson(res, 201, { ok: true, draft, order: publicOrder(order) });
+            return;
+          }
           if (Object.keys(body).some((key) => key !== 'brief')) {
             throw new PortalHttpError(400, 'INVALID_REQUEST', '工作单接口只接受 brief 字段。');
           }
@@ -382,13 +418,17 @@ export function createPortalServer({
         sendJson(res, error.status ?? 400, { ok: false, error: { code: error.code, message: error.message } });
         return;
       }
+      if (error instanceof DraftError) {
+        sendJson(res, error.status ?? 400, { ok: false, error: { code: error.code, message: error.message, ...(error.details ? { details: error.details } : {}) } });
+        return;
+      }
       process.stderr.write(`[armywan-portal] ${error?.stack ?? error}\n`);
       sendJson(res, 500, { ok: false, error: { code: 'INTERNAL_ERROR', message: '本地服务发生未预期错误，请查看启动终端。' } });
     }
   });
 
   return {
-    server, host, port, root, workOrdersDir, csrfToken,
+    server, host, port, root, workOrdersDir, creativeDraftsDir, creativeDrafts, csrfToken,
     runtime: runtimeInfo, repository: repositoryInfo,
     dshSettings, deliverables: liveDeliverables,
   };

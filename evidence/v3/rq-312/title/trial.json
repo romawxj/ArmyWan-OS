@@ -1,0 +1,102 @@
+{
+  "slug": "title",
+  "skill": "hook-3s-script",
+  "workflow": "title",
+  "workflow_label": "标题",
+  "source_repo": "xianyu110/ecommerce-video-skills",
+  "upstream_path": "skills/hook-3s-script/SKILL.md",
+  "how": "按 hook-3s-script：8 种钩子类型各写 1 条，台词 ≤18 汉字、花字 ≤10 字、每条配画面、逐条合规自检、给 Top 3。纯文本流程，人工按技能步骤执行。",
+  "before_file": "evidence/v3/rq-312/title/before.md",
+  "after_file": "evidence/v3/rq-312/title/after.md",
+  "rework_before": 7,
+  "rework_after": 0,
+  "checks_before": [
+    {
+      "id": "count",
+      "label": "6–10 条钩子",
+      "passed": false,
+      "detail": "共 3 条"
+    },
+    {
+      "id": "types",
+      "label": "覆盖 ≥5 种钩子类型",
+      "passed": false,
+      "detail": "1 种"
+    },
+    {
+      "id": "len18",
+      "label": "每条台词 ≤18 个汉字",
+      "passed": false,
+      "detail": "超长：自夸"
+    },
+    {
+      "id": "visual",
+      "label": "每条都配画面",
+      "passed": false,
+      "detail": "缺画面：自夸、自夸"
+    },
+    {
+      "id": "huazi",
+      "label": "每条花字 ≤10 个汉字",
+      "passed": false,
+      "detail": "不合格：自夸、自夸、自夸"
+    },
+    {
+      "id": "compliance",
+      "label": "合规自检：已自检且无绝对化/无法证明说法",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "id": "top3",
+      "label": "给出推荐 Top 3",
+      "passed": false,
+      "detail": "推荐 1 条"
+    }
+  ],
+  "checks_after": [
+    {
+      "id": "count",
+      "label": "6–10 条钩子",
+      "passed": true,
+      "detail": "共 9 条"
+    },
+    {
+      "id": "types",
+      "label": "覆盖 ≥5 种钩子类型",
+      "passed": true,
+      "detail": "9 种"
+    },
+    {
+      "id": "len18",
+      "label": "每条台词 ≤18 个汉字",
+      "passed": true,
+      "detail": "全部达标"
+    },
+    {
+      "id": "visual",
+      "label": "每条都配画面",
+      "passed": true,
+      "detail": "全部达标"
+    },
+    {
+      "id": "huazi",
+      "label": "每条花字 ≤10 个汉字",
+      "passed": true,
+      "detail": "全部达标"
+    },
+    {
+      "id": "compliance",
+      "label": "合规自检：已自检且无绝对化/无法证明说法",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "top3",
+      "label": "给出推荐 Top 3",
+      "passed": true,
+      "detail": "推荐 3 条"
+    }
+  ],
+  "effective": true
+}

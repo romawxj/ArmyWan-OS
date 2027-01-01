@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/refine-archive-ledger.schema.json",
+  "title": "ArmyWan RQ-308 variant archive ledger (only dual-gate approved variants)",
+  "description": "Append-only archive ledger written by registerEditedVariant() in packages/refine/variants.mjs. A record exists only for a NEW variant id whose RQ-304 pre-compose AND post-render gates both concluded PASS or CONDITIONAL_PASS. FAIL variants get a return ticket + QA decision log entry and never enter this ledger.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "quest", "records"],
+  "properties": {
+    "schema": { "const": "armywan.refine-archive-ledger.v1" },
+    "quest": { "const": "RQ-308" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "quest", "variant_id", "parent_variant_id", "deliverable_id", "origin", "archived", "archived_at", "qa_report_id", "qa_conclusion", "qa_conditions", "variant_video_sha256", "variant_video_path", "frames_dir", "frames_extracted", "provenance", "policy"],
+        "properties": {
+          "schema": { "const": "armywan.refine-archive-record.v1" },
+          "quest": { "const": "RQ-308" },
+          "variant_id": { "type": "string", "minLength": 1 },
+          "parent_variant_id": { "type": "string", "minLength": 1 },
+          "deliverable_id": { "type": "string", "minLength": 1 },
+          "origin": { "enum": ["human_edit", "founder_refinement", "openfilm_refinement"] },
+          "archived": { "const": true },
+          "archived_at": { "type": "string", "minLength": 10 },
+          "qa_report_id": { "type": "string", "minLength": 1 },
+          "qa_conclusion": { "enum": ["PASS", "CONDITIONAL_PASS"] },
+          "qa_conditions": { "type": "array", "items": { "type": "string" } },
+          "variant_video_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "variant_video_path": { "type": "string", "minLength": 1 },
+          "frames_dir": { "type": ["string", "null"] },
+          "frames_extracted": { "type": "integer", "minimum": 5 },
+          "provenance": { "type": "object", "additionalProperties": true, "required": ["source", "edited_by", "edited_at"] },
+          "policy": { "type": "object", "additionalProperties": true }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "short-post",
+  "skill": "bri-chinese-typeset",
+  "workflow": "short_post",
+  "workflow_label": "短图文",
+  "source_repo": "bridge-wang/creator-skills",
+  "upstream_path": "skills/bri-chinese-typeset/SKILL.md",
+  "how": "按 bri-chinese-typeset：保留措辞与数字，只做中英文/数字间距、全角标点、单位空格、范围号～、组合加号两侧空格。纯文本流程，人工按技能规则排版。",
+  "before_file": "evidence/v3/rq-312/short_post/before.md",
+  "after_file": "evidence/v3/rq-312/short_post/after.md",
+  "rework_before": 5,
+  "rework_after": 0,
+  "checks_before": [
+    {
+      "id": "cjk_latin",
+      "label": "汉字与拉丁字母/数字边界补一个半角空格",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "id": "fullwidth",
+      "label": "中文语境用全角标点（无 ASCII , ! ? ;）",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "id": "unit",
+      "label": "数值与单位之间一个空格（8 GB / 3 天 / 25 °C）",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "id": "range",
+      "label": "范围号用全角波浪线～且两侧无空格",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "id": "plus",
+      "label": "组合加号两侧各留一个半角空格",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "id": "punct_space",
+      "label": "全角标点紧邻文字、前面不留多余空格",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "wording",
+      "label": "未改词、未改数字、未改结构（自动比对原文）",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "checks_after": [
+    {
+      "id": "cjk_latin",
+      "label": "汉字与拉丁字母/数字边界补一个半角空格",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "fullwidth",
+      "label": "中文语境用全角标点（无 ASCII , ! ? ;）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "unit",
+      "label": "数值与单位之间一个空格（8 GB / 3 天 / 25 °C）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "range",
+      "label": "范围号用全角波浪线～且两侧无空格",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "plus",
+      "label": "组合加号两侧各留一个半角空格",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "punct_space",
+      "label": "全角标点紧邻文字、前面不留多余空格",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "wording",
+      "label": "未改词、未改数字、未改结构（自动比对原文）",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "effective": true
+}

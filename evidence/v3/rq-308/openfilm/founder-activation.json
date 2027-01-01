@@ -1,0 +1,8 @@
+{
+  "schema": "armywan.openfilm-activation-ledger.v1",
+  "quest": "RQ-308",
+  "status": "GATED_OFF",
+  "founder_enabled": false,
+  "records": [],
+  "note": "OpenFilm is registered with a pinned upstream commit but stays gated off. The founder must explicitly enable it (policy openfilm.founder_enabled=true plus a matching founder activation record) for a refinement session."
+}

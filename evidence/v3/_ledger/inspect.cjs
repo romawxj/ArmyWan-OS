@@ -1,0 +1,14 @@
+const fs = require('fs');
+const j = JSON.parse(fs.readFileSync('evidence/v3/rq-310/drill-report.json', 'utf8'));
+console.log('top keys', Object.keys(j));
+console.log('trial_summary', JSON.stringify(j.trial_summary, null, 1).slice(0, 4000));
+console.log('role keys', Object.keys(j.roles[0]));
+console.log('roles', JSON.stringify(j.roles.map(r => ({ role: r.role, summary: r.trial_summary || r.trial || r.trials || r.aggregate || null })), null, 1).slice(0, 2500));
+const s = JSON.parse(fs.readFileSync('evidence/v3/rq-305/drill-result.json', 'utf8'));
+console.log('305 keys', Object.keys(s), 'verdict', s.verdict, 'counts', JSON.stringify(s.counts || s.summary));
+const d = JSON.parse(fs.readFileSync('evidence/v3/rq-303/drill-report.json', 'utf8'));
+console.log('303 keys', Object.keys(d), 'verdict', d.verdict, 'elapsed', d.elapsed_ms, 'checks', d.checks && d.checks.length);
+const r = JSON.parse(fs.readFileSync('evidence/v3/rq-303/recovery/recovery-report.json', 'utf8'));
+console.log('303 recovery keys', Object.keys(r), 'ok', r.ok, 'elapsed', r.elapsed_ms, 'checks', (r.checks || []).length);
+const p = JSON.parse(fs.readFileSync('evidence/v3/rq-311/portal-drill.json', 'utf8'));
+console.log('311 keys', Object.keys(p), 'elapsed_ms', p.elapsed_ms, 'verdict', p.verdict || p.status, 'checks', JSON.stringify(p.checks || p.summary || null).slice(0, 800));

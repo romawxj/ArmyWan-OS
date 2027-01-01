@@ -1,0 +1,33 @@
+{
+  "schema": "armywan.render-job.v1",
+  "run_id": "run-paid-002",
+  "title": "Ink Press 发布主片 · 第二版",
+  "requester": "producer",
+  "date": "2027-01-01",
+  "items": [
+    {
+      "id": "hero",
+      "capability": "video.render",
+      "quantity": 6,
+      "provider": "happywan.video",
+      "skip_free_reason": "本地渲染缺少三维运镜与体积光，主镜头需付费模型生成 6 秒"
+    },
+    {
+      "id": "cover",
+      "capability": "image.generate",
+      "quantity": 2,
+      "provider": "qwen.image",
+      "skip_free_reason": "封面要付费模型的中文标题排版，本地方案无此版式"
+    },
+    {
+      "id": "voice",
+      "capability": "voiceover",
+      "quantity": 30
+    },
+    {
+      "id": "export",
+      "capability": "compose.export",
+      "quantity": 30
+    }
+  ]
+}

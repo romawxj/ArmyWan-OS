@@ -1,0 +1,12 @@
+[workforce-drill] RQ-310 start generated_at=2027-01-01T02:55:25.070Z
+[workforce-drill] step=profiles status=PASS elapsed_ms=43.806
+[workforce-drill] step=trials status=PASS elapsed_ms=51.323
+[workforce-drill] step=assigned_roles status=PASS elapsed_ms=68.43
+[workforce-drill] step=advisor_gating status=PASS elapsed_ms=7.167
+[workforce-drill] profiles count=7 required=7
+[workforce-drill] trials records=210 per_role=30 kind=SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING synthetic=true real_provider_billing=false
+[workforce-drill] assigned_roles errors=0 display_available=0
+[workforce-drill] advisor_gating passed=17/17 default=off
+[workforce-drill] release production_release=false models_released=false production_available_roles=[]
+[workforce-drill] RESULT PASS elapsed_ms=223.809 records=210 artifacts=11
+[workforce-drill] report=evidence/v3/rq-310/drill-report.json

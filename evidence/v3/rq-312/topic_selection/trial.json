@@ -1,0 +1,90 @@
+{
+  "slug": "topic-selection",
+  "skill": "viral-remake",
+  "workflow": "topic_selection",
+  "workflow_label": "选题",
+  "source_repo": "xianyu110/ecommerce-video-skills",
+  "upstream_path": "skills/viral-remake/SKILL.md",
+  "how": "按 viral-remake：8 维拆解 → 5-beat → 3 个复刻角度（保守同构/同构换钩子/同构换证明）→ 映射到自家商品。纯文本流程，人工按技能步骤逐步执行。",
+  "before_file": "evidence/v3/rq-312/topic_selection/before.md",
+  "after_file": "evidence/v3/rq-312/topic_selection/after.md",
+  "rework_before": 6,
+  "rework_after": 0,
+  "checks_before": [
+    {
+      "id": "dims8",
+      "label": "8 维拆解齐全（钩子/前3秒画面/节拍/情绪/花字节奏/证明/CTA/可复用）",
+      "passed": false,
+      "detail": "有内容维度 3/8"
+    },
+    {
+      "id": "beats5",
+      "label": "5-beat 节拍齐全（Hook→Problem→Solution→Proof→CTA）",
+      "passed": false,
+      "detail": "命中 2/5"
+    },
+    {
+      "id": "angles3",
+      "label": "给出 3 个复刻角度且各自映射到目标商品",
+      "passed": false,
+      "detail": "角度 1 个，带映射 0 个"
+    },
+    {
+      "id": "reuse",
+      "label": "标注可复用与不可复用",
+      "passed": false,
+      "detail": "全部可复用"
+    },
+    {
+      "id": "abs",
+      "label": "无绝对化/无法证明说法",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "id": "original",
+      "label": "不照抄原片台词/画面（照抄行数 = 0）",
+      "passed": false,
+      "detail": "照抄行数 1"
+    }
+  ],
+  "checks_after": [
+    {
+      "id": "dims8",
+      "label": "8 维拆解齐全（钩子/前3秒画面/节拍/情绪/花字节奏/证明/CTA/可复用）",
+      "passed": true,
+      "detail": "有内容维度 8/8"
+    },
+    {
+      "id": "beats5",
+      "label": "5-beat 节拍齐全（Hook→Problem→Solution→Proof→CTA）",
+      "passed": true,
+      "detail": "命中 5/5"
+    },
+    {
+      "id": "angles3",
+      "label": "给出 3 个复刻角度且各自映射到目标商品",
+      "passed": true,
+      "detail": "角度 3 个，带映射 3 个"
+    },
+    {
+      "id": "reuse",
+      "label": "标注可复用与不可复用",
+      "passed": true,
+      "detail": "可复用：节拍结构、钩子类型、证明方式；不可复用：原片台词、原片画面、原片 BGM、博主个人经历"
+    },
+    {
+      "id": "abs",
+      "label": "无绝对化/无法证明说法",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "original",
+      "label": "不照抄原片台词/画面（照抄行数 = 0）",
+      "passed": true,
+      "detail": "照抄行数 0"
+    }
+  ],
+  "effective": true
+}

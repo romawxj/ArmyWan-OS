@@ -1,0 +1,650 @@
+{
+  "schema": "armywan.shot-template.v1",
+  "template": {
+    "id": "ink-press",
+    "name": "Ink Press",
+    "style": "纸墨晨读风产品宣传片",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "total_frames": 1085,
+    "total_seconds": 36.2,
+    "sound": "SFX-only（无 BGM）",
+    "source": "skills/pipelines/shot-library/template/TEMPLATE.md",
+    "hold_budget": "字标落定后 hold ≥ 1s（30f）；批量动效收尾 ≥ 0.5s（15f）；开场主体动作 ≥ 3s；全片两处 wordmark hold ≥ 1s",
+    "invariants": [
+      "只换素材、文案、坐标；不改缓动曲线、时长配比、hold 帧预算与 SFX 钉帧结构",
+      "文字在推近后必须锐利：2x 纹理 + CSS zoom，特写镜头另做 4x 裁切",
+      "飞入的元素必须落进真实槽位，不允许悬空后凭空消失",
+      "一种动效手法全片只当一次主角",
+      "SFX 用电影系词汇；结尾按 riser → impact → sparkle 钉帧",
+      "确定性渲染：禁止 Math.random / Date.now 参与画面"
+    ]
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "start_frame": 0,
+      "end_frame": 220,
+      "seconds": 7.3,
+      "scene": "live/SceneOpen.tsx",
+      "phase": "品牌开场",
+      "cards": [
+        "brand-ink-open",
+        "spotlight-hero-card"
+      ],
+      "note": "墨线描画 + 字标压印开场 → dashboard 全景 → 聚光主角卡",
+      "card_refs": [
+        {
+          "card": "brand-ink-open",
+          "file": "skills/pipelines/shot-library/shots/opening/brand-ink-open.md",
+          "style_key": "brand-ink-open",
+          "sample_url": "./media/brand-ink-open.mp4?v=1790980736778",
+          "energy": {
+            "raw": "低（起步位，为后续镜头留爬升空间）",
+            "level": "low",
+            "score": 0.2,
+            "qualifier": "（起步位，为后续镜头留爬升空间）"
+          }
+        },
+        {
+          "card": "spotlight-hero-card",
+          "file": "skills/pipelines/shot-library/shots/opening/spotlight-hero-card.md",
+          "style_key": "spotlight-hero-card",
+          "sample_url": "./media/spotlight-hero-card.mp4?v=1790980736873",
+          "energy": {
+            "raw": "中（质感最高的一镜，节奏慢而稳）",
+            "level": "mid",
+            "score": 0.55,
+            "qualifier": "（质感最高的一镜，节奏慢而稳）"
+          }
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "start_frame": 220,
+      "end_frame": 275,
+      "seconds": 1.8,
+      "scene": "PaperTitleCard",
+      "phase": "字卡①",
+      "cards": [
+        "paper-title-card"
+      ],
+      "note": "字卡呼吸位 ①",
+      "card_refs": [
+        {
+          "card": "paper-title-card",
+          "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+          "style_key": "paper-title-card",
+          "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+          "energy": {
+            "raw": "低（呼吸位，隔开两段高能镜头）",
+            "level": "low",
+            "score": 0.2,
+            "qualifier": "（呼吸位，隔开两段高能镜头）"
+          }
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "start_frame": 275,
+      "end_frame": 465,
+      "seconds": 6.3,
+      "scene": "live/SceneFlyIn.tsx",
+      "phase": "功能阵列",
+      "cards": [
+        "deck-deal-flyin",
+        "type-and-filter"
+      ],
+      "note": "牌堆特写环绕 → 发牌飞入网格 → 滚动 → 搜索打字 → 筛选 → 点击推近",
+      "card_refs": [
+        {
+          "card": "deck-deal-flyin",
+          "file": "skills/pipelines/shot-library/shots/ui-entrance/deck-deal-flyin.md",
+          "style_key": "deck-deal-flyin",
+          "sample_url": "./media/deck-deal-flyin.mp4?v=1790980736797",
+          "energy": {
+            "raw": "高（节奏爬升段主力，不放开场第一镜）",
+            "level": "high",
+            "score": 0.9,
+            "qualifier": "（节奏爬升段主力，不放开场第一镜）"
+          }
+        },
+        {
+          "card": "type-and-filter",
+          "file": "skills/pipelines/shot-library/shots/interaction/type-and-filter.md",
+          "style_key": "type-and-filter",
+          "sample_url": "./media/type-and-filter.mp4?v=1790980736894",
+          "energy": {
+            "raw": "中（发牌高能段之后的从容一拍）",
+            "level": "mid",
+            "score": 0.55,
+            "qualifier": "（发牌高能段之后的从容一拍）"
+          }
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "start_frame": 465,
+      "end_frame": 565,
+      "seconds": 3.3,
+      "scene": "live/SceneDetail.tsx",
+      "phase": "细节特写",
+      "cards": [
+        "row-embed"
+      ],
+      "note": "详情页宏观特写：行元素逐条嵌入",
+      "card_refs": [
+        {
+          "card": "row-embed",
+          "file": "skills/pipelines/shot-library/shots/ui-entrance/row-embed.md",
+          "style_key": "row-embed",
+          "sample_url": "./media/row-embed.mp4?v=1790980736857",
+          "energy": {
+            "raw": "中",
+            "level": "mid",
+            "score": 0.55,
+            "qualifier": ""
+          }
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "start_frame": 565,
+      "end_frame": 620,
+      "seconds": 1.8,
+      "scene": "PaperTitleCard",
+      "phase": "字卡②",
+      "cards": [
+        "paper-title-card"
+      ],
+      "note": "字卡呼吸位 ②",
+      "card_refs": [
+        {
+          "card": "paper-title-card",
+          "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+          "style_key": "paper-title-card",
+          "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+          "energy": {
+            "raw": "低（呼吸位，隔开两段高能镜头）",
+            "level": "low",
+            "score": 0.2,
+            "qualifier": "（呼吸位，隔开两段高能镜头）"
+          }
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "start_frame": 620,
+      "end_frame": 725,
+      "seconds": 3.5,
+      "scene": "live/ScenePapers.tsx",
+      "phase": "证据阵列",
+      "cards": [
+        "list-stack-press"
+      ],
+      "note": "论文雷达列表堆叠压入 + 计数器",
+      "card_refs": [
+        {
+          "card": "list-stack-press",
+          "file": "skills/pipelines/shot-library/shots/ui-entrance/list-stack-press.md",
+          "style_key": "list-stack-press",
+          "sample_url": "./media/list-stack-press.mp4?v=1790980736829",
+          "energy": {
+            "raw": "中",
+            "level": "mid",
+            "score": 0.55,
+            "qualifier": ""
+          }
+        }
+      ]
+    },
+    {
+      "block": 7,
+      "start_frame": 725,
+      "end_frame": 775,
+      "seconds": 1.8,
+      "scene": "PaperTitleCard",
+      "phase": "字卡③",
+      "cards": [
+        "paper-title-card"
+      ],
+      "note": "字卡呼吸位 ③",
+      "card_refs": [
+        {
+          "card": "paper-title-card",
+          "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+          "style_key": "paper-title-card",
+          "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+          "energy": {
+            "raw": "低（呼吸位，隔开两段高能镜头）",
+            "level": "low",
+            "score": 0.2,
+            "qualifier": "（呼吸位，隔开两段高能镜头）"
+          }
+        }
+      ]
+    },
+    {
+      "block": 8,
+      "start_frame": 775,
+      "end_frame": 885,
+      "seconds": 3.7,
+      "scene": "live/SceneWbr.tsx",
+      "phase": "功能叙事",
+      "cards": [
+        "document-typewriter-reveal"
+      ],
+      "note": "周报\"自己写自己\"打字机 + 历史周报 pop",
+      "card_refs": [
+        {
+          "card": "document-typewriter-reveal",
+          "file": "skills/pipelines/shot-library/shots/typography/document-typewriter-reveal.md",
+          "style_key": "document-typewriter-reveal",
+          "sample_url": "./media/document-typewriter-reveal.mp4?v=1790980736800",
+          "energy": {
+            "raw": "低中（信息密度最高，节奏放稳让观众读字）",
+            "level": "mid_low",
+            "score": 0.35,
+            "qualifier": "（信息密度最高，节奏放稳让观众读字）"
+          }
+        }
+      ]
+    },
+    {
+      "block": 9,
+      "start_frame": 885,
+      "end_frame": 940,
+      "seconds": 1.8,
+      "scene": "PaperTitleCard",
+      "phase": "字卡④",
+      "cards": [
+        "paper-title-card"
+      ],
+      "note": "字卡呼吸位 ④",
+      "card_refs": [
+        {
+          "card": "paper-title-card",
+          "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+          "style_key": "paper-title-card",
+          "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+          "energy": {
+            "raw": "低（呼吸位，隔开两段高能镜头）",
+            "level": "low",
+            "score": 0.2,
+            "qualifier": "（呼吸位，隔开两段高能镜头）"
+          }
+        }
+      ]
+    },
+    {
+      "block": 10,
+      "start_frame": 940,
+      "end_frame": 1085,
+      "seconds": 4.8,
+      "scene": "live/SceneOutroLive.tsx",
+      "phase": "结尾峰值",
+      "cards": [
+        "outro-group-photo-launch"
+      ],
+      "note": "虚焦 → 元素合影组装 → 铅印字标砸落 → 1s hold",
+      "card_refs": [
+        {
+          "card": "outro-group-photo-launch",
+          "file": "skills/pipelines/shot-library/shots/outro/outro-group-photo-launch.md",
+          "style_key": "outro-group-photo-launch",
+          "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839",
+          "energy": {
+            "raw": "峰值（全片最高点）",
+            "level": "peak",
+            "score": 1,
+            "qualifier": "（全片最高点）"
+          }
+        }
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "slot": 1,
+      "block": 1,
+      "order": 1,
+      "card": "brand-ink-open",
+      "start_frame": 0,
+      "end_frame": 220,
+      "seconds": 7.3,
+      "scene": "live/SceneOpen.tsx",
+      "phase": "品牌开场",
+      "shared_block": true,
+      "content_types": [
+        "hook-open"
+      ],
+      "note": "墨线描画 + 字标压印开场 → dashboard 全景 → 聚光主角卡",
+      "category": "opening",
+      "file": "skills/pipelines/shot-library/shots/opening/brand-ink-open.md",
+      "style_key": "brand-ink-open",
+      "sample_url": "./media/brand-ink-open.mp4?v=1790980736778",
+      "energy": {
+        "raw": "低（起步位，为后续镜头留爬升空间）",
+        "level": "low",
+        "score": 0.2,
+        "qualifier": "（起步位，为后续镜头留爬升空间）"
+      }
+    },
+    {
+      "slot": 2,
+      "block": 1,
+      "order": 2,
+      "card": "spotlight-hero-card",
+      "start_frame": 0,
+      "end_frame": 220,
+      "seconds": 7.3,
+      "scene": "live/SceneOpen.tsx",
+      "phase": "品牌开场",
+      "shared_block": true,
+      "content_types": [
+        "product-hero"
+      ],
+      "note": "墨线描画 + 字标压印开场 → dashboard 全景 → 聚光主角卡",
+      "category": "opening",
+      "file": "skills/pipelines/shot-library/shots/opening/spotlight-hero-card.md",
+      "style_key": "spotlight-hero-card",
+      "sample_url": "./media/spotlight-hero-card.mp4?v=1790980736873",
+      "energy": {
+        "raw": "中（质感最高的一镜，节奏慢而稳）",
+        "level": "mid",
+        "score": 0.55,
+        "qualifier": "（质感最高的一镜，节奏慢而稳）"
+      }
+    },
+    {
+      "slot": 3,
+      "block": 2,
+      "order": 1,
+      "card": "paper-title-card",
+      "start_frame": 220,
+      "end_frame": 275,
+      "seconds": 1.8,
+      "scene": "PaperTitleCard",
+      "phase": "字卡①",
+      "shared_block": false,
+      "content_types": [
+        "selling-point-caption"
+      ],
+      "note": "字卡呼吸位 ①",
+      "category": "typography",
+      "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+      "style_key": "paper-title-card",
+      "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+      "energy": {
+        "raw": "低（呼吸位，隔开两段高能镜头）",
+        "level": "low",
+        "score": 0.2,
+        "qualifier": "（呼吸位，隔开两段高能镜头）"
+      }
+    },
+    {
+      "slot": 4,
+      "block": 3,
+      "order": 1,
+      "card": "deck-deal-flyin",
+      "start_frame": 275,
+      "end_frame": 465,
+      "seconds": 6.3,
+      "scene": "live/SceneFlyIn.tsx",
+      "phase": "功能阵列",
+      "shared_block": true,
+      "content_types": [
+        "feature-list"
+      ],
+      "note": "牌堆特写环绕 → 发牌飞入网格 → 滚动 → 搜索打字 → 筛选 → 点击推近",
+      "category": "ui-entrance",
+      "file": "skills/pipelines/shot-library/shots/ui-entrance/deck-deal-flyin.md",
+      "style_key": "deck-deal-flyin",
+      "sample_url": "./media/deck-deal-flyin.mp4?v=1790980736797",
+      "energy": {
+        "raw": "高（节奏爬升段主力，不放开场第一镜）",
+        "level": "high",
+        "score": 0.9,
+        "qualifier": "（节奏爬升段主力，不放开场第一镜）"
+      }
+    },
+    {
+      "slot": 5,
+      "block": 3,
+      "order": 2,
+      "card": "type-and-filter",
+      "start_frame": 275,
+      "end_frame": 465,
+      "seconds": 6.3,
+      "scene": "live/SceneFlyIn.tsx",
+      "phase": "功能阵列",
+      "shared_block": true,
+      "content_types": [
+        "feature-demo"
+      ],
+      "note": "牌堆特写环绕 → 发牌飞入网格 → 滚动 → 搜索打字 → 筛选 → 点击推近",
+      "category": "interaction",
+      "file": "skills/pipelines/shot-library/shots/interaction/type-and-filter.md",
+      "style_key": "type-and-filter",
+      "sample_url": "./media/type-and-filter.mp4?v=1790980736894",
+      "energy": {
+        "raw": "中（发牌高能段之后的从容一拍）",
+        "level": "mid",
+        "score": 0.55,
+        "qualifier": "（发牌高能段之后的从容一拍）"
+      }
+    },
+    {
+      "slot": 6,
+      "block": 4,
+      "order": 1,
+      "card": "row-embed",
+      "start_frame": 465,
+      "end_frame": 565,
+      "seconds": 3.3,
+      "scene": "live/SceneDetail.tsx",
+      "phase": "细节特写",
+      "shared_block": false,
+      "content_types": [
+        "feature-detail",
+        "feature-demo"
+      ],
+      "note": "详情页宏观特写：行元素逐条嵌入",
+      "category": "ui-entrance",
+      "file": "skills/pipelines/shot-library/shots/ui-entrance/row-embed.md",
+      "style_key": "row-embed",
+      "sample_url": "./media/row-embed.mp4?v=1790980736857",
+      "energy": {
+        "raw": "中",
+        "level": "mid",
+        "score": 0.55,
+        "qualifier": ""
+      }
+    },
+    {
+      "slot": 7,
+      "block": 5,
+      "order": 1,
+      "card": "paper-title-card",
+      "start_frame": 565,
+      "end_frame": 620,
+      "seconds": 1.8,
+      "scene": "PaperTitleCard",
+      "phase": "字卡②",
+      "shared_block": false,
+      "content_types": [
+        "selling-point-caption"
+      ],
+      "note": "字卡呼吸位 ②",
+      "category": "typography",
+      "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+      "style_key": "paper-title-card",
+      "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+      "energy": {
+        "raw": "低（呼吸位，隔开两段高能镜头）",
+        "level": "low",
+        "score": 0.2,
+        "qualifier": "（呼吸位，隔开两段高能镜头）"
+      }
+    },
+    {
+      "slot": 8,
+      "block": 6,
+      "order": 1,
+      "card": "list-stack-press",
+      "start_frame": 620,
+      "end_frame": 725,
+      "seconds": 3.5,
+      "scene": "live/ScenePapers.tsx",
+      "phase": "证据阵列",
+      "shared_block": false,
+      "content_types": [
+        "feature-list",
+        "social-proof"
+      ],
+      "note": "论文雷达列表堆叠压入 + 计数器",
+      "category": "ui-entrance",
+      "file": "skills/pipelines/shot-library/shots/ui-entrance/list-stack-press.md",
+      "style_key": "list-stack-press",
+      "sample_url": "./media/list-stack-press.mp4?v=1790980736829",
+      "energy": {
+        "raw": "中",
+        "level": "mid",
+        "score": 0.55,
+        "qualifier": ""
+      }
+    },
+    {
+      "slot": 9,
+      "block": 7,
+      "order": 1,
+      "card": "paper-title-card",
+      "start_frame": 725,
+      "end_frame": 775,
+      "seconds": 1.8,
+      "scene": "PaperTitleCard",
+      "phase": "字卡③",
+      "shared_block": false,
+      "content_types": [
+        "selling-point-caption"
+      ],
+      "note": "字卡呼吸位 ③",
+      "category": "typography",
+      "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+      "style_key": "paper-title-card",
+      "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+      "energy": {
+        "raw": "低（呼吸位，隔开两段高能镜头）",
+        "level": "low",
+        "score": 0.2,
+        "qualifier": "（呼吸位，隔开两段高能镜头）"
+      }
+    },
+    {
+      "slot": 10,
+      "block": 8,
+      "order": 1,
+      "card": "document-typewriter-reveal",
+      "start_frame": 775,
+      "end_frame": 885,
+      "seconds": 3.7,
+      "scene": "live/SceneWbr.tsx",
+      "phase": "功能叙事",
+      "shared_block": false,
+      "content_types": [
+        "feature-demo",
+        "social-proof"
+      ],
+      "note": "周报\"自己写自己\"打字机 + 历史周报 pop",
+      "category": "typography",
+      "file": "skills/pipelines/shot-library/shots/typography/document-typewriter-reveal.md",
+      "style_key": "document-typewriter-reveal",
+      "sample_url": "./media/document-typewriter-reveal.mp4?v=1790980736800",
+      "energy": {
+        "raw": "低中（信息密度最高，节奏放稳让观众读字）",
+        "level": "mid_low",
+        "score": 0.35,
+        "qualifier": "（信息密度最高，节奏放稳让观众读字）"
+      }
+    },
+    {
+      "slot": 11,
+      "block": 9,
+      "order": 1,
+      "card": "paper-title-card",
+      "start_frame": 885,
+      "end_frame": 940,
+      "seconds": 1.8,
+      "scene": "PaperTitleCard",
+      "phase": "字卡④",
+      "shared_block": false,
+      "content_types": [
+        "selling-point-caption"
+      ],
+      "note": "字卡呼吸位 ④",
+      "category": "typography",
+      "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
+      "style_key": "paper-title-card",
+      "sample_url": "./media/paper-title-card.mp4?v=1790980736845",
+      "energy": {
+        "raw": "低（呼吸位，隔开两段高能镜头）",
+        "level": "low",
+        "score": 0.2,
+        "qualifier": "（呼吸位，隔开两段高能镜头）"
+      }
+    },
+    {
+      "slot": 12,
+      "block": 10,
+      "order": 1,
+      "card": "outro-group-photo-launch",
+      "start_frame": 940,
+      "end_frame": 1085,
+      "seconds": 4.8,
+      "scene": "live/SceneOutroLive.tsx",
+      "phase": "结尾峰值",
+      "shared_block": false,
+      "content_types": [
+        "ending-cta"
+      ],
+      "note": "虚焦 → 元素合影组装 → 铅印字标砸落 → 1s hold",
+      "category": "outro",
+      "file": "skills/pipelines/shot-library/shots/outro/outro-group-photo-launch.md",
+      "style_key": "outro-group-photo-launch",
+      "sample_url": "./media/outro-group-photo-launch.mp4?v=1790980736839",
+      "energy": {
+        "raw": "峰值（全片最高点）",
+        "level": "peak",
+        "score": 1,
+        "qualifier": "（全片最高点）"
+      }
+    }
+  ],
+  "unique_cards": [
+    "brand-ink-open",
+    "spotlight-hero-card",
+    "paper-title-card",
+    "deck-deal-flyin",
+    "type-and-filter",
+    "row-embed",
+    "list-stack-press",
+    "document-typewriter-reveal",
+    "outro-group-photo-launch"
+  ],
+  "slot_count": 12,
+  "block_count": 10,
+  "storyboard_slots": [
+    1,
+    2,
+    3,
+    4,
+    8,
+    12
+  ]
+}

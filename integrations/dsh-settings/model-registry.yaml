@@ -11,6 +11,170 @@ authority:
 role_assignments:
   primary-planner: deepseek-v4.1-flash-1214
   internal-test: deepseek-v4.1-flash-1214
+# RQ-310: workforce role -> model bindings. These are additive to the baseline
+# role_assignments above; they do not release any model. Every entry is staging-only
+# (production_available: false) and is backed by local deterministic synthetic trials
+# under evidence/v3/rq-310/. "model: null" means no model is assigned/available.
+assigned_roles:
+  steward:
+    title: "大管家（创始人办公室）"
+    profile: roles/profiles/steward.md
+    modality: text_reasoning
+    difficulty: strong
+    model: deepseek-v4.1-flash-1214
+    required_capabilities: [text, tool_call, structured_output]
+    routing:
+      strategy: single_strong_model
+    constraints: [does_not_edit_deliverables, cannot_self_release, qa_gate_cannot_be_skipped, budget_gate_before_start, report_plan_and_cost]
+    advisor_default: "off"
+    trial_evidence: evidence/v3/rq-310/trials/steward.json
+    trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
+    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    production_available: false
+  engineer:
+    title: "工程师（代码与代码记忆）"
+    profile: roles/profiles/engineer.md
+    modality: text_reasoning
+    difficulty: strong
+    model: deepseek-v4.1-flash-1214
+    required_capabilities: [text, tool_call, structured_output]
+    routing:
+      strategy: single_strong_model
+    constraints: [never_self_review_or_self_approve, graph_first_before_full_read, tests_required_with_change, registry_and_index_updates_required, no_destructive_git]
+    advisor_default: "off"
+    trial_evidence: evidence/v3/rq-310/trials/engineer.json
+    trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
+    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    production_available: false
+  researcher:
+    title: "研究员（带来源情报）"
+    profile: roles/profiles/researcher.md
+    modality: text_reasoning
+    difficulty: mid
+    model: deepseek-v4.1-flash-1214
+    required_capabilities: [text, structured_output]
+    routing:
+      strategy: cheap_first_escalate_on_failure
+      long_context: true
+      context_window_tier: long
+      cheap_extraction:
+        target_tier: cheap
+        model: null
+        status: UNVALIDATED
+        available: false
+        escalate_on: [schema_invalid, citation_missing, low_confidence]
+      synthesis:
+        target_tier: strong
+        model: deepseek-v4.1-flash-1214
+      note: "Long-context research is routed at the mid tier; batch extraction labels prefer a cheap tier but none is validated yet (model null), so failures escalate to the strong synthesis tier. The only validated staging text model is that escalation/synthesis model; its context window is not separately capability-verified in the registry."
+    constraints: [source_registry_with_sha256_required, no_conclusion_without_source_or_hypothesis, cheap_first_then_escalate_on_failure, hypothesis_must_be_labeled]
+    advisor_default: "off"
+    trial_evidence: evidence/v3/rq-310/trials/researcher.json
+    trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
+    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    production_available: false
+  screenwriter:
+    title: "编剧（短内容叙事）"
+    profile: roles/profiles/screenwriter.md
+    modality: text_reasoning
+    difficulty: mid
+    model: deepseek-v4.1-flash-1214
+    required_capabilities: [text, structured_output]
+    routing:
+      strategy: single_mid_model
+    constraints: [fact_sentences_must_bind_source_id, no_invented_facts, deliverable_requires_example_storyboard, hypothesis_must_be_labeled]
+    advisor_default: "off"
+    trial_evidence: evidence/v3/rq-310/trials/screenwriter.json
+    trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
+    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    production_available: false
+  producer:
+    title: "制片（媒体执行）"
+    profile: roles/profiles/producer.md
+    modality: media
+    difficulty: media_specialist
+    model: happywan
+    allowed_categories: [video]
+    required_capabilities: [video_generation]
+    disallowed_capabilities: [function_calling, structured_output]
+    routing:
+      strategy: local_free_first_then_budget_gated_paid
+      local_free_channels: [local_image_render, local_tts, local_compositing, local_render, existing_assets, free_stock]
+      paid_video_model: happywan
+      unvalidated_media_gaps:
+        - modality: image_generation
+          model: null
+          status: UNVALIDATED
+          available: false
+        - modality: speech_generation
+          model: null
+          status: UNVALIDATED
+          available: false
+      note: "HappyWan is validated for video generation only (staging 480P/5s); planner/judge roles must never route to it. No image or speech model is validated."
+    planning_allowed: false
+    review_allowed: false
+    judging_allowed: false
+    budget_gate_required_for_paid: true
+    cost_status: NOT_CONFIRMED
+    constraints: [media_only_never_planning, media_only_never_judging, media_only_never_reviewing, local_free_first, budget_gate_required_for_paid, paid_render_above_cap_requires_founder_approval]
+    advisor_default: "off"
+    trial_evidence: evidence/v3/rq-310/trials/producer.json
+    trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
+    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    production_available: false
+  qa:
+    title: "质检（双闸门评审）"
+    profile: roles/profiles/qa.md
+    modality: hybrid_deterministic_text
+    difficulty: deterministic_first
+    model: deepseek-v4.1-flash-1214
+    required_capabilities: [text, structured_output]
+    deterministic_first: true
+    deterministic_checks: [ffprobe, frame_sampling, audio_loudness, subtitle_coverage, schema_validation]
+    routing:
+      strategy: deterministic_checks_then_independent_text_judge
+      text_final_judge_model: deepseek-v4.1-flash-1214
+      judge_must_be_independent_from_maker: true
+    constraints: [judge_only_never_edit, deterministic_checks_before_text_judging, verdicts_pass_conditional_pass_fail, fail_must_name_rework_stage, conditional_pass_triggers_advisor_not_release]
+    advisor_default: "off"
+    trial_evidence: evidence/v3/rq-310/trials/qa.json
+    trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
+    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    production_available: false
+  accountant:
+    title: "会计（预算门与台账）"
+    profile: roles/profiles/accountant.md
+    modality: text_reasoning
+    difficulty: strong
+    model: deepseek-v4.1-flash-1214
+    required_capabilities: [text, structured_output]
+    routing:
+      strategy: single_strong_model
+    constraints: [approver_not_executor, budget_gate_before_paid_call, idempotent_ledger_no_duplicate_charge, no_real_payment_execution, synthetic_ledgers_must_be_labeled]
+    advisor_default: "off"
+    trial_evidence: evidence/v3/rq-310/trials/accountant.json
+    trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
+    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    production_available: false
+assigned_roles_policy:
+  schema: armywan.assigned-roles-policy.v1
+  status: STAGING_ASSIGNMENTS_NOT_RELEASED
+  assigned_at: "2027-01-01"
+  source: "RQ-310 workforce model bindings"
+  dimensions: [difficulty, modality]
+  difficulty_tiers: [strong, mid, media_specialist, deterministic_first]
+  availability_rule: "A role is shown as available only if its bound model exists, runtime_verified=true, status contains no UNVALIDATED token, and production_available=true. Every current role is staging-only with production_available=false, so no role is production-available."
+  unvalidated_models_never_available: true
+  production_available_roles: []
+  trial_evidence_dir: evidence/v3/rq-310/trials
+  trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
+  real_provider_trials_completed: false
+  real_provider_trial_requirement: "20-50 real internal samples per role with quality and cost records before release; RQ-310 provides local deterministic synthetic fixture records only."
+  advisor_default: "off"
+  advisor_allowed_triggers: [founder_request, qa_conditional_pass]
+  advisor_registry: packages/workforce/advisors/registry.yaml
+  baseline_role_assignments_preserved: true
+  note: "Additive, non-secret role bindings derived from RQ-310 and REQUIREMENTS-v3 section 4. Baseline role_assignments and per-model assigned_roles are preserved unchanged. Synthetic trial records are not provider billing evidence and do not release any model."
 categories:
   - {id: text_reasoning, purpose: "planning, collaboration, review, code and governed tool loops"}
   - {id: image, purpose: "brand images, product images, covers and posters"}

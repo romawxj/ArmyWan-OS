@@ -1,0 +1,349 @@
+{
+  "schema": "armywan.portal-drill.v1",
+  "rq": "RQ-311",
+  "started_at": "2027-01-01T03:27:33.147Z",
+  "finished_at": "2027-01-01T03:27:34.767Z",
+  "base_url": "http://127.0.0.1:14785",
+  "transport": "http",
+  "external_resources": 0,
+  "idea": "给经常熬夜的上班族讲清楚睡前十分钟如何关掉手机，让睡眠更快到来",
+  "annotation": "标题更短一些，开头更口语，把整篇缩短一点",
+  "elapsed_ms": 251,
+  "v2_elapsed_ms": 74,
+  "budget_ms": 900000,
+  "within_budget": true,
+  "draft": {
+    "draft_id": "draft-20270101-ca5058ef",
+    "v1_version": 1,
+    "v2_version": 2,
+    "parent_version": 1,
+    "title_v1": "给经常熬夜的上班族讲清楚睡…：先做对第一步",
+    "title_v2": "给经常熬夜的上班族讲清楚睡…？答案和你想的不一样",
+    "changes": [
+      "按批注收紧口播稿：每段压缩到约 44–52 字，去掉铺陈、保留动作句。",
+      "按批注改成更口语的说法：开头加“说句实在话”，并把书面连接词换成日常表达。",
+      "重写前 3 秒钩子：用提问 + 反常识判断开场，制造继续看下去的理由。",
+      "按批注更换标题：改成疑问式钩子，封面主标题同步更新。"
+    ],
+    "guard_v1": "PASS",
+    "guard_v2": "PASS",
+    "history": [
+      1,
+      2
+    ],
+    "files": [
+      "manifest.json",
+      "v1.json",
+      "v1.md",
+      "v2.json",
+      "v2.md"
+    ],
+    "dir": "var/creative-drafts/draft-20270101-ca5058ef"
+  },
+  "work_order": {
+    "work_order_id": "WO-20270101-032734-b5a6bb",
+    "mode": "manual_publish",
+    "status": "INTAKE_RECORDED",
+    "files": [
+      "intake.json",
+      "manual-publish-checklist.md",
+      "original-request.txt",
+      "steward-work-order.md"
+    ],
+    "dir": "work-orders/WO-20270101-032734-b5a6bb"
+  },
+  "shell": {
+    "csp_present": true,
+    "css_files": 5,
+    "var_usages": 936,
+    "boot_message": true,
+    "hero_form": true,
+    "ops_ids": true
+  },
+  "negatives": [
+    {
+      "name": "cross-origin write rejected",
+      "status": 403,
+      "code": "ORIGIN_REJECTED",
+      "expected": 403,
+      "expected_code": "ORIGIN_REJECTED",
+      "pass": true
+    },
+    {
+      "name": "missing CSRF token rejected",
+      "status": 403,
+      "code": "CSRF_TOKEN_REJECTED",
+      "expected": 403,
+      "expected_code": "CSRF_TOKEN_REJECTED",
+      "pass": true
+    },
+    {
+      "name": "body > 64KB rejected with 413",
+      "status": 413,
+      "code": "BODY_TOO_LARGE",
+      "expected": 413,
+      "expected_code": "BODY_TOO_LARGE",
+      "pass": true
+    },
+    {
+      "name": "draft_id traversal rejected",
+      "status": 400,
+      "code": "INVALID_DRAFT_ID",
+      "expected": 400,
+      "expected_code": "INVALID_DRAFT_ID",
+      "pass": true
+    },
+    {
+      "name": "static path escape rejected",
+      "status": 404,
+      "code": null,
+      "expected": 404,
+      "expected_code": null,
+      "pass": true
+    },
+    {
+      "name": "stale base_version rejected with 409",
+      "status": 409,
+      "code": "VERSION_CONFLICT",
+      "expected": 409,
+      "expected_code": "VERSION_CONFLICT",
+      "pass": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "GET /api/state → 200",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "state has csrfToken",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GET / → 200 html",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "global strict CSP present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "offline boot message has npm start + clickable loopback URL",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hero idea form + ops status ids present",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /portal/tokens.css → 200 css",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /portal/portal.css → 200 css",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /portal/dsh.css → 200 css",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /portal/deliverables.css → 200 css",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /portal/cover-subtitle.css → 200 css",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "tokenized CSS actually uses var(--…)",
+      "pass": true,
+      "detail": "var() usages=936"
+    },
+    {
+      "name": "POST /api/work-orders {idea} → 201",
+      "pass": true,
+      "detail": "{\"ok\":true,\"draft\":{\"schema\":\"armywan.creative-draft.v1\",\"draft_id\":\"draft-20270101-ca5058ef\",\"work_order_id\":\"WO-20270101-032734-b5a6bb\",\"idea\":\"给经常熬夜的上班族讲清楚睡前十分钟如何关掉手机，让睡眠更快到来\",\"title\":\"给经常熬夜的上班族讲清楚"
+    },
+    {
+      "name": "v1 carries title + script + cover + six storyboards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "v1 guard verdict is PASS or CONDITIONAL_PASS",
+      "pass": true,
+      "detail": "PASS"
+    },
+    {
+      "name": "manual work order recorded, auto publish off",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "work-order dir is exactly 4 files",
+      "pass": true,
+      "detail": "intake.json,manual-publish-checklist.md,original-request.txt,steward-work-order.md"
+    },
+    {
+      "name": "creative draft dir separate from work-order dir",
+      "pass": true,
+      "detail": "manifest.json,v1.json,v1.md"
+    },
+    {
+      "name": "POST annotation → 200",
+      "pass": true,
+      "detail": "{\"ok\":true,\"draft\":{\"schema\":\"armywan.creative-draft.v1\",\"draft_id\":\"draft-20270101-ca5058ef\",\"work_order_id\":\"WO-20270101-032734-b5a6bb\",\"idea\":\"给经常熬夜的上班族讲清楚睡前十分钟如何关掉手机，让睡眠更快到来\",\"title\":\"给经常熬夜的上班族讲清楚"
+    },
+    {
+      "name": "v2 links parent_version 1 and records changes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 history has both versions in order",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 guard verdict is PASS or CONDITIONAL_PASS",
+      "pass": true,
+      "detail": "PASS"
+    },
+    {
+      "name": "append-only draft store holds v1+v2 snapshots + manifest",
+      "pass": true,
+      "detail": "manifest.json,v1.json,v1.md,v2.json,v2.md"
+    },
+    {
+      "name": "manifest latest_version is 2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "negative: cross-origin write rejected",
+      "pass": true,
+      "detail": "status=403 code=ORIGIN_REJECTED"
+    },
+    {
+      "name": "negative: missing CSRF token rejected",
+      "pass": true,
+      "detail": "status=403 code=CSRF_TOKEN_REJECTED"
+    },
+    {
+      "name": "negative: body > 64KB rejected with 413",
+      "pass": true,
+      "detail": "status=413 code=BODY_TOO_LARGE"
+    },
+    {
+      "name": "negative: draft_id traversal rejected",
+      "pass": true,
+      "detail": "status=400 code=INVALID_DRAFT_ID"
+    },
+    {
+      "name": "negative: static path escape rejected",
+      "pass": true,
+      "detail": "status=404 code=undefined"
+    },
+    {
+      "name": "negative: stale base_version rejected with 409",
+      "pass": true,
+      "detail": "status=409 code=VERSION_CONFLICT"
+    },
+    {
+      "name": "drill draft store unchanged after rejected probes (still v1+v2)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "state.work_orders lists the drill order",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "state.research channels readable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "state.qa_gate and budget readable",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "idea→draft→annotation→v2 elapsed ≤ 15 min",
+      "pass": true,
+      "detail": "251ms"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2027-01-01T03:27:34.477Z",
+      "step": "state.read",
+      "csrf_present": true,
+      "qa_gate": true,
+      "budget": true,
+      "research": true
+    },
+    {
+      "at": "2027-01-01T03:27:34.516Z",
+      "step": "shell.read",
+      "csp": true,
+      "css_files": 5,
+      "var_usages": 936,
+      "work_orders": 0
+    },
+    {
+      "at": "2027-01-01T03:27:34.562Z",
+      "step": "idea.submit",
+      "status": 201,
+      "draft_id": "draft-20270101-ca5058ef",
+      "version": 1,
+      "work_order_id": "WO-20270101-032734-b5a6bb",
+      "title": "给经常熬夜的上班族讲清楚睡…：先做对第一步",
+      "storyboards": 6,
+      "guard": "PASS"
+    },
+    {
+      "at": "2027-01-01T03:27:34.592Z",
+      "step": "annotation.submit",
+      "status": 200,
+      "version": 2,
+      "parent_version": 1,
+      "changes": [
+        "按批注收紧口播稿：每段压缩到约 44–52 字，去掉铺陈、保留动作句。",
+        "按批注改成更口语的说法：开头加“说句实在话”，并把书面连接词换成日常表达。",
+        "重写前 3 秒钩子：用提问 + 反常识判断开场，制造继续看下去的理由。",
+        "按批注更换标题：改成疑问式钩子，封面主标题同步更新。"
+      ],
+      "guard": "PASS",
+      "annotation_ms": 46
+    },
+    {
+      "at": "2027-01-01T03:27:34.610Z",
+      "step": "security.probes",
+      "count": 6,
+      "passed": 6
+    },
+    {
+      "at": "2027-01-01T03:27:34.767Z",
+      "step": "done",
+      "elapsed_ms": 251,
+      "v2_elapsed_ms": 74,
+      "budget_ms": 900000,
+      "headroom_ms": 899749
+    }
+  ],
+  "verdict": "PASS"
+}

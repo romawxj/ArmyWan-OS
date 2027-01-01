@@ -1,0 +1,139 @@
+# canonical	aliases	mode	context_regex	note
+# mode: always = always replace aliases; contextual = replace only when context_regex matches nearby cues.
+# Alias entries are separated with |. Prefix an alias with re: to use a regular expression.
+# This file is part of the skill's error log (see calibration.md workflow step 8):
+# every real recognition mistake gets written back here so it is caught automatically next time, not just fixed once by hand.
+ChatGPT	CHAT g b t|chat g b t|Chat GPT|chat gpt|chatgpt|re:\bchat\s*g\s*b\s*t\b	always		固定写法
+Codex	codex|CODEX	always		产品固定写法
+Claude	cloud|Cloud|克劳德|Claude AI	contextual	大模型|模型|AI|LLM|Anthropic|聊天|助手|智能体|代码|编程|上下文|token|推理|API	仅在大模型/Anthropic 语境中把 cloud 改为 Claude
+Claude Code	Claude code|claude code|cloudcode|CloudCode	always		产品固定写法及常见连写误识别
+WorkBuddy	Workbody|WorkerBody|Workbuddy|workbuddy|workerbody	always		AI 工具固定写法及常见误识别
+harness engineering	Harness Engineering|hest engineering|hes engineering|hones engineering|harmony engineering|harnes engineering|honeys engineering|harnessengineering|hestengineering|hesengineering|honesengineering|harmonyengineering|harnesengineering|honeysengineering	contextual	配套设施|工程|项目|模型|AI|agent|智能体|prompt|聊天框|工具脚本|文件|engineering	harness engineering 术语固定写法
+harness	hest|hes|hones|harmony|harnes|honeys	contextual	harness engineering|engineering|配套设施|工程|项目|模型|AI|agent|智能体|prompt|聊天框|工具脚本|文件	harness engineering 相关常见误识别
+孙宇晨	孙雨辰|孙雨晨|孙宇辰	always		人名固定写法
+OpenAI	open ai|Open AI	always		机构固定写法
+Anthropic	anthropic|安斯罗匹克|安索ropic	contextual	大模型|模型|AI|Claude|公司|实验室|API	机构固定写法
+DeepSeek	deep seek|Deep Seek|Deepseek|深度求索	always		模型/公司固定写法
+Kimi	KWE|KME|KMI	always		AI 产品固定写法及常见误识别
+Coze	Cose	always		AI 应用平台固定写法及常见误识别
+Perplexity	perplexity|Perplexity AI	always		产品固定写法
+Midjourney	mid journey|Mid Journey	always		产品固定写法
+Stable Diffusion	stable diffusion|Stable diffusion	always		产品固定写法
+Sora	sora|SORA	contextual	视频|生成|模型|OpenAI|AI	产品固定写法
+MacBook	Macbook|macbook	always		产品固定写法
+Mac mini	Mac Mini|mac mini	always		产品固定写法
+Snipaste	SnipePaste|Snipe Paste|Snap Paste|SnapPaste|snipaste|snipepaste	always		截图软件固定写法及常见误识别
+Chatbot	Chatboard|ChatBot|Chatboat|chatbot|chat vote|Chat Vote|chatvote|ChatVote|chadeboard|拆得购的	always		聊天机器人产品形态固定写法
+GPT	GBT	always		模型缩写固定写法
+Opus	OPAS	always		Anthropic 模型系列固定写法
+豆包	多包|多巴|都包	always		AI 产品固定写法及常见误识别
+豆包	东方	contextual	网页版|模型|回答|大模型|AI|助手|APP|应用|上传|发给|问一问|插件	"东方"是同音误听，仅在明显指向豆包产品的语境下替换，避免误改真实的"东方"一词（如东方财富、东方卫视）
+豆包网页版	豆包网易版	always		AI 产品页面固定写法
+扣子空间	扣字空间|扣子空間	always		AI 应用平台固定写法
+大模型	大墓形|大模形|大墨型|大母型|大木型	always		大语言模型相关常见误识别
+预训练	运训练	contextual	大模型|模型|训练|AI|大母型	"运训练"是"预训练"的同音误听
+沙箱环境	沙香环境|杀箱环境	always		Agent 运行环境固定写法
+口播稿	口博稿|口报稿|口播搞	always		课程口播术语常见误识别
+粘贴	粘键	contextual	链接|过来|文件|文字稿|上传	"粘键"是"粘贴"的同音误听
+飞书文档	非书文档	always		协作产品固定写法
+码农	马农	always		编程语境常用词
+判断力	判断理	always		常用能力表述
+讨论帖	讨论贴	always		社区帖子规范写法
+试错的机会	时间的机会	always		课程口播常见误识别
+埋点	买点	contextual	检验|检查|验收|提示词|工作|过程|任务	产品与工作流语境术语
+埋好检查点	买好检查点	always		工作流语境固定短语
+AI 味	AI word|AI味	contextual	网页|配色|结果|风格|审美|设计	中文语境常见表述
+skill	skil|scale	always		Codex skill 固定写法
+API	api|Api	always		技术缩写
+GPU	gpu|Gpu	always		技术缩写
+AGI	agi|Agi	always		技术缩写
+AI	ai|Ai	always		技术缩写，恒大写
+AI	AH	contextual	聊天|聊一聊|Agent|模型|工具|助手|智能体	课程口播中 AI 的字母误识别
+Agent	agent|AGENT	always		智能体术语固定写法
+CEO	ceo|Ceo	always		职务缩写，恒大写
+CTO	cto|Cto	always		职务缩写，恒大写
+CFO	cfo|Cfo	always		职务缩写，恒大写
+COO	coo|Coo	always		职务缩写，恒大写
+Stack Overflow	stack overflow|Stack overflow|stackoverflow|Stackoverflow	always		产品/站点固定写法
+SRT	srt	always		字幕文件格式缩写，恒大写
+Python	python	always		编程语言固定写法
+Whisper	whisper	always		语音识别模型固定写法
+Markdown	markdown	always		文档格式固定写法
+HTML	html|Html	always		网页标记语言缩写固定写法
+YouTube Download	YouTube download|youtube download	always		课程中提到的第三方库固定写法
+自我纠错能力	自我纠缩能力|自我纠纵能力|自我纠送能力	always		课程口播中 Agent 核心能力的常见误识别
+一次性	一丝性	always		常见同音误识别
+单独再写	单独在写	contextual	脚本|代码|Python|搜索	编程操作语境下“再写”的同音误识别
+时间戳	时间说|时间车	contextual	字幕|SRT|视频|定位|金句|配了|丢失	字幕时间戳的常见误识别
+主讲人	竹架人	always		课程与访谈语境常见误识别
+预埋好关键的检查节点	预买好关键的检查节点	always		工作流检查节点固定表述
+免费额度	免费格度	always		软件免费使用额度的常见误识别
+趁手	衬手	contextual	键盘|工具|设备|电脑	工具使用语境下“趁手”的同音误识别
+奇点	几点|基点	contextual	突破|编程能力|Agent|大模型	“突破了几点/基点”在大模型编程能力语境中是“突破了奇点”的误识别
+截图	截脱|解脱	contextual	快捷键|截屏|屏幕|Snipaste	截图软件语境中的同音误识别
+校验	教验	contextual	标准|事后|结果|验收	任务标准语境中的同音误识别
+强直性脊柱炎	强制性脊柱炎|强直性脊椎炎|强制性脊椎炎	always		疾病名称固定写法
+久坐	酒坐	contextual	睡觉|酒精|腰痛|症状|记录	健康记录语境中的同音误识别
+引体向上	引起向上	contextual	健身|训练|成长	健身动作固定写法
+弹力带克数	弹带课数	contextual	训练|引体向上|几组	训练记录语境中的同音误识别
+每组几个	没组几个	contextual	几组|训练|引体向上	训练组数语境中的同音误识别
+配套服务	配奏服务	contextual	模型|工具|harness|Agent	模型配套设施语境中的同音误识别
+最初是	最初使	always		“最初是”的常见同音错字
+看中间的可信节点	换中间的可信节点	always		Agent 执行监督语境中的常见同音误识别
+复利资产	负利资产	always		工作流经验沉淀语境中的常见同音误识别
+知行合一	知情合一	always		课程总结语境中的常见同音误识别
+填写一份	填起一份	always		问卷填写语境中的常见同音误识别
+APP	app|App	always		应用程序缩写固定写法
+Apps	apps	always		Codex 功能名称固定写法
+道与术	道与数	contextual	方法|技巧|工具|课程|前面几节课	课程框架中“道与术”的同音误识别
+讲的是术	讲的是数	contextual	方法|技巧|工具|课程|前面几节课	课程框架中“术”的同音误识别
+写代码	起代码	contextual	编程|代码|软件|系统|计算机	编程语境中的同音误识别
+下在	下载	contextual	功夫|精力|重点	“把功夫下在……”语境中的同音误识别
+AI	AN	contextual	模型|工具|任务|回答|Agent|智能体|提问	课程口播中字母误识别
+AI	AA	contextual	模型|工具|任务|回答|Agent|智能体|用户|指挥者	课程口播中字母误识别
+反馈给	反复给	contextual	AI|回答|结果|满意	“让 AI 反馈给我们……”语境中的同音误识别
+炸裂的新闻	炸裂体新闻|炸列体新闻|扎列体新闻	contextual	AI|模型|新闻|更新	课程示例中的连读误识别
+黑紫配色	黑子配色	contextual	网页|AI 味|配色|结果	AI 网页设计语境中的同音误识别
+开启独属于	开启读出于|开启读属于	contextual	自己|AI 之旅|旅程	课程结尾行动号召中的连读误识别
+整门课程	准门课程	always		课程口播中“整门课程”的常见误识别
+历史性的一刻	历史性的一课	always		时间语境中“一刻”的同音误识别
+做吐了	做兔了	contextual	PPT|每天|都快	反复制作 PPT 的口语表达
+分享欲	分享运	contextual	分享|PPT|自媒体|降低	分享欲的同音误识别
+账还是算不平	仗还是算不平	always		成本语境的同音误识别
+非常便宜不说	非常前一步说|非常便宜步说	contextual	AI|代码|强项|编程	便宜不说的连读误识别
+PPT 即代码	PPT集代码|PPT及代码	always		PPT 即代码的同音误识别
+强调句	强调距	contextual	PPT|比例|强调	字幕中的同音误识别
+大大地降低	大大的降低	always		副词修饰动词时“地”的同音错字
+快速地理解	快速的理解	always		副词修饰动词时“地”的同音错字
+Sol	SO|Soul	contextual	模型|参数|5\.6|6|Astra	白板口播中 Sol 的字母及同音误识别
+Terra	TERA|TERRA|tero	contextual	模型|参数|5\.6|Sol|SO	白板口播中 Terra 的拼写误识别
+平庸	停拥|平拥	always		口播中平庸的同音误识别
+喂给	为给	contextual	模型|数据|训练	喂给模型训练数据语境的同音误识别
+再升级配置	在升级配置	contextual	发现问题|升级|模型|强度	先发现问题再升级配置语境
+后训练	后性	contextual	模型|训练|阶段	模型训练语境的连读误识别
+难在怎么组合	难再怎么组合	always		任务推理语境的同音错字
+不在组合推理上	不再组合推理上	always		任务瓶颈语境的同音错字
+AI	AH	contextual	月考|成绩|预测|预算	AI 预测任务语境的字母误识别
+Sol	re:(?<=\d)soul|re:(?<=\d)so\b	contextual	模型|参数|对比|举例|5\.6	数字版本号紧连模型名时的识别别名
+Terra	re:(?<=\d)tero|re:(?<=\d)tera\b	contextual	模型|参数|举例|5\.6	数字版本号紧连模型名时的识别别名
+预测	预算	contextual	月考成绩	本次局部原音重转写确认为预测月考成绩
+回答得很好	回答的很好	always		口播字幕得字规范
+主动地创建	主动的创建	always		口播字幕地字规范
+打得长	打的长	contextual	草稿|一个人|五个人	草稿长度语境得字规范
+想得越多	想的越多	always		口播字幕得字规范
+
+Work	Walk|walk	contextual	Codex|ChatGPT|模式|文档|表格	模式名称Work在口播中的同音识别
+harness	hanness|Hanness	contextual	Codex|Model|model|Agent|模型|上下文|工具|齐全|这一层	白板Harness术语识别
+上位替代版	尚未替代版	contextual	Codex|Work|work|模式	能力比较语境中的同音识别
+OpenAI家的	OpenAI加的	contextual	GPT|模型	机构所属模型语境家的同音识别
+只适合程序员	指示和程序员	contextual	Codex|误解	Codex适用对象语境的连读识别
+ChatGPT	ChateGBT	always		ChatGPT在最终成片转录中的字母误识别
+ChatGPT	拆在GPT	contextual	Codex|Work|模式|模型	精剪口播中ChatGPT的中英混合误识别
+高频地对齐彼此对一件事情的理解	高频的对起彼此的一件事情的理解|高频的对齐彼此的一件事情的理解	contextual	面对面|沟通	对齐双方理解时的连读
+下达命令	下来命令	contextual	AI|模型|指令	向 AI 下达命令
+表达即思考	表达及思考	contextual	这就是|新模式|说话的过程中想清楚	边说边想的观点
+打磨作品质量	打磨作品资料	contextual	日更|正反馈	讨论内容更新频率时的同音字
+自洽能力	自下能力	contextual	AI|观点|逻辑	模型对观点的解释
+逻辑通顺的解释	逻辑通讯的解释	contextual	观点|自洽	解释是否通顺
+购买决策过程	购买角色过程	contextual	看不到别人|看到自己|聊天转化	对比客户和自己的购买决策
+播放量	播放链	contextual	[0-9千万]+播放链的视频	比较视频播放量及其转化

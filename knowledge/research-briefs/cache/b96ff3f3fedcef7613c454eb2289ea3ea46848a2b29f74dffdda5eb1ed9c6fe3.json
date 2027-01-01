@@ -1,0 +1,27 @@
+{
+  "schema": "armywan.research-cache.v1",
+  "key": "b96ff3f3fedcef7613c454eb2289ea3ea46848a2b29f74dffdda5eb1ed9c6fe3",
+  "channel": "youtube",
+  "action": "read",
+  "params": {
+    "target": "https://fixture.armywan.local/youtube/watch?v=SYNTH0004EP"
+  },
+  "cached_at": "2027-01-01T02:40:51.244Z",
+  "fetched_at": "2027-01-01T02:40:51.244Z",
+  "backend": "local-fixture",
+  "items": [
+    {
+      "id": "yt-001",
+      "channel": "youtube",
+      "title": "睡眠抱枕 ergonomics 研究摘要（synthetic fixture video）",
+      "url": "https://fixture.armywan.local/youtube/watch?v=SYNTH0004EP",
+      "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 YouTube 视频摘要（合成证据，不是真实研究）：受试者使用分区支撑睡眠抱枕后，颈肩主观不适评分下降 18%，样本量 24 人，周期 2 周。讲者声明：数字为演示夹具，不可作为医学或功效引用。",
+      "content_hash": "74fa62d232477278b561208243990c7349c7483e441afafbe5ada71cd4e9a54c",
+      "content_chars": 132,
+      "fetched_at": "2027-01-01T02:40:51.244Z",
+      "published_at": "2026-12-15T12:00:00.000Z",
+      "cached": false,
+      "backend": "local-fixture"
+    }
+  ]
+}

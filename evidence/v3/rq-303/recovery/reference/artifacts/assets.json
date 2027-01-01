@@ -1,0 +1,52 @@
+{
+  "schema": "armywan.director.asset-manifest.v1",
+  "run_id": "rq303-drill-20270101",
+  "created_at": "2027-01-01T02:34:00.000Z",
+  "producer_tool": "local.assets.svg_cards",
+  "assets": [
+    {
+      "asset_id": "asset-sc-01",
+      "scene_id": "sc-01",
+      "kind": "svg_card",
+      "path": "assets/sc-01.svg",
+      "sha256": "b74add584e6fba9d0d844d38cb860a98c6770b93fb014c669db4b450c90ce59a",
+      "bytes": 1981,
+      "licence": "local-original",
+      "paid": false
+    },
+    {
+      "asset_id": "asset-sc-02",
+      "scene_id": "sc-02",
+      "kind": "svg_card",
+      "path": "assets/sc-02.svg",
+      "sha256": "b91774ec7fafd7a09fc4b7b583b75a075d2f290dfbb67b68cbfbe18d91c91b08",
+      "bytes": 1982,
+      "licence": "local-original",
+      "paid": false
+    },
+    {
+      "asset_id": "asset-sc-03",
+      "scene_id": "sc-03",
+      "kind": "svg_card",
+      "path": "assets/sc-03.svg",
+      "sha256": "c96ed8e7252adf4d5e9e3362dfa7a6941470dcfef7f7356bcb6c3e0aa8032653",
+      "bytes": 2098,
+      "licence": "local-original",
+      "paid": false
+    },
+    {
+      "asset_id": "asset-sc-04",
+      "scene_id": "sc-04",
+      "kind": "svg_card",
+      "path": "assets/sc-04.svg",
+      "sha256": "8ac1ade7ee94ff84a8b26e1c0965d8249bf3dc2f8d9e17c119ca7ac4090baa4d",
+      "bytes": 1987,
+      "licence": "local-original",
+      "paid": false
+    }
+  ],
+  "asset_count": 4,
+  "total_cost_usd": 0,
+  "paid_calls": 0,
+  "external_calls": 0
+}

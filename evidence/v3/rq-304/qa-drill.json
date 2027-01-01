@@ -1,0 +1,585 @@
+{
+  "schema": "armywan.qa-drill-evidence.v1",
+  "quest": "RQ-304",
+  "generated_at": "2027-01-01T02:59:10.102Z",
+  "elapsed_ms": 8405,
+  "timings": {
+    "drill_elapsed_ms": 8405,
+    "sum_scenario_elapsed_ms": 8247.92,
+    "per_scenario_ms": {
+      "pass": 2108.2,
+      "conditional": 2136.68,
+      "fail-black": 2002.43,
+      "fail-silent": 1999.61,
+      "fail-pre-compose": 1
+    },
+    "post_render_elapsed_ms": {
+      "pass": 2080.9,
+      "conditional": 2134.68,
+      "fail-black": 2000.7,
+      "fail-silent": 1997.48,
+      "fail-pre-compose": null
+    }
+  },
+  "command": "node tools/qa-drill.mjs",
+  "workdir": "E:\\ArmyWan",
+  "verdict": "PASS",
+  "what_was_really_run": "ffmpeg generated small clips; ffmpeg/ffprobe extracted and analyzed >=5 frames per clip; ffmpeg volumedetect + loudnorm measured audio; the real dual-gate pipeline produced PASS / CONDITIONAL_PASS / FAIL reports, return tickets and decision-log entries.",
+  "policy": {
+    "path": "policies/qa-policy.yaml",
+    "id": "armywan-qa-policy-v1",
+    "schema": "armywan.qa-policy.v1",
+    "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+    "thresholds_sha256": "49e15b3094974e111d26ff7e39b75490b15b2b072902f5b9be7d1c03bd937cdc",
+    "min_shots": 3,
+    "min_frames": 6,
+    "loudness_target_lufs": [
+      -24,
+      -12
+    ]
+  },
+  "toolchain": {
+    "node": "v24.5.0",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "scenarios": [
+    {
+      "id": "pass",
+      "description": "good generated 4s/320x180/24fps clip with voice, subtitles and music-range loudness",
+      "expected_conclusion": "PASS",
+      "observed_conclusion": "PASS",
+      "matched_expected": true,
+      "deliverable_id": "AW-QA-DEMO-PASS",
+      "attempt": 1,
+      "report_id": "QA-AW-QA-DEMO-PASS-a1",
+      "report_path": "reports/pass.json",
+      "video_path": "media/good.mp4",
+      "video_sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b",
+      "video_duration_s": 4,
+      "pre_compose": {
+        "conclusion": "PASS",
+        "render_blocked": false,
+        "violation_codes": []
+      },
+      "post_render": {
+        "conclusion": "PASS",
+        "violation_codes": [],
+        "warning_codes": [],
+        "frames": {
+          "extracted": 6,
+          "sample_count": 6,
+          "black": 0,
+          "corrupt": 0,
+          "frames_dir": "frames/pass"
+        },
+        "audio": {
+          "integrated_lufs": -22.1,
+          "true_peak_dbfs": -16.3,
+          "voiced_ratio": 0.9254
+        },
+        "subtitles": {
+          "voice_coverage": 0.9943,
+          "subtitle_coverage": 0.9946,
+          "cue_count": 2
+        },
+        "conditions": []
+      },
+      "render_called": false,
+      "render_blocked_by_pre_compose": false,
+      "return_ticket_id": null,
+      "return_ticket_path": null,
+      "target_stage": null,
+      "decision_log_action": "PASS",
+      "failed_gates": [],
+      "conditions": [],
+      "elapsed_ms": 2108.2
+    },
+    {
+      "id": "conditional",
+      "description": "good video whose subtitles cover ~95% of voice: above hard floor, below 98% target -> CONDITIONAL_PASS",
+      "expected_conclusion": "CONDITIONAL_PASS",
+      "observed_conclusion": "CONDITIONAL_PASS",
+      "matched_expected": true,
+      "deliverable_id": "AW-QA-DEMO-COND",
+      "attempt": 1,
+      "report_id": "QA-AW-QA-DEMO-COND-a1",
+      "report_path": "reports/conditional.json",
+      "video_path": "media/good.mp4",
+      "video_sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b",
+      "video_duration_s": 4,
+      "pre_compose": {
+        "conclusion": "PASS",
+        "render_blocked": false,
+        "violation_codes": []
+      },
+      "post_render": {
+        "conclusion": "CONDITIONAL_PASS",
+        "violation_codes": [],
+        "warning_codes": [
+          "SUBTITLE_VOICE_COVERAGE_BELOW_TARGET",
+          "SUBTITLE_SUBTITLE_COVERAGE_BELOW_TARGET"
+        ],
+        "frames": {
+          "extracted": 6,
+          "sample_count": 6,
+          "black": 0,
+          "corrupt": 0,
+          "frames_dir": "frames/conditional"
+        },
+        "audio": {
+          "integrated_lufs": -22.1,
+          "true_peak_dbfs": -16.3,
+          "voiced_ratio": 0.9254
+        },
+        "subtitles": {
+          "voice_coverage": 0.9595,
+          "subtitle_coverage": 0.9223,
+          "cue_count": 2
+        },
+        "conditions": [
+          "subtitles cover 0.9595 of voiced audio, below target 0.98 but above hard minimum 0.9",
+          "only 0.9223 of subtitle time overlaps voiced audio, below target 0.98"
+        ]
+      },
+      "render_called": false,
+      "render_blocked_by_pre_compose": false,
+      "return_ticket_id": null,
+      "return_ticket_path": null,
+      "target_stage": null,
+      "decision_log_action": "CONDITIONAL_PASS",
+      "failed_gates": [],
+      "conditions": [
+        "subtitles cover 0.9595 of voiced audio, below target 0.98 but above hard minimum 0.9",
+        "only 0.9223 of subtitle time overlaps voiced audio, below target 0.98"
+      ],
+      "elapsed_ms": 2136.68
+    },
+    {
+      "id": "fail-black",
+      "description": "deliberately black generated clip: frames are black although the audio/subtitles are fine -> FAIL + auto-return to compose",
+      "expected_conclusion": "FAIL",
+      "observed_conclusion": "FAIL",
+      "matched_expected": true,
+      "deliverable_id": "AW-QA-DEMO-BLACK",
+      "attempt": 1,
+      "report_id": "QA-AW-QA-DEMO-BLACK-a1",
+      "report_path": "reports/fail-black.json",
+      "video_path": "media/bad-black.mp4",
+      "video_sha256": "788f60ff02eb95c8d46a8c353ff708b60fe2c0d2a7e0546944599bddc637a56b",
+      "video_duration_s": 4,
+      "pre_compose": {
+        "conclusion": "PASS",
+        "render_blocked": false,
+        "violation_codes": []
+      },
+      "post_render": {
+        "conclusion": "FAIL",
+        "violation_codes": [
+          "BLACK_FRAME"
+        ],
+        "warning_codes": [],
+        "frames": {
+          "extracted": 6,
+          "sample_count": 6,
+          "black": 6,
+          "corrupt": 0,
+          "frames_dir": "frames/fail-black"
+        },
+        "audio": {
+          "integrated_lufs": -22.1,
+          "true_peak_dbfs": -16.3,
+          "voiced_ratio": 0.9254
+        },
+        "subtitles": {
+          "voice_coverage": 0.9943,
+          "subtitle_coverage": 0.9946,
+          "cue_count": 2
+        },
+        "conditions": []
+      },
+      "render_called": false,
+      "render_blocked_by_pre_compose": false,
+      "return_ticket_id": "RET-AW-QA-DEMO-BLACK-a1",
+      "return_ticket_path": "return-tickets/RET-AW-QA-DEMO-BLACK-a1.json",
+      "target_stage": "compose",
+      "decision_log_action": "FAIL_AUTO_RETURN",
+      "failed_gates": [
+        "post_render"
+      ],
+      "conditions": [],
+      "elapsed_ms": 2002.43
+    },
+    {
+      "id": "fail-silent",
+      "description": "deliberately silent generated clip: no voiced audio -> FAIL with audio + subtitle violations, auto-return to compose",
+      "expected_conclusion": "FAIL",
+      "observed_conclusion": "FAIL",
+      "matched_expected": true,
+      "deliverable_id": "AW-QA-DEMO-SILENT",
+      "attempt": 1,
+      "report_id": "QA-AW-QA-DEMO-SILENT-a1",
+      "report_path": "reports/fail-silent.json",
+      "video_path": "media/bad-silent.mp4",
+      "video_sha256": "8b59c075093c727000af3a49d1878ee879958a055e384bc8055e55205ebd7bd5",
+      "video_duration_s": 4,
+      "pre_compose": {
+        "conclusion": "PASS",
+        "render_blocked": false,
+        "violation_codes": []
+      },
+      "post_render": {
+        "conclusion": "FAIL",
+        "violation_codes": [
+          "AUDIO_SILENT",
+          "AUDIO_LOUDNESS_OUT_OF_RANGE",
+          "SUBTITLE_NOT_VOICED"
+        ],
+        "warning_codes": [],
+        "frames": {
+          "extracted": 6,
+          "sample_count": 6,
+          "black": 0,
+          "corrupt": 0,
+          "frames_dir": "frames/fail-silent"
+        },
+        "audio": {
+          "integrated_lufs": -70,
+          "true_peak_dbfs": null,
+          "voiced_ratio": 0
+        },
+        "subtitles": {
+          "voice_coverage": 0,
+          "subtitle_coverage": 0,
+          "cue_count": 2
+        },
+        "conditions": []
+      },
+      "render_called": false,
+      "render_blocked_by_pre_compose": false,
+      "return_ticket_id": "RET-AW-QA-DEMO-SILENT-a1",
+      "return_ticket_path": "return-tickets/RET-AW-QA-DEMO-SILENT-a1.json",
+      "target_stage": "compose",
+      "decision_log_action": "FAIL_AUTO_RETURN",
+      "failed_gates": [
+        "post_render"
+      ],
+      "conditions": [],
+      "elapsed_ms": 1999.61
+    },
+    {
+      "id": "fail-pre-compose",
+      "description": "plan with only 2 shots (< min_shots) and 2.6s total (< min total): structural gate blocks the renderer and returns to scene_plan",
+      "expected_conclusion": "FAIL",
+      "observed_conclusion": "FAIL",
+      "matched_expected": true,
+      "deliverable_id": "AW-QA-DEMO-PREFALL",
+      "attempt": 1,
+      "report_id": "QA-AW-QA-DEMO-PREFALL-a1",
+      "report_path": "reports/fail-pre-compose.json",
+      "video_path": null,
+      "video_sha256": null,
+      "video_duration_s": null,
+      "pre_compose": {
+        "conclusion": "FAIL",
+        "render_blocked": true,
+        "violation_codes": [
+          "SHOTS_TOO_FEW",
+          "TOTAL_DURATION_OUT_OF_RANGE"
+        ]
+      },
+      "post_render": null,
+      "render_called": false,
+      "render_blocked_by_pre_compose": true,
+      "return_ticket_id": "RET-AW-QA-DEMO-PREFALL-a1",
+      "return_ticket_path": "return-tickets/RET-AW-QA-DEMO-PREFALL-a1.json",
+      "target_stage": "scene_plan",
+      "decision_log_action": "FAIL_AUTO_RETURN",
+      "failed_gates": [
+        "pre_compose"
+      ],
+      "conditions": [],
+      "elapsed_ms": 1
+    }
+  ],
+  "decision_log_path": "decision-log.json",
+  "decision_log": [
+    {
+      "schema": "armywan.qa-decision.v1",
+      "quest": "RQ-304",
+      "ts": "2027-01-01T02:59:03.805Z",
+      "actor": "qa-gate",
+      "action": "PASS",
+      "report_id": "QA-AW-QA-DEMO-PASS-a1",
+      "deliverable_id": "AW-QA-DEMO-PASS",
+      "attempt": 1,
+      "conclusion": "PASS",
+      "target_stage": null,
+      "reason_codes": [],
+      "ticket_id": null,
+      "failed_gates": [],
+      "conditions": [],
+      "gates": {
+        "pre_compose": "PASS",
+        "post_render": "PASS"
+      },
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      }
+    },
+    {
+      "schema": "armywan.qa-decision.v1",
+      "quest": "RQ-304",
+      "ts": "2027-01-01T02:59:05.944Z",
+      "actor": "qa-gate",
+      "action": "CONDITIONAL_PASS",
+      "report_id": "QA-AW-QA-DEMO-COND-a1",
+      "deliverable_id": "AW-QA-DEMO-COND",
+      "attempt": 1,
+      "conclusion": "CONDITIONAL_PASS",
+      "target_stage": null,
+      "reason_codes": [],
+      "ticket_id": null,
+      "failed_gates": [],
+      "conditions": [
+        "subtitles cover 0.9595 of voiced audio, below target 0.98 but above hard minimum 0.9",
+        "only 0.9223 of subtitle time overlaps voiced audio, below target 0.98"
+      ],
+      "gates": {
+        "pre_compose": "PASS",
+        "post_render": "CONDITIONAL_PASS"
+      },
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      }
+    },
+    {
+      "schema": "armywan.qa-decision.v1",
+      "quest": "RQ-304",
+      "ts": "2027-01-01T02:59:07.948Z",
+      "actor": "qa-gate",
+      "action": "FAIL_AUTO_RETURN",
+      "report_id": "QA-AW-QA-DEMO-BLACK-a1",
+      "deliverable_id": "AW-QA-DEMO-BLACK",
+      "attempt": 1,
+      "conclusion": "FAIL",
+      "target_stage": "compose",
+      "reason_codes": [
+        "BLACK_FRAME"
+      ],
+      "ticket_id": "RET-AW-QA-DEMO-BLACK-a1",
+      "failed_gates": [
+        "post_render"
+      ],
+      "conditions": [],
+      "gates": {
+        "pre_compose": "PASS",
+        "post_render": "FAIL"
+      },
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      }
+    },
+    {
+      "schema": "armywan.qa-decision.v1",
+      "quest": "RQ-304",
+      "ts": "2027-01-01T02:59:09.951Z",
+      "actor": "qa-gate",
+      "action": "FAIL_AUTO_RETURN",
+      "report_id": "QA-AW-QA-DEMO-SILENT-a1",
+      "deliverable_id": "AW-QA-DEMO-SILENT",
+      "attempt": 1,
+      "conclusion": "FAIL",
+      "target_stage": "compose",
+      "reason_codes": [
+        "AUDIO_SILENT",
+        "AUDIO_LOUDNESS_OUT_OF_RANGE",
+        "SUBTITLE_NOT_VOICED"
+      ],
+      "ticket_id": "RET-AW-QA-DEMO-SILENT-a1",
+      "failed_gates": [
+        "post_render"
+      ],
+      "conditions": [],
+      "gates": {
+        "pre_compose": "PASS",
+        "post_render": "FAIL"
+      },
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      }
+    },
+    {
+      "schema": "armywan.qa-decision.v1",
+      "quest": "RQ-304",
+      "ts": "2027-01-01T02:59:09.954Z",
+      "actor": "qa-gate",
+      "action": "FAIL_AUTO_RETURN",
+      "report_id": "QA-AW-QA-DEMO-PREFALL-a1",
+      "deliverable_id": "AW-QA-DEMO-PREFALL",
+      "attempt": 1,
+      "conclusion": "FAIL",
+      "target_stage": "scene_plan",
+      "reason_codes": [
+        "SHOTS_TOO_FEW",
+        "TOTAL_DURATION_OUT_OF_RANGE"
+      ],
+      "ticket_id": "RET-AW-QA-DEMO-PREFALL-a1",
+      "failed_gates": [
+        "pre_compose"
+      ],
+      "conditions": [],
+      "gates": {
+        "pre_compose": "FAIL",
+        "post_render": "NOT_RUN"
+      },
+      "policy": {
+        "path": "policies/qa-policy.yaml",
+        "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+        "version": 1,
+        "schema": "armywan.qa-policy.v1",
+        "id": "armywan-qa-policy-v1"
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "id": "scenario:pass:conclusion",
+      "ok": true,
+      "expected": "PASS",
+      "actual": "PASS"
+    },
+    {
+      "id": "scenario:conditional:conclusion",
+      "ok": true,
+      "expected": "CONDITIONAL_PASS",
+      "actual": "CONDITIONAL_PASS"
+    },
+    {
+      "id": "scenario:fail-black:conclusion",
+      "ok": true,
+      "expected": "FAIL",
+      "actual": "FAIL"
+    },
+    {
+      "id": "scenario:fail-silent:conclusion",
+      "ok": true,
+      "expected": "FAIL",
+      "actual": "FAIL"
+    },
+    {
+      "id": "scenario:fail-pre-compose:conclusion",
+      "ok": true,
+      "expected": "FAIL",
+      "actual": "FAIL"
+    },
+    {
+      "id": "decision-log:entries",
+      "ok": true,
+      "expected": 5,
+      "actual": 5
+    },
+    {
+      "id": "decision-log:fail-entries",
+      "ok": true,
+      "expected": 3,
+      "actual": 3
+    },
+    {
+      "id": "decision-log:pass-entries",
+      "ok": true,
+      "expected": "1 PASS + 1 CONDITIONAL_PASS",
+      "actual": "PASS,CONDITIONAL_PASS,FAIL_AUTO_RETURN,FAIL_AUTO_RETURN,FAIL_AUTO_RETURN"
+    },
+    {
+      "id": "schema:qa-report:pass",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-report:conditional",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-report:fail-black",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-return-ticket:fail-black",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-report:fail-silent",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-return-ticket:fail-silent",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-report:fail-pre-compose",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-return-ticket:fail-pre-compose",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-decision:line-1",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-decision:line-2",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-decision:line-3",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-decision:line-4",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-decision:line-5",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-report:rejects-bad-conclusion",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-report:rejects-missing-ticket",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-return-ticket:rejects-auto_return_false",
+      "ok": true
+    },
+    {
+      "id": "schema:qa-decision:rejects-unknown-action",
+      "ok": true
+    }
+  ],
+  "reproduction": {
+    "drill": "node tools/qa-drill.mjs",
+    "tests": "node --test tests/qa-gates.test.mjs",
+    "docs": "docs/v3/rq-304.md",
+    "evidence_dir": "evidence/v3/rq-304/"
+  }
+}

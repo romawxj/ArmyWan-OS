@@ -1,0 +1,811 @@
+{
+  "schema": "armywan.refine-drill-evidence.v1",
+  "quest": "RQ-308",
+  "generated_at": "2027-01-01T02:58:47.877Z",
+  "elapsed_ms": 5916,
+  "command": "node tools/refine-drill.mjs",
+  "workdir": "E:\\ArmyWan",
+  "verdict": "PASS",
+  "what_was_really_run": "JianYing draft_content/draft_meta_info structure was generated locally (no JianYing launch). OpenFilm registry/gate was evaluated in-process (no install, no MCP launch, no network). Variant re-gate ran the real RQ-304 dual gate on real ffmpeg-generated returned videos (ffprobe, >=5 frames, loudness, subtitle coverage).",
+  "policy": {
+    "path": "policies/refine-policy.yaml",
+    "id": "armywan-refine-policy-v1",
+    "schema": "armywan.refine-policy.v1",
+    "version": 1,
+    "sha256": "24c2db83252b64bdab8a551983f57a9a070c618cc5393b75ed9308e480b3da7a"
+  },
+  "toolchain": {
+    "node": "v24.5.0",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "jianying": {
+    "exporter": "armywan.jianying-draft-structure",
+    "exporter_version": "1.0.0",
+    "deliverable_id": "AW-DEMO-REF-001",
+    "draft_id": "AW-AW-DEMO-REF-001",
+    "draft_name": "ArmyWan-AW-DEMO-REF-001",
+    "draft_content_sha256": "00f357d8d562c8e9562be09f356a63ed7807e8d88978d769ea256b2af6d2c88f",
+    "duration_us": 4350000,
+    "canvas": {
+      "width": 320,
+      "height": 180,
+      "ratio": "16:9",
+      "fps": 24
+    },
+    "status": "UNVERIFIED",
+    "real_device_verified": false,
+    "verification_mode": "founder_real_device_only",
+    "required_founder_checks": [
+      "draft folder imports into JianYing Pro",
+      "all scene sections appear on the timeline in order",
+      "native subtitle track is editable and not burned into the video",
+      "sfx and bgm tracks are separate, independent audio tracks",
+      "preview playback completes without missing-material errors"
+    ],
+    "baseline_ledger_path": "founder-verification.json",
+    "draft_files": [
+      {
+        "name": "jianying/draft/draft_content.json",
+        "bytes": 10686,
+        "sha256": "16cc29819a9c00e18fe01eff53b794eed06dbf9f47318b97b5efed1661cbafe8"
+      },
+      {
+        "name": "jianying/draft/draft_meta_info.json",
+        "bytes": 518,
+        "sha256": "c76f244a0e9936cc3c0af554a0e4d2231a5244554e80acc3b6872797fc8687ae"
+      },
+      {
+        "name": "jianying/draft/export-structure.json",
+        "bytes": 16408,
+        "sha256": "ec5f2ed61ded2b2b5d200f11efe257283376741befad7ad5a17858953bd36929"
+      }
+    ],
+    "structure": {
+      "track_ids": [
+        "video-main",
+        "subtitle-native",
+        "audio-voice",
+        "audio-sfx",
+        "audio-bgm"
+      ],
+      "track_types": [
+        "video",
+        "text",
+        "audio",
+        "audio",
+        "audio"
+      ],
+      "scene_section_count": 4,
+      "scene_section_shot_ids": [
+        "REF-SH-01",
+        "REF-SH-02",
+        "REF-SH-03",
+        "REF-SH-04"
+      ],
+      "scene_sections": [
+        {
+          "section_index": 0,
+          "shot_id": "REF-SH-01",
+          "start_us": 0,
+          "duration_us": 1200000,
+          "material_id": "video-mat-01-REF-SH-01"
+        },
+        {
+          "section_index": 1,
+          "shot_id": "REF-SH-02",
+          "start_us": 1200000,
+          "duration_us": 850000,
+          "material_id": "video-mat-02-REF-SH-02"
+        },
+        {
+          "section_index": 2,
+          "shot_id": "REF-SH-03",
+          "start_us": 2050000,
+          "duration_us": 1400000,
+          "material_id": "video-mat-03-REF-SH-03"
+        },
+        {
+          "section_index": 3,
+          "shot_id": "REF-SH-04",
+          "start_us": 3450000,
+          "duration_us": 900000,
+          "material_id": "video-mat-04-REF-SH-04"
+        }
+      ],
+      "subtitle_track_id": "subtitle-native",
+      "subtitle_count": 3,
+      "has_native_subtitle_track": true,
+      "audio_tracks": [
+        {
+          "id": "audio-voice",
+          "kind": "voice",
+          "clip_count": 1,
+          "material_ids": [
+            "voice-mat-01"
+          ],
+          "assets": [
+            "assets/AW-DEMO-REF-001/voice.m4a"
+          ]
+        },
+        {
+          "id": "audio-sfx",
+          "kind": "sfx",
+          "clip_count": 1,
+          "material_ids": [
+            "sfx-mat-01"
+          ],
+          "assets": [
+            "assets/AW-DEMO-REF-001/sfx-hit.wav"
+          ]
+        },
+        {
+          "id": "audio-bgm",
+          "kind": "bgm",
+          "clip_count": 1,
+          "material_ids": [
+            "bgm-mat-01"
+          ],
+          "assets": [
+            "assets/AW-DEMO-REF-001/bgm-loop.mp3"
+          ]
+        }
+      ],
+      "separate_sfx_bgm": true,
+      "material_counts": {
+        "videos": 4,
+        "texts": 3,
+        "audios": 3
+      }
+    },
+    "baseline_evaluation": {
+      "status": "UNVERIFIED",
+      "real_device_verified": false,
+      "verification_mode": "founder_real_device_only",
+      "required_founder_checks": [
+        "draft folder imports into JianYing Pro",
+        "all scene sections appear on the timeline in order",
+        "native subtitle track is editable and not burned into the video",
+        "sfx and bgm tracks are separate, independent audio tracks",
+        "preview playback completes without missing-material errors"
+      ],
+      "draft_content_sha256": "00f357d8d562c8e9562be09f356a63ed7807e8d88978d769ea256b2af6d2c88f",
+      "ledger_record_id": null,
+      "verified_at": null,
+      "verified_by": null,
+      "reason": "no founder real-device verification record exists for this draft; structure export is UNVERIFIED until the founder tests it on a real device"
+    },
+    "simulation_only": {
+      "warning": "SIMULATION ONLY — not a founder real-device test; the committed ledger stays UNVERIFIED",
+      "artifact": "jianying/verification-simulation.json",
+      "evaluation": {
+        "status": "VERIFIED",
+        "real_device_verified": true,
+        "verification_mode": "founder_real_device_only",
+        "required_founder_checks": [
+          "draft folder imports into JianYing Pro",
+          "all scene sections appear on the timeline in order",
+          "native subtitle track is editable and not burned into the video",
+          "sfx and bgm tracks are separate, independent audio tracks",
+          "preview playback completes without missing-material errors"
+        ],
+        "draft_content_sha256": "00f357d8d562c8e9562be09f356a63ed7807e8d88978d769ea256b2af6d2c88f",
+        "ledger_record_id": "FV-AW-DEMO-REF-001-1",
+        "verified_at": "2027-01-01T02:58:47.894Z",
+        "verified_by": "founder",
+        "reason": "founder real-device record matches this draft content hash"
+      }
+    },
+    "caveat": "Structure-only local export. It has NOT been imported into JianYing Pro on a real device. Status is UNVERIFIED until the founder performs the real-device test and records it via recordFounderVerification."
+  },
+  "openfilm": {
+    "registry_status": "REGISTERED_PINNED_DISABLED",
+    "founder_enabled": false,
+    "pin": {
+      "repo": "https://github.com/openfilm/openfilm",
+      "commit": "ee041e878bc1cf29db6099cd82fbc3411c4a2fd2",
+      "package_version": "0.6.4",
+      "package_pin": "openfilm@0.6.4",
+      "entry_path": "packages/openfilm/src/mcp-server.mjs",
+      "entry_sha256": "1ca02ff014523f5c6017613743e66654e621d15f5a7ecf7d785e8913c50b89cb",
+      "package_json_sha256": "a4cbcb7f6f8099dc9968ba2f8be631ae3b02a904983fecd166e0e9233e389f1a"
+    },
+    "pin_sha256": "011b6afcc1404af5db010824465d6dce2ed9c10474a5ebed2d882b48866aaeb3",
+    "transport": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "openfilm@0.6.4",
+      "mcp"
+    ],
+    "role": "founder_refinement_only",
+    "baseline_gate": {
+      "status": "GATED_OFF",
+      "enabled": false,
+      "reasons": [
+        "founder_master_switch: founder_enabled=false",
+        "founder_activation_record: no matching founder activation record"
+      ],
+      "checks": [
+        {
+          "id": "commit_pinned",
+          "status": "PASS",
+          "note": "ee041e878bc1cf29db6099cd82fbc3411c4a2fd2"
+        },
+        {
+          "id": "package_pinned",
+          "status": "PASS",
+          "note": "openfilm@0.6.4 via npx -y openfilm@0.6.4 mcp"
+        },
+        {
+          "id": "founder_master_switch",
+          "status": "GATED",
+          "note": "founder_enabled=false"
+        },
+        {
+          "id": "founder_activation_record",
+          "status": "GATED",
+          "note": "no matching founder activation record"
+        }
+      ],
+      "artifact": "openfilm/gate-baseline.json"
+    },
+    "baseline_activation_ledger": "openfilm/founder-activation.json",
+    "simulation_only": {
+      "warning": "SIMULATION ONLY — founder activation was not really given; committed policy keeps founder_enabled=false. Nothing was installed, launched or fetched.",
+      "artifact": "openfilm/gate-enabled.simulation.json",
+      "activation_alone_status": "GATED_OFF",
+      "switch_alone_status": "GATED_OFF",
+      "enabled_status": "ENABLED",
+      "activation_record_id": "SIM-OA-1"
+    },
+    "caveat": "OpenFilm is registered as metadata only, pinned to upstream commit ee041e878bc1cf29db6099cd82fbc3411c4a2fd2 / openfilm@0.6.4. It remains GATED_OFF until the founder enables it (policy switch + matching activation record). No MCP server was launched and no network call was made."
+  },
+  "variants": {
+    "archive_ledger_path": "variants/archive-ledger.json",
+    "decision_log_path": "variants/decision-log.json",
+    "archive_ledger": {
+      "schema": "armywan.refine-archive-ledger.v1",
+      "quest": "RQ-308",
+      "records": [
+        {
+          "schema": "armywan.refine-archive-record.v1",
+          "quest": "RQ-308",
+          "variant_id": "AW-DEMO-REF-001-V2",
+          "parent_variant_id": "AW-DEMO-REF-001-V1",
+          "deliverable_id": "AW-DEMO-REF-001",
+          "origin": "human_edit",
+          "archived": true,
+          "archived_at": "2027-01-01T02:58:51.614Z",
+          "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+          "qa_conclusion": "PASS",
+          "qa_conditions": [],
+          "variant_video_sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b",
+          "variant_video_path": "shot-01.mp4",
+          "frames_dir": "variants/frames/v2-pass",
+          "frames_extracted": 6,
+          "provenance": {
+            "source": "human_edit_demo: trimmed shot-02 and retimed subtitles",
+            "edited_by": "human editor (drill simulation)",
+            "edited_at": "2027-01-01T02:58:47.877Z",
+            "notes": "drill: good returned edit"
+          },
+          "policy": {
+            "refine": {
+              "path": "policies/refine-policy.yaml",
+              "sha256": "24c2db83252b64bdab8a551983f57a9a070c618cc5393b75ed9308e480b3da7a",
+              "version": 1,
+              "schema": "armywan.refine-policy.v1",
+              "id": "armywan-refine-policy-v1"
+            },
+            "qa": {
+              "path": "policies/qa-policy.yaml",
+              "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+              "version": 1,
+              "schema": "armywan.qa-policy.v1",
+              "id": "armywan-qa-policy-v1"
+            }
+          }
+        }
+      ]
+    },
+    "decision_log": [
+      {
+        "schema": "armywan.qa-decision.v1",
+        "quest": "RQ-304",
+        "ts": "2027-01-01T02:58:51.613Z",
+        "actor": "qa-gate",
+        "action": "PASS",
+        "report_id": "QA-AW-DEMO-REF-001-a1",
+        "deliverable_id": "AW-DEMO-REF-001",
+        "attempt": 1,
+        "conclusion": "PASS",
+        "target_stage": null,
+        "reason_codes": [],
+        "ticket_id": null,
+        "failed_gates": [],
+        "conditions": [],
+        "gates": {
+          "pre_compose": "PASS",
+          "post_render": "PASS"
+        },
+        "policy": {
+          "path": "policies/qa-policy.yaml",
+          "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+          "version": 1,
+          "schema": "armywan.qa-policy.v1",
+          "id": "armywan-qa-policy-v1"
+        }
+      },
+      {
+        "schema": "armywan.qa-decision.v1",
+        "quest": "RQ-304",
+        "ts": "2027-01-01T02:58:53.670Z",
+        "actor": "qa-gate",
+        "action": "FAIL_AUTO_RETURN",
+        "report_id": "QA-AW-DEMO-REF-001-a1",
+        "deliverable_id": "AW-DEMO-REF-001",
+        "attempt": 1,
+        "conclusion": "FAIL",
+        "target_stage": "compose",
+        "reason_codes": [
+          "BLACK_FRAME"
+        ],
+        "ticket_id": "RET-AW-DEMO-REF-001-a1",
+        "failed_gates": [
+          "post_render"
+        ],
+        "conditions": [],
+        "gates": {
+          "pre_compose": "PASS",
+          "post_render": "FAIL"
+        },
+        "policy": {
+          "path": "policies/qa-policy.yaml",
+          "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+          "version": 1,
+          "schema": "armywan.qa-policy.v1",
+          "id": "armywan-qa-policy-v1"
+        }
+      },
+      {
+        "schema": "armywan.qa-decision.v1",
+        "quest": "RQ-304",
+        "ts": "2027-01-01T02:58:53.676Z",
+        "actor": "qa-gate",
+        "action": "FAIL_AUTO_RETURN",
+        "report_id": "QA-AW-DEMO-REF-001-a1",
+        "deliverable_id": "AW-DEMO-REF-001",
+        "attempt": 1,
+        "conclusion": "FAIL",
+        "target_stage": "scene_plan",
+        "reason_codes": [
+          "SHOTS_TOO_FEW",
+          "TOTAL_DURATION_OUT_OF_RANGE"
+        ],
+        "ticket_id": "RET-AW-DEMO-REF-001-a1",
+        "failed_gates": [
+          "pre_compose"
+        ],
+        "conditions": [],
+        "gates": {
+          "pre_compose": "FAIL",
+          "post_render": "NOT_RUN"
+        },
+        "policy": {
+          "path": "policies/qa-policy.yaml",
+          "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+          "version": 1,
+          "schema": "armywan.qa-policy.v1",
+          "id": "armywan-qa-policy-v1"
+        }
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "human-edited-good",
+        "description": "human-edited return as NEW variant V2: re-passes pre-compose + post-render, archived with provenance",
+        "variant_id": "AW-DEMO-REF-001-V2",
+        "parent_variant_id": "AW-DEMO-REF-001-V1",
+        "origin": "human_edit",
+        "provenance": {
+          "source": "human_edit_demo: trimmed shot-02 and retimed subtitles",
+          "edited_by": "human editor (drill simulation)",
+          "edited_at": "2027-01-01T02:58:47.877Z",
+          "notes": "drill: good returned edit"
+        },
+        "expected_archived": true,
+        "archived": true,
+        "archive_status": "archived",
+        "qa_conclusion": "PASS",
+        "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+        "record_path": "variants/records/AW-DEMO-REF-001-V2.json",
+        "report_path": "variants/reports/AW-DEMO-REF-001-V2.report.json",
+        "video": {
+          "path": "shot-01.mp4",
+          "sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b",
+          "bytes": 128565
+        },
+        "pre_compose": {
+          "conclusion": "PASS",
+          "violation_codes": [],
+          "render_blocked": false
+        },
+        "post_render": {
+          "conclusion": "PASS",
+          "violation_codes": [],
+          "warning_codes": [],
+          "frames": {
+            "extracted": 6,
+            "black": 0,
+            "corrupt": 0,
+            "frames_dir": "variants/frames/v2-pass"
+          },
+          "audio": {
+            "integrated_lufs": -22.1,
+            "voiced_ratio": 0.9254
+          },
+          "subtitles": {
+            "voice_coverage": 0.9943,
+            "subtitle_coverage": 0.9946
+          },
+          "conditions": []
+        },
+        "render_called": false,
+        "failed_gates": [],
+        "target_stage": null,
+        "return_ticket_id": null,
+        "return_ticket_path": null,
+        "return_ticket_auto_return": null,
+        "decision_log_action": "PASS",
+        "archive_record": {
+          "schema": "armywan.refine-archive-record.v1",
+          "quest": "RQ-308",
+          "variant_id": "AW-DEMO-REF-001-V2",
+          "parent_variant_id": "AW-DEMO-REF-001-V1",
+          "deliverable_id": "AW-DEMO-REF-001",
+          "origin": "human_edit",
+          "archived": true,
+          "archived_at": "2027-01-01T02:58:51.614Z",
+          "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+          "qa_conclusion": "PASS",
+          "qa_conditions": [],
+          "variant_video_sha256": "08b02a01673c6f440436f3b06ab4aeb5821852e66b65a5dd2075b83f9b93bd8b",
+          "variant_video_path": "shot-01.mp4",
+          "frames_dir": "variants/frames/v2-pass",
+          "frames_extracted": 6,
+          "policy": {
+            "refine": {
+              "path": "policies/refine-policy.yaml",
+              "sha256": "24c2db83252b64bdab8a551983f57a9a070c618cc5393b75ed9308e480b3da7a",
+              "version": 1,
+              "schema": "armywan.refine-policy.v1",
+              "id": "armywan-refine-policy-v1"
+            },
+            "qa": {
+              "path": "policies/qa-policy.yaml",
+              "sha256": "77e820fe84ee30718117a34b4706b1fc704ebc309339fae76ded3c07cef17cce",
+              "version": 1,
+              "schema": "armywan.qa-policy.v1",
+              "id": "armywan-qa-policy-v1"
+            }
+          }
+        }
+      },
+      {
+        "id": "founder-refined-black",
+        "description": "founder-refined return V3 with a deliberately black cut: post-render re-gate FAILS, auto-returns to compose, NOT archived",
+        "variant_id": "AW-DEMO-REF-001-V3",
+        "parent_variant_id": "AW-DEMO-REF-001-V2",
+        "origin": "founder_refinement",
+        "provenance": {
+          "source": "founder_refinement_demo: replaced render with a black cut",
+          "edited_by": "founder (drill simulation)",
+          "edited_at": "2027-01-01T02:58:47.877Z",
+          "notes": "drill: deliberately bad returned edit"
+        },
+        "expected_archived": false,
+        "archived": false,
+        "archive_status": "returned_to_stage",
+        "qa_conclusion": "FAIL",
+        "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+        "record_path": "variants/records/AW-DEMO-REF-001-V3.json",
+        "report_path": "variants/reports/AW-DEMO-REF-001-V3.report.json",
+        "video": {
+          "path": "bad-black.mp4",
+          "sha256": "788f60ff02eb95c8d46a8c353ff708b60fe2c0d2a7e0546944599bddc637a56b",
+          "bytes": 52866
+        },
+        "pre_compose": {
+          "conclusion": "PASS",
+          "violation_codes": [],
+          "render_blocked": false
+        },
+        "post_render": {
+          "conclusion": "FAIL",
+          "violation_codes": [
+            "BLACK_FRAME"
+          ],
+          "warning_codes": [],
+          "frames": {
+            "extracted": 6,
+            "black": 6,
+            "corrupt": 0,
+            "frames_dir": "variants/frames/v3-black"
+          },
+          "audio": {
+            "integrated_lufs": -22.1,
+            "voiced_ratio": 0.9254
+          },
+          "subtitles": {
+            "voice_coverage": 0.9943,
+            "subtitle_coverage": 0.9946
+          },
+          "conditions": []
+        },
+        "render_called": false,
+        "failed_gates": [
+          "post_render"
+        ],
+        "target_stage": "compose",
+        "return_ticket_id": "RET-AW-DEMO-REF-001-a1",
+        "return_ticket_path": "variants/return-tickets/RET-AW-DEMO-REF-001-a1.json",
+        "return_ticket_auto_return": true,
+        "decision_log_action": "FAIL_AUTO_RETURN",
+        "archive_record": null
+      },
+      {
+        "id": "human-edited-precompose-invalid",
+        "description": "human-edited return V4 whose plan has only 2 shots: pre-compose gate FAILS BEFORE render, auto-returns to scene_plan, NOT archived",
+        "variant_id": "AW-DEMO-REF-001-V4",
+        "parent_variant_id": "AW-DEMO-REF-001-V2",
+        "origin": "human_edit",
+        "provenance": {
+          "source": "human_edit_demo: dropped a scene (2 shots left)",
+          "edited_by": "human editor (drill simulation)",
+          "edited_at": "2027-01-01T02:58:47.877Z"
+        },
+        "expected_archived": false,
+        "archived": false,
+        "archive_status": "returned_to_stage",
+        "qa_conclusion": "FAIL",
+        "qa_report_id": "QA-AW-DEMO-REF-001-a1",
+        "record_path": "variants/records/AW-DEMO-REF-001-V4.json",
+        "report_path": "variants/reports/AW-DEMO-REF-001-V4.report.json",
+        "video": {
+          "path": "shot-01.mp4",
+          "sha256": null,
+          "bytes": null
+        },
+        "pre_compose": {
+          "conclusion": "FAIL",
+          "violation_codes": [
+            "SHOTS_TOO_FEW",
+            "TOTAL_DURATION_OUT_OF_RANGE"
+          ],
+          "render_blocked": true
+        },
+        "post_render": null,
+        "render_called": false,
+        "failed_gates": [
+          "pre_compose"
+        ],
+        "target_stage": "scene_plan",
+        "return_ticket_id": "RET-AW-DEMO-REF-001-a1",
+        "return_ticket_path": "variants/return-tickets/RET-AW-DEMO-REF-001-a1.json",
+        "return_ticket_auto_return": true,
+        "decision_log_action": "FAIL_AUTO_RETURN",
+        "archive_record": null
+      }
+    ]
+  },
+  "caveats": [
+    "JianYing draft export is STRUCTURE ONLY and UNVERIFIED on a real device. No JianYing Pro instance was launched, imported or verified. The founder must run the real-device test and record it before this status may become VERIFIED.",
+    "OpenFilm is REGISTERED_PINNED_DISABLED and GATED_OFF in the committed policy. The ENABLED outcome is a clearly-labelled simulation using a founder activation record; no founder consent was given, nothing was installed, launched or fetched.",
+    "The \"founder\" provenance / verification names in simulations are drill stand-ins, not claims about real people or real device results.",
+    "Variant archive decisions come from the real deterministic QA gate on generated clips, not from a human review panel."
+  ],
+  "tests": {
+    "refine": "node --test tests/refine.test.mjs",
+    "qa": "node --test tests/qa-gates.test.mjs",
+    "docs": "docs/v3/rq-308.md"
+  },
+  "assertions": [
+    {
+      "id": "jianying:baseline-unverified",
+      "ok": true,
+      "detail": "UNVERIFIED"
+    },
+    {
+      "id": "jianying:export-verification-unverified",
+      "ok": true
+    },
+    {
+      "id": "jianying:scene-sections",
+      "ok": true
+    },
+    {
+      "id": "jianying:native-subtitle-track",
+      "ok": true
+    },
+    {
+      "id": "jianying:separate-audio-tracks",
+      "ok": true
+    },
+    {
+      "id": "jianying:duration-us",
+      "ok": true,
+      "detail": 4350000
+    },
+    {
+      "id": "jianying:simulation-binds-hash",
+      "ok": true
+    },
+    {
+      "id": "jianying:simulation-not-committed",
+      "ok": true
+    },
+    {
+      "id": "openfilm:baseline-gated",
+      "ok": true
+    },
+    {
+      "id": "openfilm:pinned",
+      "ok": true
+    },
+    {
+      "id": "openfilm:no-latest-tag",
+      "ok": true
+    },
+    {
+      "id": "openfilm:no-launch-or-network",
+      "ok": true
+    },
+    {
+      "id": "openfilm:activation-alone-stays-gated",
+      "ok": true
+    },
+    {
+      "id": "openfilm:switch-alone-stays-gated",
+      "ok": true
+    },
+    {
+      "id": "openfilm:switch-plus-record-enables",
+      "ok": true
+    },
+    {
+      "id": "openfilm:committed-policy-untouched",
+      "ok": true
+    },
+    {
+      "id": "variant:human-edited-good:archived",
+      "ok": true,
+      "detail": {
+        "expected": true,
+        "actual": true
+      }
+    },
+    {
+      "id": "variant:good:pass-conclusion",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "id": "variant:good:dual-gate",
+      "ok": true
+    },
+    {
+      "id": "variant:good:frames>=5",
+      "ok": true,
+      "detail": 6
+    },
+    {
+      "id": "variant:good:archived-at",
+      "ok": true
+    },
+    {
+      "id": "variant:founder-refined-black:archived",
+      "ok": true,
+      "detail": {
+        "expected": false,
+        "actual": false
+      }
+    },
+    {
+      "id": "variant:black:fail-conclusion",
+      "ok": true
+    },
+    {
+      "id": "variant:black:black-frame-code",
+      "ok": true
+    },
+    {
+      "id": "variant:black:auto-return-compose",
+      "ok": true
+    },
+    {
+      "id": "variant:black:not-archived",
+      "ok": true
+    },
+    {
+      "id": "variant:human-edited-precompose-invalid:archived",
+      "ok": true,
+      "detail": {
+        "expected": false,
+        "actual": false
+      }
+    },
+    {
+      "id": "variant:prefail:pre-gate",
+      "ok": true
+    },
+    {
+      "id": "variant:prefail:auto-return-scene-plan",
+      "ok": true
+    },
+    {
+      "id": "variant:prefail:not-archived",
+      "ok": true
+    },
+    {
+      "id": "variants:archive-ledger-has-only-approved",
+      "ok": true,
+      "detail": [
+        "AW-DEMO-REF-001-V2"
+      ]
+    },
+    {
+      "id": "variants:archive-ledger-shape",
+      "ok": true
+    },
+    {
+      "id": "variants:decision-log",
+      "ok": true,
+      "detail": [
+        "PASS:null",
+        "FAIL_AUTO_RETURN:compose",
+        "FAIL_AUTO_RETURN:scene_plan"
+      ]
+    },
+    {
+      "id": "variants:return-ticket-files",
+      "ok": true
+    },
+    {
+      "id": "variants:pass-frames-exist",
+      "ok": true
+    },
+    {
+      "id": "schema:refine-jianying-export",
+      "ok": true
+    },
+    {
+      "id": "schema:refine-openfilm-registry",
+      "ok": true
+    },
+    {
+      "id": "schema:refine-archive-ledger",
+      "ok": true
+    },
+    {
+      "id": "schema:refine-jianying-export:rejects-unknown-status",
+      "ok": true
+    },
+    {
+      "id": "schema:refine-jianying-export:rejects-absent-track-summary",
+      "ok": true
+    },
+    {
+      "id": "schema:refine-openfilm-registry:rejects-unpinned-commit",
+      "ok": true
+    },
+    {
+      "id": "schema:refine-openfilm-registry:rejects-launch-claim",
+      "ok": true
+    },
+    {
+      "id": "schema:refine-archive-ledger:rejects-conditional-conclusion",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schema": "armywan.research-cache.v1",
+  "key": "9d0499a8ca0801dec6fc6cd4f138e7ac31638700a579fd4eaa3e88de3e0b263f",
+  "channel": "xiaohongshu",
+  "action": "read",
+  "params": {
+    "target": "https://fixture.armywan.local/xiaohongshu/note/xhs-synth-001"
+  },
+  "cached_at": "2027-01-01T02:40:51.236Z",
+  "fetched_at": "2027-01-01T02:40:51.236Z",
+  "backend": "local-fixture",
+  "items": [
+    {
+      "id": "xhs-001",
+      "channel": "xiaohongshu",
+      "title": "睡眠抱枕品牌笔记合集：暖米色主视觉、包装与售后话术",
+      "url": "https://fixture.armywan.local/xiaohongshu/note/xhs-synth-001",
+      "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 小红书品牌观察笔记：该睡眠抱枕品牌主视觉为暖米色与低饱和绿，包装内含使用卡与洗护说明；客服话术统一承诺 7 天无理由退换。品牌语气偏安静、陪伴感，避免夸张功效词。",
+      "content_hash": "683209f9762a8a5eab5f0ef6800a5f4f299b427b6bb67738a85bc3feb31fc78e",
+      "content_chars": 116,
+      "fetched_at": "2027-01-01T02:40:51.236Z",
+      "published_at": "2026-12-19T06:10:00.000Z",
+      "cached": false,
+      "backend": "local-fixture"
+    }
+  ]
+}

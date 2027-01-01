@@ -1,0 +1,340 @@
+{
+  "rule": "没有合适的库卡才可新写；必须在决策日志/设计 spec 里写明 why（≥40 字）、scope、validation risk、validation plan，以及现有候选为何不合适（libraryGap ≥20 字）。",
+  "attempts": {
+    "1_no_justification": {
+      "ok": false,
+      "code": "SELF_CREATED_NEEDS_JUSTIFICATION",
+      "message": "自行新写镜头必须在决策日志里写明：why、scope、risk、validation（why ≥ 40 字符，说明现有卡为什么不能服务；scope/risk/validation ≥ 8 字符）。",
+      "details": {
+        "missing": [
+          {
+            "field": "why",
+            "min_chars": 40,
+            "got": 0
+          },
+          {
+            "field": "scope",
+            "min_chars": 8,
+            "got": 0
+          },
+          {
+            "field": "risk",
+            "min_chars": 8,
+            "got": 0
+          },
+          {
+            "field": "validation",
+            "min_chars": 8,
+            "got": 0
+          }
+        ],
+        "required": {
+          "name": 2,
+          "why": 40,
+          "scope": 8,
+          "risk": 8,
+          "validation": 8,
+          "libraryGap": 20
+        },
+        "rule": "self-created choice only with decision-log justification (why + scope + validation risk + validation plan)"
+      }
+    },
+    "2_library_cards_still_available": {
+      "ok": false,
+      "code": "SELF_CREATED_LIBRARY_AVAILABLE",
+      "message": "库里仍有 5 张可用候选卡（spotlight-hero-card、product-card-progressive-assemble、graze-face-tour、steep-tilt-glide、card-stack）；必须先选库卡。若坚持新写，请在 selfCreated.libraryGap 里写清这些卡为什么不合适（≥ 20 字符）。",
+      "details": {
+        "available": [
+          "spotlight-hero-card",
+          "product-card-progressive-assemble",
+          "graze-face-tour",
+          "steep-tilt-glide",
+          "card-stack"
+        ],
+        "rule": "没有合适卡才可新写；必须在设计 spec 说明范围与验证风险"
+      }
+    },
+    "3_complete_justification": {
+      "schema": "armywan.shot-selection.v1",
+      "mode": "autonomous",
+      "status": "ready",
+      "production_allowed": true,
+      "decision": "self-created",
+      "decision_authority": "agent",
+      "content_type": {
+        "id": "product-hero",
+        "label": "产品特写",
+        "purpose": "主角产品第一次清晰、体面地亮相：给足可读性，镜头的荣誉归产品。"
+      },
+      "content_type_input": "product-hero",
+      "selection_route": "self-created",
+      "locked": false,
+      "selected": {
+        "decision": "self-created",
+        "is_self_created": true,
+        "card": null,
+        "name": "hand-open-detail",
+        "category": "self-created",
+        "category_label": "自制（新写）",
+        "file": null,
+        "style_key": null,
+        "style_label": null,
+        "sample_url": null,
+        "sample_media_type": null,
+        "energy": {
+          "raw": "n/a（自制卡，尚未测能量）",
+          "level": "na",
+          "score": null,
+          "shape": null,
+          "from": null,
+          "to": null,
+          "curve": false,
+          "variant_key": null,
+          "variant_raw": null
+        },
+        "energy_raw": "n/a（自制卡，尚未测能量）",
+        "duration": {
+          "seconds": null,
+          "frames": null,
+          "raw": "not measured"
+        },
+        "reference_implementation": {
+          "paths": [],
+          "links": []
+        },
+        "source_url": null,
+        "gallery_source": null,
+        "why": "现有 5 张候选卡都是屏幕或卡片式的平面动效，没有一张真正拍到真机手部开合，无法覆盖产品特写的实拍需求。",
+        "role": "self-created",
+        "scope": "仅这一个产品手部开合的 12 帧镜头，不改动其余五镜的选卡、时长与能量位置",
+        "validation_risk": "没有既有 demo 可直接复用，动作节奏可能比库卡慢，实物反光/手指穿模风险较高",
+        "validation_plan": "先出 6 帧静帧交导演确认构图，再合成 2 秒预览并对照能量曲线复核节奏",
+        "based_on": null,
+        "library_gap": "候选的 5 张卡全部是屏幕/卡片类平面动效，没有一张含手部开合的产品实拍编排，覆盖不了真机特写需求。"
+      },
+      "backup": null,
+      "candidates": [
+        {
+          "card": "spotlight-hero-card",
+          "role": "preferred",
+          "score": 100,
+          "eligible": true,
+          "why": "聚光主角卡：暗场里一盏光把产品托出来，中能量，Ink Press 模板第 1 行锚点。",
+          "style_key": "spotlight-hero-card",
+          "energy": {
+            "raw": "中（质感最高的一镜，节奏慢而稳）",
+            "level": "mid",
+            "score": 0.55,
+            "shape": null,
+            "from": null,
+            "to": null,
+            "curve": false,
+            "variant_key": null,
+            "variant_raw": null
+          },
+          "already_used": false
+        },
+        {
+          "card": "product-card-progressive-assemble",
+          "role": "alternative",
+          "score": 72,
+          "eligible": true,
+          "why": "产品卡渐进装配（约 5.7s、中能量），卖点标签逐层生长。",
+          "style_key": "product-card-progressive-assemble",
+          "energy": {
+            "raw": "中（连续小事件密集排布，无单点爆发；靠前推保持推进感）",
+            "level": "mid",
+            "score": 0.55,
+            "shape": null,
+            "from": null,
+            "to": null,
+            "curve": false,
+            "variant_key": null,
+            "variant_raw": null
+          },
+          "already_used": false
+        },
+        {
+          "card": "graze-face-tour",
+          "role": "alternative",
+          "score": 72,
+          "eligible": true,
+          "why": "贴面巡游微距（5s、中高），适合强调材质与做工的产品特写。",
+          "style_key": "graze-face-tour",
+          "energy": {
+            "raw": "中高（运镜持续推进+元素连续落位，信息密度高）",
+            "level": "mid_high",
+            "score": 0.75,
+            "shape": null,
+            "from": null,
+            "to": null,
+            "curve": false,
+            "variant_key": null,
+            "variant_raw": null
+          },
+          "already_used": false
+        },
+        {
+          "card": "steep-tilt-glide",
+          "role": "alternative",
+          "score": 72,
+          "eligible": true,
+          "why": "60° 强透视侧立页面滑移（4s、中高），长页/多区块的冷峻产品展。",
+          "style_key": "steep-tilt-glide",
+          "energy": {
+            "raw": "中高（透视炫技+持续运动，但节奏是匀的）",
+            "level": "mid_high",
+            "score": 0.75,
+            "shape": null,
+            "from": null,
+            "to": null,
+            "curve": false,
+            "variant_key": null,
+            "variant_raw": null
+          },
+          "already_used": false
+        },
+        {
+          "card": "card-stack",
+          "role": "alternative",
+          "score": 72,
+          "eligible": true,
+          "why": "卡片堆叠（5s、中高），多产品/多形态同台时用它。",
+          "style_key": "card-stack",
+          "energy": {
+            "raw": "中高（入场是连续小爆发，展开段收成一次平滑的整体动作）",
+            "level": "mid_high",
+            "score": 0.75,
+            "shape": null,
+            "from": null,
+            "to": null,
+            "curve": false,
+            "variant_key": null,
+            "variant_raw": null
+          },
+          "already_used": false
+        }
+      ],
+      "candidate_scan": {
+        "considered": 5,
+        "eligible": 5,
+        "excluded": [],
+        "already_used": []
+      },
+      "self_created": {
+        "name": "hand-open-detail",
+        "why": "现有 5 张候选卡都是屏幕或卡片式的平面动效，没有一张真正拍到真机手部开合，无法覆盖产品特写的实拍需求。",
+        "scope": "仅这一个产品手部开合的 12 帧镜头，不改动其余五镜的选卡、时长与能量位置",
+        "risk": "没有既有 demo 可直接复用，动作节奏可能比库卡慢，实物反光/手指穿模风险较高",
+        "validation": "先出 6 帧静帧交导演确认构图，再合成 2 秒预览并对照能量曲线复核节奏",
+        "libraryGap": "候选的 5 张卡全部是屏幕/卡片类平面动效，没有一张含手部开合的产品实拍编排，覆盖不了真机特写需求。",
+        "based_on": null
+      },
+      "template": null,
+      "decision_log": [
+        {
+          "step": "content-type",
+          "decision": "resolved",
+          "detail": "内容类型 product-hero（产品特写）：主角产品第一次清晰、体面地亮相：给足可读性，镜头的荣誉归产品。",
+          "data": {
+            "content_type": "product-hero",
+            "label": "产品特写",
+            "input": "product-hero"
+          }
+        },
+        {
+          "step": "mode-gate",
+          "decision": "autonomous",
+          "detail": "自主自由创作：自主自由创作：Agent 按 pipeline 阶段 0–3 自行决策并记录，不逐阶段等待用户确认，然后连续进入阶段 4–7；没有合适卡可新写，但必须在设计 spec 说明范围与验证风险。",
+          "data": {
+            "mode": "autonomous",
+            "authority": "agent",
+            "requires_user_confirmation": false
+          }
+        },
+        {
+          "step": "candidate-scan",
+          "decision": "library-candidates",
+          "detail": "按内容类型 product-hero 扫描 5 张候选卡：可用 5 张。",
+          "data": {
+            "content_type": "product-hero",
+            "considered": 5,
+            "eligible": [
+              {
+                "card": "spotlight-hero-card",
+                "role": "preferred",
+                "score": 100,
+                "style_key": "spotlight-hero-card"
+              },
+              {
+                "card": "product-card-progressive-assemble",
+                "role": "alternative",
+                "score": 72,
+                "style_key": "product-card-progressive-assemble"
+              },
+              {
+                "card": "graze-face-tour",
+                "role": "alternative",
+                "score": 72,
+                "style_key": "graze-face-tour"
+              },
+              {
+                "card": "steep-tilt-glide",
+                "role": "alternative",
+                "score": 72,
+                "style_key": "steep-tilt-glide"
+              },
+              {
+                "card": "card-stack",
+                "role": "alternative",
+                "score": 72,
+                "style_key": "card-stack"
+              }
+            ],
+            "excluded": [],
+            "used": []
+          }
+        },
+        {
+          "step": "self-created",
+          "decision": "self-created",
+          "detail": "自行新写镜头 \"hand-open-detail\"：库存 5 张可用候选仍选择新写。理由：现有 5 张候选卡都是屏幕或卡片式的平面动效，没有一张真正拍到真机手部开合，无法覆盖产品特写的实拍需求。",
+          "data": {
+            "name": "hand-open-detail",
+            "why": "现有 5 张候选卡都是屏幕或卡片式的平面动效，没有一张真正拍到真机手部开合，无法覆盖产品特写的实拍需求。",
+            "scope": "仅这一个产品手部开合的 12 帧镜头，不改动其余五镜的选卡、时长与能量位置",
+            "validation_risk": "没有既有 demo 可直接复用，动作节奏可能比库卡慢，实物反光/手指穿模风险较高",
+            "validation_plan": "先出 6 帧静帧交导演确认构图，再合成 2 秒预览并对照能量曲线复核节奏",
+            "library_gap": "候选的 5 张卡全部是屏幕/卡片类平面动效，没有一张含手部开合的产品实拍编排，覆盖不了真机特写需求。",
+            "based_on": null,
+            "design_spec_must_document": [
+              "新写范围（scope）",
+              "验证风险（validation risk）"
+            ]
+          }
+        },
+        {
+          "step": "selection",
+          "decision": "self-created",
+          "detail": "选择自制镜头 \"hand-open-detail\"；决策日志已记录 why/scope/validation risk/validation plan。设计 spec 必须写明范围与验证风险。",
+          "data": {
+            "name": "hand-open-detail"
+          }
+        }
+      ],
+      "requirements": {
+        "mode": "autonomous",
+        "user_confirmation_required": false,
+        "confirmation_gate": null,
+        "design_spec_must_document": [
+          "能量曲线与帧级时间轴（阶段3）",
+          "镜头卡 → 参考实现 demo TSX 的映射",
+          "自制卡的范围与验证风险"
+        ],
+        "self_created_allowed": true,
+        "awaiting": false,
+        "template_locked": false
+      }
+    }
+  }
+}

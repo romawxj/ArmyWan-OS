@@ -1,0 +1,48 @@
+{
+  "cli": "packages/shot-library/cli.mjs",
+  "commands": [
+    {
+      "args": [
+        "verify",
+        "--json"
+      ],
+      "run": "node packages/shot-library/cli.mjs verify --json"
+    },
+    {
+      "args": [
+        "template",
+        "--json"
+      ],
+      "run": "node packages/shot-library/cli.mjs template --json"
+    },
+    {
+      "args": [
+        "reconcile",
+        "--check",
+        "--json"
+      ],
+      "run": "node packages/shot-library/cli.mjs reconcile --check --json"
+    },
+    {
+      "args": [
+        "select",
+        "--type",
+        "口播开场",
+        "--mode",
+        "co-creation",
+        "--json"
+      ],
+      "run": "node packages/shot-library/cli.mjs select --type 口播开场 --mode co-creation --json"
+    },
+    {
+      "args": [
+        "storyboard",
+        "--idea",
+        "给一款 AI 会议纪要硬件做 30 秒发布片",
+        "--json"
+      ],
+      "run": "node packages/shot-library/cli.mjs storyboard --idea \"给一款 AI 会议纪要硬件做 30 秒发布片\" --json"
+    }
+  ],
+  "expected": "see tests/shot-library.test.mjs — runCli is exercised in-process; this file is the manual replay list used by the drill log"
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "armywan.director.decision-log.v1",
+  "run_id": "rq303-drill-20270101",
+  "stage": "qa",
+  "decisions": [
+    {
+      "id": "dec-qa-01",
+      "stage": "qa",
+      "subject": "依据 11 项流水线级检查决定验收或退回",
+      "alternatives": [
+        {
+          "id": "accept",
+          "label": "验收通过并写 QA checkpoint",
+          "summary": "11 项检查全部 PASS，产物/预览哈希与时间线覆盖均可复核。"
+        },
+        {
+          "id": "request-rework",
+          "label": "退回返工",
+          "summary": "至少一项检查 FAIL：给出 failed_checks 与 rework_to，不写 QA checkpoint，以 QA_GATE_FAILED 退出。"
+        }
+      ],
+      "selected": "accept",
+      "confidence": 0.9,
+      "rationale": "全部检查 PASS：七段 checkpoint 链完整，提案绑定批准记录，引用覆盖率 100%，素材与预览哈希一致，时间线无缺口，付费与外呼均为 0且在预算内。",
+      "cost": {
+        "usd": 0,
+        "kind": "free_local",
+        "note": "local validation only, 0 network calls"
+      },
+      "timestamp": "2027-01-01T02:36:00.000Z"
+    }
+  ]
+}

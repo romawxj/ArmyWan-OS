@@ -1,0 +1,47 @@
+{
+  "schema": "armywan.compliance-drill-timing.v1",
+  "rq": "RQ-307",
+  "measured_at": "2027-01-01T03:08:49.301Z",
+  "command": "node tools/compliance-drill.mjs",
+  "node": "v24.5.0",
+  "started_at": "2027-01-01T03:08:49.085Z",
+  "finished_at": "2027-01-01T03:08:49.296Z",
+  "elapsed_ms": 208.94,
+  "cases_elapsed_ms": 34.48,
+  "cases_count": 8,
+  "per_case_ms": [
+    {
+      "case_id": "closed-loop-rewrite",
+      "elapsed_ms": 32.37
+    },
+    {
+      "case_id": "hard-block-unrewritable",
+      "elapsed_ms": 0.53
+    },
+    {
+      "case_id": "clean-pass",
+      "elapsed_ms": 0.25
+    },
+    {
+      "case_id": "warn-only-rewrite",
+      "elapsed_ms": 0.54
+    },
+    {
+      "case_id": "ai-declared-info-only",
+      "elapsed_ms": 0.21
+    },
+    {
+      "case_id": "cross-platform-ai-undeclared",
+      "elapsed_ms": 0.24
+    },
+    {
+      "case_id": "tamper-instruction",
+      "elapsed_ms": 0.14
+    },
+    {
+      "case_id": "commercial-ad-disclosure",
+      "elapsed_ms": 0.2
+    }
+  ],
+  "note": "elapsed_ms 为 performance.now() 实测墙钟时间（含规则加载、演练、落盘前计算；不含进程启动）。"
+}

@@ -18,8 +18,14 @@ export class ManualIntakeError extends Error {
   }
 }
 
+function workOrderTimestamp(createdAt) {
+  const date = createdAt instanceof Date ? createdAt : new Date(createdAt);
+  if (Number.isNaN(date.getTime())) throw new ManualIntakeError('CREATED_AT_INVALID', '创建时间不合法。');
+  return date.toISOString();
+}
+
 export function newWorkOrderId(createdAt = new Date()) {
-  const iso = createdAt.toISOString();
+  const iso = workOrderTimestamp(createdAt);
   const stamp = iso.slice(0, 19).replaceAll('-', '').replaceAll(':', '').replace('T', '-');
   return `WO-${stamp}-${randomBytes(3).toString('hex')}`;
 }
@@ -49,8 +55,7 @@ export function createManualWorkOrder({
   if (!WORK_ORDER_ID_PATTERN.test(id)) {
     throw new ManualIntakeError('WORK_ORDER_ID_INVALID', '工作单编号不合法。');
   }
-  const at = createdAt instanceof Date ? createdAt.toISOString() : new Date(createdAt).toISOString();
-  if (Number.isNaN(Date.parse(at))) throw new ManualIntakeError('CREATED_AT_INVALID', '创建时间不合法。');
+  const at = workOrderTimestamp(createdAt);
 
   const rootAbs = path.resolve(root);
   const directory = path.resolve(rootAbs, id);

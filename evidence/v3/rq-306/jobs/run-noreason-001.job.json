@@ -1,0 +1,15 @@
+{
+  "schema": "armywan.render-job.v1",
+  "run_id": "run-noreason-001",
+  "title": "缺理由的付费估价",
+  "requester": "producer",
+  "date": "2027-01-01",
+  "items": [
+    {
+      "id": "hero",
+      "capability": "video.render",
+      "quantity": 6,
+      "provider": "happywan.video"
+    }
+  ]
+}

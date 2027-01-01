@@ -1,0 +1,93 @@
+{
+  "schema": "armywan.final-requirements-report.v1",
+  "generated_at": "2027-01-01T02:44:59.635Z",
+  "environment": "staging",
+  "contract_version": 2,
+  "configuration_valid": true,
+  "ready": false,
+  "verdict": "BLOCKED",
+  "release": {
+    "production_dispatch_allowed": false,
+    "migration_ready": false,
+    "external_publish_allowed": false,
+    "paid_action_allowed": false,
+    "live_profile_switch_allowed": false,
+    "founder_signature_verified": false
+  },
+  "operator_modes": {
+    "manual_publish": {
+      "status": "AVAILABLE_FOR_OWNER_MANUAL_PUBLISH",
+      "account_information_required": false,
+      "system_publishes": false,
+      "owner_does_final_publish": true,
+      "production_release_not_implied": true,
+      "description": "老板手工发布模式：没有平台账号资料也可以产出本地草稿和交付包，由老板本人登录并点击最终发布。"
+    },
+    "automated_publish": {
+      "status": "BLOCKED",
+      "reason": "AUTOMATED_EXTERNAL_PUBLISH_NOT_RELEASED",
+      "account_information_required": true,
+      "system_publishes": true,
+      "owner_does_final_publish": false,
+      "blockers": [
+        "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+        "PLATFORM_ACCOUNTS_NOT_VALIDATED_6",
+        "PLATFORM_ACCOUNTS_NOT_COLLECTED"
+      ]
+    }
+  },
+  "invariant_errors": [],
+  "blockers": [
+    "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+    "PLATFORMS_NOT_VALIDATED_IN_STAGING_6",
+    "PLATFORM_ACCOUNTS_NOT_VALIDATED_6",
+    "PLATFORM_ACCOUNTS_NOT_COLLECTED"
+  ],
+  "counts": {
+    "model_categories": 5,
+    "happywan_registered": true,
+    "happywan_staging_runtime_verified": true,
+    "happywan_staging_modes_verified": 2,
+    "knowledge_sources": 0,
+    "platforms": 6,
+    "platforms_staging_verified": 0,
+    "accounts_not_validated": 6,
+    "active_skill_bindings": 1,
+    "content_preflight_rehearsal_passed": true,
+    "owner_action_cards_waiting_for_owner": 7
+  },
+  "evidence_performed_by_this_check": [],
+  "note": "Declarative and pure-control checks only. Real provider, desktop host, platform, OAuth, GitHub and founder-release evidence must come from separate observed runs.",
+  "subject": {
+    "armywan_commit": "27c16b209ec35aea6d0d5b0d227217957fdf681f",
+    "working_tree": "DIRTY_BASE_COMMIT_OBSERVED",
+    "environment": "staging",
+    "profile_id": "desktop-isolated",
+    "observed_dsh": "0.4.0-rc.2",
+    "settings_fingerprint": "NOT_COLLECTED"
+  },
+  "input_sha256": {
+    "integrations/dsh-settings/settings-contract.yaml": "c96c688d9f7293f9cdfeb11e0412cdf64dee8ecedef528c5da1378784705ef5f",
+    "integrations/dsh-settings/model-registry.yaml": "8d2a558b8660da64e28a86adfe4a7ea2416f0cd84111df08ba8018c3f43031f0",
+    "integrations/dsh-settings/capability-registry.yaml": "a7a618db1f4ef81259f6e44f0d971061fc72b5b2c9a7de45b766329dc80144b3",
+    "integrations/dsh-settings/effective-settings-fingerprint.json": "2b43dd6ac00def10b8a6f649e1af2d23f2a698df87969ab5b2a0cb8d84710d85",
+    "integrations/dsh-settings/account-status.json": "d0c25e48ecc75ba878a92471484ecef14ce5a61ef67f0d0d4a32bd66b8f353d1",
+    "integrations/dsh-settings/mcp-status.json": "2666e6317a3be50bd1d9da9aa8a8c66aee085de4965e7bfd0c734e7dfb9afe98",
+    "integrations/dsh-settings/skill-registry.yaml": "e2466810dd189a39f70f97817be515677536ab13051fa6a632f1fbd49db2d958",
+    "integrations/dsh-settings/bundle-status.json": "4da9147a99dd74c319921db92bfeeed52045a46ebe3d55135436ce33f5bba8eb",
+    "integrations/dsh-settings/patch-status.json": "5fbfa3c85bdaa5f4a10b82b67d6777d3b869e9b0620ce1145deb0d50d679a151",
+    "integrations/content-knowledge/knowledge-source-registry.yaml": "0a5d7497995acb80ce803d60bf24d299675db7e90111f4ef6e45654a98b54d87",
+    "integrations/content-platforms/platform-constraints.yaml": "802aaaaa92493ad38b1ee65ef660dee72fe1b185ceb123aa5ef2152737901c68",
+    "integrations/content-platforms/account-references.yaml": "f7aadaea144ef78ece67985f558e6e2395494e8b2bffe0409fd2eef3d2d72637",
+    "integrations/content-platforms/publish-policy.yaml": "f1e689a0b84b2955e5898194fd501c74be3e29b64fabe976e495777dd178cb68",
+    "docs/migration/legacy-disposition.md": "ab48266b62ae96bf8adbb736f3b334c2f727abf55d405baa399168ee47756026",
+    "docs/migration/restore-and-rollback.md": "7f6679c293fc4597618bd5ffac36ff05f3bf2d63248e33a48f32593311bd806c",
+    "docs/content/content-production-and-review.md": "c94ee7159a4452d60607d0ee3ecc7abf2c7cfb0560688bd647dae109a65ecf71",
+    "docs/content/platform-capability-matrix.md": "fca053a9512de8a936531a86245fb3739df304b885ca8981b97017856e09c035",
+    "docs/capability/skill-mcp-plugin-lifecycle.md": "7545d93e691030ba7d90891a4ede3a8fe7a3f6713e35b32fffe0bdf2a03ba091",
+    "integrations/content-rehearsal/verification.json": "8e9d492cfe9dd4053ac9d5311f5b7b844ea81269a5761395749653519baae0b3",
+    "integrations/content-rehearsal/pillow-preflight-20261230-01.json": "dc27d6b8426bf38e7fd32104327d67cc298a2e0a7ac410bcc0877b9472260dc0",
+    "integrations/content-rehearsal/owner-action-cards.yaml": "70c49c71444149ae4ef0ed6fedceef908a7c36acefd835767b800e46fa405332",
+    "skills/armywan-content-preflight/SKILL.md": "03a65f641f02b7bf0b9cd7297dbe2a4755fe324e287599ab28ca898fd932f94a"
+  }
+}

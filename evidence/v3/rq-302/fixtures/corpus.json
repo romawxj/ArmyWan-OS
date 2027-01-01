@@ -1,0 +1,77 @@
+{
+  "schema": "armywan.research-fixture-corpus.v1",
+  "provenance_class": "synthetic-fixture",
+  "note": "本地合成的只读演练语料；域名 fixture.armywan.local 不可解析，未访问任何网络；不代表真实平台内容。",
+  "docs": [
+    {
+      "id": "bili-001",
+      "channel": "bilibili",
+      "category": "product",
+      "title": "睡眠抱枕开箱：可拆洗针织外套与三段式分区支撑实测",
+      "url": "https://fixture.armywan.local/bilibili/BV1SYNTH0001",
+      "author": "合成夹具账号·开箱研究所",
+      "published_at": "2026-12-18T03:20:00.000Z",
+      "content": "【合成夹具 · synthetic fixture · 非真实采集】 B 站开箱视频文字稿：这款睡眠抱枕采用可拆洗针织外套，内芯为三段式分区支撑（颈托区 / 侧睡区 / 腿夹区），尺寸 55×35cm。水洗后 30 分钟内回弹，套拆后可机洗。视频结尾提醒：本夹具数据为合成，不代表真实商品实测。"
+    },
+    {
+      "id": "xhs-001",
+      "channel": "xiaohongshu",
+      "category": "brand",
+      "title": "睡眠抱枕品牌笔记合集：暖米色主视觉、包装与售后话术",
+      "url": "https://fixture.armywan.local/xiaohongshu/note/xhs-synth-001",
+      "author": "合成夹具账号·品牌观察",
+      "published_at": "2026-12-19T06:10:00.000Z",
+      "content": "【合成夹具 · synthetic fixture · 非真实采集】 小红书品牌观察笔记：该睡眠抱枕品牌主视觉为暖米色与低饱和绿，包装内含使用卡与洗护说明；客服话术统一承诺 7 天无理由退换。品牌语气偏安静、陪伴感，避免夸张功效词。"
+    },
+    {
+      "id": "v2ex-001",
+      "channel": "v2ex",
+      "category": "audience",
+      "title": "长期伏案人群吐槽：午休用的睡眠抱枕太软还是太硬？",
+      "url": "https://fixture.armywan.local/v2ex/t/9001001",
+      "author": "合成夹具账号·v2ex 讨论",
+      "published_at": "2026-12-21T01:30:00.000Z",
+      "content": "【合成夹具 · synthetic fixture · 非真实采集】 V2EX 讨论帖摘要：25–35 岁久坐办公人群是睡眠抱枕的主要讨论者，核心痛点是颈部支撑不足、午休后手臂发麻，以及办公室收纳不便。多人表示希望外套可拆洗、体积可压缩。"
+    },
+    {
+      "id": "yt-001",
+      "channel": "youtube",
+      "category": "evidence",
+      "title": "睡眠抱枕 ergonomics 研究摘要（synthetic fixture video）",
+      "url": "https://fixture.armywan.local/youtube/watch?v=SYNTH0004EP",
+      "author": "合成夹具频道·Ergo Lab Fixture",
+      "published_at": "2026-12-15T12:00:00.000Z",
+      "content": "【合成夹具 · synthetic fixture · 非真实采集】 YouTube 视频摘要（合成证据，不是真实研究）：受试者使用分区支撑睡眠抱枕后，颈肩主观不适评分下降 18%，样本量 24 人，周期 2 周。讲者声明：数字为演示夹具，不可作为医学或功效引用。"
+    },
+    {
+      "id": "xq-001",
+      "channel": "xueqiu",
+      "category": "business-goal",
+      "title": "睡眠抱枕品类季度经营目标纪要（合成纪要）",
+      "url": "https://fixture.armywan.local/xueqiu/status/7001005",
+      "author": "合成夹具账号·经营纪要",
+      "published_at": "2026-12-22T09:00:00.000Z",
+      "content": "【合成夹具 · synthetic fixture · 非真实采集】 雪球经营纪要摘要：睡眠抱枕本季度内容种草目标 GMV 80 万元，毛利率不低于 45%，重点投放渠道为小红书与 B 站；内容节奏为每周 3 篇笔记 + 2 条视频，预算上限 12 万元。"
+    },
+    {
+      "id": "gh-001",
+      "channel": "github",
+      "category": "material",
+      "title": "睡眠抱枕拍摄素材清单与开源许可（sleep-assets 夹具仓库）",
+      "url": "https://fixture.armywan.local/github/armywan-fixtures/sleep-assets",
+      "author": "合成夹具组织·armywan-fixtures",
+      "published_at": "2026-12-17T08:45:00.000Z",
+      "content": "【合成夹具 · synthetic fixture · 非真实采集】 GitHub 素材仓库 README：睡眠抱枕拍摄素材包含白底产品图 12 张、卧室场景图 8 张、面料微距 6 张；以 CC0 许可提供，再分发时需保留来源清单与 SHA-256 校验文件。"
+    },
+    {
+      "id": "web-001",
+      "channel": "web",
+      "category": "platform-rule",
+      "title": "睡眠抱枕家居好物笔记内容规范摘要（合成平台规则夹具）",
+      "url": "https://fixture.armywan.local/web/platform-rules/xiaohongshu-home-notes",
+      "author": "合成夹具站点·平台规则摘要",
+      "published_at": "2026-12-23T02:00:00.000Z",
+      "content": "【合成夹具 · synthetic fixture · 非真实采集】 网页规则摘要（合成，不是官方原文）：家居好物笔记不得出现绝对化功效承诺（例如“治疗颈椎病”），商业合作需标注广告/合作；封面不得使用夸大的前后对比图，睡眠抱枕类目需说明个体体验差异。"
+    }
+  ]
+}

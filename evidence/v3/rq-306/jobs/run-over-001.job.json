@@ -1,0 +1,33 @@
+{
+  "schema": "armywan.render-job.v1",
+  "run_id": "run-over-001",
+  "title": "Ink Press 30 秒主片 · 超限版",
+  "requester": "producer",
+  "date": "2027-01-01",
+  "items": [
+    {
+      "id": "hero",
+      "capability": "video.render",
+      "quantity": 30,
+      "provider": "happywan.video",
+      "skip_free_reason": "30 秒主片需要付费视频模型生成连续运镜，本地渲染只能处理 6 秒以内静态镜头"
+    },
+    {
+      "id": "cover",
+      "capability": "image.generate",
+      "quantity": 4,
+      "provider": "qwen.image",
+      "skip_free_reason": "4 张主视觉需要付费模型的中文标题排版与风格一致性"
+    },
+    {
+      "id": "voice",
+      "capability": "voiceover",
+      "quantity": 20
+    },
+    {
+      "id": "export",
+      "capability": "compose.export",
+      "quantity": 30
+    }
+  ]
+}

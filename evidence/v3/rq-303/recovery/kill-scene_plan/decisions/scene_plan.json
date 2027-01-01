@@ -1,0 +1,38 @@
+{
+  "schema": "armywan.director.decision-log.v1",
+  "run_id": "rq303-drill-20270101",
+  "stage": "scene_plan",
+  "decisions": [
+    {
+      "id": "dec-scene_plan-01",
+      "stage": "scene_plan",
+      "subject": "确定分镜数量与节奏切分",
+      "alternatives": [
+        {
+          "id": "three-scenes",
+          "label": "3 场景（约 15 秒 / 场）",
+          "summary": "每场更长、切换更少，但单张卡要承载三段事实，信息过载。"
+        },
+        {
+          "id": "four-scenes",
+          "label": "4 场景（每场 2 句 / 约 10.5 秒）",
+          "summary": "每场两句话、一个机制、一张卡；四个机制各占一幕，节奏均匀。"
+        },
+        {
+          "id": "five-scenes",
+          "label": "5 场景（约 9 秒 / 场）",
+          "summary": "切换更频，但最后两场只剩一句，视觉与旁白会失衡。"
+        }
+      ],
+      "selected": "four-scenes",
+      "confidence": 0.84,
+      "rationale": "脚本共 8 句，按两句一幕切成 4 场，每场对应一个可独立复述的机制（七段顺序、先估后花、事实挂来源、断点续跑），时长从 8.5 秒到 13 秒，故事板预览也更均衡。",
+      "cost": {
+        "usd": 0,
+        "kind": "free_local",
+        "note": "pure local planning, 0 network calls"
+      },
+      "timestamp": "2027-01-01T02:33:00.000Z"
+    }
+  ]
+}

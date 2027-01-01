@@ -1,0 +1,9 @@
+Budget ledger E:\ArmyWan\evidence\v3\rq-306\ledger  policy=armywan-budget-policy-v1@1  caps=$3.00/run, $5.00/day  variance tolerance=20%
+run_id              date        status            estimate range (expected)        actual     variance   verdict
+run-local-001       2027-01-01  completed         $0.0000–$0.0000 ($0.0000)        $0.0000     0.00%      within
+run-paid-001        2027-01-01  completed         $0.3400–$1.3600 ($0.8500)        $0.9000     5.56%      within
+run-paid-002        2027-01-01  completed         $0.3400–$1.3600 ($0.8500)        $0.8700     2.30%      within
+run-over-001        2027-01-01  completed         $1.5800–$6.3200 ($3.9500)        $4.0000     1.25%      within
+run-daycap-001      2027-01-01  completed         $0.1500–$0.6000 ($0.3750)        $0.4000     6.25%      within
+run-after-001       2027-01-01  frozen            $1.0000–$4.0000 ($2.5000)        —           —          —
+totals: runs=6 frozen=1 approved_waiting_resume=0 resumed=0 completed=5 variance_review=0 actual_total=$6.17 outstanding_reserved=$0.00

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/refine-jianying-export.schema.json",
+  "title": "ArmyWan RQ-308 JianYing draft structure export (UNVERIFIED until founder real-device test)",
+  "description": "Structure-only local export from packages/refine/jianying.mjs buildJianyingDraft(). The draft_content / draft_meta_info objects follow the community-documented JianYing draft layout; this is NOT a device-validated export. verification.status may become VERIFIED only through a founder real-device record bound to draft_content_sha256.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "quest", "deliverable_id", "title", "draft_name", "draft_id", "exporter", "exporter_version", "verification", "qa_report_id", "qa_conclusion", "canvas", "duration_us", "draft_content_sha256", "summary", "draft_content", "draft_meta_info", "policy", "notes"],
+  "properties": {
+    "schema": { "const": "armywan.jianying-draft-export.v1" },
+    "quest": { "const": "RQ-308" },
+    "deliverable_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "draft_name": { "type": "string" },
+    "draft_id": { "type": "string", "minLength": 1 },
+    "exporter": { "const": "armywan.jianying-draft-structure" },
+    "exporter_version": { "type": "string" },
+    "verification": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["status", "real_device_verified", "verification_mode", "required_founder_checks", "draft_content_sha256", "ledger_record_id"],
+      "properties": {
+        "status": { "enum": ["UNVERIFIED", "VERIFIED"] },
+        "real_device_verified": { "type": "boolean" },
+        "verification_mode": { "const": "founder_real_device_only" },
+        "required_founder_checks": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "draft_content_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "ledger_record_id": { "type": ["string", "null"] }
+      }
+    },
+    "qa_report_id": { "type": "string", "minLength": 1 },
+    "qa_conclusion": { "enum": ["PASS", "CONDITIONAL_PASS"] },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "ratio", "fps"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 2 },
+        "height": { "type": "integer", "minimum": 2 },
+        "ratio": { "type": "string" },
+        "fps": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "duration_us": { "type": "integer", "minimum": 0 },
+    "draft_content_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["track_ids", "track_types", "scene_section_count", "scene_section_shot_ids", "subtitle_track_id", "subtitle_count", "has_native_subtitle_track", "audio_tracks", "audio_track_ids", "separate_sfx_bgm", "duration_us"],
+      "properties": {
+        "track_ids": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+        "track_types": { "type": "array", "items": { "type": "string" } },
+        "scene_section_count": { "type": "integer", "minimum": 1 },
+        "scene_section_shot_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "scene_sections": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "subtitle_track_id": { "type": "string" },
+        "subtitle_count": { "type": "integer", "minimum": 1 },
+        "has_native_subtitle_track": { "type": "boolean" },
+        "audio_tracks": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "audio_track_ids": { "type": "array", "items": { "type": "string" } },
+        "separate_sfx_bgm": { "type": "boolean" },
+        "duration_us": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "draft_content": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["id", "name", "canvas_config", "fps", "duration", "tracks", "materials", "extra_info"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string" },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "duration": { "type": "integer", "minimum": 0 },
+        "tracks": { "type": "array", "minItems": 3, "items": { "type": "object", "additionalProperties": true, "required": ["id", "type", "segments"] } },
+        "materials": { "type": "object", "additionalProperties": true },
+        "extra_info": { "type": "object", "additionalProperties": true, "required": ["structure_only", "verification_status"] }
+      }
+    },
+    "draft_meta_info": { "type": "object", "additionalProperties": true, "required": ["draft_id", "draft_name", "canvas_config", "fps"] },
+    "policy": { "type": "object", "additionalProperties": true, "required": ["path", "sha256"] },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

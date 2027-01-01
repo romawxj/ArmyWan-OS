@@ -1,0 +1,163 @@
+{
+  "schema": "armywan.workforce-assigned-roles-validation.v1",
+  "rq": "RQ-310",
+  "generated_at": "2027-01-01T02:55:25.070Z",
+  "ok": true,
+  "errors": [],
+  "counts": {
+    "assigned_roles": 7,
+    "models": 2,
+    "resolved_roles": 7,
+    "display_available": 0
+  },
+  "policy": {
+    "schema": "armywan.assigned-roles-policy.v1",
+    "status": "STAGING_ASSIGNMENTS_NOT_RELEASED",
+    "assigned_at": "2027-01-01",
+    "source": "RQ-310 workforce model bindings",
+    "dimensions": [
+      "difficulty",
+      "modality"
+    ],
+    "difficulty_tiers": [
+      "strong",
+      "mid",
+      "media_specialist",
+      "deterministic_first"
+    ],
+    "availability_rule": "A role is shown as available only if its bound model exists, runtime_verified=true, status contains no UNVALIDATED token, and production_available=true. Every current role is staging-only with production_available=false, so no role is production-available.",
+    "unvalidated_models_never_available": true,
+    "production_available_roles": [],
+    "trial_evidence_dir": "evidence/v3/rq-310/trials",
+    "trial_evidence_kind": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING",
+    "real_provider_trials_completed": false,
+    "real_provider_trial_requirement": "20-50 real internal samples per role with quality and cost records before release; RQ-310 provides local deterministic synthetic fixture records only.",
+    "advisor_default": "off",
+    "advisor_allowed_triggers": [
+      "founder_request",
+      "qa_conditional_pass"
+    ],
+    "advisor_registry": "packages/workforce/advisors/registry.yaml",
+    "baseline_role_assignments_preserved": true,
+    "note": "Additive, non-secret role bindings derived from RQ-310 and REQUIREMENTS-v3 section 4. Baseline role_assignments and per-model assigned_roles are preserved unchanged. Synthetic trial records are not provider billing evidence and do not release any model."
+  },
+  "baseline_role_assignments": {
+    "primary-planner": "deepseek-v4.1-flash-1214",
+    "internal-test": "deepseek-v4.1-flash-1214"
+  },
+  "roles": [
+    {
+      "role": "steward",
+      "title": "大管家（创始人办公室）",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "strong",
+      "modality": "text_reasoning",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "binding_production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile_exists": true
+    },
+    {
+      "role": "engineer",
+      "title": "工程师（代码与代码记忆）",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "strong",
+      "modality": "text_reasoning",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "binding_production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile_exists": true
+    },
+    {
+      "role": "researcher",
+      "title": "研究员（带来源情报）",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "mid",
+      "modality": "text_reasoning",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "binding_production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile_exists": true
+    },
+    {
+      "role": "screenwriter",
+      "title": "编剧（短内容叙事）",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "mid",
+      "modality": "text_reasoning",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "binding_production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile_exists": true
+    },
+    {
+      "role": "producer",
+      "title": "制片（媒体执行）",
+      "model_id": "happywan",
+      "difficulty": "media_specialist",
+      "modality": "media",
+      "model_category": "video",
+      "model_status": "STAGING_RUNTIME_VERIFIED_VIDEO_ONLY_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "binding_production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile_exists": true
+    },
+    {
+      "role": "qa",
+      "title": "质检（双闸门评审）",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "deterministic_first",
+      "modality": "hybrid_deterministic_text",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "binding_production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile_exists": true
+    },
+    {
+      "role": "accountant",
+      "title": "会计（预算门与台账）",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "strong",
+      "modality": "text_reasoning",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "binding_production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile_exists": true
+    }
+  ],
+  "evidence_kind": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING"
+}

@@ -865,12 +865,291 @@
     renderIdentity();
     renderPrefChips();
     renderPulse();
+    renderOpsStatus();
     renderRecentOrders();
     populatePreferencesForm();
     populatePoolsForm();
     renderCorps();
     renderAssets();
     updateBriefCount();
+  }
+
+  /* ---------- RQ-311: one-screen status (flags, blockers, QA, budget, deliverables, research) ---------- */
+  function verdictBadge(verdict) {
+    const value = String(verdict || 'UNKNOWN');
+    const cls = value === 'PASS' || value === 'PASSED' ? 'badge-good'
+      : value === 'CONDITIONAL_PASS' || value === 'CONDITIONAL' ? 'badge-warn' : 'badge-blocked';
+    return `<span class="badge ${cls}">${esc(value)}</span>`;
+  }
+
+  function renderOpsStatus() {
+    const s = app.state;
+    if (!s || !$('ops-flags')) return;
+    const release = s.release || {};
+    const flagLabels = {
+      production_dispatch_allowed: '自动生产派发',
+      migration_ready: '迁移就绪',
+      external_publish_allowed: '外部发布',
+      paid_action_allowed: '付费动作',
+      live_profile_switch_allowed: '切换线上 Profile',
+      founder_signature_verified: '创始人签名',
+    };
+    const flagEntries = Object.entries(release.flags || {});
+    $('ops-flags').innerHTML = flagEntries.length
+      ? flagEntries.map(([key, on]) => `<span class="ops-flag ${on === true ? 'is-on' : 'is-off'}"><span class="ops-dot" aria-hidden="true"></span><span>${esc(flagLabels[key] || key)}</span><code>${on === true ? 'true' : 'false'}</code></span>`).join('')
+      : '<p class="ops-empty">未读取到放行旗标。</p>';
+
+    const blockers = Array.isArray(release.blockers) ? release.blockers : [];
+    const blockerLabels = {
+      CONTENT_BLOCKED_KNOWLEDGE_MISSING: '内容知识源未确认，内容阶段被阻断',
+      PLATFORMS_NOT_VALIDATED_IN_STAGING_6: '6 个平台尚未在 staging 完成验证',
+      PLATFORM_ACCOUNTS_NOT_VALIDATED_6: '6 个平台账号尚未验证',
+      PLATFORM_ACCOUNTS_NOT_COLLECTED: '平台账号资料尚未采集',
+    };
+    $('ops-blockers-count').textContent = `(${blockers.length})`;
+    $('ops-blockers').innerHTML = blockers.length
+      ? blockers.map((item) => {
+        const code = typeof item === 'string' ? item : String((item && (item.code || item.id)) || '');
+        return `<li><span class="ops-dot" aria-hidden="true"></span><div><span>${esc(blockerLabels[code] || '待处理阻断')}</span><code>${esc(code)}</code></div></li>`;
+      }).join('')
+      : '<li><span class="ops-dot" aria-hidden="true"></span><div><span>当前没有读取到阻断项。</span></div></li>';
+
+    const qa = s.qa_gate;
+    const qaEl = $('ops-qa');
+    if (!qa || !qa.available) {
+      qaEl.innerHTML = '<p class="ops-empty">暂无质量门演练证据（策略与演练结果读取不到）。</p>';
+    } else {
+      const drill = qa.drill || {};
+      const decision = qa.latest_decision || null;
+      const range = (qa.thresholds && qa.thresholds.total_duration_s) || {};
+      qaEl.innerHTML = `
+        <div class="ops-line"><span>质量门演练</span>${verdictBadge(drill.verdict)}</div>
+        <div class="ops-line"><span>通过场景</span><strong>${esc(drill.passed ?? '—')} / ${esc(drill.scenarios ?? '—')}</strong></div>
+        <div class="ops-line"><span>断言</span><strong>${esc(drill.assertions_passed ?? '—')} / ${esc(drill.assertions_total ?? '—')}</strong></div>
+        <div class="ops-line"><span>阶段</span><strong>${esc((qa.stages || []).length)} 段 · 至少 ${esc((qa.thresholds && qa.thresholds.min_shots) ?? '—')} 镜</strong></div>
+        <div class="ops-line"><span>时长阈值</span><strong>${esc(range.min ?? '—')}–${esc(range.max ?? '—')} 秒</strong></div>
+        <div class="ops-line"><span>最近判定</span><strong>${esc(decision ? `${decision.action || '—'} → ${decision.target_stage || '—'}` : '暂无')}</strong></div>
+        <p class="ops-note">${esc(qa.policy_id || '')}</p>`;
+    }
+
+    const budget = s.budget;
+    const budgetEl = $('ops-budget');
+    if (!budget || !budget.available) {
+      budgetEl.innerHTML = '<p class="ops-empty">暂无预算政策或账本证据。</p>';
+    } else {
+      const caps = budget.caps || {};
+      const usage = budget.usage || {};
+      const drill = budget.drill || {};
+      const money = (v) => (typeof v === 'number' ? v.toFixed(2) : String(v ?? '—'));
+      budgetEl.innerHTML = `
+        <div class="ops-line"><span>单次 / 单日上限</span><strong>$${esc(money(caps.per_run_usd))} / $${esc(money(caps.per_day_usd))}</strong></div>
+        <div class="ops-line"><span>已记录支出</span><strong>$${esc(money(usage.actual_total_usd))}</strong></div>
+        <div class="ops-line"><span>已承诺预留</span><strong>$${esc(money(usage.outstanding_reserved_usd))}</strong></div>
+        <div class="ops-line"><span>运行</span><strong>${esc(usage.runs ?? '—')} 单 · 完成 ${esc(usage.completed ?? '—')} · 冻结 ${esc(usage.frozen ?? '—')}</strong></div>
+        <div class="ops-line"><span>预算演练</span>${verdictBadge(drill.ok === true ? 'PASS' : 'FAIL')}</div>
+        <div class="ops-line"><span>预算检查</span><strong>${esc(drill.checks_passed ?? '—')} / ${esc(drill.checks_total ?? '—')}</strong></div>
+        <p class="ops-note">${esc(budget.policy_id || '')} · ${esc(budget.currency || '')}</p>`;
+    }
+
+    const del = s.deliverables || {};
+    const latest = del.latest || null;
+    const reports = Array.isArray(del.reports) ? del.reports : [];
+    $('ops-deliverables').innerHTML = latest
+      ? `<div class="ops-line"><span>最新</span><strong>${esc(latest.name || latest.title || '—')}</strong></div>
+         <p class="ops-note">${esc(latest.title || '')}</p>
+         <div class="ops-line"><span>已登记报告</span><strong>${esc(reports.length)} 份</strong></div>
+         <div class="ops-line"><span>修改时间</span><strong>${esc(fmtDateTime(latest.modified_at))}</strong></div>
+         <a class="text-link" href="#deliverables">查看交付物总览 →</a>`
+      : '<p class="ops-empty">暂无交付物记录。</p>';
+
+    const research = s.research;
+    const researchEl = $('ops-research');
+    if (!research || !research.available) {
+      researchEl.innerHTML = '<p class="ops-empty">暂无研究渠道或简报，仍可先起草。</p>';
+    } else {
+      const channels = research.channels || {};
+      const items = Array.isArray(channels.items) ? channels.items : [];
+      const brief = research.brief || null;
+      researchEl.innerHTML = `
+        <div class="ops-line"><span>只读研究渠道</span><strong>${esc(channels.enabled ?? '—')} / ${esc(channels.total ?? items.length)} 启用</strong></div>
+        <div class="ops-chips">${items.slice(0, 8).map((c) => `<span class="chip chip-muted">${esc(c.label || c.id || '')}</span>`).join('')}${items.length > 8 ? `<span class="chip chip-muted">+${items.length - 8}</span>` : ''}</div>
+        ${brief ? `<div class="ops-line"><span>最新研究简报</span><strong>${esc(brief.status || '—')}</strong></div>
+          <p class="ops-note">${esc(brief.topic || '')}</p>
+          <div class="ops-line"><span>主张</span><strong>${esc(brief.claims_total ?? '—')} 条 · 证据 ${esc(brief.evidence_claims ?? '—')} · 假设 ${esc(brief.hypothesis_claims ?? '—')}</strong></div>
+          <p class="ops-note">${esc(brief.note || '')}</p>` : '<p class="ops-empty">暂无研究简报，仍可先起草。</p>'}
+        <p class="ops-note">${esc(research.policy_path || '')}</p>`;
+    }
+  }
+
+  /* ---------- RQ-311: idea -> draft (v1) -> annotation -> v2 ---------- */
+  function guardBadge(guard) {
+    const verdict = String((guard && guard.verdict) || 'UNKNOWN');
+    const cls = verdict === 'PASS' ? 'badge-good' : verdict === 'CONDITIONAL_PASS' ? 'badge-warn' : 'badge-blocked';
+    return `<span class="badge ${cls}">STYLE GUARD · ${esc(verdict)}</span>`;
+  }
+
+  function styleText(style) {
+    return Object.entries(style || {}).map(([key, value]) => `${key}: ${value}`).join('; ');
+  }
+
+  function renderDraft(draft) {
+    const root = $('creative-result');
+    if (!root) return;
+    if (!draft) { root.hidden = true; root.innerHTML = ''; app.lastDraft = null; return; }
+    app.lastDraft = draft;
+    const paragraphs = (draft.script && Array.isArray(draft.script.paragraphs)) ? draft.script.paragraphs : [];
+    const subtitles = Array.isArray(draft.subtitles) ? draft.subtitles : [];
+    const storyboards = Array.isArray(draft.storyboards) ? draft.storyboards : [];
+    const cover = draft.cover || {};
+    const guard = draft.guard || {};
+    const violations = Array.isArray(guard.violations) ? guard.violations : [];
+    const conditions = Array.isArray(guard.conditions) ? guard.conditions : [];
+    const changes = Array.isArray(draft.changes) ? draft.changes : [];
+    const history = Array.isArray(draft.history) ? draft.history : [];
+    const facts = Array.isArray(draft.facts) ? draft.facts : [];
+    const nextVersion = Number(draft.version || 1) + 1;
+    const itemText = (item) => (typeof item === 'string' ? item : JSON.stringify(item));
+
+    root.hidden = false;
+    root.innerHTML = `
+      <div class="draft-head">
+        <div>
+          <p class="mini-kicker">CREATIVE DRAFT · ${esc(draft.draft_id || '')}</p>
+          <h3>你的口播初稿 <span class="badge badge-good">v${esc(draft.version ?? 1)}</span> ${guardBadge(guard)}</h3>
+        </div>
+        <span class="meta-note">${esc(fmtDateTime(draft.updated_at))} · 只存本机 var/creative-drafts/</span>
+      </div>
+      <div class="draft-grid">
+        <div class="draft-cover cover">
+          <span class="cover-kicker">${esc(cover.kicker || 'ARMYWAN · 口播草稿')}</span>
+          <strong class="cover-title">${esc(cover.headline || draft.title || '')}</strong>
+          <span class="cover-sub">${esc(cover.subline || '')}</span>
+          <span class="cover-meta"><span class="cover-badge">${esc(cover.badge || ('v' + (draft.version ?? 1)))}</span></span>
+        </div>
+        <div class="draft-meta">
+          <p class="mini-kicker">TITLE</p>
+          <h4>${esc(draft.title || '')}</h4>
+          <p class="draft-angle">${esc(draft.angle || '')}</p>
+          <p class="draft-stats">${esc(paragraphs.length)} 段口播 · ${esc(subtitles.length)} 条字幕 · ${esc(storyboards.length)} 个分镜 · 约 ${esc((draft.script && draft.script.char_count) ?? 0)} 字 / ${esc((draft.script && draft.script.estimated_duration_sec) ?? 0)} 秒</p>
+          <p class="draft-facts">${facts.map((fact) => `<span class="chip chip-muted">${esc(fact)}</span>`).join('')}</p>
+        </div>
+      </div>
+      ${draft.annotation ? `<div class="draft-changes"><p class="mini-kicker">YOUR ANNOTATION</p><p class="draft-angle">“${esc(draft.annotation)}”</p><p class="mini-kicker">WHAT CHANGED IN v${esc(draft.version ?? 1)}</p><ul>${changes.map((change) => `<li>${esc(change)}</li>`).join('')}</ul></div>` : ''}
+      <div class="draft-cols">
+        <section class="draft-script">
+          <p class="mini-kicker">口播稿 · ${esc(paragraphs.length)} 段</p>
+          ${paragraphs.map((text, index) => `<p class="draft-para"><span>${String(index + 1).padStart(2, '0')}</span><span>${esc(text)}</span></p>`).join('')}
+        </section>
+        <section class="draft-subtitles">
+          <p class="mini-kicker">字幕 · token 化样式</p>
+          <div class="draft-subs">${subtitles.map((item) => `<span class="subtitle subtitle--${esc(item.tone || 'body')}">${esc(item.text || '')}</span>`).join('')}</div>
+        </section>
+      </div>
+      <section class="draft-storyboards">
+        <p class="mini-kicker">六分镜 · 拍摄与口播提示</p>
+        <div class="draft-shots">
+          ${storyboards.map((shot) => `<article class="draft-shot">
+            <div class="draft-shot-head"><span class="badge badge-neutral">${String(shot.index ?? '').padStart(2, '0')}</span><strong>${esc(shot.label || '')}</strong><span class="draft-shot-frame">${esc(shot.framing || shot.shot || '')}</span></div>
+            <p><b>画面</b>${esc(shot.visual || '')}</p>
+            <p><b>入镜字幕</b>${esc(shot.on_screen || '')}</p>
+            <p><b>口播</b>${esc(shot.voiceover || '')}</p>
+          </article>`).join('')}
+        </div>
+      </section>
+      <div class="draft-guard-row">
+        ${guardBadge(guard)}
+        <p class="draft-guard-note">${esc(guard.note || '封面与字幕只使用 DESIGN.md 导出的 token。')}</p>
+      </div>
+      ${violations.length ? `<div class="draft-changes"><p class="mini-kicker">STYLE GUARD 违规</p><ul>${violations.map((item) => `<li>${esc(itemText(item))}</li>`).join('')}</ul></div>` : ''}
+      ${conditions.length ? `<div class="draft-changes"><p class="mini-kicker">CONDITIONAL_PASS 条件</p><ul>${conditions.map((item) => `<li>${esc(itemText(item))}</li>`).join('')}</ul></div>` : ''}
+      <details class="draft-details">
+        <summary>查看 token 来源与版本链（v${esc(draft.version ?? 1)}）</summary>
+        <p class="ops-note">guard provenance：${esc((guard.provenance && guard.provenance.source) || 'DESIGN.md')} · digest ${esc((guard.provenance && guard.provenance.digest) || '—')} · ${esc((guard.provenance && guard.provenance.tokensFile) || 'portal/tokens.css')}</p>
+        <p class="ops-note">cover.style：${esc(styleText(cover.style))}</p>
+        <p class="ops-note">subtitle.style[0]：${esc(styleText(subtitles[0] && subtitles[0].style))}</p>
+        <ul class="draft-history">${history.slice().reverse().map((entry) => `<li>v${esc(entry.version ?? '?')} · ${esc(fmtDateTime(entry.created_at))} · ${esc(entry.annotation ? ('批注：' + entry.annotation) : '初始草稿')} · guard ${esc(entry.guard_verdict || '—')}</li>`).join('')}</ul>
+        <p class="ops-note">${esc(draft.disclaimer || '')}</p>
+      </details>
+      <form id="annotate-form" class="draft-annotate">
+        <label for="annotation-input"><strong>哪里要改？写一句批注，直接出 v${esc(nextVersion)}</strong></label>
+        <div class="annotate-row">
+          <input id="annotation-input" type="text" maxlength="2000" placeholder="例如：开头再抓人一点，整体口语一点，标题更直接" autocomplete="off">
+          <button id="annotate-btn" class="btn primary" type="submit">生成 v${esc(nextVersion)} <span aria-hidden="true">→</span></button>
+        </div>
+        <p id="annotate-error" class="form-status form-status-error" role="alert" hidden></p>
+        <p class="hint">不调用外部模型；按批注确定性改写，保留 v1 → v${esc(draft.version ?? 1)} 的版本链（同一草稿目录）。</p>
+      </form>`;
+    if (typeof root.scrollIntoView === 'function') root.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  async function createIdeaDraft() {
+    const input = $('idea-input');
+    const error = $('idea-error');
+    const button = $('idea-create-btn');
+    if (!input || !button) return;
+    const idea = input.value.trim();
+    if (!idea) {
+      error.textContent = '先写一句话想法：想做什么、给谁用。';
+      error.hidden = false;
+      input.focus();
+      return;
+    }
+    const original = button.innerHTML;
+    error.hidden = true;
+    button.disabled = true;
+    button.textContent = '正在本机生成初稿…';
+    try {
+      const data = await apiWrite('/api/work-orders', 'POST', { idea });
+      if (!data || !data.draft) throw new Error('服务端没有返回草稿。');
+      renderDraft(data.draft);
+      toast('v1 初稿已生成：标题、口播稿、封面、字幕和六分镜都在下面。');
+    } catch (err) {
+      error.textContent = err && err.message ? err.message : '生成初稿没有成功，请重试。';
+      error.hidden = false;
+      toast(`没有生成初稿：${(err && err.message) || '未知错误'}`, { bad: true });
+    } finally {
+      const fresh = $('idea-create-btn');
+      if (fresh) { fresh.disabled = false; fresh.innerHTML = original; }
+    }
+  }
+
+  async function submitAnnotation() {
+    const form = $('annotate-form');
+    const current = app.lastDraft;
+    if (!form || !current) return;
+    const input = $('annotation-input');
+    const error = $('annotate-error');
+    const button = $('annotate-btn');
+    const annotation = input.value.trim();
+    if (!annotation) {
+      error.textContent = '先写一句你想改什么，例如“开头再抓人一点”。';
+      error.hidden = false;
+      input.focus();
+      return;
+    }
+    const original = button.innerHTML;
+    error.hidden = true;
+    button.disabled = true;
+    button.textContent = `正在生成 v${Number(current.version || 1) + 1}…`;
+    try {
+      const data = await apiWrite('/api/work-orders', 'POST', {
+        draft_id: current.draft_id,
+        base_version: current.version,
+        annotation,
+      });
+      if (!data || !data.draft) throw new Error('服务端没有返回新版本。');
+      renderDraft(data.draft);
+      toast(`v${data.draft.version} 已生成：你的批注和改动都记在版本链里。`);
+    } catch (err) {
+      const fresh = $('annotate-error');
+      if (fresh) {
+        fresh.textContent = err && err.message ? err.message : '批注没有保存，请重试。';
+        fresh.hidden = false;
+      }
+      toast(`没有生成新版本：${(err && err.message) || '未知错误'}`, { bad: true });
+      const btn = $('annotate-btn');
+      if (btn) { btn.disabled = false; btn.innerHTML = original; }
+    }
   }
 
   /* ---------- Events ---------- */
@@ -893,6 +1172,16 @@
       input.focus();
     });
     $('create-order-btn').addEventListener('click', createOrder);
+    $('idea-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      createIdeaDraft();
+    });
+    $('creative-result').addEventListener('submit', (event) => {
+      if (event.target && event.target.id === 'annotate-form') {
+        event.preventDefault();
+        submitAnnotation();
+      }
+    });
     $('order-result').addEventListener('click', async (event) => {
       if (event.target.closest('[data-copy-order]')) {
         if (!app.lastOrder) return;

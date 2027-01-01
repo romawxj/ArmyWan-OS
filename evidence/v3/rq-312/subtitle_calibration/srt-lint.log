@@ -1,0 +1,12 @@
+[python] Python 3.11.9
+[lint before] exit=1
+cue 1: over display length (23>11)
+cue 2: over display length (14>11)
+cue 3: over display length (40>11)
+[auto] exit=0
+wrote E:\ArmyWan\evidence\v3\rq-312\subtitle_calibration\after.generated.srt
+term-normalized cues: 0; punctuation fixes: 0; semantic repairs: 0; boundary repairs: 0; merges: 0; splits: 7; max display chars: 11
+[lint after] exit=0
+OK
+[auto rerun matches after.srt] true
+[summary] cues 3 -> 10; lint_exit 1 -> 0; auto_exit 0; rerun_equal=true

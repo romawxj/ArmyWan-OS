@@ -1,0 +1,104 @@
+{
+  "schema": "armywan.director.run.v1",
+  "run_id": "rq303-drill-20270101",
+  "pipeline_id": "armywan-seven-stage",
+  "pipeline_version": "1.0.0",
+  "spec": {
+    "run_id": "rq303-drill-20270101",
+    "topic": "七段导演流水线：让本地内容交付可检查、可恢复",
+    "audience": "本地内容团队与创始人",
+    "pipeline_id": "armywan-seven-stage",
+    "seed": 7,
+    "clock_start": "2027-01-01T02:30:00.000Z",
+    "budget_cap_usd": 0.5
+  },
+  "selected": {
+    "pipeline_id": "armywan-seven-stage",
+    "pipeline_status": "available",
+    "registry_version": "1.0.0",
+    "registry_sha256": "6a6af9ec6d6d738158aa2341768631057c52227976f9728b41d25e217b348791"
+  },
+  "preflight": {
+    "status": "PASS",
+    "checked_at": "2027-01-01T02:30:00.000Z",
+    "tool_registry_version": "1.0.0",
+    "tool_registry_sha256": "5533707b6d347d979d25c8f246fe371bbf0d5d68a3078938211cf7c382d4811c",
+    "stage_tools": {
+      "research": "local.research.cards",
+      "proposal": "local.proposal.planner",
+      "script": "local.script.composer",
+      "scene_plan": "local.scene.planner",
+      "assets": "local.assets.svg_cards",
+      "compose": "local.compose.storyboard",
+      "qa": "local.qa.gate"
+    },
+    "checks": [
+      {
+        "id": "pipeline_registry_valid",
+        "status": "PASS",
+        "detail": "2 entries, registry_version 1.0.0"
+      },
+      {
+        "id": "tool_registry_valid",
+        "status": "PASS",
+        "detail": "10 entries, registry_version 1.0.0"
+      },
+      {
+        "id": "pipeline_selected",
+        "status": "PASS",
+        "detail": "pipeline \"armywan-seven-stage\" 1.0.0 is available with 7 ordered stages"
+      },
+      {
+        "id": "tool.research",
+        "status": "PASS",
+        "detail": "local.research.cards (local, source, $0/call, deterministic)"
+      },
+      {
+        "id": "tool.proposal",
+        "status": "PASS",
+        "detail": "local.proposal.planner (local, plan, $0/project, deterministic)"
+      },
+      {
+        "id": "tool.script",
+        "status": "PASS",
+        "detail": "local.script.composer (local, write, $0/call, deterministic)"
+      },
+      {
+        "id": "tool.scene_plan",
+        "status": "PASS",
+        "detail": "local.scene.planner (local, plan, $0/call, deterministic)"
+      },
+      {
+        "id": "tool.assets",
+        "status": "PASS",
+        "detail": "local.assets.svg_cards (local, generate, $0/call, deterministic)"
+      },
+      {
+        "id": "tool.compose",
+        "status": "PASS",
+        "detail": "local.compose.storyboard (local, render, $0/call, deterministic)"
+      },
+      {
+        "id": "tool.qa",
+        "status": "PASS",
+        "detail": "local.qa.gate (local, check, $0/call, deterministic)"
+      },
+      {
+        "id": "budget_within_cap",
+        "status": "PASS",
+        "detail": "estimated $0.00 <= cap $0.50 (7 stage tools)"
+      },
+      {
+        "id": "paid_calls_zero",
+        "status": "PASS",
+        "detail": "profile paid_calls_allowed=false; stage tools estimate $0 in paid calls"
+      },
+      {
+        "id": "external_calls_zero",
+        "status": "PASS",
+        "detail": "profile external_network_allowed=false; all selected tools are local"
+      }
+    ]
+  },
+  "created_at": "2027-01-01T02:30:00.000Z"
+}

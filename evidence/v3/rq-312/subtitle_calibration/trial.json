@@ -1,0 +1,66 @@
+{
+  "slug": "subtitle-calibration",
+  "skill": "bri-video-srt",
+  "workflow": "subtitle_calibration",
+  "workflow_label": "字幕校准",
+  "source_repo": "bridge-wang/creator-skills",
+  "upstream_path": "skills/bri-video-srt/SKILL.md",
+  "how": "调用所选技能自带脚本 srt_calibrate.py（Python 3.11）：对演示用 3 条长字幕执行 auto --no-preserve-timing 拆分到每行 ≤11 字符，再 lint 校验。真实运行了上游脚本，非人工假造。",
+  "before_file": "evidence/v3/rq-312/subtitle_calibration/before.md",
+  "after_file": "evidence/v3/rq-312/subtitle_calibration/after.md",
+  "rework_before": 1,
+  "rework_after": 0,
+  "checks_before": [
+    {
+      "id": "timing",
+      "label": "时间轴单调、无重叠",
+      "passed": true,
+      "detail": "3 条"
+    },
+    {
+      "id": "density",
+      "label": "每条每行 ≤11 个显示字符",
+      "passed": false,
+      "detail": "超长 cue 1,2,3"
+    },
+    {
+      "id": "singleline",
+      "label": "单条不超过 2 行",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "spacing",
+      "label": "清理汉字之间多余的半角空格",
+      "passed": true,
+      "detail": "无"
+    }
+  ],
+  "checks_after": [
+    {
+      "id": "timing",
+      "label": "时间轴单调、无重叠",
+      "passed": true,
+      "detail": "10 条"
+    },
+    {
+      "id": "density",
+      "label": "每条每行 ≤11 个显示字符",
+      "passed": true,
+      "detail": "全部 ≤11"
+    },
+    {
+      "id": "singleline",
+      "label": "单条不超过 2 行",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "id": "spacing",
+      "label": "清理汉字之间多余的半角空格",
+      "passed": true,
+      "detail": "无"
+    }
+  ],
+  "effective": true
+}

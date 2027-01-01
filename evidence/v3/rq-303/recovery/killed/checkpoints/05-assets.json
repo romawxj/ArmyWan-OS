@@ -1,0 +1,21 @@
+{
+  "schema": "armywan.director.checkpoint.v1",
+  "run_id": "rq303-drill-20270101",
+  "pipeline_id": "armywan-seven-stage",
+  "stage": "assets",
+  "stage_index": 4,
+  "previous_checkpoint_hash": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+  "completed_at": "2027-01-01T02:34:00.000Z",
+  "artifact": {
+    "name": "assets",
+    "path": "artifacts/assets.json",
+    "sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+    "bytes": 1453
+  },
+  "decisions": {
+    "path": "decisions/assets.json",
+    "sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001",
+    "count": 1
+  },
+  "checkpoint_hash": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267"
+}

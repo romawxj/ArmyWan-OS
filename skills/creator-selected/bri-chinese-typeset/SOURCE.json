@@ -1,0 +1,13 @@
+{
+  "skill": "bri-chinese-typeset",
+  "workflow": "short_post",
+  "source_repo": "bridge-wang/creator-skills",
+  "source_url": "https://github.com/bridge-wang/creator-skills",
+  "source_commit": "c31a289a3d5a25944e4f61847eb081f067b5594a",
+  "license": "MIT",
+  "upstream_path": "skills/bri-chinese-typeset/SKILL.md",
+  "copied": "2027-01-01, from local clone",
+  "copied_files": "3 files (SKILL.md, agents/openai.yaml, references/structured-text.md)",
+  "screening_record": "docs/v3/skill-screening.md",
+  "trial_evidence": "evidence/v3/rq-312/short_post"
+}

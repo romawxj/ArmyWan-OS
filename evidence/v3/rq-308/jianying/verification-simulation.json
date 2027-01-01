@@ -1,0 +1,43 @@
+{
+  "simulation_only": true,
+  "warning": "SIMULATION ONLY. This is NOT a founder real-device test and must never be represented as one. The real ledger evidence/v3/rq-308/founder-verification.json stays UNVERIFIED.",
+  "ledger": {
+    "schema": "armywan.founder-verification-ledger.v1",
+    "quest": "RQ-308",
+    "status": "VERIFIED",
+    "real_device_verified": true,
+    "records": [
+      {
+        "record_id": "FV-AW-DEMO-REF-001-1",
+        "deliverable_id": "AW-DEMO-REF-001",
+        "role": "founder",
+        "verifier": "founder",
+        "real_device_verified": true,
+        "all_checks_passed": true,
+        "result": "PASS",
+        "device": "SIMULATION ONLY — not a real device test",
+        "verified_at": "2027-01-01T02:58:47.894Z",
+        "draft_content_sha256": "00f357d8d562c8e9562be09f356a63ed7807e8d88978d769ea256b2af6d2c88f",
+        "notes": "drill simulation: proves the ledger binding logic; the committed ledger stays UNVERIFIED"
+      }
+    ],
+    "note": "Founder real-device verification has NOT been performed. This ledger must stay empty until the founder tests the draft in JianYing Pro on Windows and records the result."
+  },
+  "evaluation": {
+    "status": "VERIFIED",
+    "real_device_verified": true,
+    "verification_mode": "founder_real_device_only",
+    "required_founder_checks": [
+      "draft folder imports into JianYing Pro",
+      "all scene sections appear on the timeline in order",
+      "native subtitle track is editable and not burned into the video",
+      "sfx and bgm tracks are separate, independent audio tracks",
+      "preview playback completes without missing-material errors"
+    ],
+    "draft_content_sha256": "00f357d8d562c8e9562be09f356a63ed7807e8d88978d769ea256b2af6d2c88f",
+    "ledger_record_id": "FV-AW-DEMO-REF-001-1",
+    "verified_at": "2027-01-01T02:58:47.894Z",
+    "verified_by": "founder",
+    "reason": "founder real-device record matches this draft content hash"
+  }
+}

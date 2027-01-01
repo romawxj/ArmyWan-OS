@@ -1,0 +1,832 @@
+{
+  "schema": "armywan.workforce-drill-report.v1",
+  "rq": "RQ-310",
+  "drill": "workforce-drill",
+  "generator": "tools/workforce-drill.mjs",
+  "generator_version": "1.0.0",
+  "generated_at": "2027-01-01T02:55:25.070Z",
+  "elapsed_ms": 223.809,
+  "status": "PASS",
+  "checks": {
+    "profiles": {
+      "ok": true,
+      "count": 7,
+      "required": 7
+    },
+    "trials": {
+      "ok": true,
+      "records": 210,
+      "per_role": 30,
+      "bounds": [
+        20,
+        50
+      ],
+      "synthetic": true
+    },
+    "assigned_roles": {
+      "ok": true,
+      "error_count": 0
+    },
+    "advisor_gating": {
+      "ok": true,
+      "passed": 17,
+      "total": 17,
+      "registry_ok": true
+    },
+    "release_flags": {
+      "ok": true,
+      "production_release": false,
+      "models_released": false,
+      "real_provider_trials": false,
+      "real_provider_billing": false,
+      "production_available_roles": [],
+      "display_available_roles": []
+    }
+  },
+  "sample_count_per_role": 30,
+  "total_trial_records": 210,
+  "evidence_kind": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING",
+  "synthetic_only": true,
+  "release": {
+    "production_release": false,
+    "models_released": false,
+    "real_provider_trials": false,
+    "real_provider_billing": false,
+    "production_available_roles": [],
+    "display_available_roles": []
+  },
+  "roles": [
+    {
+      "role": "steward",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "strong",
+      "modality": "text_reasoning",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile": "roles/profiles/steward.md",
+      "trial_evidence": "evidence/v3/rq-310/trials/steward.json"
+    },
+    {
+      "role": "engineer",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "strong",
+      "modality": "text_reasoning",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile": "roles/profiles/engineer.md",
+      "trial_evidence": "evidence/v3/rq-310/trials/engineer.json"
+    },
+    {
+      "role": "researcher",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "mid",
+      "modality": "text_reasoning",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile": "roles/profiles/researcher.md",
+      "trial_evidence": "evidence/v3/rq-310/trials/researcher.json"
+    },
+    {
+      "role": "screenwriter",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "mid",
+      "modality": "text_reasoning",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile": "roles/profiles/screenwriter.md",
+      "trial_evidence": "evidence/v3/rq-310/trials/screenwriter.json"
+    },
+    {
+      "role": "producer",
+      "model_id": "happywan",
+      "difficulty": "media_specialist",
+      "modality": "media",
+      "model_category": "video",
+      "model_status": "STAGING_RUNTIME_VERIFIED_VIDEO_ONLY_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile": "roles/profiles/producer.md",
+      "trial_evidence": "evidence/v3/rq-310/trials/producer.json"
+    },
+    {
+      "role": "qa",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "deterministic_first",
+      "modality": "hybrid_deterministic_text",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile": "roles/profiles/qa.md",
+      "trial_evidence": "evidence/v3/rq-310/trials/qa.json"
+    },
+    {
+      "role": "accountant",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "strong",
+      "modality": "text_reasoning",
+      "model_category": "text_reasoning",
+      "model_status": "STAGING_REAL_MODEL_TOOL_LOOP_VERIFIED_NOT_RELEASED",
+      "runtime_verified": true,
+      "unvalidated": false,
+      "staging_selectable": true,
+      "production_available": false,
+      "display_as_available": false,
+      "availability_reason": "STAGING_ONLY_NOT_RELEASED",
+      "profile": "roles/profiles/accountant.md",
+      "trial_evidence": "evidence/v3/rq-310/trials/accountant.json"
+    }
+  ],
+  "trial_summary": [
+    {
+      "role": "steward",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "strong",
+      "modality": "text_reasoning",
+      "sample_count": 30,
+      "evidence_kind": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING",
+      "real_provider_trials": false,
+      "real_provider_billing": false,
+      "all_targets_met": true,
+      "selection_status": "SYNTHETIC_FIXTURE_MEETS_TARGETS_NOT_REAL_PROVIDER_EVIDENCE",
+      "aggregates": {
+        "sample_count": 30,
+        "quality_records": 30,
+        "cost_records": 30,
+        "qa_first_pass_count": 26,
+        "qa_first_pass_rate": 0.866667,
+        "rework_total": 5,
+        "avg_rework_count": 0.166667,
+        "avg_rubric_score": 0.907257,
+        "avg_initial_rubric_score": 0.869223,
+        "recovery_attempted": 5,
+        "recovery_succeeded": 5,
+        "recovery_success_rate": 1,
+        "cost_estimate_usd_total": 0.274246,
+        "cost_actual_usd_total": 0.278889,
+        "per_order_cost_estimate_usd": 0.009142,
+        "per_order_cost_actual_usd": 0.009296,
+        "cost_estimate_vs_actual_gap_ratio": 0.016648,
+        "factual_claims_total": 267,
+        "covered_claims_total": 267,
+        "uncovered_claims_total": 0,
+        "citation_coverage": 1,
+        "required_fields_total": 300,
+        "required_fields_initially_present": 295,
+        "required_fields_final_present": 300,
+        "required_fields_initial_completeness": 0.983333,
+        "required_fields_final_completeness": 1,
+        "avg_latency_ms": 6182.533
+      },
+      "targets": {
+        "qa_first_pass_rate": {
+          "comparator": "gte",
+          "target": 0.8,
+          "observed": 0.866667,
+          "pass": true
+        },
+        "avg_rework_count": {
+          "comparator": "lte",
+          "target": 1,
+          "observed": 0.166667,
+          "pass": true
+        },
+        "recovery_success_rate": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        },
+        "per_order_cost": {
+          "comparator": "lte",
+          "target": 0.2,
+          "observed": 0.016648,
+          "pass": true
+        },
+        "citation_coverage": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        }
+      },
+      "evidence_file": "trials/steward.json"
+    },
+    {
+      "role": "engineer",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "strong",
+      "modality": "text_reasoning",
+      "sample_count": 30,
+      "evidence_kind": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING",
+      "real_provider_trials": false,
+      "real_provider_billing": false,
+      "all_targets_met": true,
+      "selection_status": "SYNTHETIC_FIXTURE_MEETS_TARGETS_NOT_REAL_PROVIDER_EVIDENCE",
+      "aggregates": {
+        "sample_count": 30,
+        "quality_records": 30,
+        "cost_records": 30,
+        "qa_first_pass_count": 26,
+        "qa_first_pass_rate": 0.866667,
+        "rework_total": 5,
+        "avg_rework_count": 0.166667,
+        "avg_rubric_score": 0.904883,
+        "avg_initial_rubric_score": 0.869443,
+        "recovery_attempted": 5,
+        "recovery_succeeded": 5,
+        "recovery_success_rate": 1,
+        "cost_estimate_usd_total": 0.390377,
+        "cost_actual_usd_total": 0.394601,
+        "per_order_cost_estimate_usd": 0.013013,
+        "per_order_cost_actual_usd": 0.013153,
+        "cost_estimate_vs_actual_gap_ratio": 0.010704,
+        "factual_claims_total": 267,
+        "covered_claims_total": 267,
+        "uncovered_claims_total": 0,
+        "citation_coverage": 1,
+        "required_fields_total": 300,
+        "required_fields_initially_present": 295,
+        "required_fields_final_present": 300,
+        "required_fields_initial_completeness": 0.983333,
+        "required_fields_final_completeness": 1,
+        "avg_latency_ms": 8961.2
+      },
+      "targets": {
+        "qa_first_pass_rate": {
+          "comparator": "gte",
+          "target": 0.8,
+          "observed": 0.866667,
+          "pass": true
+        },
+        "avg_rework_count": {
+          "comparator": "lte",
+          "target": 1,
+          "observed": 0.166667,
+          "pass": true
+        },
+        "recovery_success_rate": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        },
+        "per_order_cost": {
+          "comparator": "lte",
+          "target": 0.2,
+          "observed": 0.010704,
+          "pass": true
+        },
+        "citation_coverage": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        }
+      },
+      "evidence_file": "trials/engineer.json"
+    },
+    {
+      "role": "researcher",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "mid",
+      "modality": "text_reasoning",
+      "sample_count": 30,
+      "evidence_kind": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING",
+      "real_provider_trials": false,
+      "real_provider_billing": false,
+      "all_targets_met": true,
+      "selection_status": "SYNTHETIC_FIXTURE_MEETS_TARGETS_NOT_REAL_PROVIDER_EVIDENCE",
+      "aggregates": {
+        "sample_count": 30,
+        "quality_records": 30,
+        "cost_records": 30,
+        "qa_first_pass_count": 26,
+        "qa_first_pass_rate": 0.866667,
+        "rework_total": 5,
+        "avg_rework_count": 0.166667,
+        "avg_rubric_score": 0.907983,
+        "avg_initial_rubric_score": 0.876973,
+        "recovery_attempted": 5,
+        "recovery_succeeded": 5,
+        "recovery_success_rate": 1,
+        "cost_estimate_usd_total": 0.270925,
+        "cost_actual_usd_total": 0.277792,
+        "per_order_cost_estimate_usd": 0.009031,
+        "per_order_cost_actual_usd": 0.00926,
+        "cost_estimate_vs_actual_gap_ratio": 0.02472,
+        "factual_claims_total": 267,
+        "covered_claims_total": 267,
+        "uncovered_claims_total": 0,
+        "citation_coverage": 1,
+        "required_fields_total": 300,
+        "required_fields_initially_present": 295,
+        "required_fields_final_present": 300,
+        "required_fields_initial_completeness": 0.983333,
+        "required_fields_final_completeness": 1,
+        "avg_latency_ms": 6928.3
+      },
+      "targets": {
+        "qa_first_pass_rate": {
+          "comparator": "gte",
+          "target": 0.8,
+          "observed": 0.866667,
+          "pass": true
+        },
+        "avg_rework_count": {
+          "comparator": "lte",
+          "target": 1,
+          "observed": 0.166667,
+          "pass": true
+        },
+        "recovery_success_rate": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        },
+        "per_order_cost": {
+          "comparator": "lte",
+          "target": 0.2,
+          "observed": 0.02472,
+          "pass": true
+        },
+        "citation_coverage": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        }
+      },
+      "evidence_file": "trials/researcher.json"
+    },
+    {
+      "role": "screenwriter",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "mid",
+      "modality": "text_reasoning",
+      "sample_count": 30,
+      "evidence_kind": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING",
+      "real_provider_trials": false,
+      "real_provider_billing": false,
+      "all_targets_met": true,
+      "selection_status": "SYNTHETIC_FIXTURE_MEETS_TARGETS_NOT_REAL_PROVIDER_EVIDENCE",
+      "aggregates": {
+        "sample_count": 30,
+        "quality_records": 30,
+        "cost_records": 30,
+        "qa_first_pass_count": 26,
+        "qa_first_pass_rate": 0.866667,
+        "rework_total": 5,
+        "avg_rework_count": 0.166667,
+        "avg_rubric_score": 0.914793,
+        "avg_initial_rubric_score": 0.87872,
+        "recovery_attempted": 5,
+        "recovery_succeeded": 5,
+        "recovery_success_rate": 1,
+        "cost_estimate_usd_total": 0.216895,
+        "cost_actual_usd_total": 0.218758,
+        "per_order_cost_estimate_usd": 0.00723,
+        "per_order_cost_actual_usd": 0.007292,
+        "cost_estimate_vs_actual_gap_ratio": 0.008516,
+        "factual_claims_total": 267,
+        "covered_claims_total": 267,
+        "uncovered_claims_total": 0,
+        "citation_coverage": 1,
+        "required_fields_total": 300,
+        "required_fields_initially_present": 295,
+        "required_fields_final_present": 300,
+        "required_fields_initial_completeness": 0.983333,
+        "required_fields_final_completeness": 1,
+        "avg_latency_ms": 6499.133
+      },
+      "targets": {
+        "qa_first_pass_rate": {
+          "comparator": "gte",
+          "target": 0.8,
+          "observed": 0.866667,
+          "pass": true
+        },
+        "avg_rework_count": {
+          "comparator": "lte",
+          "target": 1,
+          "observed": 0.166667,
+          "pass": true
+        },
+        "recovery_success_rate": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        },
+        "per_order_cost": {
+          "comparator": "lte",
+          "target": 0.2,
+          "observed": 0.008516,
+          "pass": true
+        },
+        "citation_coverage": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        }
+      },
+      "evidence_file": "trials/screenwriter.json"
+    },
+    {
+      "role": "producer",
+      "model_id": "happywan",
+      "difficulty": "media_specialist",
+      "modality": "media",
+      "sample_count": 30,
+      "evidence_kind": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING",
+      "real_provider_trials": false,
+      "real_provider_billing": false,
+      "all_targets_met": true,
+      "selection_status": "SYNTHETIC_FIXTURE_MEETS_TARGETS_NOT_REAL_PROVIDER_EVIDENCE",
+      "aggregates": {
+        "sample_count": 30,
+        "quality_records": 30,
+        "cost_records": 30,
+        "qa_first_pass_count": 26,
+        "qa_first_pass_rate": 0.866667,
+        "rework_total": 5,
+        "avg_rework_count": 0.166667,
+        "avg_rubric_score": 0.91209,
+        "avg_initial_rubric_score": 0.877623,
+        "recovery_attempted": 5,
+        "recovery_succeeded": 5,
+        "recovery_success_rate": 1,
+        "cost_estimate_usd_total": 7.5,
+        "cost_actual_usd_total": 7.69762,
+        "per_order_cost_estimate_usd": 0.25,
+        "per_order_cost_actual_usd": 0.256587,
+        "cost_estimate_vs_actual_gap_ratio": 0.025673,
+        "factual_claims_total": 267,
+        "covered_claims_total": 267,
+        "uncovered_claims_total": 0,
+        "citation_coverage": 1,
+        "required_fields_total": 300,
+        "required_fields_initially_present": 295,
+        "required_fields_final_present": 300,
+        "required_fields_initial_completeness": 0.983333,
+        "required_fields_final_completeness": 1,
+        "avg_latency_ms": 17358.767
+      },
+      "targets": {
+        "qa_first_pass_rate": {
+          "comparator": "gte",
+          "target": 0.8,
+          "observed": 0.866667,
+          "pass": true
+        },
+        "avg_rework_count": {
+          "comparator": "lte",
+          "target": 1,
+          "observed": 0.166667,
+          "pass": true
+        },
+        "recovery_success_rate": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        },
+        "per_order_cost": {
+          "comparator": "lte",
+          "target": 0.2,
+          "observed": 0.025673,
+          "pass": true
+        },
+        "citation_coverage": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        }
+      },
+      "evidence_file": "trials/producer.json"
+    },
+    {
+      "role": "qa",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "deterministic_first",
+      "modality": "hybrid_deterministic_text",
+      "sample_count": 30,
+      "evidence_kind": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING",
+      "real_provider_trials": false,
+      "real_provider_billing": false,
+      "all_targets_met": true,
+      "selection_status": "SYNTHETIC_FIXTURE_MEETS_TARGETS_NOT_REAL_PROVIDER_EVIDENCE",
+      "aggregates": {
+        "sample_count": 30,
+        "quality_records": 30,
+        "cost_records": 30,
+        "qa_first_pass_count": 26,
+        "qa_first_pass_rate": 0.866667,
+        "rework_total": 5,
+        "avg_rework_count": 0.166667,
+        "avg_rubric_score": 0.89442,
+        "avg_initial_rubric_score": 0.862823,
+        "recovery_attempted": 5,
+        "recovery_succeeded": 5,
+        "recovery_success_rate": 1,
+        "cost_estimate_usd_total": 0.224703,
+        "cost_actual_usd_total": 0.23061,
+        "per_order_cost_estimate_usd": 0.00749,
+        "per_order_cost_actual_usd": 0.007687,
+        "cost_estimate_vs_actual_gap_ratio": 0.025615,
+        "factual_claims_total": 267,
+        "covered_claims_total": 267,
+        "uncovered_claims_total": 0,
+        "citation_coverage": 1,
+        "required_fields_total": 300,
+        "required_fields_initially_present": 295,
+        "required_fields_final_present": 300,
+        "required_fields_initial_completeness": 0.983333,
+        "required_fields_final_completeness": 1,
+        "avg_latency_ms": 4553.267
+      },
+      "targets": {
+        "qa_first_pass_rate": {
+          "comparator": "gte",
+          "target": 0.8,
+          "observed": 0.866667,
+          "pass": true
+        },
+        "avg_rework_count": {
+          "comparator": "lte",
+          "target": 1,
+          "observed": 0.166667,
+          "pass": true
+        },
+        "recovery_success_rate": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        },
+        "per_order_cost": {
+          "comparator": "lte",
+          "target": 0.2,
+          "observed": 0.025615,
+          "pass": true
+        },
+        "citation_coverage": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        }
+      },
+      "evidence_file": "trials/qa.json"
+    },
+    {
+      "role": "accountant",
+      "model_id": "deepseek-v4.1-flash-1214",
+      "difficulty": "strong",
+      "modality": "text_reasoning",
+      "sample_count": 30,
+      "evidence_kind": "SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING",
+      "real_provider_trials": false,
+      "real_provider_billing": false,
+      "all_targets_met": true,
+      "selection_status": "SYNTHETIC_FIXTURE_MEETS_TARGETS_NOT_REAL_PROVIDER_EVIDENCE",
+      "aggregates": {
+        "sample_count": 30,
+        "quality_records": 30,
+        "cost_records": 30,
+        "qa_first_pass_count": 26,
+        "qa_first_pass_rate": 0.866667,
+        "rework_total": 5,
+        "avg_rework_count": 0.166667,
+        "avg_rubric_score": 0.90396,
+        "avg_initial_rubric_score": 0.866003,
+        "recovery_attempted": 5,
+        "recovery_succeeded": 5,
+        "recovery_success_rate": 1,
+        "cost_estimate_usd_total": 0.201647,
+        "cost_actual_usd_total": 0.204962,
+        "per_order_cost_estimate_usd": 0.006722,
+        "per_order_cost_actual_usd": 0.006832,
+        "cost_estimate_vs_actual_gap_ratio": 0.016174,
+        "factual_claims_total": 267,
+        "covered_claims_total": 267,
+        "uncovered_claims_total": 0,
+        "citation_coverage": 1,
+        "required_fields_total": 300,
+        "required_fields_initially_present": 295,
+        "required_fields_final_present": 300,
+        "required_fields_initial_completeness": 0.983333,
+        "required_fields_final_completeness": 1,
+        "avg_latency_ms": 5594.833
+      },
+      "targets": {
+        "qa_first_pass_rate": {
+          "comparator": "gte",
+          "target": 0.8,
+          "observed": 0.866667,
+          "pass": true
+        },
+        "avg_rework_count": {
+          "comparator": "lte",
+          "target": 1,
+          "observed": 0.166667,
+          "pass": true
+        },
+        "recovery_success_rate": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        },
+        "per_order_cost": {
+          "comparator": "lte",
+          "target": 0.2,
+          "observed": 0.016174,
+          "pass": true
+        },
+        "citation_coverage": {
+          "comparator": "eq",
+          "target": 1,
+          "observed": 1,
+          "pass": true
+        }
+      },
+      "evidence_file": "trials/accountant.json"
+    }
+  ],
+  "steps": [
+    {
+      "name": "profiles",
+      "status": "PASS",
+      "elapsed_ms": 43.806
+    },
+    {
+      "name": "trials",
+      "status": "PASS",
+      "elapsed_ms": 51.323
+    },
+    {
+      "name": "assigned_roles",
+      "status": "PASS",
+      "elapsed_ms": 68.43
+    },
+    {
+      "name": "advisor_gating",
+      "status": "PASS",
+      "elapsed_ms": 7.167
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "trials/steward.json",
+      "bytes": 56152,
+      "sha256": "9ca74ce7988957811f95e2e7852a05ba4bd1236fd9bb86a29941cac84415e64a"
+    },
+    {
+      "path": "trials/engineer.json",
+      "bytes": 55975,
+      "sha256": "fa4cffc20ad4eeaf665751da68c7f4fafb96c88759baf383fdcf18172e96dfe2"
+    },
+    {
+      "path": "trials/researcher.json",
+      "bytes": 56153,
+      "sha256": "a8dfe713e6acfcca2a0914890ac22f59e09a73d1afb762867c3f631f8fff581b"
+    },
+    {
+      "path": "trials/screenwriter.json",
+      "bytes": 56213,
+      "sha256": "897276775048c42a0b0a07829f0d8f23d9e7f8b4be0a4b0dd243ccc5a72567e8"
+    },
+    {
+      "path": "trials/producer.json",
+      "bytes": 55373,
+      "sha256": "798ec61964208cce11bdfb732e7219e3beb9e3028c51c50ef99e74b949158ff6"
+    },
+    {
+      "path": "trials/qa.json",
+      "bytes": 56418,
+      "sha256": "f7a1c7fdcc32fdb138cfbca46fc60583a6545ba7b16b8f746606f25fdd321f7e"
+    },
+    {
+      "path": "trials/accountant.json",
+      "bytes": 56107,
+      "sha256": "9ffbac9e4a2b653fd7c43853b795f5a8a9d873ca2e21eb12f53be8297412a287"
+    },
+    {
+      "path": "profiles-validation.json",
+      "bytes": 6923,
+      "sha256": "f88e203b87396f64eec147ff5f3e94daf0e9fd1bdc96ea07d37db757f586b2d3"
+    },
+    {
+      "path": "assigned-roles-validation.json",
+      "bytes": 6208,
+      "sha256": "d9ee215b1e603d915886217e34c0c09a206d99e126d58abd2392fcaebc3ecbe5"
+    },
+    {
+      "path": "advisor-gating.json",
+      "bytes": 48009,
+      "sha256": "6c03fbefa4f72bc38f645ae547d4705b5fb744d2530939c9b50acf6ac440cc3c"
+    },
+    {
+      "path": "timing.json",
+      "bytes": 550,
+      "sha256": "489e75a8aca2d023862458f9a6c5561861455c95e5d82b73ec867eb51ecd85e6"
+    }
+  ],
+  "sources": [
+    {
+      "path": "roles/profiles/accountant.md",
+      "sha256": "7ad6b1da2ec180117d885b46528a3352b3074a33eed37599099c25eea6d3b5e4"
+    },
+    {
+      "path": "roles/profiles/engineer.md",
+      "sha256": "f0d57f926c552405d6057f69b7258cef8d0d830d0d18c8559a308c8232f00fc1"
+    },
+    {
+      "path": "roles/profiles/producer.md",
+      "sha256": "5512a95fbf16d7e622c6f809fb2b680fc21ae47c635d3131c91cb3ad5c5a5396"
+    },
+    {
+      "path": "roles/profiles/qa.md",
+      "sha256": "eec21be581f1740e0c6f2d4d39714860ce1612a2226d527e4491753a17d133db"
+    },
+    {
+      "path": "roles/profiles/researcher.md",
+      "sha256": "bbca96dd743a4c2e9bcc742388114e7311e72d59ad2f0f6e46db8a711f5d7ef9"
+    },
+    {
+      "path": "roles/profiles/screenwriter.md",
+      "sha256": "7efee163b4dc14eed1bb87650d8b20ef72d26e6ee59047d178b2024de0f1033c"
+    },
+    {
+      "path": "roles/profiles/steward.md",
+      "sha256": "c483bfbb4fc8ff4147d05a9eacdb2a7be63dee245ae431cfd01eebe552c4a733"
+    },
+    {
+      "path": "integrations/dsh-settings/model-registry.yaml",
+      "sha256": "7d7ad80751df30e64e14b9cd3a56b745dad4a6ac328bb9b9f50901fd7786ff9a"
+    },
+    {
+      "path": "packages/workforce/advisors/registry.yaml",
+      "sha256": "23f47dc8f0523bb3c606d1d987b49ca118fb54ba4fd1639d4ab28a90db12ad62"
+    },
+    {
+      "path": "packages/workforce/advisors/review-film/SKILL.md",
+      "sha256": "9dc83229ea7750ed4e8d6dc20824a4347aaff4c9434e85f874b925073367c8dd"
+    },
+    {
+      "path": "packages/workforce/advisors/review-positioning/SKILL.md",
+      "sha256": "cbceb6e670163125f375285d3f5b2a6a05f8c977dea08e55fee4e21fdfbb536d"
+    },
+    {
+      "path": "packages/workforce/advisors/review-tech/SKILL.md",
+      "sha256": "0f23265f91fee79bff423c7a2d688a6d1865a577792d7f559b7861c43c9e4616"
+    }
+  ],
+  "caveats": [
+    "Trial evidence (30 per role by default) is a LOCAL DETERMINISTIC SYNTHETIC FIXTURE generated by seeded PRNG; no model or provider was called and no provider billing exists. It validates profile/registry plumbing and Section 1 target arithmetic only.",
+    "20-50 real internal provider samples per role (quality, latency, token cost, billing, citation behaviour) have NOT been run. real_provider_trials_completed=false; role tier selection and production release remain pending.",
+    "All seven roles are staging-only: production_available=false, display_as_available=false, production_available_roles=[]. No model is released. UNVALIDATED models are never assigned and never shown as available.",
+    "deepseek-v4.1-flash-1214 was previously verified in staging for text/tool loops, but structured JSON schema is not provider-enforced; QA text judging is guidance, not a guaranteed decoder constraint.",
+    "happywan staging evidence is limited to 2 calls at 480P/5s; current pricing is NOT_CONFIRMED. Producer cost records in this drill are synthetic placeholder arithmetic, not quotes or invoices.",
+    "Researcher cheap extraction has no validated candidate: model=null, status=UNVALIDATED, available=false. Only the strong staging text model is bound pending cheap-tier validation.",
+    "Advisor skills are default off and load only on founder_request naming an advisor or QA CONDITIONAL_PASS; their output is advisory only and never release approval.",
+    "Model registry change is additive: top-level assigned_roles and assigned_roles_policy only. Existing role_assignments and per-model assigned_roles were left untouched; existing dsh-settings and stage-control tests are expected to remain green."
+  ],
+  "errors": []
+}

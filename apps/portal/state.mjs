@@ -181,6 +181,160 @@ function readDeliverables(root) {
   return { reports, latest: reports[0] ?? null, inventory, summary };
 }
 
+/** RQ-311 read-only status: research channels + latest brief, resilient when upstream files are absent or partial. */
+function readResearchState(root) {
+  const out = {
+    available: false,
+    channels: { total: 0, enabled: 0, read_only: 0, items: [] },
+    brief: null,
+    policy_path: 'policies/research-channels.yaml',
+    brief_path: 'knowledge/research-briefs/latest.json',
+    errors: [],
+  };
+  try {
+    const doc = readYaml(root, 'policies/research-channels.yaml');
+    const items = Array.isArray(doc.channels) ? doc.channels : [];
+    out.available = true;
+    out.channels = {
+      total: items.length,
+      enabled: items.filter((item) => item.enabled === true).length,
+      read_only: items.filter((item) => item.read_only === true).length,
+      items: items.map((item) => ({
+        id: item.id, label: item.label ?? item.id, level: item.level ?? null,
+        enabled: item.enabled === true, read_only: item.read_only === true,
+        actions: Array.isArray(item.actions) ? item.actions : [],
+      })),
+    };
+  } catch (error) { out.errors.push(`研究渠道策略：${error.message}`); }
+  try {
+    const brief = readJson(root, 'knowledge/research-briefs/latest.json');
+    if (brief && typeof brief === 'object' && brief.brief_id) {
+      const stats = brief.stats ?? {};
+      out.brief = {
+        brief_id: brief.brief_id,
+        topic: brief.topic ?? '',
+        created_at: brief.created_at ?? null,
+        status: brief.status ?? 'unknown',
+        provenance_class: brief.provenance_class ?? null,
+        synthetic: brief.provenance?.synthetic === true,
+        network: brief.provenance?.network ?? null,
+        adapter: brief.provenance?.adapter ?? null,
+        claims_total: stats.total_claims ?? (Array.isArray(brief.claims) ? brief.claims.length : 0),
+        evidence_claims: stats.evidence_claims ?? null,
+        hypothesis_claims: stats.hypothesis_claims ?? null,
+        hashed_sources: stats.hashed_sources ?? null,
+        registration_status: brief.registration?.status ?? null,
+        note: brief.provenance?.note ?? null,
+      };
+    }
+  } catch (error) { out.errors.push(`研究简报：${error.message}`); }
+  return out;
+}
+
+/** RQ-311 read-only status: QA gate policy + latest drill/report/decision evidence. */
+function readQaGateState(root) {
+  const out = {
+    available: false, policy_id: null, version: null, verdicts: {}, stages: [],
+    thresholds: null, drill: null, latest_report: null, latest_decision: null,
+    policy_path: 'policies/qa-policy.yaml', errors: [],
+  };
+  try {
+    const policy = readYaml(root, 'policies/qa-policy.yaml');
+    const pre = policy.pre_compose ?? {};
+    out.available = true;
+    out.policy_id = policy.id ?? null;
+    out.version = policy.version ?? null;
+    out.verdicts = policy.verdicts ?? {};
+    out.stages = Array.isArray(policy.stages) ? policy.stages : [];
+    out.thresholds = { min_shots: pre.min_shots ?? null, total_duration_s: pre.total_duration_s ?? null };
+  } catch (error) { out.errors.push(`QA 策略：${error.message}`); }
+  try {
+    const drill = readJson(root, 'evidence/v3/rq-304/qa-drill.json');
+    const scenarios = Array.isArray(drill.scenarios) ? drill.scenarios : [];
+    out.drill = {
+      verdict: drill.verdict ?? null, generated_at: drill.generated_at ?? null,
+      scenarios: scenarios.length,
+      passed: scenarios.filter((item) => item.matched_expected !== false).length,
+      scenarios_summary: scenarios.map((item) => ({
+        id: item.id, expected: item.expected_conclusion ?? null, observed: item.observed_conclusion ?? null,
+        matched: item.matched_expected !== false, target_stage: item.target_stage ?? null,
+      })),
+      assertions_total: Array.isArray(drill.assertions) ? drill.assertions.length : 0,
+      assertions_passed: Array.isArray(drill.assertions) ? drill.assertions.filter((item) => item.ok === true).length : 0,
+    };
+  } catch (error) { out.errors.push(`QA 演练：${error.message}`); }
+  try {
+    const raw = fs.readFileSync(path.join(root, 'evidence/v3/rq-304/decision-log.json'), 'utf8');
+    const entries = raw.split(/\r?\n/).filter((line) => line.trim()).map((line) => JSON.parse(line));
+    const last = entries.at(-1);
+    if (last) out.latest_decision = {
+      ts: last.ts ?? null, action: last.action ?? null, report_id: last.report_id ?? null,
+      deliverable_id: last.deliverable_id ?? null, target_stage: last.target_stage ?? null,
+      conditions: Array.isArray(last.conditions) ? last.conditions.length : 0,
+    };
+  } catch (error) { out.errors.push(`QA 决策日志：${error.message}`); }
+  return out;
+}
+
+/** RQ-311 read-only status: budget caps + drill totals + current ledger snapshot. */
+function readBudgetState(root) {
+  const out = {
+    available: false, policy_id: null, currency: null, caps: null, comparison: null,
+    usage: null, drill: null, ledger_path: null, frozen_runs: [],
+    policy_path: 'policies/budget-policy.yaml', errors: [],
+  };
+  try {
+    const policy = readYaml(root, 'policies/budget-policy.yaml');
+    out.available = true;
+    out.policy_id = policy.id ?? null;
+    out.currency = policy.currency ?? 'USD';
+    out.caps = policy.caps ?? null;
+    out.comparison = policy.caps?.comparison ?? null;
+  } catch (error) { out.errors.push(`预算策略：${error.message}`); }
+  try {
+    const drill = readJson(root, 'evidence/v3/rq-306/drill-result.json');
+    out.drill = {
+      ok: drill.ok === true, generated_at: drill.generated_at ?? null,
+      checks_passed: drill.checks_passed ?? null, checks_total: drill.checks_total ?? null,
+    };
+    const totals = drill.totals ?? {};
+    out.usage = {
+      runs: totals.runs ?? 0, completed: totals.completed ?? 0, frozen: totals.frozen ?? 0,
+      awaiting_approval: totals.approved_waiting_resume ?? 0, variance_review: totals.variance_review ?? 0,
+      actual_total_usd: totals.actual_total_usd ?? 0, outstanding_reserved_usd: totals.outstanding_reserved_usd ?? 0,
+      source: 'evidence/v3/rq-306/ledger/budget-ledger.json',
+    };
+  } catch { /* drill evidence optional; fall through to a ledger snapshot */ }
+  const ledgerCandidates = ['evidence/v3/rq-306/ledger/budget-ledger.json', 'var/budget/budget-ledger.json'];
+  for (const rel of ledgerCandidates) {
+    let ledger;
+    try { ledger = readJson(root, rel); } catch { continue; }
+    const runs = Object.values(ledger.runs ?? {});
+    out.ledger_path = rel;
+    out.frozen_runs = runs.filter((run) => run.status !== 'completed').map((run) => ({
+      run_id: run.run_id ?? null, title: run.title ?? '', status: run.status ?? 'unknown',
+    })).slice(0, 6);
+    if (!out.usage) {
+      const actual = runs.reduce((sum, run) => {
+        const value = Number(run.actuals?.total_usd ?? run.actual_total_usd ?? 0);
+        return sum + (Number.isFinite(value) ? value : 0);
+      }, 0);
+      out.usage = {
+        runs: runs.length,
+        completed: runs.filter((run) => run.status === 'completed').length,
+        frozen: runs.filter((run) => run.status === 'frozen').length,
+        awaiting_approval: runs.filter((run) => run.status === 'awaiting_founder_approval').length,
+        variance_review: runs.filter((run) => run.status === 'variance_review').length,
+        actual_total_usd: Math.round(actual * 100) / 100,
+        outstanding_reserved_usd: null,
+        source: rel,
+      };
+    }
+    break;
+  }
+  return out;
+}
+
 const TOP_DIRECTORY_GUIDE = [
   ['portal', '入口前端', '本地控制台页面与原生交互，无外部 CDN、无框架依赖。', 1],
   ['apps', '应用层', '门户、运行时、管家、worker、查看器等可启动入口。', 2],
@@ -425,6 +579,9 @@ export function collectPortalState({
       ],
     },
     deliverables: readDeliverables(root),
+    research: readResearchState(root),
+    qa_gate: readQaGateState(root),
+    budget: readBudgetState(root),
     directory: readDirectoryMap(root),
     settings: {
       file: PREFERENCES_FILE,

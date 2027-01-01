@@ -1,0 +1,78 @@
+{
+  "positive": {
+    "input": {
+      "cover": {
+        "backgroundColor": "var(--deep-panel)",
+        "color": "var(--deep-panel-ink)",
+        "borderColor": "var(--deep-rule)",
+        "borderRadius": "var(--radius-2xl)",
+        "boxShadow": "var(--shadow)",
+        "fontFamily": "var(--type-heading-family)",
+        "fontSize": "var(--type-heading-size)",
+        "fontWeight": "var(--type-heading-weight)",
+        "lineHeight": "var(--type-heading-line-height)",
+        "letterSpacing": "var(--type-heading-letter-spacing)",
+        "padding": "var(--space-7)"
+      },
+      "subtitles": [
+        {
+          "backgroundColor": "var(--deep-panel)",
+          "color": "var(--deep-panel-ink)",
+          "borderRadius": "var(--radius-md)",
+          "fontFamily": "var(--type-subheading-family)",
+          "fontSize": "var(--type-subheading-size)",
+          "fontWeight": "var(--type-subheading-weight)",
+          "lineHeight": "var(--type-subheading-line-height)",
+          "letterSpacing": "var(--type-subheading-letter-spacing)",
+          "padding": "var(--space-2) var(--space-3)"
+        },
+        {
+          "backgroundColor": "var(--deep-panel)",
+          "color": "var(--brass)",
+          "borderRadius": "var(--radius-md)",
+          "fontFamily": "var(--type-subheading-family)",
+          "fontSize": "var(--type-subheading-size)",
+          "fontWeight": "var(--type-subheading-weight)",
+          "lineHeight": "var(--type-subheading-line-height)",
+          "letterSpacing": "var(--type-subheading-letter-spacing)",
+          "padding": "var(--space-2) var(--space-3)"
+        }
+      ]
+    },
+    "result": {
+      "schema": "armywan.style-guard.v1",
+      "verdict": "PASS",
+      "pass": true,
+      "region": "cover+subtitles",
+      "checked": {
+        "coverProperties": 11,
+        "subtitleEntries": 2
+      },
+      "violations": [],
+      "conditions": [],
+      "note": "封面与字幕的颜色、字体、圆角、阴影全部来自 DESIGN.md 导出的 token。",
+      "provenance": {
+        "source": "DESIGN.md",
+        "digest": "e16a84907f2a5ec2",
+        "tokensFile": "portal/tokens.css"
+      }
+    }
+  },
+  "css": {
+    "schema": "armywan.style-guard.v1",
+    "verdict": "PASS",
+    "pass": true,
+    "region": "stylesheet",
+    "checked": {
+      "declarations": 110
+    },
+    "violations": [],
+    "conditions": [],
+    "note": "封面与字幕的颜色、字体、圆角、阴影全部来自 DESIGN.md 导出的 token。",
+    "provenance": {
+      "source": "DESIGN.md",
+      "digest": "e16a84907f2a5ec2"
+    }
+  },
+  "negative_cases": "see tests/design.test.mjs (literal color, unknown token, external url, @import → CONDITIONAL_PASS)"
+}

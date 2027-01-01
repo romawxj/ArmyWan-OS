@@ -1,0 +1,1976 @@
+{
+  "schema": "armywan.budget-ledger.v1",
+  "policy": {
+    "id": "armywan-budget-policy-v1",
+    "version": 1
+  },
+  "currency": "USD",
+  "caps": {
+    "per_run_usd": 3,
+    "per_day_usd": 5
+  },
+  "variance_tolerance": 0.2,
+  "created_at": "2027-01-01T03:08:02.831Z",
+  "updated_at": "2027-01-01T03:08:10.754Z",
+  "runs": {
+    "run-local-001": {
+      "run_id": "run-local-001",
+      "title": "Ink Press 本地免费预热片",
+      "requester": "producer",
+      "date": "2027-01-01",
+      "created_at": "2027-01-01T03:08:02.799Z",
+      "estimate_id": "be-64c2caa959da",
+      "policy": {
+        "id": "armywan-budget-policy-v1",
+        "version": 1,
+        "source": "policies/budget-policy.yaml"
+      },
+      "estimate": {
+        "schema": "armywan.budget-estimate.v1",
+        "estimate_id": "be-64c2caa959da",
+        "run_id": "run-local-001",
+        "title": "Ink Press 本地免费预热片",
+        "requester": "producer",
+        "date": "2027-01-01",
+        "created_at": "2027-01-01T03:08:02.799Z",
+        "currency": "USD",
+        "policy": {
+          "id": "armywan-budget-policy-v1",
+          "version": 1,
+          "source": "policies/budget-policy.yaml"
+        },
+        "routing": {
+          "strategy": "local_free_first",
+          "prefer_free_by_default": true,
+          "skip_free_reason_required": true,
+          "skip_free_reason_min_chars": 8
+        },
+        "items": [
+          {
+            "item_id": "voice",
+            "capability": "voiceover",
+            "capability_label": "配音",
+            "provider": "local.tts",
+            "provider_label": "本地配音（Piper / 离线 TTS）",
+            "provider_kind": "free",
+            "quantity": 60,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机离线合成，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.tts"
+              ]
+            }
+          },
+          {
+            "item_id": "frames",
+            "capability": "video.render",
+            "capability_label": "视频镜头渲染",
+            "provider": "local.render",
+            "provider_label": "本地渲染（Remotion / HTML→视频，本机出帧）",
+            "provider_kind": "free",
+            "quantity": 30,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机 CPU/GPU 出帧与合成，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.render"
+              ]
+            }
+          },
+          {
+            "item_id": "images",
+            "capability": "image.generate",
+            "capability_label": "图片 / 封面生成",
+            "provider": "local.render",
+            "provider_label": "本地渲染（Remotion / HTML→视频，本机出帧）",
+            "provider_kind": "free",
+            "quantity": 3,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机 CPU/GPU 出帧与合成，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.render",
+                "local.asset"
+              ]
+            }
+          },
+          {
+            "item_id": "mix",
+            "capability": "music",
+            "capability_label": "配乐 / 音效",
+            "provider": "local.asset",
+            "provider_label": "本地免费素材（自备 / CC0）",
+            "provider_kind": "free",
+            "quantity": 20,
+            "unit": "call",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "自有或 CC0 素材，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.asset"
+              ]
+            }
+          },
+          {
+            "item_id": "export",
+            "capability": "compose.export",
+            "capability_label": "合成与导出",
+            "provider": "local.compose",
+            "provider_label": "本地合成导出（音轨/字幕/封面封装）",
+            "provider_kind": "free",
+            "quantity": 30,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机 ffmpeg 封装与导出，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.compose"
+              ]
+            }
+          }
+        ],
+        "subtotal": {
+          "min": 0,
+          "max": 0,
+          "expected": 0
+        },
+        "caps": {
+          "comparison": "worst_case_upper_bound",
+          "per_run_usd": 3,
+          "per_day_usd": 5,
+          "committed_today_usd": 0,
+          "remaining_run_usd": 3,
+          "remaining_day_usd": 5
+        },
+        "verdict": "within_limit",
+        "production_allowed": true,
+        "requires_founder_approval": false,
+        "reasons": [],
+        "over_by": null,
+        "skip_free_items": [],
+        "free_channel_used": 5,
+        "paid_item_count": 0,
+        "notes": [
+          "估价区间 [min,max] 来自 policies/budget-policy.yaml 的供应商成本区间 × 数量；max 用于冻结判定（保守上界），expected=(min+max)/2 用于事后偏差台账。",
+          "付费区间为预留估算区间，不是供应商现价或账单。",
+          "冻结只表示本单未放行：未发生任何付费调用；批准只是让该 estimate 一次性超限放行，不会修改全局 caps。"
+        ]
+      },
+      "status": "completed",
+      "production_allowed": false,
+      "approval": null,
+      "operation_card": null,
+      "actuals": {
+        "items": [
+          {
+            "item_id": "voice",
+            "provider": "local.tts",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          },
+          {
+            "item_id": "frames",
+            "provider": "local.render",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          },
+          {
+            "item_id": "images",
+            "provider": "local.render",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          },
+          {
+            "item_id": "mix",
+            "provider": "local.asset",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          },
+          {
+            "item_id": "export",
+            "provider": "local.compose",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          }
+        ],
+        "total_usd": 0,
+        "recorded_at": "2027-01-01T03:08:03.124Z",
+        "recorded_by": "producer",
+        "expected_usd": 0,
+        "estimate_min_usd": 0,
+        "estimate_max_usd": 0
+      },
+      "variance": {
+        "expected_usd": 0,
+        "actual_usd": 0,
+        "variance_usd": 0,
+        "variance_abs_usd": 0,
+        "variance_pct": 0,
+        "variance_pct_of_actual": 0,
+        "tolerance_pct": 0.2,
+        "within_tolerance": true,
+        "within_estimate_range": true,
+        "within_upper_bound": true,
+        "over_upper_bound_usd": 0,
+        "basis": "midpoint_expected",
+        "formula": "|expected - actual| / actual"
+      },
+      "resumed_at": null,
+      "status_history": [
+        {
+          "at": "2027-01-01T03:08:02.799Z",
+          "from": null,
+          "to": "authorized",
+          "event": "estimate.within_limit",
+          "by": "producer"
+        },
+        {
+          "at": "2027-01-01T03:08:03.124Z",
+          "from": "authorized",
+          "to": "completed",
+          "event": "actuals.recorded",
+          "by": "producer",
+          "actual_usd": 0,
+          "variance_pct": 0
+        }
+      ]
+    },
+    "run-paid-001": {
+      "run_id": "run-paid-001",
+      "title": "Ink Press 发布主片 · 第一版",
+      "requester": "producer",
+      "date": "2027-01-01",
+      "created_at": "2027-01-01T03:08:04.017Z",
+      "estimate_id": "be-6789396509a3",
+      "policy": {
+        "id": "armywan-budget-policy-v1",
+        "version": 1,
+        "source": "policies/budget-policy.yaml"
+      },
+      "estimate": {
+        "schema": "armywan.budget-estimate.v1",
+        "estimate_id": "be-6789396509a3",
+        "run_id": "run-paid-001",
+        "title": "Ink Press 发布主片 · 第一版",
+        "requester": "producer",
+        "date": "2027-01-01",
+        "created_at": "2027-01-01T03:08:04.017Z",
+        "currency": "USD",
+        "policy": {
+          "id": "armywan-budget-policy-v1",
+          "version": 1,
+          "source": "policies/budget-policy.yaml"
+        },
+        "routing": {
+          "strategy": "local_free_first",
+          "prefer_free_by_default": true,
+          "skip_free_reason_required": true,
+          "skip_free_reason_min_chars": 8
+        },
+        "items": [
+          {
+            "item_id": "hero",
+            "capability": "video.render",
+            "capability_label": "视频镜头渲染",
+            "provider": "happywan.video",
+            "provider_label": "HappyWan 视频生成（480P/5s staging 已验证档）",
+            "provider_kind": "paid",
+            "quantity": 6,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0.05,
+              "max": 0.2
+            },
+            "estimated_usd": {
+              "min": 0.3,
+              "max": 1.2,
+              "expected": 0.75
+            },
+            "pricing_status": "UNCONFIRMED_ESTIMATE",
+            "basis": "按 staging 已实测能力（480P/5s）的预留区间折算：单条 5s 约 $0.25–$1.00， 即每秒 $0.05–$0.20；计费未确认，不是现价。",
+            "routing": "paid",
+            "skip_free": {
+              "skipped": true,
+              "reason": "本地渲染缺少三维运镜与体积光，主镜头需付费模型生成 6 秒",
+              "free_channels_available": [
+                "local.render"
+              ]
+            }
+          },
+          {
+            "item_id": "cover",
+            "capability": "image.generate",
+            "capability_label": "图片 / 封面生成",
+            "provider": "qwen.image",
+            "provider_label": "通义图片生成（预留档）",
+            "provider_kind": "paid",
+            "quantity": 2,
+            "unit": "image",
+            "unit_cost_range_usd": {
+              "min": 0.02,
+              "max": 0.08
+            },
+            "estimated_usd": {
+              "min": 0.04,
+              "max": 0.16,
+              "expected": 0.1
+            },
+            "pricing_status": "UNCONFIRMED_ESTIMATE",
+            "basis": "按每张 $0.02–$0.08 的预留区间折算；非现价、非账单。",
+            "routing": "paid",
+            "skip_free": {
+              "skipped": true,
+              "reason": "封面要付费模型的中文标题排版，本地方案无此版式",
+              "free_channels_available": [
+                "local.render",
+                "local.asset"
+              ]
+            }
+          },
+          {
+            "item_id": "voice",
+            "capability": "voiceover",
+            "capability_label": "配音",
+            "provider": "local.tts",
+            "provider_label": "本地配音（Piper / 离线 TTS）",
+            "provider_kind": "free",
+            "quantity": 30,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机离线合成，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.tts"
+              ]
+            }
+          },
+          {
+            "item_id": "export",
+            "capability": "compose.export",
+            "capability_label": "合成与导出",
+            "provider": "local.compose",
+            "provider_label": "本地合成导出（音轨/字幕/封面封装）",
+            "provider_kind": "free",
+            "quantity": 30,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机 ffmpeg 封装与导出，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.compose"
+              ]
+            }
+          }
+        ],
+        "subtotal": {
+          "min": 0.34,
+          "max": 1.36,
+          "expected": 0.85
+        },
+        "caps": {
+          "comparison": "worst_case_upper_bound",
+          "per_run_usd": 3,
+          "per_day_usd": 5,
+          "committed_today_usd": 0,
+          "remaining_run_usd": 3,
+          "remaining_day_usd": 5
+        },
+        "verdict": "within_limit",
+        "production_allowed": true,
+        "requires_founder_approval": false,
+        "reasons": [],
+        "over_by": null,
+        "skip_free_items": [
+          {
+            "item_id": "hero",
+            "provider": "happywan.video",
+            "reason": "本地渲染缺少三维运镜与体积光，主镜头需付费模型生成 6 秒",
+            "free_channels_available": [
+              "local.render"
+            ]
+          },
+          {
+            "item_id": "cover",
+            "provider": "qwen.image",
+            "reason": "封面要付费模型的中文标题排版，本地方案无此版式",
+            "free_channels_available": [
+              "local.render",
+              "local.asset"
+            ]
+          }
+        ],
+        "free_channel_used": 2,
+        "paid_item_count": 2,
+        "notes": [
+          "估价区间 [min,max] 来自 policies/budget-policy.yaml 的供应商成本区间 × 数量；max 用于冻结判定（保守上界），expected=(min+max)/2 用于事后偏差台账。",
+          "付费区间为预留估算区间，不是供应商现价或账单。",
+          "冻结只表示本单未放行：未发生任何付费调用；批准只是让该 estimate 一次性超限放行，不会修改全局 caps。"
+        ]
+      },
+      "status": "completed",
+      "production_allowed": false,
+      "approval": null,
+      "operation_card": null,
+      "actuals": {
+        "items": [
+          {
+            "item_id": "hero",
+            "provider": "happywan.video",
+            "provider_kind": "paid",
+            "planned_expected_usd": 0.75,
+            "planned_min_usd": 0.3,
+            "planned_max_usd": 1.2,
+            "actual_usd": 0.8
+          },
+          {
+            "item_id": "cover",
+            "provider": "qwen.image",
+            "provider_kind": "paid",
+            "planned_expected_usd": 0.1,
+            "planned_min_usd": 0.04,
+            "planned_max_usd": 0.16,
+            "actual_usd": 0.1
+          },
+          {
+            "item_id": "voice",
+            "provider": "local.tts",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          },
+          {
+            "item_id": "export",
+            "provider": "local.compose",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          }
+        ],
+        "total_usd": 0.9,
+        "recorded_at": "2027-01-01T03:08:04.299Z",
+        "recorded_by": "producer",
+        "expected_usd": 0.85,
+        "estimate_min_usd": 0.34,
+        "estimate_max_usd": 1.36
+      },
+      "variance": {
+        "expected_usd": 0.85,
+        "actual_usd": 0.9,
+        "variance_usd": 0.05,
+        "variance_abs_usd": 0.05,
+        "variance_pct": 0.055556,
+        "variance_pct_of_actual": 0.055556,
+        "tolerance_pct": 0.2,
+        "within_tolerance": true,
+        "within_estimate_range": true,
+        "within_upper_bound": true,
+        "over_upper_bound_usd": 0,
+        "basis": "midpoint_expected",
+        "formula": "|expected - actual| / actual"
+      },
+      "resumed_at": null,
+      "status_history": [
+        {
+          "at": "2027-01-01T03:08:04.017Z",
+          "from": null,
+          "to": "authorized",
+          "event": "estimate.within_limit",
+          "by": "producer"
+        },
+        {
+          "at": "2027-01-01T03:08:04.299Z",
+          "from": "authorized",
+          "to": "completed",
+          "event": "actuals.recorded",
+          "by": "producer",
+          "actual_usd": 0.9,
+          "variance_pct": 0.055556
+        }
+      ]
+    },
+    "run-paid-002": {
+      "run_id": "run-paid-002",
+      "title": "Ink Press 发布主片 · 第二版",
+      "requester": "producer",
+      "date": "2027-01-01",
+      "created_at": "2027-01-01T03:08:04.580Z",
+      "estimate_id": "be-d8d680f10681",
+      "policy": {
+        "id": "armywan-budget-policy-v1",
+        "version": 1,
+        "source": "policies/budget-policy.yaml"
+      },
+      "estimate": {
+        "schema": "armywan.budget-estimate.v1",
+        "estimate_id": "be-d8d680f10681",
+        "run_id": "run-paid-002",
+        "title": "Ink Press 发布主片 · 第二版",
+        "requester": "producer",
+        "date": "2027-01-01",
+        "created_at": "2027-01-01T03:08:04.580Z",
+        "currency": "USD",
+        "policy": {
+          "id": "armywan-budget-policy-v1",
+          "version": 1,
+          "source": "policies/budget-policy.yaml"
+        },
+        "routing": {
+          "strategy": "local_free_first",
+          "prefer_free_by_default": true,
+          "skip_free_reason_required": true,
+          "skip_free_reason_min_chars": 8
+        },
+        "items": [
+          {
+            "item_id": "hero",
+            "capability": "video.render",
+            "capability_label": "视频镜头渲染",
+            "provider": "happywan.video",
+            "provider_label": "HappyWan 视频生成（480P/5s staging 已验证档）",
+            "provider_kind": "paid",
+            "quantity": 6,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0.05,
+              "max": 0.2
+            },
+            "estimated_usd": {
+              "min": 0.3,
+              "max": 1.2,
+              "expected": 0.75
+            },
+            "pricing_status": "UNCONFIRMED_ESTIMATE",
+            "basis": "按 staging 已实测能力（480P/5s）的预留区间折算：单条 5s 约 $0.25–$1.00， 即每秒 $0.05–$0.20；计费未确认，不是现价。",
+            "routing": "paid",
+            "skip_free": {
+              "skipped": true,
+              "reason": "本地渲染缺少三维运镜与体积光，主镜头需付费模型生成 6 秒",
+              "free_channels_available": [
+                "local.render"
+              ]
+            }
+          },
+          {
+            "item_id": "cover",
+            "capability": "image.generate",
+            "capability_label": "图片 / 封面生成",
+            "provider": "qwen.image",
+            "provider_label": "通义图片生成（预留档）",
+            "provider_kind": "paid",
+            "quantity": 2,
+            "unit": "image",
+            "unit_cost_range_usd": {
+              "min": 0.02,
+              "max": 0.08
+            },
+            "estimated_usd": {
+              "min": 0.04,
+              "max": 0.16,
+              "expected": 0.1
+            },
+            "pricing_status": "UNCONFIRMED_ESTIMATE",
+            "basis": "按每张 $0.02–$0.08 的预留区间折算；非现价、非账单。",
+            "routing": "paid",
+            "skip_free": {
+              "skipped": true,
+              "reason": "封面要付费模型的中文标题排版，本地方案无此版式",
+              "free_channels_available": [
+                "local.render",
+                "local.asset"
+              ]
+            }
+          },
+          {
+            "item_id": "voice",
+            "capability": "voiceover",
+            "capability_label": "配音",
+            "provider": "local.tts",
+            "provider_label": "本地配音（Piper / 离线 TTS）",
+            "provider_kind": "free",
+            "quantity": 30,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机离线合成，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.tts"
+              ]
+            }
+          },
+          {
+            "item_id": "export",
+            "capability": "compose.export",
+            "capability_label": "合成与导出",
+            "provider": "local.compose",
+            "provider_label": "本地合成导出（音轨/字幕/封面封装）",
+            "provider_kind": "free",
+            "quantity": 30,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机 ffmpeg 封装与导出，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.compose"
+              ]
+            }
+          }
+        ],
+        "subtotal": {
+          "min": 0.34,
+          "max": 1.36,
+          "expected": 0.85
+        },
+        "caps": {
+          "comparison": "worst_case_upper_bound",
+          "per_run_usd": 3,
+          "per_day_usd": 5,
+          "committed_today_usd": 0.9,
+          "remaining_run_usd": 3,
+          "remaining_day_usd": 4.1
+        },
+        "verdict": "within_limit",
+        "production_allowed": true,
+        "requires_founder_approval": false,
+        "reasons": [],
+        "over_by": null,
+        "skip_free_items": [
+          {
+            "item_id": "hero",
+            "provider": "happywan.video",
+            "reason": "本地渲染缺少三维运镜与体积光，主镜头需付费模型生成 6 秒",
+            "free_channels_available": [
+              "local.render"
+            ]
+          },
+          {
+            "item_id": "cover",
+            "provider": "qwen.image",
+            "reason": "封面要付费模型的中文标题排版，本地方案无此版式",
+            "free_channels_available": [
+              "local.render",
+              "local.asset"
+            ]
+          }
+        ],
+        "free_channel_used": 2,
+        "paid_item_count": 2,
+        "notes": [
+          "估价区间 [min,max] 来自 policies/budget-policy.yaml 的供应商成本区间 × 数量；max 用于冻结判定（保守上界），expected=(min+max)/2 用于事后偏差台账。",
+          "付费区间为预留估算区间，不是供应商现价或账单。",
+          "冻结只表示本单未放行：未发生任何付费调用；批准只是让该 estimate 一次性超限放行，不会修改全局 caps。"
+        ]
+      },
+      "status": "completed",
+      "production_allowed": false,
+      "approval": null,
+      "operation_card": null,
+      "actuals": {
+        "items": [
+          {
+            "item_id": "hero",
+            "provider": "happywan.video",
+            "provider_kind": "paid",
+            "planned_expected_usd": 0.75,
+            "planned_min_usd": 0.3,
+            "planned_max_usd": 1.2,
+            "actual_usd": 0.78
+          },
+          {
+            "item_id": "cover",
+            "provider": "qwen.image",
+            "provider_kind": "paid",
+            "planned_expected_usd": 0.1,
+            "planned_min_usd": 0.04,
+            "planned_max_usd": 0.16,
+            "actual_usd": 0.09
+          },
+          {
+            "item_id": "voice",
+            "provider": "local.tts",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          },
+          {
+            "item_id": "export",
+            "provider": "local.compose",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          }
+        ],
+        "total_usd": 0.87,
+        "recorded_at": "2027-01-01T03:08:04.873Z",
+        "recorded_by": "producer",
+        "expected_usd": 0.85,
+        "estimate_min_usd": 0.34,
+        "estimate_max_usd": 1.36
+      },
+      "variance": {
+        "expected_usd": 0.85,
+        "actual_usd": 0.87,
+        "variance_usd": 0.02,
+        "variance_abs_usd": 0.02,
+        "variance_pct": 0.022989,
+        "variance_pct_of_actual": 0.022989,
+        "tolerance_pct": 0.2,
+        "within_tolerance": true,
+        "within_estimate_range": true,
+        "within_upper_bound": true,
+        "over_upper_bound_usd": 0,
+        "basis": "midpoint_expected",
+        "formula": "|expected - actual| / actual"
+      },
+      "resumed_at": null,
+      "status_history": [
+        {
+          "at": "2027-01-01T03:08:04.580Z",
+          "from": null,
+          "to": "authorized",
+          "event": "estimate.within_limit",
+          "by": "producer"
+        },
+        {
+          "at": "2027-01-01T03:08:04.873Z",
+          "from": "authorized",
+          "to": "completed",
+          "event": "actuals.recorded",
+          "by": "producer",
+          "actual_usd": 0.87,
+          "variance_pct": 0.022989
+        }
+      ]
+    },
+    "run-over-001": {
+      "run_id": "run-over-001",
+      "title": "Ink Press 30 秒主片 · 超限版",
+      "requester": "producer",
+      "date": "2027-01-01",
+      "created_at": "2027-01-01T03:08:05.140Z",
+      "estimate_id": "be-d7d68a0d9625",
+      "policy": {
+        "id": "armywan-budget-policy-v1",
+        "version": 1,
+        "source": "policies/budget-policy.yaml"
+      },
+      "estimate": {
+        "schema": "armywan.budget-estimate.v1",
+        "estimate_id": "be-d7d68a0d9625",
+        "run_id": "run-over-001",
+        "title": "Ink Press 30 秒主片 · 超限版",
+        "requester": "producer",
+        "date": "2027-01-01",
+        "created_at": "2027-01-01T03:08:05.140Z",
+        "currency": "USD",
+        "policy": {
+          "id": "armywan-budget-policy-v1",
+          "version": 1,
+          "source": "policies/budget-policy.yaml"
+        },
+        "routing": {
+          "strategy": "local_free_first",
+          "prefer_free_by_default": true,
+          "skip_free_reason_required": true,
+          "skip_free_reason_min_chars": 8
+        },
+        "items": [
+          {
+            "item_id": "hero",
+            "capability": "video.render",
+            "capability_label": "视频镜头渲染",
+            "provider": "happywan.video",
+            "provider_label": "HappyWan 视频生成（480P/5s staging 已验证档）",
+            "provider_kind": "paid",
+            "quantity": 30,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0.05,
+              "max": 0.2
+            },
+            "estimated_usd": {
+              "min": 1.5,
+              "max": 6,
+              "expected": 3.75
+            },
+            "pricing_status": "UNCONFIRMED_ESTIMATE",
+            "basis": "按 staging 已实测能力（480P/5s）的预留区间折算：单条 5s 约 $0.25–$1.00， 即每秒 $0.05–$0.20；计费未确认，不是现价。",
+            "routing": "paid",
+            "skip_free": {
+              "skipped": true,
+              "reason": "30 秒主片需要付费视频模型生成连续运镜，本地渲染只能处理 6 秒以内静态镜头",
+              "free_channels_available": [
+                "local.render"
+              ]
+            }
+          },
+          {
+            "item_id": "cover",
+            "capability": "image.generate",
+            "capability_label": "图片 / 封面生成",
+            "provider": "qwen.image",
+            "provider_label": "通义图片生成（预留档）",
+            "provider_kind": "paid",
+            "quantity": 4,
+            "unit": "image",
+            "unit_cost_range_usd": {
+              "min": 0.02,
+              "max": 0.08
+            },
+            "estimated_usd": {
+              "min": 0.08,
+              "max": 0.32,
+              "expected": 0.2
+            },
+            "pricing_status": "UNCONFIRMED_ESTIMATE",
+            "basis": "按每张 $0.02–$0.08 的预留区间折算；非现价、非账单。",
+            "routing": "paid",
+            "skip_free": {
+              "skipped": true,
+              "reason": "4 张主视觉需要付费模型的中文标题排版与风格一致性",
+              "free_channels_available": [
+                "local.render",
+                "local.asset"
+              ]
+            }
+          },
+          {
+            "item_id": "voice",
+            "capability": "voiceover",
+            "capability_label": "配音",
+            "provider": "local.tts",
+            "provider_label": "本地配音（Piper / 离线 TTS）",
+            "provider_kind": "free",
+            "quantity": 20,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机离线合成，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.tts"
+              ]
+            }
+          },
+          {
+            "item_id": "export",
+            "capability": "compose.export",
+            "capability_label": "合成与导出",
+            "provider": "local.compose",
+            "provider_label": "本地合成导出（音轨/字幕/封面封装）",
+            "provider_kind": "free",
+            "quantity": 30,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机 ffmpeg 封装与导出，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.compose"
+              ]
+            }
+          }
+        ],
+        "subtotal": {
+          "min": 1.58,
+          "max": 6.32,
+          "expected": 3.95
+        },
+        "caps": {
+          "comparison": "worst_case_upper_bound",
+          "per_run_usd": 3,
+          "per_day_usd": 5,
+          "committed_today_usd": 1.77,
+          "remaining_run_usd": 3,
+          "remaining_day_usd": 3.23
+        },
+        "verdict": "over_limit",
+        "production_allowed": false,
+        "requires_founder_approval": true,
+        "reasons": [
+          "per_run_cap_exceeded",
+          "per_day_cap_exceeded"
+        ],
+        "over_by": {
+          "per_run_usd": 3.32,
+          "per_day_usd": 3.09
+        },
+        "skip_free_items": [
+          {
+            "item_id": "hero",
+            "provider": "happywan.video",
+            "reason": "30 秒主片需要付费视频模型生成连续运镜，本地渲染只能处理 6 秒以内静态镜头",
+            "free_channels_available": [
+              "local.render"
+            ]
+          },
+          {
+            "item_id": "cover",
+            "provider": "qwen.image",
+            "reason": "4 张主视觉需要付费模型的中文标题排版与风格一致性",
+            "free_channels_available": [
+              "local.render",
+              "local.asset"
+            ]
+          }
+        ],
+        "free_channel_used": 2,
+        "paid_item_count": 2,
+        "notes": [
+          "估价区间 [min,max] 来自 policies/budget-policy.yaml 的供应商成本区间 × 数量；max 用于冻结判定（保守上界），expected=(min+max)/2 用于事后偏差台账。",
+          "付费区间为预留估算区间，不是供应商现价或账单。",
+          "冻结只表示本单未放行：未发生任何付费调用；批准只是让该 estimate 一次性超限放行，不会修改全局 caps。"
+        ]
+      },
+      "status": "completed",
+      "production_allowed": false,
+      "approval": {
+        "approval_id": "apr-run-over-001",
+        "run_id": "run-over-001",
+        "estimate_id": "be-d7d68a0d9625",
+        "approver": "founder",
+        "approver_role": "founder",
+        "executor": "producer",
+        "amount_usd": 6.32,
+        "required_min_usd": 6.32,
+        "reason": "主片是发布主物料，一次性批准覆盖最坏上界 6.32",
+        "approved_at": "2027-01-01T03:08:07.960Z",
+        "scope": "one_time",
+        "bound_to": {
+          "run_id": "run-over-001",
+          "estimate_id": "be-d7d68a0d9625"
+        },
+        "changes_global_caps": false
+      },
+      "operation_card": {
+        "schema": "armywan.budget-operation-card.v1",
+        "card_id": "BOC-run-over-001",
+        "kind": "budget.over_limit",
+        "status": "awaiting_founder_approval",
+        "created_at": "2027-01-01T03:08:05.140Z",
+        "run_id": "run-over-001",
+        "estimate_id": "be-d7d68a0d9625",
+        "title": "预算超限 · 需创始人批准（run-over-001）",
+        "title_en": "Budget over limit — founder approval required before rendering",
+        "what_happened": "渲染前估价已算出：Ink Press 30 秒主片 · 超限版 的最坏估价 $6.32（区间 $1.58–$6.32），触发上限，任务已冻结；尚未发生任何付费调用。",
+        "why_frozen": [
+          "估价上界 $6.32 超过单次上限 $3.00（超出 $3.32）",
+          "当日已承诺 $1.77，剩余 $3.23（单日上限 $5.00），估价上界超出当日剩余 $3.09"
+        ],
+        "requested_by": "producer",
+        "executor": "producer",
+        "approver_role": "founder",
+        "approver_must_differ_from_executor": true,
+        "amounts": {
+          "currency": "USD",
+          "estimate_min_usd": 1.58,
+          "estimate_max_usd": 6.32,
+          "estimate_expected_usd": 3.95,
+          "per_run_cap_usd": 3,
+          "per_day_cap_usd": 5,
+          "committed_today_usd": 1.77,
+          "remaining_run_usd": 3,
+          "remaining_day_usd": 3.23,
+          "over_by_per_run_usd": 3.32,
+          "over_by_per_day_usd": 3.09,
+          "approval_amount_required_usd": 6.32
+        },
+        "decision_needed": "请创始人选择：批准本次超限（一次性，仅绑定该 run + estimate），或退回改用本地免费通道 / 缩小范围后重估。不操作 = 继续冻结。",
+        "options": [
+          {
+            "id": "approve",
+            "label": "批准本次超限（一次性，仅此估价）",
+            "detail": "批准金额 $6.32（= 估价上界）。批准人必须是 founder 且不能是执行人 producer；批准后由执行人 resume 才恢复生产。",
+            "command": "node tools/estimate-cost.mjs approve --run run-over-001 --estimate be-d7d68a0d9625 --approver founder --executor producer --amount 6.32 --reason \"<一句话理由>\" --ledger \"evidence/v3/rq-306/ledger\"",
+            "then": "node tools/estimate-cost.mjs resume --run run-over-001 --executor producer --ledger \"evidence/v3/rq-306/ledger\""
+          },
+          {
+            "id": "switch_to_free",
+            "label": "改用本地免费通道重新估价（$0）",
+            "detail": "把 hero:happywan.video、cover:qwen.image 改回本地免费通道（local.render, local.asset），去掉 skip_free_reason 后重新运行 estimate；不会自动降级。"
+          },
+          {
+            "id": "reduce_scope",
+            "label": "缩小范围 / 换更便宜供应商后重新估价",
+            "detail": "减少付费镜头的秒数或张数，或在同一能力的付费候选里换区间更低的供应商，然后重新运行 estimate。"
+          }
+        ],
+        "guard": {
+          "approver_not_executor": true,
+          "one_time": true,
+          "bound_to": {
+            "run_id": "run-over-001",
+            "estimate_id": "be-d7d68a0d9625"
+          },
+          "amount_must_cover_usd": 6.32,
+          "approval_changes_global_caps": false
+        },
+        "how_to_approve": "由创始人（approver=founder，且 ≠ 执行人 producer）执行 approve；随后执行人执行 resume。两条命令都在 tools/estimate-cost.mjs，记录进 ledger。",
+        "estimate_snapshot": {
+          "estimate_id": "be-d7d68a0d9625",
+          "title": "Ink Press 30 秒主片 · 超限版",
+          "date": "2027-01-01",
+          "subtotal": {
+            "min": 1.58,
+            "max": 6.32,
+            "expected": 3.95
+          },
+          "caps": {
+            "comparison": "worst_case_upper_bound",
+            "per_run_usd": 3,
+            "per_day_usd": 5,
+            "committed_today_usd": 1.77,
+            "remaining_run_usd": 3,
+            "remaining_day_usd": 3.23
+          },
+          "items": [
+            {
+              "item_id": "hero",
+              "provider": "happywan.video",
+              "provider_kind": "paid",
+              "quantity": 30,
+              "unit": "second",
+              "estimated_usd": {
+                "min": 1.5,
+                "max": 6,
+                "expected": 3.75
+              },
+              "skip_free": {
+                "skipped": true,
+                "reason": "30 秒主片需要付费视频模型生成连续运镜，本地渲染只能处理 6 秒以内静态镜头",
+                "free_channels_available": [
+                  "local.render"
+                ]
+              }
+            },
+            {
+              "item_id": "cover",
+              "provider": "qwen.image",
+              "provider_kind": "paid",
+              "quantity": 4,
+              "unit": "image",
+              "estimated_usd": {
+                "min": 0.08,
+                "max": 0.32,
+                "expected": 0.2
+              },
+              "skip_free": {
+                "skipped": true,
+                "reason": "4 张主视觉需要付费模型的中文标题排版与风格一致性",
+                "free_channels_available": [
+                  "local.render",
+                  "local.asset"
+                ]
+              }
+            },
+            {
+              "item_id": "voice",
+              "provider": "local.tts",
+              "provider_kind": "free",
+              "quantity": 20,
+              "unit": "second",
+              "estimated_usd": {
+                "min": 0,
+                "max": 0,
+                "expected": 0
+              },
+              "skip_free": {
+                "skipped": false,
+                "reason": null,
+                "free_channels_available": [
+                  "local.tts"
+                ]
+              }
+            },
+            {
+              "item_id": "export",
+              "provider": "local.compose",
+              "provider_kind": "free",
+              "quantity": 30,
+              "unit": "second",
+              "estimated_usd": {
+                "min": 0,
+                "max": 0,
+                "expected": 0
+              },
+              "skip_free": {
+                "skipped": false,
+                "reason": null,
+                "free_channels_available": [
+                  "local.compose"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "actuals": {
+        "items": [
+          {
+            "item_id": "hero",
+            "provider": "happywan.video",
+            "provider_kind": "paid",
+            "planned_expected_usd": 3.75,
+            "planned_min_usd": 1.5,
+            "planned_max_usd": 6,
+            "actual_usd": 3.8
+          },
+          {
+            "item_id": "cover",
+            "provider": "qwen.image",
+            "provider_kind": "paid",
+            "planned_expected_usd": 0.2,
+            "planned_min_usd": 0.08,
+            "planned_max_usd": 0.32,
+            "actual_usd": 0.2
+          },
+          {
+            "item_id": "voice",
+            "provider": "local.tts",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          },
+          {
+            "item_id": "export",
+            "provider": "local.compose",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          }
+        ],
+        "total_usd": 4,
+        "recorded_at": "2027-01-01T03:08:09.332Z",
+        "recorded_by": "producer",
+        "expected_usd": 3.95,
+        "estimate_min_usd": 1.58,
+        "estimate_max_usd": 6.32
+      },
+      "variance": {
+        "expected_usd": 3.95,
+        "actual_usd": 4,
+        "variance_usd": 0.05,
+        "variance_abs_usd": 0.05,
+        "variance_pct": 0.0125,
+        "variance_pct_of_actual": 0.0125,
+        "tolerance_pct": 0.2,
+        "within_tolerance": true,
+        "within_estimate_range": true,
+        "within_upper_bound": true,
+        "over_upper_bound_usd": 0,
+        "basis": "midpoint_expected",
+        "formula": "|expected - actual| / actual"
+      },
+      "resumed_at": "2027-01-01T03:08:09.055Z",
+      "status_history": [
+        {
+          "at": "2027-01-01T03:08:05.140Z",
+          "from": null,
+          "to": "frozen",
+          "event": "estimate.over_limit",
+          "by": "producer"
+        },
+        {
+          "at": "2027-01-01T03:08:07.960Z",
+          "from": "frozen",
+          "to": "approved",
+          "event": "founder.approved",
+          "by": "founder",
+          "amount_usd": 6.32
+        },
+        {
+          "at": "2027-01-01T03:08:09.055Z",
+          "from": "approved",
+          "to": "resumed",
+          "event": "executor.resumed",
+          "by": "producer"
+        },
+        {
+          "at": "2027-01-01T03:08:09.332Z",
+          "from": "resumed",
+          "to": "completed",
+          "event": "actuals.recorded",
+          "by": "producer",
+          "actual_usd": 4,
+          "variance_pct": 0.0125
+        }
+      ]
+    },
+    "run-daycap-001": {
+      "run_id": "run-daycap-001",
+      "title": "主片花絮 · 日上限触发",
+      "requester": "producer",
+      "date": "2027-01-01",
+      "created_at": "2027-01-01T03:08:09.598Z",
+      "estimate_id": "be-83fecee5c5ee",
+      "policy": {
+        "id": "armywan-budget-policy-v1",
+        "version": 1,
+        "source": "policies/budget-policy.yaml"
+      },
+      "estimate": {
+        "schema": "armywan.budget-estimate.v1",
+        "estimate_id": "be-83fecee5c5ee",
+        "run_id": "run-daycap-001",
+        "title": "主片花絮 · 日上限触发",
+        "requester": "producer",
+        "date": "2027-01-01",
+        "created_at": "2027-01-01T03:08:09.598Z",
+        "currency": "USD",
+        "policy": {
+          "id": "armywan-budget-policy-v1",
+          "version": 1,
+          "source": "policies/budget-policy.yaml"
+        },
+        "routing": {
+          "strategy": "local_free_first",
+          "prefer_free_by_default": true,
+          "skip_free_reason_required": true,
+          "skip_free_reason_min_chars": 8
+        },
+        "items": [
+          {
+            "item_id": "hero",
+            "capability": "video.render",
+            "capability_label": "视频镜头渲染",
+            "provider": "happywan.video",
+            "provider_label": "HappyWan 视频生成（480P/5s staging 已验证档）",
+            "provider_kind": "paid",
+            "quantity": 3,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0.05,
+              "max": 0.2
+            },
+            "estimated_usd": {
+              "min": 0.15,
+              "max": 0.6,
+              "expected": 0.375
+            },
+            "pricing_status": "UNCONFIRMED_ESTIMATE",
+            "basis": "按 staging 已实测能力（480P/5s）的预留区间折算：单条 5s 约 $0.25–$1.00， 即每秒 $0.05–$0.20；计费未确认，不是现价。",
+            "routing": "paid",
+            "skip_free": {
+              "skipped": true,
+              "reason": "花絮要与主片使用同一付费模型以保持画面风格一致",
+              "free_channels_available": [
+                "local.render"
+              ]
+            }
+          },
+          {
+            "item_id": "export",
+            "capability": "compose.export",
+            "capability_label": "合成与导出",
+            "provider": "local.compose",
+            "provider_label": "本地合成导出（音轨/字幕/封面封装）",
+            "provider_kind": "free",
+            "quantity": 15,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0,
+              "max": 0
+            },
+            "estimated_usd": {
+              "min": 0,
+              "max": 0,
+              "expected": 0
+            },
+            "pricing_status": "local_free",
+            "basis": "本机 ffmpeg 封装与导出，无外部计费。",
+            "routing": "default_free",
+            "skip_free": {
+              "skipped": false,
+              "reason": null,
+              "free_channels_available": [
+                "local.compose"
+              ]
+            }
+          }
+        ],
+        "subtotal": {
+          "min": 0.15,
+          "max": 0.6,
+          "expected": 0.375
+        },
+        "caps": {
+          "comparison": "worst_case_upper_bound",
+          "per_run_usd": 3,
+          "per_day_usd": 5,
+          "committed_today_usd": 5.77,
+          "remaining_run_usd": 3,
+          "remaining_day_usd": -0.77
+        },
+        "verdict": "over_limit",
+        "production_allowed": false,
+        "requires_founder_approval": true,
+        "reasons": [
+          "per_day_cap_exceeded"
+        ],
+        "over_by": {
+          "per_run_usd": 0,
+          "per_day_usd": 1.37
+        },
+        "skip_free_items": [
+          {
+            "item_id": "hero",
+            "provider": "happywan.video",
+            "reason": "花絮要与主片使用同一付费模型以保持画面风格一致",
+            "free_channels_available": [
+              "local.render"
+            ]
+          }
+        ],
+        "free_channel_used": 1,
+        "paid_item_count": 1,
+        "notes": [
+          "估价区间 [min,max] 来自 policies/budget-policy.yaml 的供应商成本区间 × 数量；max 用于冻结判定（保守上界），expected=(min+max)/2 用于事后偏差台账。",
+          "付费区间为预留估算区间，不是供应商现价或账单。",
+          "冻结只表示本单未放行：未发生任何付费调用；批准只是让该 estimate 一次性超限放行，不会修改全局 caps。"
+        ]
+      },
+      "status": "completed",
+      "production_allowed": false,
+      "approval": {
+        "approval_id": "apr-run-daycap-001",
+        "run_id": "run-daycap-001",
+        "estimate_id": "be-83fecee5c5ee",
+        "approver": "founder",
+        "approver_role": "founder",
+        "executor": "producer",
+        "amount_usd": 0.6,
+        "required_min_usd": 0.6,
+        "reason": "花絮为发布附赠物料，一次性批准日上限超出 0.60",
+        "approved_at": "2027-01-01T03:08:09.871Z",
+        "scope": "one_time",
+        "bound_to": {
+          "run_id": "run-daycap-001",
+          "estimate_id": "be-83fecee5c5ee"
+        },
+        "changes_global_caps": false
+      },
+      "operation_card": {
+        "schema": "armywan.budget-operation-card.v1",
+        "card_id": "BOC-run-daycap-001",
+        "kind": "budget.over_limit",
+        "status": "awaiting_founder_approval",
+        "created_at": "2027-01-01T03:08:09.598Z",
+        "run_id": "run-daycap-001",
+        "estimate_id": "be-83fecee5c5ee",
+        "title": "预算超限 · 需创始人批准（run-daycap-001）",
+        "title_en": "Budget over limit — founder approval required before rendering",
+        "what_happened": "渲染前估价已算出：主片花絮 · 日上限触发 的最坏估价 $0.60（区间 $0.15–$0.60），触发上限，任务已冻结；尚未发生任何付费调用。",
+        "why_frozen": [
+          "当日已承诺 $5.77，剩余 $0.00（单日上限 $5.00），估价上界超出当日剩余 $1.37"
+        ],
+        "requested_by": "producer",
+        "executor": "producer",
+        "approver_role": "founder",
+        "approver_must_differ_from_executor": true,
+        "amounts": {
+          "currency": "USD",
+          "estimate_min_usd": 0.15,
+          "estimate_max_usd": 0.6,
+          "estimate_expected_usd": 0.375,
+          "per_run_cap_usd": 3,
+          "per_day_cap_usd": 5,
+          "committed_today_usd": 5.77,
+          "remaining_run_usd": 3,
+          "remaining_day_usd": -0.77,
+          "over_by_per_run_usd": 0,
+          "over_by_per_day_usd": 1.37,
+          "approval_amount_required_usd": 0.6
+        },
+        "decision_needed": "请创始人选择：批准本次超限（一次性，仅绑定该 run + estimate），或退回改用本地免费通道 / 缩小范围后重估。不操作 = 继续冻结。",
+        "options": [
+          {
+            "id": "approve",
+            "label": "批准本次超限（一次性，仅此估价）",
+            "detail": "批准金额 $0.60（= 估价上界）。批准人必须是 founder 且不能是执行人 producer；批准后由执行人 resume 才恢复生产。",
+            "command": "node tools/estimate-cost.mjs approve --run run-daycap-001 --estimate be-83fecee5c5ee --approver founder --executor producer --amount 0.60 --reason \"<一句话理由>\" --ledger \"evidence/v3/rq-306/ledger\"",
+            "then": "node tools/estimate-cost.mjs resume --run run-daycap-001 --executor producer --ledger \"evidence/v3/rq-306/ledger\""
+          },
+          {
+            "id": "switch_to_free",
+            "label": "改用本地免费通道重新估价（$0）",
+            "detail": "把 hero:happywan.video 改回本地免费通道（local.render），去掉 skip_free_reason 后重新运行 estimate；不会自动降级。"
+          },
+          {
+            "id": "reduce_scope",
+            "label": "缩小范围 / 换更便宜供应商后重新估价",
+            "detail": "减少付费镜头的秒数或张数，或在同一能力的付费候选里换区间更低的供应商，然后重新运行 estimate。"
+          }
+        ],
+        "guard": {
+          "approver_not_executor": true,
+          "one_time": true,
+          "bound_to": {
+            "run_id": "run-daycap-001",
+            "estimate_id": "be-83fecee5c5ee"
+          },
+          "amount_must_cover_usd": 0.6,
+          "approval_changes_global_caps": false
+        },
+        "how_to_approve": "由创始人（approver=founder，且 ≠ 执行人 producer）执行 approve；随后执行人执行 resume。两条命令都在 tools/estimate-cost.mjs，记录进 ledger。",
+        "estimate_snapshot": {
+          "estimate_id": "be-83fecee5c5ee",
+          "title": "主片花絮 · 日上限触发",
+          "date": "2027-01-01",
+          "subtotal": {
+            "min": 0.15,
+            "max": 0.6,
+            "expected": 0.375
+          },
+          "caps": {
+            "comparison": "worst_case_upper_bound",
+            "per_run_usd": 3,
+            "per_day_usd": 5,
+            "committed_today_usd": 5.77,
+            "remaining_run_usd": 3,
+            "remaining_day_usd": -0.77
+          },
+          "items": [
+            {
+              "item_id": "hero",
+              "provider": "happywan.video",
+              "provider_kind": "paid",
+              "quantity": 3,
+              "unit": "second",
+              "estimated_usd": {
+                "min": 0.15,
+                "max": 0.6,
+                "expected": 0.375
+              },
+              "skip_free": {
+                "skipped": true,
+                "reason": "花絮要与主片使用同一付费模型以保持画面风格一致",
+                "free_channels_available": [
+                  "local.render"
+                ]
+              }
+            },
+            {
+              "item_id": "export",
+              "provider": "local.compose",
+              "provider_kind": "free",
+              "quantity": 15,
+              "unit": "second",
+              "estimated_usd": {
+                "min": 0,
+                "max": 0,
+                "expected": 0
+              },
+              "skip_free": {
+                "skipped": false,
+                "reason": null,
+                "free_channels_available": [
+                  "local.compose"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "actuals": {
+        "items": [
+          {
+            "item_id": "hero",
+            "provider": "happywan.video",
+            "provider_kind": "paid",
+            "planned_expected_usd": 0.375,
+            "planned_min_usd": 0.15,
+            "planned_max_usd": 0.6,
+            "actual_usd": 0.4
+          },
+          {
+            "item_id": "export",
+            "provider": "local.compose",
+            "provider_kind": "free",
+            "planned_expected_usd": 0,
+            "planned_min_usd": 0,
+            "planned_max_usd": 0,
+            "actual_usd": 0
+          }
+        ],
+        "total_usd": 0.4,
+        "recorded_at": "2027-01-01T03:08:10.384Z",
+        "recorded_by": "producer",
+        "expected_usd": 0.375,
+        "estimate_min_usd": 0.15,
+        "estimate_max_usd": 0.6
+      },
+      "variance": {
+        "expected_usd": 0.375,
+        "actual_usd": 0.4,
+        "variance_usd": 0.025,
+        "variance_abs_usd": 0.025,
+        "variance_pct": 0.0625,
+        "variance_pct_of_actual": 0.0625,
+        "tolerance_pct": 0.2,
+        "within_tolerance": true,
+        "within_estimate_range": true,
+        "within_upper_bound": true,
+        "over_upper_bound_usd": 0,
+        "basis": "midpoint_expected",
+        "formula": "|expected - actual| / actual"
+      },
+      "resumed_at": "2027-01-01T03:08:10.129Z",
+      "status_history": [
+        {
+          "at": "2027-01-01T03:08:09.598Z",
+          "from": null,
+          "to": "frozen",
+          "event": "estimate.over_limit",
+          "by": "producer"
+        },
+        {
+          "at": "2027-01-01T03:08:09.871Z",
+          "from": "frozen",
+          "to": "approved",
+          "event": "founder.approved",
+          "by": "founder",
+          "amount_usd": 0.6
+        },
+        {
+          "at": "2027-01-01T03:08:10.129Z",
+          "from": "approved",
+          "to": "resumed",
+          "event": "executor.resumed",
+          "by": "producer"
+        },
+        {
+          "at": "2027-01-01T03:08:10.384Z",
+          "from": "resumed",
+          "to": "completed",
+          "event": "actuals.recorded",
+          "by": "producer",
+          "actual_usd": 0.4,
+          "variance_pct": 0.0625
+        }
+      ]
+    },
+    "run-after-001": {
+      "run_id": "run-after-001",
+      "title": "批准之后的新增预算单",
+      "requester": "producer",
+      "date": "2027-01-01",
+      "created_at": "2027-01-01T03:08:10.754Z",
+      "estimate_id": "be-63d229d8cd25",
+      "policy": {
+        "id": "armywan-budget-policy-v1",
+        "version": 1,
+        "source": "policies/budget-policy.yaml"
+      },
+      "estimate": {
+        "schema": "armywan.budget-estimate.v1",
+        "estimate_id": "be-63d229d8cd25",
+        "run_id": "run-after-001",
+        "title": "批准之后的新增预算单",
+        "requester": "producer",
+        "date": "2027-01-01",
+        "created_at": "2027-01-01T03:08:10.754Z",
+        "currency": "USD",
+        "policy": {
+          "id": "armywan-budget-policy-v1",
+          "version": 1,
+          "source": "policies/budget-policy.yaml"
+        },
+        "routing": {
+          "strategy": "local_free_first",
+          "prefer_free_by_default": true,
+          "skip_free_reason_required": true,
+          "skip_free_reason_min_chars": 8
+        },
+        "items": [
+          {
+            "item_id": "hero",
+            "capability": "video.render",
+            "capability_label": "视频镜头渲染",
+            "provider": "happywan.video",
+            "provider_label": "HappyWan 视频生成（480P/5s staging 已验证档）",
+            "provider_kind": "paid",
+            "quantity": 20,
+            "unit": "second",
+            "unit_cost_range_usd": {
+              "min": 0.05,
+              "max": 0.2
+            },
+            "estimated_usd": {
+              "min": 1,
+              "max": 4,
+              "expected": 2.5
+            },
+            "pricing_status": "UNCONFIRMED_ESTIMATE",
+            "basis": "按 staging 已实测能力（480P/5s）的预留区间折算：单条 5s 约 $0.25–$1.00， 即每秒 $0.05–$0.20；计费未确认，不是现价。",
+            "routing": "paid",
+            "skip_free": {
+              "skipped": true,
+              "reason": "追加的 20 秒镜头仍需付费模型保证连续运镜与主片一致",
+              "free_channels_available": [
+                "local.render"
+              ]
+            }
+          }
+        ],
+        "subtotal": {
+          "min": 1,
+          "max": 4,
+          "expected": 2.5
+        },
+        "caps": {
+          "comparison": "worst_case_upper_bound",
+          "per_run_usd": 3,
+          "per_day_usd": 5,
+          "committed_today_usd": 6.17,
+          "remaining_run_usd": 3,
+          "remaining_day_usd": -1.17
+        },
+        "verdict": "over_limit",
+        "production_allowed": false,
+        "requires_founder_approval": true,
+        "reasons": [
+          "per_run_cap_exceeded",
+          "per_day_cap_exceeded"
+        ],
+        "over_by": {
+          "per_run_usd": 1,
+          "per_day_usd": 5.17
+        },
+        "skip_free_items": [
+          {
+            "item_id": "hero",
+            "provider": "happywan.video",
+            "reason": "追加的 20 秒镜头仍需付费模型保证连续运镜与主片一致",
+            "free_channels_available": [
+              "local.render"
+            ]
+          }
+        ],
+        "free_channel_used": 0,
+        "paid_item_count": 1,
+        "notes": [
+          "估价区间 [min,max] 来自 policies/budget-policy.yaml 的供应商成本区间 × 数量；max 用于冻结判定（保守上界），expected=(min+max)/2 用于事后偏差台账。",
+          "付费区间为预留估算区间，不是供应商现价或账单。",
+          "冻结只表示本单未放行：未发生任何付费调用；批准只是让该 estimate 一次性超限放行，不会修改全局 caps。"
+        ]
+      },
+      "status": "frozen",
+      "production_allowed": false,
+      "approval": null,
+      "operation_card": {
+        "schema": "armywan.budget-operation-card.v1",
+        "card_id": "BOC-run-after-001",
+        "kind": "budget.over_limit",
+        "status": "awaiting_founder_approval",
+        "created_at": "2027-01-01T03:08:10.754Z",
+        "run_id": "run-after-001",
+        "estimate_id": "be-63d229d8cd25",
+        "title": "预算超限 · 需创始人批准（run-after-001）",
+        "title_en": "Budget over limit — founder approval required before rendering",
+        "what_happened": "渲染前估价已算出：批准之后的新增预算单 的最坏估价 $4.00（区间 $1.00–$4.00），触发上限，任务已冻结；尚未发生任何付费调用。",
+        "why_frozen": [
+          "估价上界 $4.00 超过单次上限 $3.00（超出 $1.00）",
+          "当日已承诺 $6.17，剩余 $0.00（单日上限 $5.00），估价上界超出当日剩余 $5.17"
+        ],
+        "requested_by": "producer",
+        "executor": "producer",
+        "approver_role": "founder",
+        "approver_must_differ_from_executor": true,
+        "amounts": {
+          "currency": "USD",
+          "estimate_min_usd": 1,
+          "estimate_max_usd": 4,
+          "estimate_expected_usd": 2.5,
+          "per_run_cap_usd": 3,
+          "per_day_cap_usd": 5,
+          "committed_today_usd": 6.17,
+          "remaining_run_usd": 3,
+          "remaining_day_usd": -1.17,
+          "over_by_per_run_usd": 1,
+          "over_by_per_day_usd": 5.17,
+          "approval_amount_required_usd": 4
+        },
+        "decision_needed": "请创始人选择：批准本次超限（一次性，仅绑定该 run + estimate），或退回改用本地免费通道 / 缩小范围后重估。不操作 = 继续冻结。",
+        "options": [
+          {
+            "id": "approve",
+            "label": "批准本次超限（一次性，仅此估价）",
+            "detail": "批准金额 $4.00（= 估价上界）。批准人必须是 founder 且不能是执行人 producer；批准后由执行人 resume 才恢复生产。",
+            "command": "node tools/estimate-cost.mjs approve --run run-after-001 --estimate be-63d229d8cd25 --approver founder --executor producer --amount 4.00 --reason \"<一句话理由>\" --ledger \"evidence/v3/rq-306/ledger\"",
+            "then": "node tools/estimate-cost.mjs resume --run run-after-001 --executor producer --ledger \"evidence/v3/rq-306/ledger\""
+          },
+          {
+            "id": "switch_to_free",
+            "label": "改用本地免费通道重新估价（$0）",
+            "detail": "把 hero:happywan.video 改回本地免费通道（local.render），去掉 skip_free_reason 后重新运行 estimate；不会自动降级。"
+          },
+          {
+            "id": "reduce_scope",
+            "label": "缩小范围 / 换更便宜供应商后重新估价",
+            "detail": "减少付费镜头的秒数或张数，或在同一能力的付费候选里换区间更低的供应商，然后重新运行 estimate。"
+          }
+        ],
+        "guard": {
+          "approver_not_executor": true,
+          "one_time": true,
+          "bound_to": {
+            "run_id": "run-after-001",
+            "estimate_id": "be-63d229d8cd25"
+          },
+          "amount_must_cover_usd": 4,
+          "approval_changes_global_caps": false
+        },
+        "how_to_approve": "由创始人（approver=founder，且 ≠ 执行人 producer）执行 approve；随后执行人执行 resume。两条命令都在 tools/estimate-cost.mjs，记录进 ledger。",
+        "estimate_snapshot": {
+          "estimate_id": "be-63d229d8cd25",
+          "title": "批准之后的新增预算单",
+          "date": "2027-01-01",
+          "subtotal": {
+            "min": 1,
+            "max": 4,
+            "expected": 2.5
+          },
+          "caps": {
+            "comparison": "worst_case_upper_bound",
+            "per_run_usd": 3,
+            "per_day_usd": 5,
+            "committed_today_usd": 6.17,
+            "remaining_run_usd": 3,
+            "remaining_day_usd": -1.17
+          },
+          "items": [
+            {
+              "item_id": "hero",
+              "provider": "happywan.video",
+              "provider_kind": "paid",
+              "quantity": 20,
+              "unit": "second",
+              "estimated_usd": {
+                "min": 1,
+                "max": 4,
+                "expected": 2.5
+              },
+              "skip_free": {
+                "skipped": true,
+                "reason": "追加的 20 秒镜头仍需付费模型保证连续运镜与主片一致",
+                "free_channels_available": [
+                  "local.render"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "actuals": null,
+      "variance": null,
+      "resumed_at": null,
+      "status_history": [
+        {
+          "at": "2027-01-01T03:08:10.754Z",
+          "from": null,
+          "to": "frozen",
+          "event": "estimate.over_limit",
+          "by": "producer"
+        }
+      ]
+    }
+  },
+  "approvals": [
+    {
+      "approval_id": "apr-run-over-001",
+      "run_id": "run-over-001",
+      "estimate_id": "be-d7d68a0d9625",
+      "approver": "founder",
+      "approver_role": "founder",
+      "executor": "producer",
+      "amount_usd": 6.32,
+      "required_min_usd": 6.32,
+      "reason": "主片是发布主物料，一次性批准覆盖最坏上界 6.32",
+      "approved_at": "2027-01-01T03:08:07.960Z",
+      "scope": "one_time",
+      "bound_to": {
+        "run_id": "run-over-001",
+        "estimate_id": "be-d7d68a0d9625"
+      },
+      "changes_global_caps": false
+    },
+    {
+      "approval_id": "apr-run-daycap-001",
+      "run_id": "run-daycap-001",
+      "estimate_id": "be-83fecee5c5ee",
+      "approver": "founder",
+      "approver_role": "founder",
+      "executor": "producer",
+      "amount_usd": 0.6,
+      "required_min_usd": 0.6,
+      "reason": "花絮为发布附赠物料，一次性批准日上限超出 0.60",
+      "approved_at": "2027-01-01T03:08:09.871Z",
+      "scope": "one_time",
+      "bound_to": {
+        "run_id": "run-daycap-001",
+        "estimate_id": "be-83fecee5c5ee"
+      },
+      "changes_global_caps": false
+    }
+  ]
+}

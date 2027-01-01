@@ -1,0 +1,310 @@
+{
+  "source_repo": "awesome-cn-creator-skills",
+  "source_url": "https://github.com/Talen-Labs/awesome-cn-creator-skills",
+  "source_commit": "4b639b0231203a91a726941168aafd2b0968149b",
+  "catalog_updated_at": "2026-12-31",
+  "captured_date": "2027-01-01",
+  "note": "本地 clone 的 catalog.json 快照；catalog 只列仓库，不含技能文件。50 条中 47 条仅按元数据初筛淘汰，3 条 clone 检视（其中 xianyu110/ecommerce-video-skills 入选 2 个技能，huashu-design 与 viral-content-skill 检视后淘汰）。",
+  "items": [
+    {
+      "name": "yzfly/douyin-mcp-server",
+      "url": "https://github.com/yzfly/douyin-mcp-server",
+      "category": "media",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "Liu-Bot24/bilibili-comment-capture",
+      "url": "https://github.com/Liu-Bot24/bilibili-comment-capture",
+      "category": "media",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "Noctyn/bilibili-comment-exporter",
+      "url": "https://github.com/Noctyn/bilibili-comment-exporter",
+      "category": "media",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "FeedMCP/xiaohongshu-comments-export",
+      "url": "https://github.com/FeedMCP/xiaohongshu-comments-export",
+      "category": "media",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "jiji262/douyin-downloader",
+      "url": "https://github.com/jiji262/douyin-downloader",
+      "category": "media",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "Talen-Labs/bilibili-x-mcp",
+      "url": "https://github.com/Talen-Labs/bilibili-x-mcp",
+      "category": "media",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "Talen-Labs/skills",
+      "url": "https://github.com/Talen-Labs/skills",
+      "category": "media",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "HeiGeAi/HeiGe-CommentRadar",
+      "url": "https://github.com/HeiGeAi/HeiGe-CommentRadar",
+      "category": "feishu",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "siuserxiaowei/xiaowei-douyin-to-feishu",
+      "url": "https://github.com/siuserxiaowei/xiaowei-douyin-to-feishu",
+      "category": "feishu",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "category": "feishu",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "category": "video",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "category": "video",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "xianyu110/ecommerce-video-skills",
+      "url": "https://github.com/xianyu110/ecommerce-video-skills",
+      "category": "video",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "xixihhhh/clipforge",
+      "url": "https://github.com/xixihhhh/clipforge",
+      "category": "video",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "alchaincyf/huashu-design",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "category": "video",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "HeyChengC/vibe-knowledge-film",
+      "url": "https://github.com/HeyChengC/vibe-knowledge-film",
+      "category": "video",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "category": "agent",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "lymvista/DeskDive",
+      "url": "https://github.com/lymvista/DeskDive",
+      "category": "agent",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "Talen-Labs/viral-content-skill",
+      "url": "https://github.com/Talen-Labs/viral-content-skill",
+      "category": "agent",
+      "added_date": "2026-12-21"
+    },
+    {
+      "name": "scenario-labs/skills",
+      "url": "https://github.com/scenario-labs/skills",
+      "category": "video",
+      "added_date": "2026-12-22"
+    },
+    {
+      "name": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "category": "agent",
+      "added_date": "2026-12-22"
+    },
+    {
+      "name": "web-casa/divemakeup",
+      "url": "https://github.com/web-casa/divemakeup",
+      "category": "agent",
+      "added_date": "2026-12-22"
+    },
+    {
+      "name": "google/skills",
+      "url": "https://github.com/google/skills",
+      "category": "agent",
+      "added_date": "2026-12-23"
+    },
+    {
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "category": "agent",
+      "added_date": "2026-12-23"
+    },
+    {
+      "name": "MengTo/Skills",
+      "url": "https://github.com/MengTo/Skills",
+      "category": "video",
+      "added_date": "2026-12-23"
+    },
+    {
+      "name": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "category": "agent",
+      "added_date": "2026-12-24"
+    },
+    {
+      "name": "PycKamil/skyfall",
+      "url": "https://github.com/PycKamil/skyfall",
+      "category": "agent",
+      "added_date": "2026-12-24"
+    },
+    {
+      "name": "qybaihe/skyphone",
+      "url": "https://github.com/qybaihe/skyphone",
+      "category": "agent",
+      "added_date": "2026-12-24"
+    },
+    {
+      "name": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "category": "agent",
+      "added_date": "2026-12-25"
+    },
+    {
+      "name": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "category": "feishu",
+      "added_date": "2026-12-25"
+    },
+    {
+      "name": "yetone/alma",
+      "url": "https://github.com/yetone/alma",
+      "category": "agent",
+      "added_date": "2026-12-25"
+    },
+    {
+      "name": "taehnkim/webxtract",
+      "url": "https://github.com/taehnkim/webxtract",
+      "category": "media",
+      "added_date": "2026-12-26"
+    },
+    {
+      "name": "anomalyco/bloodshot",
+      "url": "https://github.com/anomalyco/bloodshot",
+      "category": "video",
+      "added_date": "2026-12-26"
+    },
+    {
+      "name": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "category": "agent",
+      "added_date": "2026-12-26"
+    },
+    {
+      "name": "thom-heinrich/piratecontextprotocol",
+      "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+      "category": "agent",
+      "added_date": "2026-12-26"
+    },
+    {
+      "name": "context-dot-dev/blood-browser",
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "category": "agent",
+      "added_date": "2026-12-27"
+    },
+    {
+      "name": "sergebulaev/linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "category": "agent",
+      "added_date": "2026-12-27"
+    },
+    {
+      "name": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "category": "feishu",
+      "added_date": "2026-12-27"
+    },
+    {
+      "name": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "category": "media",
+      "added_date": "2026-12-29"
+    },
+    {
+      "name": "thisnick/agent-wechat",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "category": "agent",
+      "added_date": "2026-12-29"
+    },
+    {
+      "name": "yushui2022/Moltskin-Browser",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "category": "agent",
+      "added_date": "2026-12-29"
+    },
+    {
+      "name": "lusor-ai/lusor",
+      "url": "https://github.com/lusor-ai/lusor",
+      "category": "agent",
+      "added_date": "2026-12-29"
+    },
+    {
+      "name": "andrew-babo/gflow4ai",
+      "url": "https://github.com/andrew-babo/gflow4ai",
+      "category": "video",
+      "added_date": "2026-12-30"
+    },
+    {
+      "name": "shinyobjectz/raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "category": "video",
+      "added_date": "2026-12-30"
+    },
+    {
+      "name": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "category": "agent",
+      "added_date": "2026-12-30"
+    },
+    {
+      "name": "AgentlyLabs/OpenFactory",
+      "url": "https://github.com/AgentlyLabs/OpenFactory",
+      "category": "agent",
+      "added_date": "2026-12-30"
+    },
+    {
+      "name": "OpenBMB/VoxCPM",
+      "url": "https://github.com/OpenBMB/VoxCPM",
+      "category": "video",
+      "added_date": "2026-12-31"
+    },
+    {
+      "name": "coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "category": "agent",
+      "added_date": "2026-12-31"
+    },
+    {
+      "name": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "category": "agent",
+      "added_date": "2026-12-31"
+    },
+    {
+      "name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "category": "media",
+      "added_date": "2026-12-31"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+﻿RQ-301 graph benchmark (RQ-301-real-change-invalid-createdAt)
+without graph: 27 files, 668617 bytes, 109.09 ms
+with graph:    2 files, 10695 bytes, 1047.74 ms (query 1046.93 ms)
+file reduction: 92.59% (target >=50%: PASS)

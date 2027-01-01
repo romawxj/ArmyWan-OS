@@ -1,0 +1,15 @@
+﻿✔ codebase-memory registry registers all 17 tools, upstream commit and local-only index (20.5309ms)
+✔ fallback case 1: missing binary degrades to local text search without throwing (120.5309ms)
+✔ fallback case 2: empty graph result degrades to local text search (8.9539ms)
+✔ fallback case 3: a broken or timed-out graph query degrades with diagnostic detail (8.6185ms)
+✔ graph hit returns structured symbol rows and never touches fallback (0.707ms)
+✔ search_graph grouped and connected JSON is normalized with file and caller context (0.9097ms)
+✔ fallback search is bounded, deterministic and returns no false positives (11.9693ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 539.9767

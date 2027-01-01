@@ -1,0 +1,185 @@
+{
+  "schema": "armywan.research-brief.v1",
+  "brief_id": "rb-e74c5708da82",
+  "topic": "智能睡眠抱枕：七类知识源内容证据简报",
+  "created_at": "2027-01-01T02:40:51.173Z",
+  "status": "draft",
+  "provenance_class": "synthetic-fixture",
+  "provenance": {
+    "adapter": "local-fixture",
+    "network": "none",
+    "synthetic": true,
+    "corpus": "evidence/v3/rq-302/fixtures/corpus.json",
+    "upstream_repo": "https://github.com/Panniantong/Agent-Reach",
+    "upstream_commit": "6b0b283ef90c6078ba1e49d84bfd8b1b24b05722",
+    "note": "本地合成夹具；未调用真实 Agent-Reach 或任何网络渠道；数字与账号均为合成，不代表真实平台内容。"
+  },
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "B 站开箱夹具显示：该睡眠抱枕采用可拆洗针织外套与三段式分区支撑，水洗后 30 分钟内回弹。",
+      "category": "product",
+      "classification": "evidence",
+      "confidence": 0.85,
+      "source": {
+        "url": "https://fixture.armywan.local/bilibili/BV1SYNTH0001",
+        "channel": "bilibili",
+        "fetched_at": "2027-01-01T02:40:51.233Z",
+        "content_hash": "55dde9f8201bbcc08c37f27f29f0a1f5f67b707e56998f5d67a5ac19164bfb75",
+        "title": "睡眠抱枕开箱：可拆洗针织外套与三段式分区支撑实测",
+        "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 B 站开箱视频文字稿：这款睡眠抱枕采用可拆洗针织外套，内芯为三段式分区支撑（颈托区 / 侧睡区 / 腿夹区），尺寸 55×35cm。水洗后 30 分钟内回弹，套拆后可机洗。视频结尾提醒：本夹具数据为合成，不代表真实商品实测。",
+        "cached": false,
+        "backend": "local-fixture",
+        "published_at": "2026-12-18T03:20:00.000Z"
+      }
+    },
+    {
+      "id": "c2",
+      "statement": "小红书品牌夹具的主视觉为暖米色与低饱和绿，包装内附使用卡和洗护说明，客服话术承诺 7 天无理由。",
+      "category": "brand",
+      "classification": "evidence",
+      "confidence": 0.85,
+      "source": {
+        "url": "https://fixture.armywan.local/xiaohongshu/note/xhs-synth-001",
+        "channel": "xiaohongshu",
+        "fetched_at": "2027-01-01T02:40:51.236Z",
+        "content_hash": "683209f9762a8a5eab5f0ef6800a5f4f299b427b6bb67738a85bc3feb31fc78e",
+        "title": "睡眠抱枕品牌笔记合集：暖米色主视觉、包装与售后话术",
+        "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 小红书品牌观察笔记：该睡眠抱枕品牌主视觉为暖米色与低饱和绿，包装内含使用卡与洗护说明；客服话术统一承诺 7 天无理由退换。品牌语气偏安静、陪伴感，避免夸张功效词。",
+        "cached": false,
+        "backend": "local-fixture",
+        "published_at": "2026-12-19T06:10:00.000Z"
+      }
+    },
+    {
+      "id": "c3",
+      "statement": "V2EX 人群夹具指出：25–35 岁久坐办公人群的主要痛点是颈部支撑不足、午休后手臂发麻与收纳不便。",
+      "category": "audience",
+      "classification": "evidence",
+      "confidence": 0.85,
+      "source": {
+        "url": "https://fixture.armywan.local/v2ex/t/9001001",
+        "channel": "v2ex",
+        "fetched_at": "2027-01-01T02:40:51.242Z",
+        "content_hash": "b6dce0f708ea7ab461923332f8c550858688b34800e3827175d9f3927fa3ee4a",
+        "title": "长期伏案人群吐槽：午休用的睡眠抱枕太软还是太硬？",
+        "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 V2EX 讨论帖摘要：25–35 岁久坐办公人群是睡眠抱枕的主要讨论者，核心痛点是颈部支撑不足、午休后手臂发麻，以及办公室收纳不便。多人表示希望外套可拆洗、体积可压缩。",
+        "cached": false,
+        "backend": "local-fixture",
+        "published_at": "2026-12-21T01:30:00.000Z"
+      }
+    },
+    {
+      "id": "c4",
+      "statement": "YouTube 证据夹具（合成数据）记录：使用分区支撑睡眠抱枕后，受试者颈肩主观不适评分下降 18%（样本 24 人、周期 2 周）。",
+      "category": "evidence",
+      "classification": "evidence",
+      "confidence": 0.85,
+      "source": {
+        "url": "https://fixture.armywan.local/youtube/watch?v=SYNTH0004EP",
+        "channel": "youtube",
+        "fetched_at": "2027-01-01T02:40:51.244Z",
+        "content_hash": "74fa62d232477278b561208243990c7349c7483e441afafbe5ada71cd4e9a54c",
+        "title": "睡眠抱枕 ergonomics 研究摘要（synthetic fixture video）",
+        "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 YouTube 视频摘要（合成证据，不是真实研究）：受试者使用分区支撑睡眠抱枕后，颈肩主观不适评分下降 18%，样本量 24 人，周期 2 周。讲者声明：数字为演示夹具，不可作为医学或功效引用。",
+        "cached": false,
+        "backend": "local-fixture",
+        "published_at": "2026-12-15T12:00:00.000Z"
+      }
+    },
+    {
+      "id": "c5",
+      "statement": "雪球经营纪要夹具设定本季度睡眠抱枕内容种草目标 GMV 80 万元，毛利率不低于 45%，重点投放小红书与 B 站。",
+      "category": "business-goal",
+      "classification": "evidence",
+      "confidence": 0.85,
+      "source": {
+        "url": "https://fixture.armywan.local/xueqiu/status/7001005",
+        "channel": "xueqiu",
+        "fetched_at": "2027-01-01T02:40:51.245Z",
+        "content_hash": "063b7248a5ab3259542aab26232fc56ec715c0c02f5c5d2a3ee41ff981d00dea",
+        "title": "睡眠抱枕品类季度经营目标纪要（合成纪要）",
+        "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 雪球经营纪要摘要：睡眠抱枕本季度内容种草目标 GMV 80 万元，毛利率不低于 45%，重点投放渠道为小红书与 B 站；内容节奏为每周 3 篇笔记 + 2 条视频，预算上限 12 万元。",
+        "cached": false,
+        "backend": "local-fixture",
+        "published_at": "2026-12-22T09:00:00.000Z"
+      }
+    },
+    {
+      "id": "c6",
+      "statement": "GitHub 素材清单夹具提供白底产品图 12 张、卧室场景图 8 张、面料微距 6 张，CC0 可用但需保留来源清单。",
+      "category": "material",
+      "classification": "evidence",
+      "confidence": 0.85,
+      "source": {
+        "url": "https://fixture.armywan.local/github/armywan-fixtures/sleep-assets",
+        "channel": "github",
+        "fetched_at": "2027-01-01T02:40:51.247Z",
+        "content_hash": "c85c4abfb85f49eecfb5f9a9bd152c8c2ca6590ecb476ee1d236891d109e2bdf",
+        "title": "睡眠抱枕拍摄素材清单与开源许可（sleep-assets 夹具仓库）",
+        "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 GitHub 素材仓库 README：睡眠抱枕拍摄素材包含白底产品图 12 张、卧室场景图 8 张、面料微距 6 张；以 CC0 许可提供，再分发时需保留来源清单与 SHA-256 校验文件。",
+        "cached": false,
+        "backend": "local-fixture",
+        "published_at": "2026-12-17T08:45:00.000Z"
+      }
+    },
+    {
+      "id": "c7",
+      "statement": "网页平台规则夹具摘要：家居好物笔记不得出现绝对化功效承诺（如“治疗颈椎病”），需标注广告/合作，封面不得夸大前后对比。",
+      "category": "platform-rule",
+      "classification": "evidence",
+      "confidence": 0.85,
+      "source": {
+        "url": "https://fixture.armywan.local/web/platform-rules/xiaohongshu-home-notes",
+        "channel": "web",
+        "fetched_at": "2027-01-01T02:40:51.250Z",
+        "content_hash": "1eef76d43a8a05448938f204933e398fb9c6af8bed0189ec36a1a27003764294",
+        "title": "睡眠抱枕家居好物笔记内容规范摘要（合成平台规则夹具）",
+        "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 网页规则摘要（合成，不是官方原文）：家居好物笔记不得出现绝对化功效承诺（例如“治疗颈椎病”），商业合作需标注广告/合作；封面不得使用夸大的前后对比图，睡眠抱枕类目需说明个体体验差异。",
+        "cached": false,
+        "backend": "local-fixture",
+        "published_at": "2026-12-23T02:00:00.000Z"
+      }
+    },
+    {
+      "id": "c8",
+      "statement": "用户愿意为「可拆洗外套 + 分区支撑」支付 199–259 元价格带（无来源假设，待验证）。",
+      "category": "product",
+      "classification": "hypothesis",
+      "confidence": 0.5,
+      "source": null,
+      "downgrade_reason": "no_source: 未提供来源，自动降为 hypothesis"
+    },
+    {
+      "id": "c9",
+      "statement": "以「午休 20 分钟颈肩放松」为开场，小红书笔记完读率可能高于材质讲解（来源字段不合法，自动降级）。",
+      "category": "audience",
+      "classification": "hypothesis",
+      "confidence": 0.5,
+      "source": null,
+      "downgrade_reason": "invalid_source: url must start with http:// or https://; fetched_at must be an ISO-8601 UTC instant; content_hash must be 64 lowercase hex characters"
+    }
+  ],
+  "registration": {
+    "status": "unregistered",
+    "registered_at": null,
+    "registry_path": null,
+    "entry_ids": [],
+    "valid_until": null
+  },
+  "stats": {
+    "total_claims": 9,
+    "evidence_claims": 7,
+    "hypothesis_claims": 2,
+    "hashed_sources": 7,
+    "categories": [
+      "product",
+      "brand",
+      "audience",
+      "evidence",
+      "business-goal",
+      "material",
+      "platform-rule"
+    ]
+  }
+}

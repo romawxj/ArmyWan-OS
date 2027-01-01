@@ -1,0 +1,163 @@
+{
+  "schema": "armywan.director.proposal.v1",
+  "run_id": "rq303-drill-20270101",
+  "pipeline_id": "armywan-seven-stage",
+  "title": "《七段导演流水线：让本地内容交付可检查、可恢复》45 秒本地故事板提案",
+  "created_at": "2027-01-01T02:31:00.000Z",
+  "founder_summary": "本提案把「七段导演流水线：让本地内容交付可检查、可恢复」做成一期 45 秒的本地故事板讲解：4 个场景、8 句旁白，全部来自 4 张本地知识卡与本地原创 SVG 卡片。估算总成本 $0.00，付费调用 0 次，外部调用 0 次。提案阶段是最后一个免费出口：只有您明确批准这个范围，流水线才会进入脚本与后续阶段；不批准则不产生任何费用，也不会写任何后续产物。",
+  "concept_options": [
+    {
+      "id": "opt-evidence-first",
+      "title": "证据链优先版：七段流水线的一次完整走查",
+      "hook": "如果内容制作在第五步被中断，第二天还能拿到逐字节相同的产物吗？",
+      "angle": "angle-01",
+      "format": "45 秒 / 4 场景 / 本地原创 SVG 卡片 + 故事板预览",
+      "estimated_cost_usd": 0,
+      "risk": "low",
+      "tradeoff": "节奏平稳、信息密度较高，娱乐性弱于快剪版本；需要观众跟住四个概念。"
+    },
+    {
+      "id": "opt-quick-take",
+      "title": "快剪速览版：一分钟看懂七段顺序",
+      "hook": "七个阶段，哪一步都不能跳。",
+      "angle": "angle-02",
+      "format": "45 秒 / 本地原创 SVG 卡片 + 故事板预览",
+      "estimated_cost_usd": 0,
+      "risk": "medium",
+      "tradeoff": "更快进入结论，但事实引用、审批门与恢复机制的细节只能一笔带过，验收证据也少。"
+    }
+  ],
+  "selected_option_id": "opt-evidence-first",
+  "selection_rationale": "选择证据链优先版：它按七段的真实顺序展开，每一句事实都能回指本地知识卡，结尾落在可复现的哈希问题上；快剪版更短，但会牺牲审批门和恢复机制的说明，不符合这次“可检查、可恢复”的验收目标。",
+  "cost_estimate": {
+    "currency": "USD",
+    "line_items": [
+      {
+        "stage": "research",
+        "tool_id": "local.research.cards",
+        "quantity": 1,
+        "unit_cost_usd": 0,
+        "subtotal_usd": 0,
+        "paid": false
+      },
+      {
+        "stage": "proposal",
+        "tool_id": "local.proposal.planner",
+        "quantity": 1,
+        "unit_cost_usd": 0,
+        "subtotal_usd": 0,
+        "paid": false
+      },
+      {
+        "stage": "script",
+        "tool_id": "local.script.composer",
+        "quantity": 1,
+        "unit_cost_usd": 0,
+        "subtotal_usd": 0,
+        "paid": false
+      },
+      {
+        "stage": "scene_plan",
+        "tool_id": "local.scene.planner",
+        "quantity": 1,
+        "unit_cost_usd": 0,
+        "subtotal_usd": 0,
+        "paid": false
+      },
+      {
+        "stage": "assets",
+        "tool_id": "local.assets.svg_cards",
+        "quantity": 1,
+        "unit_cost_usd": 0,
+        "subtotal_usd": 0,
+        "paid": false
+      },
+      {
+        "stage": "compose",
+        "tool_id": "local.compose.storyboard",
+        "quantity": 1,
+        "unit_cost_usd": 0,
+        "subtotal_usd": 0,
+        "paid": false
+      },
+      {
+        "stage": "qa",
+        "tool_id": "local.qa.gate",
+        "quantity": 1,
+        "unit_cost_usd": 0,
+        "subtotal_usd": 0,
+        "paid": false
+      }
+    ],
+    "estimated_total_usd": 0,
+    "budget_cap_usd": 0.5,
+    "within_budget": true,
+    "paid_calls": 0,
+    "external_calls": 0
+  },
+  "execution_plan": [
+    {
+      "order": 1,
+      "stage": "research",
+      "tool_id": "local.research.cards",
+      "output": "artifacts/research.json",
+      "cost_usd": 0
+    },
+    {
+      "order": 2,
+      "stage": "proposal",
+      "tool_id": "local.proposal.planner",
+      "output": "artifacts/proposal.json",
+      "cost_usd": 0
+    },
+    {
+      "order": 3,
+      "stage": "script",
+      "tool_id": "local.script.composer",
+      "output": "artifacts/script.json",
+      "cost_usd": 0
+    },
+    {
+      "order": 4,
+      "stage": "scene_plan",
+      "tool_id": "local.scene.planner",
+      "output": "artifacts/scene_plan.json",
+      "cost_usd": 0
+    },
+    {
+      "order": 5,
+      "stage": "assets",
+      "tool_id": "local.assets.svg_cards",
+      "output": "artifacts/assets.json",
+      "cost_usd": 0
+    },
+    {
+      "order": 6,
+      "stage": "compose",
+      "tool_id": "local.compose.storyboard",
+      "output": "artifacts/compose.json",
+      "cost_usd": 0
+    },
+    {
+      "order": 7,
+      "stage": "qa",
+      "tool_id": "local.qa.gate",
+      "output": "artifacts/qa.json",
+      "cost_usd": 0
+    }
+  ],
+  "approval": {
+    "required": true,
+    "status": "pending",
+    "requested_from": "founder",
+    "gate": "proposal"
+  },
+  "stop_conditions": [
+    "创始人不批准提案：停在 proposal，不进入 script，不产生任何费用。",
+    "预检估算成本超过预算上限：不启动任何阶段（先估后花）。",
+    "任一选定工具不可用、需要付费或需要外网：预检失败，不运行。",
+    "任一阶段产物不满足 schema、或决策日志缺少六个审计字段：不写 checkpoint。",
+    "脚本存在未标 hypothesis 的无来源事实句：引用审计失败并停止。",
+    "QA 验收失败：给出 rework_to 阶段并以非零退出码结束。"
+  ]
+}

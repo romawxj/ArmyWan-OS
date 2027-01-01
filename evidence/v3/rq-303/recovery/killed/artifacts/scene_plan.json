@@ -1,0 +1,85 @@
+{
+  "schema": "armywan.director.scene-plan.v1",
+  "run_id": "rq303-drill-20270101",
+  "planned_at": "2027-01-01T02:33:00.000Z",
+  "scene_count": 4,
+  "total_duration_s": 45,
+  "scenes": [
+    {
+      "scene_id": "sc-01",
+      "index": 1,
+      "title": "七段可检查",
+      "sentence_ids": [
+        "s-01",
+        "s-02"
+      ],
+      "start_s": 0,
+      "end_s": 10.5,
+      "duration_s": 10.5,
+      "visual": "深色底 + 青色环形光晕，右上角 01/04 页码，大标题两行，底部能量条 0.70",
+      "energy": 0.7,
+      "asset_spec": {
+        "kind": "svg_card",
+        "headline": "七段顺序，一步不跳",
+        "subline": "每段都有技能 / schema / 决策日志"
+      }
+    },
+    {
+      "scene_id": "sc-02",
+      "index": 2,
+      "title": "先估后花",
+      "sentence_ids": [
+        "s-03",
+        "s-04"
+      ],
+      "start_s": 10.5,
+      "end_s": 21.5,
+      "duration_s": 11,
+      "visual": "琥珀色强调条，02/04 页码，标题下方一条“预算上限”示意线，能量条 0.55",
+      "energy": 0.55,
+      "asset_spec": {
+        "kind": "svg_card",
+        "headline": "先估后花，人审开门",
+        "subline": "提案 + 预算上限，批准后才动工"
+      }
+    },
+    {
+      "scene_id": "sc-03",
+      "index": 3,
+      "title": "事实挂来源",
+      "sentence_ids": [
+        "s-05",
+        "s-06"
+      ],
+      "start_s": 21.5,
+      "end_s": 32,
+      "duration_s": 10.5,
+      "visual": "粉色强调，03/04 页码，标题旁一条来源连线意象，能量条 0.65",
+      "energy": 0.65,
+      "asset_spec": {
+        "kind": "svg_card",
+        "headline": "每句事实都有出处",
+        "subline": "source ID 或 hypothesis，覆盖率 100%"
+      }
+    },
+    {
+      "scene_id": "sc-04",
+      "index": 4,
+      "title": "断点续跑",
+      "sentence_ids": [
+        "s-07",
+        "s-08"
+      ],
+      "start_s": 32,
+      "end_s": 45,
+      "duration_s": 13,
+      "visual": "蓝色强调，04/04 页码，哈希链式圆点示意，能量条 0.80",
+      "energy": 0.8,
+      "asset_spec": {
+        "kind": "svg_card",
+        "headline": "断点续跑，哈希一致",
+        "subline": "checkpoint 哈希链，恢复后逐字节相同"
+      }
+    }
+  ]
+}

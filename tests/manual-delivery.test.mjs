@@ -39,6 +39,8 @@ test('manual work order refuses blank briefs, unsafe ids and collisions without 
   try {
     assert.throws(() => createManualWorkOrder({ brief: '   ', root }), (error) => error instanceof ManualIntakeError && error.code === 'BRIEF_REQUIRED');
     assert.throws(() => createManualWorkOrder({ brief: '卖抱枕', root, id: '../escape' }), (error) => error.code === 'WORK_ORDER_ID_INVALID');
+    assert.throws(() => createManualWorkOrder({ brief: '卖抱枕', root, createdAt: new Date('not-a-date') }), (error) => error instanceof ManualIntakeError && error.code === 'CREATED_AT_INVALID');
+    assert.throws(() => createManualWorkOrder({ brief: '卖抱枕', root, id: newWorkOrderId(new Date('2026-12-31T01:02:03Z')), createdAt: 'not-a-date' }), (error) => error instanceof ManualIntakeError && error.code === 'CREATED_AT_INVALID');
     const id = newWorkOrderId(new Date('2026-12-31T01:02:03Z'));
     const first = createManualWorkOrder({ brief: '第一份需求', root, id });
     const requestBefore = fs.readFileSync(first.files.request, 'utf8');

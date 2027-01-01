@@ -12,11 +12,15 @@
     "test:modular": "node --test tests/modular-runtime.test.mjs",
     "generate": "node tools/generate-registries.mjs",
     "drill": "node tools/business-drill.mjs",
-    "recovery": "node tools/recovery-drill.mjs",
+    "recovery": "node tools/recovery-v3.mjs",
     "deliver": "node scripts/build-demo-delivery.mjs",
     "steward": "node tools/steward.mjs",
     "check:baseline": "node scripts/check-merge-baseline.mjs",
-    "check:legacy": "node scripts/check-legacy-paths.mjs"
+    "check:legacy": "node scripts/check-legacy-paths.mjs",
+    "graph:query": "node tools/codebase-memory.mjs query",
+    "graph:trace": "node tools/codebase-memory.mjs trace",
+    "graph:index": "node tools/codebase-memory.mjs index",
+    "graph:benchmark": "node scripts/codebase-memory-benchmark.mjs"
   },
   "dependencies": { "ajv": "^8.21.0", "yaml": "^2.9.1" }
 }

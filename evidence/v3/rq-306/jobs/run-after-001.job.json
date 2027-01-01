@@ -1,0 +1,16 @@
+{
+  "schema": "armywan.render-job.v1",
+  "run_id": "run-after-001",
+  "title": "批准之后的新增预算单",
+  "requester": "producer",
+  "date": "2027-01-01",
+  "items": [
+    {
+      "id": "hero",
+      "capability": "video.render",
+      "quantity": 20,
+      "provider": "happywan.video",
+      "skip_free_reason": "追加的 20 秒镜头仍需付费模型保证连续运镜与主片一致"
+    }
+  ]
+}

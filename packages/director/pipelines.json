@@ -1,0 +1,35 @@
+{
+  "schema": "armywan.director.pipelines.v1",
+  "registry_version": "1.0.0",
+  "updated_at": "2027-01-01T00:00:00.000Z",
+  "pipelines": [
+    {
+      "id": "armywan-seven-stage",
+      "version": "1.0.0",
+      "status": "available",
+      "title": "ArmyWan 七段导演流水线（本地确定性）",
+      "description": "从本地知识卡到故事板预览的七段主流程；每段有技能说明、产物 schema、决策日志与 checkpoint；提案处有人审门；默认零付费、零外呼。",
+      "stages": ["research", "proposal", "script", "scene_plan", "assets", "compose", "qa"],
+      "scene_count": 4,
+      "target_duration_s": 45,
+      "sentence_count": 8,
+      "budget_cap_usd": 0.5,
+      "is_default": true,
+      "upstream": "adapted from OpenMontage pipeline_defs/animated-explainer.yaml at cdf36a075870201b164c1d865c00dbf7243c9ac0"
+    },
+    {
+      "id": "openmontage-explainer-port",
+      "version": "0.1.0",
+      "status": "planned",
+      "title": "OpenMontage animated-explainer 移植（未就绪）",
+      "description": "记录上游 animated-explainer 的结构化移植目标：接入 Remotion 渲染后才会启用；当前没有可调用的渲染适配器。",
+      "stages": ["research", "proposal", "script", "scene_plan", "assets", "compose", "qa"],
+      "scene_count": 6,
+      "target_duration_s": 60,
+      "sentence_count": 10,
+      "budget_cap_usd": 2.0,
+      "upstream": "OpenMontage cdf36a075870201b164c1d865c00dbf7243c9ac0 pipeline_defs/animated-explainer.yaml",
+      "not_selectable_reason": "Remotion 渲染适配器与真实旁白管线尚未接入；本地剖面只提供 SVG 故事板预览。"
+    }
+  ]
+}

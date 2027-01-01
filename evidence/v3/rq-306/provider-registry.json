@@ -1,0 +1,101 @@
+{
+  "local.tts": {
+    "label": "本地配音（Piper / 离线 TTS）",
+    "kind": "free",
+    "unit": "second",
+    "cost_range_usd": {
+      "min": 0,
+      "max": 0
+    },
+    "pricing_status": "local_free",
+    "basis": "本机离线合成，无外部计费。"
+  },
+  "local.render": {
+    "label": "本地渲染（Remotion / HTML→视频，本机出帧）",
+    "kind": "free",
+    "unit": "second",
+    "cost_range_usd": {
+      "min": 0,
+      "max": 0
+    },
+    "pricing_status": "local_free",
+    "basis": "本机 CPU/GPU 出帧与合成，无外部计费。"
+  },
+  "local.asset": {
+    "label": "本地免费素材（自备 / CC0）",
+    "kind": "free",
+    "unit": "call",
+    "cost_range_usd": {
+      "min": 0,
+      "max": 0
+    },
+    "pricing_status": "local_free",
+    "basis": "自有或 CC0 素材，无外部计费。"
+  },
+  "local.compose": {
+    "label": "本地合成导出（音轨/字幕/封面封装）",
+    "kind": "free",
+    "unit": "second",
+    "cost_range_usd": {
+      "min": 0,
+      "max": 0
+    },
+    "pricing_status": "local_free",
+    "basis": "本机 ffmpeg 封装与导出，无外部计费。"
+  },
+  "happywan.video": {
+    "label": "HappyWan 视频生成（480P/5s staging 已验证档）",
+    "kind": "paid",
+    "unit": "second",
+    "cost_range_usd": {
+      "min": 0.05,
+      "max": 0.2
+    },
+    "pricing_status": "UNCONFIRMED_ESTIMATE",
+    "basis": "按 staging 已实测能力（480P/5s）的预留区间折算：单条 5s 约 $0.25–$1.00， 即每秒 $0.05–$0.20；计费未确认，不是现价。"
+  },
+  "wan.video": {
+    "label": "Wan 3.0 视频生成（480P 预留档）",
+    "kind": "paid",
+    "unit": "second",
+    "cost_range_usd": {
+      "min": 0.08,
+      "max": 0.3
+    },
+    "pricing_status": "UNCONFIRMED_ESTIMATE",
+    "basis": "按每秒 $0.08–$0.30 的预留区间折算；非现价、非账单。"
+  },
+  "qwen.image": {
+    "label": "通义图片生成（预留档）",
+    "kind": "paid",
+    "unit": "image",
+    "cost_range_usd": {
+      "min": 0.02,
+      "max": 0.08
+    },
+    "pricing_status": "UNCONFIRMED_ESTIMATE",
+    "basis": "按每张 $0.02–$0.08 的预留区间折算；非现价、非账单。"
+  },
+  "minimax.tts": {
+    "label": "云端配音（预留档）",
+    "kind": "paid",
+    "unit": "second",
+    "cost_range_usd": {
+      "min": 0.01,
+      "max": 0.05
+    },
+    "pricing_status": "UNCONFIRMED_ESTIMATE",
+    "basis": "按每秒 $0.01–$0.05 的预留区间折算；非现价、非账单。"
+  },
+  "minimax.music": {
+    "label": "云端配乐（预留档）",
+    "kind": "paid",
+    "unit": "second",
+    "cost_range_usd": {
+      "min": 0.005,
+      "max": 0.03
+    },
+    "pricing_status": "UNCONFIRMED_ESTIMATE",
+    "basis": "按每秒 $0.005–$0.03 的预留区间折算；非现价、非账单。"
+  }
+}

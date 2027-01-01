@@ -1,0 +1,364 @@
+{
+  "version": "armywan.creator-skills-screening.v1",
+  "generated_at": "2027-01-01T03:20:56.697Z",
+  "topic": "工位午餐：上班族 15 分钟吃上热饭",
+  "summary": {
+    "selected_count": 5,
+    "rejected_count": 14,
+    "trialled_count": 5,
+    "workflows_covered": [
+      "topic_selection",
+      "title",
+      "cover",
+      "subtitle_calibration",
+      "short_post"
+    ],
+    "total_rework_before": 26,
+    "total_rework_after": 0,
+    "all_effective": true,
+    "catalog_repos_total": 50,
+    "catalog_repos_metadata_triaged": 47,
+    "candidates_reviewed": 19,
+    "candidates_cloned": 3,
+    "candidates_trialled": 5,
+    "selected": 5,
+    "rejected": 14,
+    "rework_before": 26,
+    "rework_after": 0,
+    "checks_before": 31,
+    "checks_after": 31
+  },
+  "sources": [
+    {
+      "name": "awesome-cn-creator-skills",
+      "url": "https://github.com/Talen-Labs/awesome-cn-creator-skills",
+      "commit": "4b639b0231203a91a726941168aafd2b0968149b",
+      "local_clone": ".scratch/upstream/awesome-cn-creator-skills（未入库）",
+      "snapshot": "packages/creator-skills/awesome-catalog-snapshot.json",
+      "note": "catalog 50 条仓库，仅元数据初筛；不含技能文件。"
+    },
+    {
+      "name": "bridge-wang/creator-skills",
+      "url": "https://github.com/bridge-wang/creator-skills",
+      "commit": "c31a289a3d5a25944e4f61847eb081f067b5594a",
+      "license": "MIT",
+      "local_clone": ".scratch/upstream/creator-skills（未入库）",
+      "inspected_skills": 4,
+      "selected_skills": 3
+    },
+    {
+      "name": "xianyu110/ecommerce-video-skills",
+      "url": "https://github.com/xianyu110/ecommerce-video-skills",
+      "commit": "ade4c5914f9278a071c15f9a1f8da12cc6ce8181",
+      "license": "MIT",
+      "local_clone": ".scratch/upstream-candidates/ecommerce-video-skills（未入库）",
+      "note": "来自 awesome catalog 的 media 分类，clone 检视全部 13 个技能。",
+      "inspected_skills": 13,
+      "selected_skills": 2
+    },
+    {
+      "name": "alchaincyf/huashu-design",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "commit": "186aea4961e30b8104580717fddaa034828336b8",
+      "local_clone": ".scratch/upstream-candidates/huashu-design（未入库）",
+      "selected_skills": 0,
+      "note": "检视后淘汰。"
+    },
+    {
+      "name": "Talen-Labs/viral-content-skill",
+      "url": "https://github.com/Talen-Labs/viral-content-skill",
+      "commit": "c97a2aed00bc6df857c3c5db4874530c40b8d4c0",
+      "local_clone": ".scratch/upstream-candidates/viral-content-skill（未入库）",
+      "selected_skills": 0,
+      "note": "检视后淘汰。"
+    }
+  ],
+  "trials": [
+    {
+      "workflow": "topic_selection",
+      "workflow_label": "选题",
+      "skill": "viral-remake",
+      "source_repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/viral-remake/SKILL.md",
+      "rework_before": 6,
+      "rework_after": 0,
+      "checks_before": 6,
+      "checks_after": 6,
+      "failed_before": [
+        "dims8",
+        "beats5",
+        "angles3",
+        "reuse",
+        "abs",
+        "original"
+      ],
+      "effective": true,
+      "before_evidence": "evidence/v3/rq-312/topic_selection/before.md",
+      "after_evidence": "evidence/v3/rq-312/topic_selection/after.md",
+      "trial_json": "evidence/v3/rq-312/topic_selection/trial.json"
+    },
+    {
+      "workflow": "title",
+      "workflow_label": "标题",
+      "skill": "hook-3s-script",
+      "source_repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/hook-3s-script/SKILL.md",
+      "rework_before": 7,
+      "rework_after": 0,
+      "checks_before": 7,
+      "checks_after": 7,
+      "failed_before": [
+        "count",
+        "types",
+        "len18",
+        "visual",
+        "huazi",
+        "compliance",
+        "top3"
+      ],
+      "effective": true,
+      "before_evidence": "evidence/v3/rq-312/title/before.md",
+      "after_evidence": "evidence/v3/rq-312/title/after.md",
+      "trial_json": "evidence/v3/rq-312/title/trial.json"
+    },
+    {
+      "workflow": "cover",
+      "workflow_label": "封面",
+      "skill": "bri-cover-generate",
+      "source_repo": "bridge-wang/creator-skills",
+      "upstream_path": "skills/bri-cover-generate/SKILL.md",
+      "rework_before": 7,
+      "rework_after": 0,
+      "checks_before": 7,
+      "checks_after": 7,
+      "failed_before": [
+        "branch",
+        "lines",
+        "ratios",
+        "safe",
+        "916",
+        "framing",
+        "words"
+      ],
+      "effective": true,
+      "before_evidence": "evidence/v3/rq-312/cover/before.md",
+      "after_evidence": "evidence/v3/rq-312/cover/after.md",
+      "trial_json": "evidence/v3/rq-312/cover/trial.json"
+    },
+    {
+      "workflow": "subtitle_calibration",
+      "workflow_label": "字幕校准",
+      "skill": "bri-video-srt",
+      "source_repo": "bridge-wang/creator-skills",
+      "upstream_path": "skills/bri-video-srt/SKILL.md",
+      "rework_before": 1,
+      "rework_after": 0,
+      "checks_before": 4,
+      "checks_after": 4,
+      "failed_before": [
+        "density"
+      ],
+      "effective": true,
+      "before_evidence": "evidence/v3/rq-312/subtitle_calibration/before.md",
+      "after_evidence": "evidence/v3/rq-312/subtitle_calibration/after.md",
+      "trial_json": "evidence/v3/rq-312/subtitle_calibration/trial.json"
+    },
+    {
+      "workflow": "short_post",
+      "workflow_label": "短图文",
+      "skill": "bri-chinese-typeset",
+      "source_repo": "bridge-wang/creator-skills",
+      "upstream_path": "skills/bri-chinese-typeset/SKILL.md",
+      "rework_before": 5,
+      "rework_after": 0,
+      "checks_before": 7,
+      "checks_after": 7,
+      "failed_before": [
+        "cjk_latin",
+        "fullwidth",
+        "unit",
+        "range",
+        "plus"
+      ],
+      "effective": true,
+      "before_evidence": "evidence/v3/rq-312/short_post/before.md",
+      "after_evidence": "evidence/v3/rq-312/short_post/after.md",
+      "trial_json": "evidence/v3/rq-312/short_post/trial.json"
+    }
+  ],
+  "selected_skills": [
+    {
+      "skill": "bri-chinese-typeset",
+      "path": "skills/creator-selected/bri-chinese-typeset",
+      "source_repo": "bridge-wang/creator-skills",
+      "source_commit": "c31a289a3d5a25944e4f61847eb081f067b5594a",
+      "upstream_path": "skills/bri-chinese-typeset/SKILL.md",
+      "workflow": "short_post",
+      "trial_evidence": "evidence/v3/rq-312/short_post",
+      "source_file": "skills/creator-selected/bri-chinese-typeset/SOURCE.json"
+    },
+    {
+      "skill": "bri-video-srt",
+      "path": "skills/creator-selected/bri-video-srt",
+      "source_repo": "bridge-wang/creator-skills",
+      "source_commit": "c31a289a3d5a25944e4f61847eb081f067b5594a",
+      "upstream_path": "skills/bri-video-srt/SKILL.md",
+      "workflow": "subtitle_calibration",
+      "trial_evidence": "evidence/v3/rq-312/subtitle_calibration",
+      "source_file": "skills/creator-selected/bri-video-srt/SOURCE.json"
+    },
+    {
+      "skill": "bri-cover-generate",
+      "path": "skills/creator-selected/bri-cover-generate",
+      "source_repo": "bridge-wang/creator-skills",
+      "source_commit": "c31a289a3d5a25944e4f61847eb081f067b5594a",
+      "upstream_path": "skills/bri-cover-generate/SKILL.md",
+      "workflow": "cover",
+      "trial_evidence": "evidence/v3/rq-312/cover",
+      "source_file": "skills/creator-selected/bri-cover-generate/SOURCE.json"
+    },
+    {
+      "skill": "hook-3s-script",
+      "path": "skills/creator-selected/hook-3s-script",
+      "source_repo": "xianyu110/ecommerce-video-skills",
+      "source_commit": "ade4c5914f9278a071c15f9a1f8da12cc6ce8181",
+      "upstream_path": "skills/hook-3s-script/SKILL.md",
+      "workflow": "title",
+      "trial_evidence": "evidence/v3/rq-312/title",
+      "source_file": "skills/creator-selected/hook-3s-script/SOURCE.json"
+    },
+    {
+      "skill": "viral-remake",
+      "path": "skills/creator-selected/viral-remake",
+      "source_repo": "xianyu110/ecommerce-video-skills",
+      "source_commit": "ade4c5914f9278a071c15f9a1f8da12cc6ce8181",
+      "upstream_path": "skills/viral-remake/SKILL.md",
+      "workflow": "topic_selection",
+      "trial_evidence": "evidence/v3/rq-312/topic_selection",
+      "source_file": "skills/creator-selected/viral-remake/SOURCE.json"
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "skill": "bri-content-tag",
+      "repo": "bridge-wang/creator-skills",
+      "upstream_path": "skills/bri-content-tag/SKILL.md",
+      "trialled": false,
+      "reason": "场景外：发布话题/标签推荐不属于本轮五类试跑（选题、标题、封面、字幕校准、短图文），未试跑；建议作为后续 RQ 候选保留。"
+    },
+    {
+      "skill": "cover-title-ab",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/cover-title-ab/SKILL.md",
+      "trialled": false,
+      "reason": "与已入选 bri-cover-generate 同场景重复；封面脚本需 Pillow + ffmpeg 且本机 Python 缺 Pillow，未跑通，效果未验证，暂不入选。"
+    },
+    {
+      "skill": "ai-voiceover-edge-tts",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/ai-voiceover-edge-tts/SKILL.md",
+      "trialled": false,
+      "reason": "元数据初筛：配音/TTS 需外部服务，不属于本轮五类场景，未试跑。"
+    },
+    {
+      "skill": "ffmpeg-auto-assemble",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/ffmpeg-auto-assemble/SKILL.md",
+      "trialled": false,
+      "reason": "元数据初筛：自动剪辑/合成的重运行时管线，不属于本轮五类场景，未试跑。"
+    },
+    {
+      "skill": "image-to-video-shots",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/image-to-video-shots/SKILL.md",
+      "trialled": false,
+      "reason": "元数据初筛：图生视频提示词，非本轮五类场景，未试跑。"
+    },
+    {
+      "skill": "live-stream-clips",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/live-stream-clips/SKILL.md",
+      "trialled": false,
+      "reason": "元数据初筛：直播切片，非本轮五类场景，未试跑。"
+    },
+    {
+      "skill": "multi-model-shot-prompts",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/multi-model-shot-prompts/SKILL.md",
+      "trialled": false,
+      "reason": "元数据初筛：多模型分镜提示词，非本轮五类场景，未试跑。"
+    },
+    {
+      "skill": "multilingual-dubbing",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/multilingual-dubbing/SKILL.md",
+      "trialled": false,
+      "reason": "元数据初筛：多语种配音，非本轮五类场景，未试跑。"
+    },
+    {
+      "skill": "platform-spec-export",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/platform-spec-export/SKILL.md",
+      "trialled": false,
+      "reason": "元数据初筛：平台规格导出，非本轮五类场景，未试跑。"
+    },
+    {
+      "skill": "selling-point-storyboard",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/selling-point-storyboard/SKILL.md",
+      "trialled": false,
+      "reason": "元数据初筛：卖点分镜脚本，非本轮五类场景，未试跑。"
+    },
+    {
+      "skill": "subtitles-and-text-effects",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/subtitles-and-text-effects/SKILL.md",
+      "trialled": false,
+      "reason": "元数据初筛：字幕特效样式，非本轮“字幕校准”（后者由 bri-video-srt 覆盖），未试跑。"
+    },
+    {
+      "skill": "unboxing-comparison-review",
+      "repo": "xianyu110/ecommerce-video-skills",
+      "upstream_path": "skills/unboxing-comparison-review/SKILL.md",
+      "trialled": false,
+      "reason": "元数据初筛：开箱对比测评模板，非本轮五类场景，未试跑。"
+    },
+    {
+      "skill": "huashu-design",
+      "repo": "alchaincyf/huashu-design",
+      "upstream_path": "SKILL.md",
+      "trialled": false,
+      "reason": "检视后淘汰：通用设计/HTML/PPT/动画工具（需 Node、浏览器等），非本轮五类创作场景。"
+    },
+    {
+      "skill": "viral-content-skill",
+      "repo": "Talen-Labs/viral-content-skill",
+      "upstream_path": "SKILL.md",
+      "trialled": false,
+      "reason": "检视后淘汰：需工具怪付费 API 取社媒链接数据，非离线选题技能，未试跑。"
+    }
+  ],
+  "metadata_only_triage": {
+    "count": 47,
+    "source": "packages/creator-skills/awesome-catalog-snapshot.json",
+    "rule": "仅按 awesome catalog 的分类（media / feishu / video / agent）与名称初筛；不在五类场景（选题、标题、封面、字幕校准、短图文）内的未 clone、未试跑。",
+    "caveat": "元数据初筛可能漏掉合适候选；未逐一 clone 验证其内容。"
+  },
+  "method": {
+    "evaluator": "packages/creator-skills/index.mjs：每个技能一条 before（不用技能/凭感觉）与 after（按技能步骤）成稿，由固定评分清单逐项判定；返工次数 = 未通过项数（等价于逐项打回一轮）。",
+    "same_topic": "工位午餐：上班族 15 分钟吃上热饭",
+    "evidence_nature": "本地 staging 确定性演练（人工按技能步骤产稿 + 本地评分）；不是线上平台效果验证，无模型调用、无外部写入、无付费。",
+    "real_tool_run": "bri-video-srt 的 srt_calibrate.py 真实执行：auto 拆分 3→10 条并复现 after.srt；lint 退出码 1→0。",
+    "commands": [
+      "node tools/creator-skills-drill.mjs",
+      "node --test tests/creator-skills.test.mjs"
+    ]
+  },
+  "limitations": [
+    "试跑是本地 staging 的确定性演练：成稿由本 agent 按技能步骤手工产出，评分由本地评分清单逐项执行；不是平台真实流量/推荐效果验证。",
+    "选题试跑中的“源爆款”为演示用虚构样本，未抓取真实平台数据。",
+    "封面仅做规范级试跑（类型/行数/四比例/安全区/同帧独立布局）；未运行上游 Python 渲染（本机 Python 缺 Pillow/NumPy，且字体未复制）。",
+    "字幕校准真实运行了上游 srt_calibrate.py（auto 重跑复现 after.srt，lint 前后退出码 1→0）。",
+    "awesome-cn-creator-skills 目录 50 条仓库中仅 47 条按元数据初筛淘汰（未 clone、未试跑）；另 clone 检视 3 条，其中 1 条（ecommerce-video-skills）产生 2 个入选技能。"
+  ]
+}

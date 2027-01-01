@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://armywan.local/schemas/v3/director-tool-registry.schema.json",
+  "title": "ArmyWan director tool registry (preflight source of truth)",
+  "description": "packages/director/tool-registry.json. stage_defaults maps each of the seven stages to the tool the pipeline will call. Preflight refuses to start when a referenced tool is missing, unavailable, paid while paid_calls_allowed=false, or needs a network while external_network_allowed=false. External paid tools are registered but unavailable, so the default seven-stage profile provably makes zero paid and zero external calls.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "registry_version", "updated_at", "stage_defaults", "tools"],
+  "properties": {
+    "schema": { "const": "armywan.director.tool-registry.v1" },
+    "registry_version": { "type": "string", "minLength": 1 },
+    "updated_at": { "$ref": "#/$defs/timestamp" },
+    "stage_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["research", "proposal", "script", "scene_plan", "assets", "compose", "qa"],
+      "properties": {
+        "research": { "type": "string" },
+        "proposal": { "type": "string" },
+        "script": { "type": "string" },
+        "scene_plan": { "type": "string" },
+        "assets": { "type": "string" },
+        "compose": { "type": "string" },
+        "qa": { "type": "string" }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "stage", "title", "description", "runtime", "tier", "status", "stability", "paid", "requires_network", "estimated_cost_usd", "unit", "determinism"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_.]+$" },
+          "stage": { "enum": ["research", "proposal", "script", "scene_plan", "assets", "compose", "qa"] },
+          "title": { "type": "string", "minLength": 2 },
+          "description": { "type": "string", "minLength": 8 },
+          "runtime": { "enum": ["local", "api"] },
+          "tier": { "enum": ["source", "plan", "write", "render", "check", "generate"] },
+          "status": { "enum": ["available", "unavailable", "degraded"] },
+          "stability": { "enum": ["production", "beta", "experimental"] },
+          "paid": { "type": "boolean" },
+          "requires_network": { "type": "boolean" },
+          "estimated_cost_usd": { "type": "number", "minimum": 0 },
+          "unit": { "enum": ["call", "second", "project"] },
+          "determinism": { "enum": ["deterministic", "seeded", "stochastic"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "timestamp": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$" }
+  }
+}

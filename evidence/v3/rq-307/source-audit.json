@@ -1,0 +1,363 @@
+{
+  "schema": "armywan.compliance-source-audit.v1",
+  "generated_at": "2027-01-01T03:08:49.295Z",
+  "policy_id": "armywan-compliance-rules-v1",
+  "policy_version": 1,
+  "policy_sha256": "ab9081f4c5e50bb4d7ef15c4a23e6e7856f8408cf66428b402ac507a42806916",
+  "counts": {
+    "rules": 12,
+    "by_severity": {
+      "BLOCK": 8,
+      "WARN": 2,
+      "INFO": 2
+    },
+    "by_category": {
+      "prohibited_words": 1,
+      "misleading_title": 1,
+      "ad_law": 6,
+      "ai_labeling": 4
+    },
+    "by_verification": {
+      "secondary_excerpt_confirmed": 9,
+      "official_notice_reference": 3
+    },
+    "official_url_fetched_rules": 0,
+    "rules_with_platform_notice": 1
+  },
+  "platform_ai_label_verification": [
+    {
+      "platform": "bilibili",
+      "label": "哔哩哔哩",
+      "group": "domestic",
+      "procedure_verified": true,
+      "procedure": "投稿界面 →【创作声明】→【该视频使用人工智能合成技术】",
+      "notices": [
+        {
+          "id": "bili-ai-label-notice",
+          "url": "https://www.bilibili.com/read/cv42867903",
+          "fetched_at": "2027-01-01",
+          "verification": "official_platform_page_fetched"
+        }
+      ]
+    },
+    {
+      "platform": "douyin",
+      "label": "抖音",
+      "group": "domestic",
+      "procedure_verified": false,
+      "procedure": null,
+      "notices": []
+    },
+    {
+      "platform": "xiaohongshu",
+      "label": "小红书",
+      "group": "domestic",
+      "procedure_verified": false,
+      "procedure": null,
+      "notices": []
+    },
+    {
+      "platform": "wechat_official_account",
+      "label": "微信公众号",
+      "group": "domestic",
+      "procedure_verified": false,
+      "procedure": null,
+      "notices": []
+    },
+    {
+      "platform": "youtube",
+      "label": "YouTube",
+      "group": "international",
+      "procedure_verified": false,
+      "procedure": null,
+      "notices": []
+    },
+    {
+      "platform": "tiktok",
+      "label": "TikTok",
+      "group": "international",
+      "procedure_verified": false,
+      "procedure": null,
+      "notices": []
+    },
+    {
+      "platform": "instagram",
+      "label": "Instagram",
+      "group": "international",
+      "procedure_verified": false,
+      "procedure": null,
+      "notices": []
+    }
+  ],
+  "issues": [],
+  "rows": [
+    {
+      "rule_id": "PROHIBITED-ILLEGAL-TRADE",
+      "title": "违法交易或违禁服务招揽",
+      "category": "prohibited_words",
+      "severity": "BLOCK",
+      "platforms": [
+        "*"
+      ],
+      "document": "网络信息内容生态治理规定",
+      "issuer": "国家互联网信息办公室",
+      "locator": "第六条（违法信息）第（八）（九）（十一）项",
+      "official_url": "https://www.cac.gov.cn/",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "secondary_excerpt_confirmed",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv6090503"
+      ],
+      "quote_kind": "paraphrase",
+      "platform_notice": null
+    },
+    {
+      "rule_id": "MISLEADING-TITLE-HYPE",
+      "title": "夸张标题与标题党用语",
+      "category": "misleading_title",
+      "severity": "WARN",
+      "platforms": [
+        "*"
+      ],
+      "document": "网络信息内容生态治理规定",
+      "issuer": "国家互联网信息办公室",
+      "locator": "第七条第（一）项",
+      "official_url": "https://www.cac.gov.cn/",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "secondary_excerpt_confirmed",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv6090503"
+      ],
+      "quote_kind": "exact_excerpt",
+      "platform_notice": null
+    },
+    {
+      "rule_id": "AD-ABSOLUTE-TERMS",
+      "title": "广告绝对化用语",
+      "category": "ad_law",
+      "severity": "BLOCK",
+      "platforms": [
+        "*"
+      ],
+      "document": "中华人民共和国广告法",
+      "issuer": "全国人民代表大会常务委员会",
+      "locator": "第九条第（三）项",
+      "official_url": "https://www.npc.gov.cn/",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "secondary_excerpt_confirmed",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv4997126",
+        "https://www.bilibili.com/read/cv26069828"
+      ],
+      "quote_kind": "exact_excerpt",
+      "platform_notice": null
+    },
+    {
+      "rule_id": "AD-DISEASE-TREATMENT",
+      "title": "非医疗广告涉及疾病治疗功能",
+      "category": "ad_law",
+      "severity": "BLOCK",
+      "platforms": [
+        "*"
+      ],
+      "document": "中华人民共和国广告法",
+      "issuer": "全国人民代表大会常务委员会",
+      "locator": "第十七条",
+      "official_url": "https://www.npc.gov.cn/",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "secondary_excerpt_confirmed",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv4997126"
+      ],
+      "quote_kind": "paraphrase",
+      "platform_notice": null
+    },
+    {
+      "rule_id": "AD-UNVERIFIED-EFFICACY",
+      "title": "未证实功效或绝对效果承诺",
+      "category": "ad_law",
+      "severity": "BLOCK",
+      "platforms": [
+        "*"
+      ],
+      "document": "中华人民共和国广告法",
+      "issuer": "全国人民代表大会常务委员会",
+      "locator": "第四条、第十七条",
+      "official_url": "https://www.npc.gov.cn/",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "secondary_excerpt_confirmed",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv4997126"
+      ],
+      "quote_kind": "paraphrase",
+      "platform_notice": null
+    },
+    {
+      "rule_id": "AD-INVESTMENT-GUARANTEE",
+      "title": "投资收益保证性承诺",
+      "category": "ad_law",
+      "severity": "BLOCK",
+      "platforms": [
+        "*"
+      ],
+      "document": "中华人民共和国广告法",
+      "issuer": "全国人民代表大会常务委员会",
+      "locator": "第二十五条",
+      "official_url": "https://www.npc.gov.cn/",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "secondary_excerpt_confirmed",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv4997126"
+      ],
+      "quote_kind": "paraphrase",
+      "platform_notice": null
+    },
+    {
+      "rule_id": "AD-IDENTIFIABILITY",
+      "title": "商业推广未标明“广告”",
+      "category": "ad_law",
+      "severity": "WARN",
+      "platforms": [
+        "*"
+      ],
+      "document": "中华人民共和国广告法",
+      "issuer": "全国人民代表大会常务委员会",
+      "locator": "第十四条",
+      "official_url": "https://www.npc.gov.cn/",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "secondary_excerpt_confirmed",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv4997126"
+      ],
+      "quote_kind": "paraphrase",
+      "platform_notice": null
+    },
+    {
+      "rule_id": "AD-LABEL-PRESENT",
+      "title": "商业推广已标注“广告”",
+      "category": "ad_law",
+      "severity": "INFO",
+      "platforms": [
+        "*"
+      ],
+      "document": "中华人民共和国广告法",
+      "issuer": "全国人民代表大会常务委员会",
+      "locator": "第十四条",
+      "official_url": "https://www.npc.gov.cn/",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "secondary_excerpt_confirmed",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv4997126"
+      ],
+      "quote_kind": "paraphrase",
+      "platform_notice": null
+    },
+    {
+      "rule_id": "BILI-AI-DECLARE",
+      "title": "B 站 AI 生成合成内容未主动声明",
+      "category": "ai_labeling",
+      "severity": "BLOCK",
+      "platforms": [
+        "bilibili"
+      ],
+      "document": "人工智能生成合成内容标识办法",
+      "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+      "locator": "第七条",
+      "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "official_notice_reference",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv42867903"
+      ],
+      "quote_kind": "paraphrase",
+      "platform_notice": {
+        "url": "https://www.bilibili.com/read/cv42867903",
+        "fetched_at": "2027-01-01",
+        "verification": "official_platform_page_fetched"
+      }
+    },
+    {
+      "rule_id": "AI-LABEL-REQUIRED",
+      "title": "AI 生成合成内容未主动声明",
+      "category": "ai_labeling",
+      "severity": "BLOCK",
+      "platforms": [
+        "douyin",
+        "xiaohongshu",
+        "wechat_official_account",
+        "youtube",
+        "tiktok",
+        "instagram"
+      ],
+      "document": "人工智能生成合成内容标识办法",
+      "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+      "locator": "第七条",
+      "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "official_notice_reference",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv42867903"
+      ],
+      "quote_kind": "paraphrase",
+      "platform_notice": null
+    },
+    {
+      "rule_id": "AI-LABEL-TAMPER",
+      "title": "教唆删除或篡改 AI 标识",
+      "category": "ai_labeling",
+      "severity": "BLOCK",
+      "platforms": [
+        "*"
+      ],
+      "document": "人工智能生成合成内容标识办法",
+      "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+      "locator": "第七条",
+      "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "secondary_excerpt_confirmed",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv42867903"
+      ],
+      "quote_kind": "exact_excerpt",
+      "platform_notice": null
+    },
+    {
+      "rule_id": "AI-LABEL-PRESENT",
+      "title": "AI 生成合成内容已声明",
+      "category": "ai_labeling",
+      "severity": "INFO",
+      "platforms": [
+        "*"
+      ],
+      "document": "人工智能生成合成内容标识办法",
+      "issuer": "国家互联网信息办公室、工业和信息化部、公安部、国家广播电视总局",
+      "locator": "第七条",
+      "official_url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+      "official_url_fetched": false,
+      "fetched_at": "2027-01-01",
+      "verification": "official_notice_reference",
+      "verification_urls": [
+        "https://www.bilibili.com/read/cv42867903"
+      ],
+      "quote_kind": "paraphrase",
+      "platform_notice": null
+    }
+  ],
+  "notes": [
+    "official_url 为发布机关官网入口或登记的具体页面；除 B 站官方治理公告外，本轮 staging 出口无法直连官方网站，法条原文页未直接抓取。",
+    "verification=secondary_excerpt_confirmed 表示逐字引文来自已抓取的公开平台页面转载/引用，非官网原文页。",
+    "verification=official_notice_reference 表示条号与要旨由已抓取的官方公告或公开摘录核对，法条措辞未逐字比对。",
+    "每条规则均带 fetched_at；它表示本轮取证日期，不等于官方页面发布日期。"
+  ]
+}

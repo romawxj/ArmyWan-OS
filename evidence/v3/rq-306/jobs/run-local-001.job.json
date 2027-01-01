@@ -1,0 +1,34 @@
+{
+  "schema": "armywan.render-job.v1",
+  "run_id": "run-local-001",
+  "title": "Ink Press 本地免费预热片",
+  "requester": "producer",
+  "date": "2027-01-01",
+  "items": [
+    {
+      "id": "voice",
+      "capability": "voiceover",
+      "quantity": 60
+    },
+    {
+      "id": "frames",
+      "capability": "video.render",
+      "quantity": 30
+    },
+    {
+      "id": "images",
+      "capability": "image.generate",
+      "quantity": 3
+    },
+    {
+      "id": "mix",
+      "capability": "music",
+      "quantity": 20
+    },
+    {
+      "id": "export",
+      "capability": "compose.export",
+      "quantity": 30
+    }
+  ]
+}

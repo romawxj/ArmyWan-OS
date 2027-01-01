@@ -1,0 +1,1591 @@
+{
+  "schema": "armywan.director.recovery-report.v1",
+  "generated_at": "2027-01-01T02:59:09.605Z",
+  "elapsed_ms": 14533,
+  "command": "node tools/director-drill.mjs",
+  "verdict": "PASS",
+  "kill_stages_requested": "all",
+  "reference": {
+    "dir": "reference",
+    "run_id": "rq303-drill-20270101",
+    "exit_code": 0,
+    "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\reference --fresh --auto-approve",
+    "worker": {
+      "ok": true,
+      "mode": "fresh",
+      "run_id": "rq303-drill-20270101",
+      "status": "complete",
+      "completed_stages": [
+        "research",
+        "proposal",
+        "script",
+        "scene_plan",
+        "assets",
+        "compose",
+        "qa"
+      ],
+      "next_stage": null,
+      "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3"
+    },
+    "stderr": null,
+    "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+    "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+    "verify": {
+      "ok": true,
+      "problems": [],
+      "run_id": "rq303-drill-20270101",
+      "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+      "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+      "qa_verdict": "PASS",
+      "checkpoints": [
+        {
+          "stage": "research",
+          "checkpoint_hash": "d422360fa29e65bb73f060fcd15eca91fb83f30059620173fea39d3b95aa6885",
+          "artifact_sha256": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795",
+          "decisions_sha256": "20f6b6fe8c8bcb547f231ab2e63c1a1285618b4af8c4c6bca32952d574f4118b"
+        },
+        {
+          "stage": "proposal",
+          "checkpoint_hash": "780d5eb565a782710a7dd709a16cb6c3b8a5118e936201e63c697f017e3592fd",
+          "artifact_sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+          "decisions_sha256": "0d4702e82d459d2f2e4b68e90a2b8d70a0a2067002b063ffb3d17d944ea57c81"
+        },
+        {
+          "stage": "script",
+          "checkpoint_hash": "c14c5c15540da6edc0b27b8375ef0d534d8be865dde86f8e1dc605d9b0e3cda1",
+          "artifact_sha256": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f",
+          "decisions_sha256": "6568ba63564dab59604ee52af21b9668b7a392e7265d6c53db2c686b62a7f0a3"
+        },
+        {
+          "stage": "scene_plan",
+          "checkpoint_hash": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+          "artifact_sha256": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d",
+          "decisions_sha256": "6559740f2c38eda362fbf1e6bb8783e08f79276e0f22f643094cd1faed49ded2"
+        },
+        {
+          "stage": "assets",
+          "checkpoint_hash": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267",
+          "artifact_sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+          "decisions_sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001"
+        },
+        {
+          "stage": "compose",
+          "checkpoint_hash": "0adff946820d168a71a62d67bb10e372100042a98682048fb9bb61dd44dd6b85",
+          "artifact_sha256": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001",
+          "decisions_sha256": "bc7b49e615e9eec650ab9e92dd4271d75ccdfa91e5ce55600171194543877907"
+        },
+        {
+          "stage": "qa",
+          "checkpoint_hash": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+          "artifact_sha256": "1f60879b74f0097390a3c558b6e84d8eaeb88f04f6c0ad9554901f4d7eddb28a",
+          "decisions_sha256": "61a092a14de971b64f1816ab791abc894524ab46b69c5aa93b48289e51005aae"
+        }
+      ]
+    },
+    "file_count": 29,
+    "file_manifest": [
+      {
+        "path": "approvals/proposal.json",
+        "bytes": 438,
+        "sha256": "9d70d57e856f3cb988940ec14d0c8078ffe40688489750fd2c2a2126f13bdb23"
+      },
+      {
+        "path": "artifacts/assets.json",
+        "bytes": 1453,
+        "sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429"
+      },
+      {
+        "path": "artifacts/compose-preview.svg",
+        "bytes": 4801,
+        "sha256": "567198323d95255785c2fa4f807c5a5eeaf1c9c01b57f1a3cb0ebeb73e279e7d"
+      },
+      {
+        "path": "artifacts/compose.json",
+        "bytes": 1826,
+        "sha256": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001"
+      },
+      {
+        "path": "artifacts/proposal.json",
+        "bytes": 5498,
+        "sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4"
+      },
+      {
+        "path": "artifacts/qa.json",
+        "bytes": 3151,
+        "sha256": "1f60879b74f0097390a3c558b6e84d8eaeb88f04f6c0ad9554901f4d7eddb28a"
+      },
+      {
+        "path": "artifacts/research.json",
+        "bytes": 4670,
+        "sha256": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795"
+      },
+      {
+        "path": "artifacts/scene_plan.json",
+        "bytes": 2282,
+        "sha256": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d"
+      },
+      {
+        "path": "artifacts/script.json",
+        "bytes": 2714,
+        "sha256": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f"
+      },
+      {
+        "path": "assets/sc-01.svg",
+        "bytes": 1981,
+        "sha256": "b74add584e6fba9d0d844d38cb860a98c6770b93fb014c669db4b450c90ce59a"
+      },
+      {
+        "path": "assets/sc-02.svg",
+        "bytes": 1982,
+        "sha256": "b91774ec7fafd7a09fc4b7b583b75a075d2f290dfbb67b68cbfbe18d91c91b08"
+      },
+      {
+        "path": "assets/sc-03.svg",
+        "bytes": 2098,
+        "sha256": "c96ed8e7252adf4d5e9e3362dfa7a6941470dcfef7f7356bcb6c3e0aa8032653"
+      },
+      {
+        "path": "assets/sc-04.svg",
+        "bytes": 1987,
+        "sha256": "8ac1ade7ee94ff84a8b26e1c0965d8249bf3dc2f8d9e17c119ca7ac4090baa4d"
+      },
+      {
+        "path": "checkpoints/01-research.json",
+        "bytes": 681,
+        "sha256": "5febf1d13634a27ebd6af859dff7113517f8db755eeae3728039761e19b09b8d"
+      },
+      {
+        "path": "checkpoints/02-proposal.json",
+        "bytes": 743,
+        "sha256": "a1a44ef9bc9b2b33597f1d3f0bc0dbf17cea80cb71a37d631926bb373d701ee7"
+      },
+      {
+        "path": "checkpoints/03-script.json",
+        "bytes": 735,
+        "sha256": "61e99140421e4b680637e028ce36d5f0a5e62812166433605e7537bed329b2e4"
+      },
+      {
+        "path": "checkpoints/04-scene_plan.json",
+        "bytes": 751,
+        "sha256": "6179bc8cd756cc9f9cda982a42d95f69d2f62b2a344a43c4947d1aef0adff18d"
+      },
+      {
+        "path": "checkpoints/05-assets.json",
+        "bytes": 735,
+        "sha256": "678747c978092ff9a3d84111364d14c07ecd0af972c6d33235a30de54188e8c8"
+      },
+      {
+        "path": "checkpoints/06-compose.json",
+        "bytes": 739,
+        "sha256": "77a2716ee564cd26b4e17092d2a1c3018bb45b3845e48623241808a719531071"
+      },
+      {
+        "path": "checkpoints/07-qa.json",
+        "bytes": 719,
+        "sha256": "bf435ab985c12d8742ba6d35d140217a5afedf0aa974f6e0a9e6702288cb6031"
+      },
+      {
+        "path": "decisions/assets.json",
+        "bytes": 1418,
+        "sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001"
+      },
+      {
+        "path": "decisions/compose.json",
+        "bytes": 1425,
+        "sha256": "bc7b49e615e9eec650ab9e92dd4271d75ccdfa91e5ce55600171194543877907"
+      },
+      {
+        "path": "decisions/proposal.json",
+        "bytes": 1236,
+        "sha256": "0d4702e82d459d2f2e4b68e90a2b8d70a0a2067002b063ffb3d17d944ea57c81"
+      },
+      {
+        "path": "decisions/qa.json",
+        "bytes": 1165,
+        "sha256": "61a092a14de971b64f1816ab791abc894524ab46b69c5aa93b48289e51005aae"
+      },
+      {
+        "path": "decisions/research.json",
+        "bytes": 2308,
+        "sha256": "20f6b6fe8c8bcb547f231ab2e63c1a1285618b4af8c4c6bca32952d574f4118b"
+      },
+      {
+        "path": "decisions/scene_plan.json",
+        "bytes": 1407,
+        "sha256": "6559740f2c38eda362fbf1e6bb8783e08f79276e0f22f643094cd1faed49ded2"
+      },
+      {
+        "path": "decisions/script.json",
+        "bytes": 1353,
+        "sha256": "6568ba63564dab59604ee52af21b9668b7a392e7265d6c53db2c686b62a7f0a3"
+      },
+      {
+        "path": "run-report.json",
+        "bytes": 4003,
+        "sha256": "0c5bf9bcc7053f99b27de19dcd0c3b768176c9690323f057b692e4c5a2cf8973"
+      },
+      {
+        "path": "run.json",
+        "bytes": 3292,
+        "sha256": "16c2011a69bc4c9a7c08e658b5a4a0df131e0d2bfabea9ebe3b126ebbbe82f34"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "kill_stage": "research",
+      "stage_index": 0,
+      "dir": "kill-research",
+      "passed": true,
+      "kill": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-research --fresh --auto-approve --kill-stage research",
+        "exit_code": 86,
+        "worker": {
+          "ok": false,
+          "killed": true,
+          "code": "KILLED_AT_STAGE",
+          "stage": "research",
+          "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-research"
+        },
+        "stderr": null
+      },
+      "after_kill": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-research",
+        "status": "ready",
+        "completed_stages": [],
+        "next_stage": "research",
+        "head": null,
+        "approval": {
+          "present": false,
+          "valid": false,
+          "reason": "no approval record yet; founder must approve the proposal"
+        },
+        "uncommitted_files": [
+          "artifacts/research.json.partial.json",
+          "checkpoints/01-research.json.tmp"
+        ]
+      },
+      "leftovers": {
+        "partial_exists": true,
+        "tmp_exists": true,
+        "stage_artifact_exists": false,
+        "stage_checkpoint_exists": false,
+        "checkpoint_files": []
+      },
+      "resume": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-research --resume --auto-approve",
+        "exit_code": 0,
+        "worker": {
+          "ok": true,
+          "mode": "resume",
+          "run_id": "rq303-drill-20270101",
+          "status": "complete",
+          "completed_stages": [
+            "research",
+            "proposal",
+            "script",
+            "scene_plan",
+            "assets",
+            "compose",
+            "qa"
+          ],
+          "next_stage": null,
+          "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3"
+        },
+        "stderr": null
+      },
+      "resumed_status": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-research",
+        "status": "complete",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script",
+          "scene_plan",
+          "assets",
+          "compose",
+          "qa"
+        ],
+        "next_stage": null,
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": []
+      },
+      "verify": {
+        "ok": true,
+        "problems": [],
+        "run_id": "rq303-drill-20270101",
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+        "qa_verdict": "PASS",
+        "checkpoints": [
+          {
+            "stage": "research",
+            "checkpoint_hash": "d422360fa29e65bb73f060fcd15eca91fb83f30059620173fea39d3b95aa6885",
+            "artifact_sha256": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795",
+            "decisions_sha256": "20f6b6fe8c8bcb547f231ab2e63c1a1285618b4af8c4c6bca32952d574f4118b"
+          },
+          {
+            "stage": "proposal",
+            "checkpoint_hash": "780d5eb565a782710a7dd709a16cb6c3b8a5118e936201e63c697f017e3592fd",
+            "artifact_sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+            "decisions_sha256": "0d4702e82d459d2f2e4b68e90a2b8d70a0a2067002b063ffb3d17d944ea57c81"
+          },
+          {
+            "stage": "script",
+            "checkpoint_hash": "c14c5c15540da6edc0b27b8375ef0d534d8be865dde86f8e1dc605d9b0e3cda1",
+            "artifact_sha256": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f",
+            "decisions_sha256": "6568ba63564dab59604ee52af21b9668b7a392e7265d6c53db2c686b62a7f0a3"
+          },
+          {
+            "stage": "scene_plan",
+            "checkpoint_hash": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+            "artifact_sha256": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d",
+            "decisions_sha256": "6559740f2c38eda362fbf1e6bb8783e08f79276e0f22f643094cd1faed49ded2"
+          },
+          {
+            "stage": "assets",
+            "checkpoint_hash": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267",
+            "artifact_sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+            "decisions_sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001"
+          },
+          {
+            "stage": "compose",
+            "checkpoint_hash": "0adff946820d168a71a62d67bb10e372100042a98682048fb9bb61dd44dd6b85",
+            "artifact_sha256": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001",
+            "decisions_sha256": "bc7b49e615e9eec650ab9e92dd4271d75ccdfa91e5ce55600171194543877907"
+          },
+          {
+            "stage": "qa",
+            "checkpoint_hash": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+            "artifact_sha256": "1f60879b74f0097390a3c558b6e84d8eaeb88f04f6c0ad9554901f4d7eddb28a",
+            "decisions_sha256": "61a092a14de971b64f1816ab791abc894524ab46b69c5aa93b48289e51005aae"
+          }
+        ]
+      },
+      "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+      "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+      "comparison": {
+        "compared_files": 29,
+        "identical": true,
+        "differences": [],
+        "left_files": 29,
+        "right_files": 29
+      },
+      "checks": [
+        {
+          "id": "kill_exit_86",
+          "pass": true,
+          "detail": "exit=86 code=KILLED_AT_STAGE"
+        },
+        {
+          "id": "prefix_complete",
+          "pass": true,
+          "detail": "completed=[] next=research"
+        },
+        {
+          "id": "only_partial_leftovers",
+          "pass": true,
+          "detail": "partial=true tmp=true artifact=false stage_checkpoint=false checkpoints=0/0"
+        },
+        {
+          "id": "resume_exit_0",
+          "pass": true,
+          "detail": "exit=0 status=complete"
+        },
+        {
+          "id": "chain_verified_complete",
+          "pass": true,
+          "detail": "verifyRunChain ok"
+        },
+        {
+          "id": "head_and_digest_equal_reference",
+          "pass": true,
+          "detail": "head=46bcdbf3e02b555b… digest=c90323724eb02906…"
+        },
+        {
+          "id": "all_files_identical",
+          "pass": true,
+          "detail": "29 files compared, 0 differences"
+        }
+      ]
+    },
+    {
+      "kill_stage": "proposal",
+      "stage_index": 1,
+      "dir": "kill-proposal",
+      "passed": true,
+      "kill": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-proposal --fresh --auto-approve --kill-stage proposal",
+        "exit_code": 86,
+        "worker": {
+          "ok": false,
+          "killed": true,
+          "code": "KILLED_AT_STAGE",
+          "stage": "proposal",
+          "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-proposal"
+        },
+        "stderr": null
+      },
+      "after_kill": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-proposal",
+        "status": "ready",
+        "completed_stages": [
+          "research"
+        ],
+        "next_stage": "proposal",
+        "head": "d422360fa29e65bb73f060fcd15eca91fb83f30059620173fea39d3b95aa6885",
+        "approval": {
+          "present": false,
+          "valid": false,
+          "reason": "no approval record yet; founder must approve the proposal"
+        },
+        "uncommitted_files": [
+          "artifacts/proposal.json.partial.json",
+          "checkpoints/02-proposal.json.tmp"
+        ]
+      },
+      "leftovers": {
+        "partial_exists": true,
+        "tmp_exists": true,
+        "stage_artifact_exists": false,
+        "stage_checkpoint_exists": false,
+        "checkpoint_files": [
+          "01-research.json"
+        ]
+      },
+      "resume": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-proposal --resume --auto-approve",
+        "exit_code": 0,
+        "worker": {
+          "ok": true,
+          "mode": "resume",
+          "run_id": "rq303-drill-20270101",
+          "status": "complete",
+          "completed_stages": [
+            "research",
+            "proposal",
+            "script",
+            "scene_plan",
+            "assets",
+            "compose",
+            "qa"
+          ],
+          "next_stage": null,
+          "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3"
+        },
+        "stderr": null
+      },
+      "resumed_status": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-proposal",
+        "status": "complete",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script",
+          "scene_plan",
+          "assets",
+          "compose",
+          "qa"
+        ],
+        "next_stage": null,
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": []
+      },
+      "verify": {
+        "ok": true,
+        "problems": [],
+        "run_id": "rq303-drill-20270101",
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+        "qa_verdict": "PASS",
+        "checkpoints": [
+          {
+            "stage": "research",
+            "checkpoint_hash": "d422360fa29e65bb73f060fcd15eca91fb83f30059620173fea39d3b95aa6885",
+            "artifact_sha256": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795",
+            "decisions_sha256": "20f6b6fe8c8bcb547f231ab2e63c1a1285618b4af8c4c6bca32952d574f4118b"
+          },
+          {
+            "stage": "proposal",
+            "checkpoint_hash": "780d5eb565a782710a7dd709a16cb6c3b8a5118e936201e63c697f017e3592fd",
+            "artifact_sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+            "decisions_sha256": "0d4702e82d459d2f2e4b68e90a2b8d70a0a2067002b063ffb3d17d944ea57c81"
+          },
+          {
+            "stage": "script",
+            "checkpoint_hash": "c14c5c15540da6edc0b27b8375ef0d534d8be865dde86f8e1dc605d9b0e3cda1",
+            "artifact_sha256": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f",
+            "decisions_sha256": "6568ba63564dab59604ee52af21b9668b7a392e7265d6c53db2c686b62a7f0a3"
+          },
+          {
+            "stage": "scene_plan",
+            "checkpoint_hash": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+            "artifact_sha256": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d",
+            "decisions_sha256": "6559740f2c38eda362fbf1e6bb8783e08f79276e0f22f643094cd1faed49ded2"
+          },
+          {
+            "stage": "assets",
+            "checkpoint_hash": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267",
+            "artifact_sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+            "decisions_sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001"
+          },
+          {
+            "stage": "compose",
+            "checkpoint_hash": "0adff946820d168a71a62d67bb10e372100042a98682048fb9bb61dd44dd6b85",
+            "artifact_sha256": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001",
+            "decisions_sha256": "bc7b49e615e9eec650ab9e92dd4271d75ccdfa91e5ce55600171194543877907"
+          },
+          {
+            "stage": "qa",
+            "checkpoint_hash": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+            "artifact_sha256": "1f60879b74f0097390a3c558b6e84d8eaeb88f04f6c0ad9554901f4d7eddb28a",
+            "decisions_sha256": "61a092a14de971b64f1816ab791abc894524ab46b69c5aa93b48289e51005aae"
+          }
+        ]
+      },
+      "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+      "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+      "comparison": {
+        "compared_files": 29,
+        "identical": true,
+        "differences": [],
+        "left_files": 29,
+        "right_files": 29
+      },
+      "checks": [
+        {
+          "id": "kill_exit_86",
+          "pass": true,
+          "detail": "exit=86 code=KILLED_AT_STAGE"
+        },
+        {
+          "id": "prefix_complete",
+          "pass": true,
+          "detail": "completed=[research] next=proposal"
+        },
+        {
+          "id": "only_partial_leftovers",
+          "pass": true,
+          "detail": "partial=true tmp=true artifact=false stage_checkpoint=false checkpoints=1/1"
+        },
+        {
+          "id": "resume_exit_0",
+          "pass": true,
+          "detail": "exit=0 status=complete"
+        },
+        {
+          "id": "chain_verified_complete",
+          "pass": true,
+          "detail": "verifyRunChain ok"
+        },
+        {
+          "id": "head_and_digest_equal_reference",
+          "pass": true,
+          "detail": "head=46bcdbf3e02b555b… digest=c90323724eb02906…"
+        },
+        {
+          "id": "all_files_identical",
+          "pass": true,
+          "detail": "29 files compared, 0 differences"
+        }
+      ]
+    },
+    {
+      "kill_stage": "script",
+      "stage_index": 2,
+      "dir": "kill-script",
+      "passed": true,
+      "kill": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-script --fresh --auto-approve --kill-stage script",
+        "exit_code": 86,
+        "worker": {
+          "ok": false,
+          "killed": true,
+          "code": "KILLED_AT_STAGE",
+          "stage": "script",
+          "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-script"
+        },
+        "stderr": null
+      },
+      "after_kill": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-script",
+        "status": "ready",
+        "completed_stages": [
+          "research",
+          "proposal"
+        ],
+        "next_stage": "script",
+        "head": "780d5eb565a782710a7dd709a16cb6c3b8a5118e936201e63c697f017e3592fd",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": [
+          "artifacts/script.json.partial.json",
+          "checkpoints/03-script.json.tmp"
+        ]
+      },
+      "leftovers": {
+        "partial_exists": true,
+        "tmp_exists": true,
+        "stage_artifact_exists": false,
+        "stage_checkpoint_exists": false,
+        "checkpoint_files": [
+          "01-research.json",
+          "02-proposal.json"
+        ]
+      },
+      "resume": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-script --resume --auto-approve",
+        "exit_code": 0,
+        "worker": {
+          "ok": true,
+          "mode": "resume",
+          "run_id": "rq303-drill-20270101",
+          "status": "complete",
+          "completed_stages": [
+            "research",
+            "proposal",
+            "script",
+            "scene_plan",
+            "assets",
+            "compose",
+            "qa"
+          ],
+          "next_stage": null,
+          "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3"
+        },
+        "stderr": null
+      },
+      "resumed_status": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-script",
+        "status": "complete",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script",
+          "scene_plan",
+          "assets",
+          "compose",
+          "qa"
+        ],
+        "next_stage": null,
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": []
+      },
+      "verify": {
+        "ok": true,
+        "problems": [],
+        "run_id": "rq303-drill-20270101",
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+        "qa_verdict": "PASS",
+        "checkpoints": [
+          {
+            "stage": "research",
+            "checkpoint_hash": "d422360fa29e65bb73f060fcd15eca91fb83f30059620173fea39d3b95aa6885",
+            "artifact_sha256": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795",
+            "decisions_sha256": "20f6b6fe8c8bcb547f231ab2e63c1a1285618b4af8c4c6bca32952d574f4118b"
+          },
+          {
+            "stage": "proposal",
+            "checkpoint_hash": "780d5eb565a782710a7dd709a16cb6c3b8a5118e936201e63c697f017e3592fd",
+            "artifact_sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+            "decisions_sha256": "0d4702e82d459d2f2e4b68e90a2b8d70a0a2067002b063ffb3d17d944ea57c81"
+          },
+          {
+            "stage": "script",
+            "checkpoint_hash": "c14c5c15540da6edc0b27b8375ef0d534d8be865dde86f8e1dc605d9b0e3cda1",
+            "artifact_sha256": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f",
+            "decisions_sha256": "6568ba63564dab59604ee52af21b9668b7a392e7265d6c53db2c686b62a7f0a3"
+          },
+          {
+            "stage": "scene_plan",
+            "checkpoint_hash": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+            "artifact_sha256": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d",
+            "decisions_sha256": "6559740f2c38eda362fbf1e6bb8783e08f79276e0f22f643094cd1faed49ded2"
+          },
+          {
+            "stage": "assets",
+            "checkpoint_hash": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267",
+            "artifact_sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+            "decisions_sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001"
+          },
+          {
+            "stage": "compose",
+            "checkpoint_hash": "0adff946820d168a71a62d67bb10e372100042a98682048fb9bb61dd44dd6b85",
+            "artifact_sha256": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001",
+            "decisions_sha256": "bc7b49e615e9eec650ab9e92dd4271d75ccdfa91e5ce55600171194543877907"
+          },
+          {
+            "stage": "qa",
+            "checkpoint_hash": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+            "artifact_sha256": "1f60879b74f0097390a3c558b6e84d8eaeb88f04f6c0ad9554901f4d7eddb28a",
+            "decisions_sha256": "61a092a14de971b64f1816ab791abc894524ab46b69c5aa93b48289e51005aae"
+          }
+        ]
+      },
+      "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+      "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+      "comparison": {
+        "compared_files": 29,
+        "identical": true,
+        "differences": [],
+        "left_files": 29,
+        "right_files": 29
+      },
+      "checks": [
+        {
+          "id": "kill_exit_86",
+          "pass": true,
+          "detail": "exit=86 code=KILLED_AT_STAGE"
+        },
+        {
+          "id": "prefix_complete",
+          "pass": true,
+          "detail": "completed=[research,proposal] next=script"
+        },
+        {
+          "id": "only_partial_leftovers",
+          "pass": true,
+          "detail": "partial=true tmp=true artifact=false stage_checkpoint=false checkpoints=2/2"
+        },
+        {
+          "id": "resume_exit_0",
+          "pass": true,
+          "detail": "exit=0 status=complete"
+        },
+        {
+          "id": "chain_verified_complete",
+          "pass": true,
+          "detail": "verifyRunChain ok"
+        },
+        {
+          "id": "head_and_digest_equal_reference",
+          "pass": true,
+          "detail": "head=46bcdbf3e02b555b… digest=c90323724eb02906…"
+        },
+        {
+          "id": "all_files_identical",
+          "pass": true,
+          "detail": "29 files compared, 0 differences"
+        }
+      ]
+    },
+    {
+      "kill_stage": "scene_plan",
+      "stage_index": 3,
+      "dir": "kill-scene_plan",
+      "passed": true,
+      "kill": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-scene_plan --fresh --auto-approve --kill-stage scene_plan",
+        "exit_code": 86,
+        "worker": {
+          "ok": false,
+          "killed": true,
+          "code": "KILLED_AT_STAGE",
+          "stage": "scene_plan",
+          "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-scene_plan"
+        },
+        "stderr": null
+      },
+      "after_kill": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-scene_plan",
+        "status": "ready",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script"
+        ],
+        "next_stage": "scene_plan",
+        "head": "c14c5c15540da6edc0b27b8375ef0d534d8be865dde86f8e1dc605d9b0e3cda1",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": [
+          "artifacts/scene_plan.json.partial.json",
+          "checkpoints/04-scene_plan.json.tmp"
+        ]
+      },
+      "leftovers": {
+        "partial_exists": true,
+        "tmp_exists": true,
+        "stage_artifact_exists": false,
+        "stage_checkpoint_exists": false,
+        "checkpoint_files": [
+          "01-research.json",
+          "02-proposal.json",
+          "03-script.json"
+        ]
+      },
+      "resume": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-scene_plan --resume --auto-approve",
+        "exit_code": 0,
+        "worker": {
+          "ok": true,
+          "mode": "resume",
+          "run_id": "rq303-drill-20270101",
+          "status": "complete",
+          "completed_stages": [
+            "research",
+            "proposal",
+            "script",
+            "scene_plan",
+            "assets",
+            "compose",
+            "qa"
+          ],
+          "next_stage": null,
+          "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3"
+        },
+        "stderr": null
+      },
+      "resumed_status": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-scene_plan",
+        "status": "complete",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script",
+          "scene_plan",
+          "assets",
+          "compose",
+          "qa"
+        ],
+        "next_stage": null,
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": []
+      },
+      "verify": {
+        "ok": true,
+        "problems": [],
+        "run_id": "rq303-drill-20270101",
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+        "qa_verdict": "PASS",
+        "checkpoints": [
+          {
+            "stage": "research",
+            "checkpoint_hash": "d422360fa29e65bb73f060fcd15eca91fb83f30059620173fea39d3b95aa6885",
+            "artifact_sha256": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795",
+            "decisions_sha256": "20f6b6fe8c8bcb547f231ab2e63c1a1285618b4af8c4c6bca32952d574f4118b"
+          },
+          {
+            "stage": "proposal",
+            "checkpoint_hash": "780d5eb565a782710a7dd709a16cb6c3b8a5118e936201e63c697f017e3592fd",
+            "artifact_sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+            "decisions_sha256": "0d4702e82d459d2f2e4b68e90a2b8d70a0a2067002b063ffb3d17d944ea57c81"
+          },
+          {
+            "stage": "script",
+            "checkpoint_hash": "c14c5c15540da6edc0b27b8375ef0d534d8be865dde86f8e1dc605d9b0e3cda1",
+            "artifact_sha256": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f",
+            "decisions_sha256": "6568ba63564dab59604ee52af21b9668b7a392e7265d6c53db2c686b62a7f0a3"
+          },
+          {
+            "stage": "scene_plan",
+            "checkpoint_hash": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+            "artifact_sha256": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d",
+            "decisions_sha256": "6559740f2c38eda362fbf1e6bb8783e08f79276e0f22f643094cd1faed49ded2"
+          },
+          {
+            "stage": "assets",
+            "checkpoint_hash": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267",
+            "artifact_sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+            "decisions_sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001"
+          },
+          {
+            "stage": "compose",
+            "checkpoint_hash": "0adff946820d168a71a62d67bb10e372100042a98682048fb9bb61dd44dd6b85",
+            "artifact_sha256": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001",
+            "decisions_sha256": "bc7b49e615e9eec650ab9e92dd4271d75ccdfa91e5ce55600171194543877907"
+          },
+          {
+            "stage": "qa",
+            "checkpoint_hash": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+            "artifact_sha256": "1f60879b74f0097390a3c558b6e84d8eaeb88f04f6c0ad9554901f4d7eddb28a",
+            "decisions_sha256": "61a092a14de971b64f1816ab791abc894524ab46b69c5aa93b48289e51005aae"
+          }
+        ]
+      },
+      "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+      "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+      "comparison": {
+        "compared_files": 29,
+        "identical": true,
+        "differences": [],
+        "left_files": 29,
+        "right_files": 29
+      },
+      "checks": [
+        {
+          "id": "kill_exit_86",
+          "pass": true,
+          "detail": "exit=86 code=KILLED_AT_STAGE"
+        },
+        {
+          "id": "prefix_complete",
+          "pass": true,
+          "detail": "completed=[research,proposal,script] next=scene_plan"
+        },
+        {
+          "id": "only_partial_leftovers",
+          "pass": true,
+          "detail": "partial=true tmp=true artifact=false stage_checkpoint=false checkpoints=3/3"
+        },
+        {
+          "id": "resume_exit_0",
+          "pass": true,
+          "detail": "exit=0 status=complete"
+        },
+        {
+          "id": "chain_verified_complete",
+          "pass": true,
+          "detail": "verifyRunChain ok"
+        },
+        {
+          "id": "head_and_digest_equal_reference",
+          "pass": true,
+          "detail": "head=46bcdbf3e02b555b… digest=c90323724eb02906…"
+        },
+        {
+          "id": "all_files_identical",
+          "pass": true,
+          "detail": "29 files compared, 0 differences"
+        }
+      ]
+    },
+    {
+      "kill_stage": "assets",
+      "stage_index": 4,
+      "dir": "kill-assets",
+      "passed": true,
+      "kill": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-assets --fresh --auto-approve --kill-stage assets",
+        "exit_code": 86,
+        "worker": {
+          "ok": false,
+          "killed": true,
+          "code": "KILLED_AT_STAGE",
+          "stage": "assets",
+          "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-assets"
+        },
+        "stderr": null
+      },
+      "after_kill": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-assets",
+        "status": "ready",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script",
+          "scene_plan"
+        ],
+        "next_stage": "assets",
+        "head": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": [
+          "artifacts/assets.json.partial.json",
+          "checkpoints/05-assets.json.tmp"
+        ]
+      },
+      "leftovers": {
+        "partial_exists": true,
+        "tmp_exists": true,
+        "stage_artifact_exists": false,
+        "stage_checkpoint_exists": false,
+        "checkpoint_files": [
+          "01-research.json",
+          "02-proposal.json",
+          "03-script.json",
+          "04-scene_plan.json"
+        ]
+      },
+      "resume": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-assets --resume --auto-approve",
+        "exit_code": 0,
+        "worker": {
+          "ok": true,
+          "mode": "resume",
+          "run_id": "rq303-drill-20270101",
+          "status": "complete",
+          "completed_stages": [
+            "research",
+            "proposal",
+            "script",
+            "scene_plan",
+            "assets",
+            "compose",
+            "qa"
+          ],
+          "next_stage": null,
+          "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3"
+        },
+        "stderr": null
+      },
+      "resumed_status": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-assets",
+        "status": "complete",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script",
+          "scene_plan",
+          "assets",
+          "compose",
+          "qa"
+        ],
+        "next_stage": null,
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": []
+      },
+      "verify": {
+        "ok": true,
+        "problems": [],
+        "run_id": "rq303-drill-20270101",
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+        "qa_verdict": "PASS",
+        "checkpoints": [
+          {
+            "stage": "research",
+            "checkpoint_hash": "d422360fa29e65bb73f060fcd15eca91fb83f30059620173fea39d3b95aa6885",
+            "artifact_sha256": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795",
+            "decisions_sha256": "20f6b6fe8c8bcb547f231ab2e63c1a1285618b4af8c4c6bca32952d574f4118b"
+          },
+          {
+            "stage": "proposal",
+            "checkpoint_hash": "780d5eb565a782710a7dd709a16cb6c3b8a5118e936201e63c697f017e3592fd",
+            "artifact_sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+            "decisions_sha256": "0d4702e82d459d2f2e4b68e90a2b8d70a0a2067002b063ffb3d17d944ea57c81"
+          },
+          {
+            "stage": "script",
+            "checkpoint_hash": "c14c5c15540da6edc0b27b8375ef0d534d8be865dde86f8e1dc605d9b0e3cda1",
+            "artifact_sha256": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f",
+            "decisions_sha256": "6568ba63564dab59604ee52af21b9668b7a392e7265d6c53db2c686b62a7f0a3"
+          },
+          {
+            "stage": "scene_plan",
+            "checkpoint_hash": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+            "artifact_sha256": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d",
+            "decisions_sha256": "6559740f2c38eda362fbf1e6bb8783e08f79276e0f22f643094cd1faed49ded2"
+          },
+          {
+            "stage": "assets",
+            "checkpoint_hash": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267",
+            "artifact_sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+            "decisions_sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001"
+          },
+          {
+            "stage": "compose",
+            "checkpoint_hash": "0adff946820d168a71a62d67bb10e372100042a98682048fb9bb61dd44dd6b85",
+            "artifact_sha256": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001",
+            "decisions_sha256": "bc7b49e615e9eec650ab9e92dd4271d75ccdfa91e5ce55600171194543877907"
+          },
+          {
+            "stage": "qa",
+            "checkpoint_hash": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+            "artifact_sha256": "1f60879b74f0097390a3c558b6e84d8eaeb88f04f6c0ad9554901f4d7eddb28a",
+            "decisions_sha256": "61a092a14de971b64f1816ab791abc894524ab46b69c5aa93b48289e51005aae"
+          }
+        ]
+      },
+      "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+      "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+      "comparison": {
+        "compared_files": 29,
+        "identical": true,
+        "differences": [],
+        "left_files": 29,
+        "right_files": 29
+      },
+      "checks": [
+        {
+          "id": "kill_exit_86",
+          "pass": true,
+          "detail": "exit=86 code=KILLED_AT_STAGE"
+        },
+        {
+          "id": "prefix_complete",
+          "pass": true,
+          "detail": "completed=[research,proposal,script,scene_plan] next=assets"
+        },
+        {
+          "id": "only_partial_leftovers",
+          "pass": true,
+          "detail": "partial=true tmp=true artifact=false stage_checkpoint=false checkpoints=4/4"
+        },
+        {
+          "id": "resume_exit_0",
+          "pass": true,
+          "detail": "exit=0 status=complete"
+        },
+        {
+          "id": "chain_verified_complete",
+          "pass": true,
+          "detail": "verifyRunChain ok"
+        },
+        {
+          "id": "head_and_digest_equal_reference",
+          "pass": true,
+          "detail": "head=46bcdbf3e02b555b… digest=c90323724eb02906…"
+        },
+        {
+          "id": "all_files_identical",
+          "pass": true,
+          "detail": "29 files compared, 0 differences"
+        }
+      ]
+    },
+    {
+      "kill_stage": "compose",
+      "stage_index": 5,
+      "dir": "kill-compose",
+      "passed": true,
+      "kill": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-compose --fresh --auto-approve --kill-stage compose",
+        "exit_code": 86,
+        "worker": {
+          "ok": false,
+          "killed": true,
+          "code": "KILLED_AT_STAGE",
+          "stage": "compose",
+          "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-compose"
+        },
+        "stderr": null
+      },
+      "after_kill": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-compose",
+        "status": "ready",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script",
+          "scene_plan",
+          "assets"
+        ],
+        "next_stage": "compose",
+        "head": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": [
+          "artifacts/compose.json.partial.json",
+          "checkpoints/06-compose.json.tmp"
+        ]
+      },
+      "leftovers": {
+        "partial_exists": true,
+        "tmp_exists": true,
+        "stage_artifact_exists": false,
+        "stage_checkpoint_exists": false,
+        "checkpoint_files": [
+          "01-research.json",
+          "02-proposal.json",
+          "03-script.json",
+          "04-scene_plan.json",
+          "05-assets.json"
+        ]
+      },
+      "resume": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-compose --resume --auto-approve",
+        "exit_code": 0,
+        "worker": {
+          "ok": true,
+          "mode": "resume",
+          "run_id": "rq303-drill-20270101",
+          "status": "complete",
+          "completed_stages": [
+            "research",
+            "proposal",
+            "script",
+            "scene_plan",
+            "assets",
+            "compose",
+            "qa"
+          ],
+          "next_stage": null,
+          "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3"
+        },
+        "stderr": null
+      },
+      "resumed_status": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-compose",
+        "status": "complete",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script",
+          "scene_plan",
+          "assets",
+          "compose",
+          "qa"
+        ],
+        "next_stage": null,
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": []
+      },
+      "verify": {
+        "ok": true,
+        "problems": [],
+        "run_id": "rq303-drill-20270101",
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+        "qa_verdict": "PASS",
+        "checkpoints": [
+          {
+            "stage": "research",
+            "checkpoint_hash": "d422360fa29e65bb73f060fcd15eca91fb83f30059620173fea39d3b95aa6885",
+            "artifact_sha256": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795",
+            "decisions_sha256": "20f6b6fe8c8bcb547f231ab2e63c1a1285618b4af8c4c6bca32952d574f4118b"
+          },
+          {
+            "stage": "proposal",
+            "checkpoint_hash": "780d5eb565a782710a7dd709a16cb6c3b8a5118e936201e63c697f017e3592fd",
+            "artifact_sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+            "decisions_sha256": "0d4702e82d459d2f2e4b68e90a2b8d70a0a2067002b063ffb3d17d944ea57c81"
+          },
+          {
+            "stage": "script",
+            "checkpoint_hash": "c14c5c15540da6edc0b27b8375ef0d534d8be865dde86f8e1dc605d9b0e3cda1",
+            "artifact_sha256": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f",
+            "decisions_sha256": "6568ba63564dab59604ee52af21b9668b7a392e7265d6c53db2c686b62a7f0a3"
+          },
+          {
+            "stage": "scene_plan",
+            "checkpoint_hash": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+            "artifact_sha256": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d",
+            "decisions_sha256": "6559740f2c38eda362fbf1e6bb8783e08f79276e0f22f643094cd1faed49ded2"
+          },
+          {
+            "stage": "assets",
+            "checkpoint_hash": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267",
+            "artifact_sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+            "decisions_sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001"
+          },
+          {
+            "stage": "compose",
+            "checkpoint_hash": "0adff946820d168a71a62d67bb10e372100042a98682048fb9bb61dd44dd6b85",
+            "artifact_sha256": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001",
+            "decisions_sha256": "bc7b49e615e9eec650ab9e92dd4271d75ccdfa91e5ce55600171194543877907"
+          },
+          {
+            "stage": "qa",
+            "checkpoint_hash": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+            "artifact_sha256": "1f60879b74f0097390a3c558b6e84d8eaeb88f04f6c0ad9554901f4d7eddb28a",
+            "decisions_sha256": "61a092a14de971b64f1816ab791abc894524ab46b69c5aa93b48289e51005aae"
+          }
+        ]
+      },
+      "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+      "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+      "comparison": {
+        "compared_files": 29,
+        "identical": true,
+        "differences": [],
+        "left_files": 29,
+        "right_files": 29
+      },
+      "checks": [
+        {
+          "id": "kill_exit_86",
+          "pass": true,
+          "detail": "exit=86 code=KILLED_AT_STAGE"
+        },
+        {
+          "id": "prefix_complete",
+          "pass": true,
+          "detail": "completed=[research,proposal,script,scene_plan,assets] next=compose"
+        },
+        {
+          "id": "only_partial_leftovers",
+          "pass": true,
+          "detail": "partial=true tmp=true artifact=false stage_checkpoint=false checkpoints=5/5"
+        },
+        {
+          "id": "resume_exit_0",
+          "pass": true,
+          "detail": "exit=0 status=complete"
+        },
+        {
+          "id": "chain_verified_complete",
+          "pass": true,
+          "detail": "verifyRunChain ok"
+        },
+        {
+          "id": "head_and_digest_equal_reference",
+          "pass": true,
+          "detail": "head=46bcdbf3e02b555b… digest=c90323724eb02906…"
+        },
+        {
+          "id": "all_files_identical",
+          "pass": true,
+          "detail": "29 files compared, 0 differences"
+        }
+      ]
+    },
+    {
+      "kill_stage": "qa",
+      "stage_index": 6,
+      "dir": "kill-qa",
+      "passed": true,
+      "kill": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-qa --fresh --auto-approve --kill-stage qa",
+        "exit_code": 86,
+        "worker": {
+          "ok": false,
+          "killed": true,
+          "code": "KILLED_AT_STAGE",
+          "stage": "qa",
+          "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-qa"
+        },
+        "stderr": null
+      },
+      "after_kill": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-qa",
+        "status": "ready",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script",
+          "scene_plan",
+          "assets",
+          "compose"
+        ],
+        "next_stage": "qa",
+        "head": "0adff946820d168a71a62d67bb10e372100042a98682048fb9bb61dd44dd6b85",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": [
+          "artifacts/qa.json.partial.json",
+          "checkpoints/07-qa.json.tmp"
+        ]
+      },
+      "leftovers": {
+        "partial_exists": true,
+        "tmp_exists": true,
+        "stage_artifact_exists": false,
+        "stage_checkpoint_exists": false,
+        "checkpoint_files": [
+          "01-research.json",
+          "02-proposal.json",
+          "03-script.json",
+          "04-scene_plan.json",
+          "05-assets.json",
+          "06-compose.json"
+        ]
+      },
+      "resume": {
+        "command": "node tools/director-drill.mjs --worker --run-dir E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-qa --resume --auto-approve",
+        "exit_code": 0,
+        "worker": {
+          "ok": true,
+          "mode": "resume",
+          "run_id": "rq303-drill-20270101",
+          "status": "complete",
+          "completed_stages": [
+            "research",
+            "proposal",
+            "script",
+            "scene_plan",
+            "assets",
+            "compose",
+            "qa"
+          ],
+          "next_stage": null,
+          "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3"
+        },
+        "stderr": null
+      },
+      "resumed_status": {
+        "run_id": "rq303-drill-20270101",
+        "runDir": "E:\\ArmyWan\\evidence\\v3\\rq-303\\recovery\\kill-qa",
+        "status": "complete",
+        "completed_stages": [
+          "research",
+          "proposal",
+          "script",
+          "scene_plan",
+          "assets",
+          "compose",
+          "qa"
+        ],
+        "next_stage": null,
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "approval": {
+          "present": true,
+          "valid": true,
+          "reason": null
+        },
+        "uncommitted_files": []
+      },
+      "verify": {
+        "ok": true,
+        "problems": [],
+        "run_id": "rq303-drill-20270101",
+        "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+        "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+        "qa_verdict": "PASS",
+        "checkpoints": [
+          {
+            "stage": "research",
+            "checkpoint_hash": "d422360fa29e65bb73f060fcd15eca91fb83f30059620173fea39d3b95aa6885",
+            "artifact_sha256": "3a11b6c58b333a51d28ce917d8d006666333cd19952104488f5584c82651a795",
+            "decisions_sha256": "20f6b6fe8c8bcb547f231ab2e63c1a1285618b4af8c4c6bca32952d574f4118b"
+          },
+          {
+            "stage": "proposal",
+            "checkpoint_hash": "780d5eb565a782710a7dd709a16cb6c3b8a5118e936201e63c697f017e3592fd",
+            "artifact_sha256": "2b4da9441104fb3e1586a1c9d9f512446618c6c7016064706229b4cd61dc11f4",
+            "decisions_sha256": "0d4702e82d459d2f2e4b68e90a2b8d70a0a2067002b063ffb3d17d944ea57c81"
+          },
+          {
+            "stage": "script",
+            "checkpoint_hash": "c14c5c15540da6edc0b27b8375ef0d534d8be865dde86f8e1dc605d9b0e3cda1",
+            "artifact_sha256": "e909d3af8baa67497674ee4291b9feda407fbc64fffefdd4af3626e8bf8ecd2f",
+            "decisions_sha256": "6568ba63564dab59604ee52af21b9668b7a392e7265d6c53db2c686b62a7f0a3"
+          },
+          {
+            "stage": "scene_plan",
+            "checkpoint_hash": "4bc205f37904987bae6d2313f1b09de91f24b495f0d0aa1c3c434960febe2d1f",
+            "artifact_sha256": "960c235df9127a0cc1e9fd2feea65f876bde78612bd3c25703eda959c0e3451d",
+            "decisions_sha256": "6559740f2c38eda362fbf1e6bb8783e08f79276e0f22f643094cd1faed49ded2"
+          },
+          {
+            "stage": "assets",
+            "checkpoint_hash": "be174c934177b505d4fffe03297751d5ed733d49039712b9725656d343892267",
+            "artifact_sha256": "679d376d36fca10a690dd1b6c8c51fd03802aadd12d0ec6f5f4a78c667056429",
+            "decisions_sha256": "e21958d950c8d496e02f84f0390955fd220fb0605d4931212fbc4aed151d7001"
+          },
+          {
+            "stage": "compose",
+            "checkpoint_hash": "0adff946820d168a71a62d67bb10e372100042a98682048fb9bb61dd44dd6b85",
+            "artifact_sha256": "9c1858ebd6ec5de91527ad6324919c5e6aac4daf02e22f5936a2c7ccd99ee001",
+            "decisions_sha256": "bc7b49e615e9eec650ab9e92dd4271d75ccdfa91e5ce55600171194543877907"
+          },
+          {
+            "stage": "qa",
+            "checkpoint_hash": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+            "artifact_sha256": "1f60879b74f0097390a3c558b6e84d8eaeb88f04f6c0ad9554901f4d7eddb28a",
+            "decisions_sha256": "61a092a14de971b64f1816ab791abc894524ab46b69c5aa93b48289e51005aae"
+          }
+        ]
+      },
+      "head": "46bcdbf3e02b555ba3539c3a4734bf6edaa61101122b634759fe229e23c633b3",
+      "final_digest": "c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180",
+      "comparison": {
+        "compared_files": 29,
+        "identical": true,
+        "differences": [],
+        "left_files": 29,
+        "right_files": 29
+      },
+      "checks": [
+        {
+          "id": "kill_exit_86",
+          "pass": true,
+          "detail": "exit=86 code=KILLED_AT_STAGE"
+        },
+        {
+          "id": "prefix_complete",
+          "pass": true,
+          "detail": "completed=[research,proposal,script,scene_plan,assets,compose] next=qa"
+        },
+        {
+          "id": "only_partial_leftovers",
+          "pass": true,
+          "detail": "partial=true tmp=true artifact=false stage_checkpoint=false checkpoints=6/6"
+        },
+        {
+          "id": "resume_exit_0",
+          "pass": true,
+          "detail": "exit=0 status=complete"
+        },
+        {
+          "id": "chain_verified_complete",
+          "pass": true,
+          "detail": "verifyRunChain ok"
+        },
+        {
+          "id": "head_and_digest_equal_reference",
+          "pass": true,
+          "detail": "head=46bcdbf3e02b555b… digest=c90323724eb02906…"
+        },
+        {
+          "id": "all_files_identical",
+          "pass": true,
+          "detail": "29 files compared, 0 differences"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "cases_total": 7,
+    "cases_passed": 7,
+    "checks_total": 50,
+    "checks_passed": 50,
+    "verdict": "PASS",
+    "reference_verified": true
+  },
+  "notes": [
+    "For each stage the worker process is killed before that stage (exit 86): the stage artifact exists only as a *.partial.json, a truncated checkpoint *.tmp is left behind, and no checkpoint exists for that stage.",
+    "Each case is resumed in a new worker process and compared byte-for-byte against the clean reference run (run.json, artifacts, decision logs, checkpoints, approval, SVG assets, preview, run-report.json).",
+    "All runs use the deterministic clock and local-only stage handlers: zero paid calls, zero external network calls. Output is a local SVG storyboard preview, not an exported MP4."
+  ]
+}

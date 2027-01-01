@@ -1,0 +1,164 @@
+[2027-01-01T02:43:34.083Z] recovery matrix start stages=research,proposal,script,scene_plan,assets,compose,qa
+[2027-01-01T02:43:34.085Z] $ node tools/director-drill.mjs
+[2027-01-01T02:43:34.086Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\reference --fresh --auto-approve
+[2027-01-01T02:43:35.318Z] reference worker exit=0 status=complete
+[2027-01-01T02:43:35.686Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-research --fresh --auto-approve --kill-stage research
+[2027-01-01T02:43:36.185Z]   kill@research exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:43:36.190Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-research --resume --auto-approve
+[2027-01-01T02:43:37.415Z]   resume@research exit=0 status=complete
+[2027-01-01T02:43:37.576Z]   case@research passed=false files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:43:37.577Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-proposal --fresh --auto-approve --kill-stage proposal
+[2027-01-01T02:43:38.142Z]   kill@proposal exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:43:38.149Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-proposal --resume --auto-approve
+[2027-01-01T02:43:39.202Z]   resume@proposal exit=0 status=complete
+[2027-01-01T02:43:39.362Z]   case@proposal passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:43:39.363Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-script --fresh --auto-approve --kill-stage script
+[2027-01-01T02:43:39.961Z]   kill@script exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:43:39.974Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-script --resume --auto-approve
+[2027-01-01T02:43:41.078Z]   resume@script exit=0 status=complete
+[2027-01-01T02:43:41.252Z]   case@script passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:43:41.253Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-scene_plan --fresh --auto-approve --kill-stage scene_plan
+[2027-01-01T02:43:41.961Z]   kill@scene_plan exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:43:41.980Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-scene_plan --resume --auto-approve
+[2027-01-01T02:43:43.425Z]   resume@scene_plan exit=0 status=complete
+[2027-01-01T02:43:43.585Z]   case@scene_plan passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:43:43.585Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-assets --fresh --auto-approve --kill-stage assets
+[2027-01-01T02:43:44.312Z]   kill@assets exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:43:44.332Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-assets --resume --auto-approve
+[2027-01-01T02:43:45.274Z]   resume@assets exit=0 status=complete
+[2027-01-01T02:43:45.407Z]   case@assets passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:43:45.408Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-compose --fresh --auto-approve --kill-stage compose
+[2027-01-01T02:43:46.198Z]   kill@compose exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:43:46.225Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-compose --resume --auto-approve
+[2027-01-01T02:43:47.384Z]   resume@compose exit=0 status=complete
+[2027-01-01T02:43:47.542Z]   case@compose passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:43:47.542Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-qa --fresh --auto-approve --kill-stage qa
+[2027-01-01T02:43:48.426Z]   kill@qa exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:43:48.455Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-qa --resume --auto-approve
+[2027-01-01T02:43:49.277Z]   resume@qa exit=0 status=complete
+[2027-01-01T02:43:49.433Z]   case@qa passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:43:49.443Z] recovery matrix verdict=FAIL cases=6/7 checks=49/50
+[2027-01-01T02:43:49.443Z] report: E:\ArmyWan\evidence\v3\rq-303\recovery\recovery-report.json
+[2027-01-01T02:44:12.957Z] recovery matrix start stages=research,proposal,script,scene_plan,assets,compose,qa
+[2027-01-01T02:44:12.959Z] $ node tools/director-drill.mjs
+[2027-01-01T02:44:12.966Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\reference --fresh --auto-approve
+[2027-01-01T02:44:14.048Z] reference worker exit=0 status=complete
+[2027-01-01T02:44:14.404Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-research --fresh --auto-approve --kill-stage research
+[2027-01-01T02:44:14.819Z]   kill@research exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:44:14.824Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-research --resume --auto-approve
+[2027-01-01T02:44:15.742Z]   resume@research exit=0 status=complete
+[2027-01-01T02:44:15.872Z]   case@research passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:44:15.878Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-proposal --fresh --auto-approve --kill-stage proposal
+[2027-01-01T02:44:16.318Z]   kill@proposal exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:44:16.325Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-proposal --resume --auto-approve
+[2027-01-01T02:44:17.447Z]   resume@proposal exit=0 status=complete
+[2027-01-01T02:44:17.649Z]   case@proposal passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:44:17.659Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-script --fresh --auto-approve --kill-stage script
+[2027-01-01T02:44:18.436Z]   kill@script exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:44:18.452Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-script --resume --auto-approve
+[2027-01-01T02:44:19.798Z]   resume@script exit=0 status=complete
+[2027-01-01T02:44:19.998Z]   case@script passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:44:20.006Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-scene_plan --fresh --auto-approve --kill-stage scene_plan
+[2027-01-01T02:44:21.086Z]   kill@scene_plan exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:44:21.110Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-scene_plan --resume --auto-approve
+[2027-01-01T02:44:22.692Z]   resume@scene_plan exit=0 status=complete
+[2027-01-01T02:44:22.847Z]   case@scene_plan passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:44:22.854Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-assets --fresh --auto-approve --kill-stage assets
+[2027-01-01T02:44:23.543Z]   kill@assets exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:44:23.563Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-assets --resume --auto-approve
+[2027-01-01T02:44:24.528Z]   resume@assets exit=0 status=complete
+[2027-01-01T02:44:24.714Z]   case@assets passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:44:24.726Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-compose --fresh --auto-approve --kill-stage compose
+[2027-01-01T02:44:25.407Z]   kill@compose exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:44:25.426Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-compose --resume --auto-approve
+[2027-01-01T02:44:26.214Z]   resume@compose exit=0 status=complete
+[2027-01-01T02:44:26.409Z]   case@compose passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:44:26.417Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-qa --fresh --auto-approve --kill-stage qa
+[2027-01-01T02:44:27.304Z]   kill@qa exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:44:27.333Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-qa --resume --auto-approve
+[2027-01-01T02:44:28.261Z]   resume@qa exit=0 status=complete
+[2027-01-01T02:44:28.416Z]   case@qa passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:44:28.418Z] recovery matrix verdict=PASS cases=7/7 checks=50/50
+[2027-01-01T02:44:28.418Z] report: E:\ArmyWan\evidence\v3\rq-303\recovery\recovery-report.json
+[2027-01-01T02:51:39.844Z] recovery matrix start stages=research,proposal,script,scene_plan,assets,compose,qa
+[2027-01-01T02:51:39.846Z] $ node tools/director-drill.mjs
+[2027-01-01T02:51:39.853Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\reference --fresh --auto-approve
+[2027-01-01T02:51:41.771Z] reference worker exit=0 status=complete
+[2027-01-01T02:51:42.310Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-research --fresh --auto-approve --kill-stage research
+[2027-01-01T02:51:42.970Z]   kill@research exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:51:42.974Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-research --resume --auto-approve
+[2027-01-01T02:51:44.230Z]   resume@research exit=0 status=complete
+[2027-01-01T02:51:44.400Z]   case@research passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:51:44.409Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-proposal --fresh --auto-approve --kill-stage proposal
+[2027-01-01T02:51:45.040Z]   kill@proposal exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:51:45.047Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-proposal --resume --auto-approve
+[2027-01-01T02:51:46.193Z]   resume@proposal exit=0 status=complete
+[2027-01-01T02:51:46.344Z]   case@proposal passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:51:46.348Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-script --fresh --auto-approve --kill-stage script
+[2027-01-01T02:51:46.971Z]   kill@script exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:51:46.986Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-script --resume --auto-approve
+[2027-01-01T02:51:48.074Z]   resume@script exit=0 status=complete
+[2027-01-01T02:51:48.239Z]   case@script passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:51:48.247Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-scene_plan --fresh --auto-approve --kill-stage scene_plan
+[2027-01-01T02:51:49.036Z]   kill@scene_plan exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:51:49.056Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-scene_plan --resume --auto-approve
+[2027-01-01T02:51:50.836Z]   resume@scene_plan exit=0 status=complete
+[2027-01-01T02:51:51.024Z]   case@scene_plan passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:51:51.030Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-assets --fresh --auto-approve --kill-stage assets
+[2027-01-01T02:51:51.830Z]   kill@assets exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:51:51.856Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-assets --resume --auto-approve
+[2027-01-01T02:51:52.887Z]   resume@assets exit=0 status=complete
+[2027-01-01T02:51:53.046Z]   case@assets passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:51:53.053Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-compose --fresh --auto-approve --kill-stage compose
+[2027-01-01T02:51:53.849Z]   kill@compose exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:51:53.874Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-compose --resume --auto-approve
+[2027-01-01T02:51:54.785Z]   resume@compose exit=0 status=complete
+[2027-01-01T02:51:54.934Z]   case@compose passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:51:54.939Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-qa --fresh --auto-approve --kill-stage qa
+[2027-01-01T02:51:55.768Z]   kill@qa exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:51:55.795Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-qa --resume --auto-approve
+[2027-01-01T02:51:56.564Z]   resume@qa exit=0 status=complete
+[2027-01-01T02:51:56.713Z]   case@qa passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:51:56.715Z] recovery matrix verdict=PASS cases=7/7 checks=50/50
+[2027-01-01T02:51:56.715Z] report: E:\ArmyWan\evidence\v3\rq-303\recovery\recovery-report.json
+[2027-01-01T02:58:55.072Z] recovery matrix start stages=research,proposal,script,scene_plan,assets,compose,qa
+[2027-01-01T02:58:55.074Z] $ node tools/director-drill.mjs
+[2027-01-01T02:58:55.079Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\reference --fresh --auto-approve
+[2027-01-01T02:58:56.109Z] reference worker exit=0 status=complete
+[2027-01-01T02:58:56.455Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-research --fresh --auto-approve --kill-stage research
+[2027-01-01T02:58:57.009Z]   kill@research exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:58:57.013Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-research --resume --auto-approve
+[2027-01-01T02:58:58.041Z]   resume@research exit=0 status=complete
+[2027-01-01T02:58:58.207Z]   case@research passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:58:58.211Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-proposal --fresh --auto-approve --kill-stage proposal
+[2027-01-01T02:58:58.754Z]   kill@proposal exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:58:58.761Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-proposal --resume --auto-approve
+[2027-01-01T02:58:59.918Z]   resume@proposal exit=0 status=complete
+[2027-01-01T02:59:00.063Z]   case@proposal passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:59:00.071Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-script --fresh --auto-approve --kill-stage script
+[2027-01-01T02:59:00.622Z]   kill@script exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:59:00.635Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-script --resume --auto-approve
+[2027-01-01T02:59:01.783Z]   resume@script exit=0 status=complete
+[2027-01-01T02:59:01.952Z]   case@script passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:59:01.958Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-scene_plan --fresh --auto-approve --kill-stage scene_plan
+[2027-01-01T02:59:02.603Z]   kill@scene_plan exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:59:02.622Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-scene_plan --resume --auto-approve
+[2027-01-01T02:59:03.768Z]   resume@scene_plan exit=0 status=complete
+[2027-01-01T02:59:03.930Z]   case@scene_plan passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:59:03.938Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-assets --fresh --auto-approve --kill-stage assets
+[2027-01-01T02:59:04.731Z]   kill@assets exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:59:04.753Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-assets --resume --auto-approve
+[2027-01-01T02:59:05.703Z]   resume@assets exit=0 status=complete
+[2027-01-01T02:59:05.867Z]   case@assets passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:59:05.873Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-compose --fresh --auto-approve --kill-stage compose
+[2027-01-01T02:59:06.629Z]   kill@compose exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:59:06.654Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-compose --resume --auto-approve
+[2027-01-01T02:59:07.531Z]   resume@compose exit=0 status=complete
+[2027-01-01T02:59:07.697Z]   case@compose passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:59:07.705Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-qa --fresh --auto-approve --kill-stage qa
+[2027-01-01T02:59:08.630Z]   kill@qa exit=86 code=KILLED_AT_STAGE
+[2027-01-01T02:59:08.658Z] $ node tools/director-drill.mjs --worker --run-dir E:\ArmyWan\evidence\v3\rq-303\recovery\kill-qa --resume --auto-approve
+[2027-01-01T02:59:09.457Z]   resume@qa exit=0 status=complete
+[2027-01-01T02:59:09.604Z]   case@qa passed=true files=29 diffs=0 digest=c90323724eb02906e4c126bccb56ed10e1cc366e67cc583694095be04fe30180
+[2027-01-01T02:59:09.606Z] recovery matrix verdict=PASS cases=7/7 checks=50/50
+[2027-01-01T02:59:09.606Z] report: E:\ArmyWan\evidence\v3\rq-303\recovery\recovery-report.json

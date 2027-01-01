@@ -1,0 +1,28 @@
+{
+  "schema": "armywan.research-cache.v1",
+  "key": "166c593c71f3e9a0148043f6eec78be4f72ce609c09909801608b40467f716e1",
+  "channel": "github",
+  "action": "search",
+  "params": {
+    "query": "睡眠抱枕",
+    "limit": 3
+  },
+  "cached_at": "2027-01-01T02:40:51.246Z",
+  "fetched_at": "2027-01-01T02:40:51.246Z",
+  "backend": "local-fixture",
+  "items": [
+    {
+      "id": "gh-001",
+      "channel": "github",
+      "title": "睡眠抱枕拍摄素材清单与开源许可（sleep-assets 夹具仓库）",
+      "url": "https://fixture.armywan.local/github/armywan-fixtures/sleep-assets",
+      "excerpt": "【合成夹具 · synthetic fixture · 非真实采集】 GitHub 素材仓库 README：睡眠抱枕拍摄素材包含白底产品图 12 张、卧室场景图 8 张、面料微距 6 张；以 CC0 许可提供，再分发时需保留来源清单与 SHA-256 校验文件。",
+      "content_hash": "c85c4abfb85f49eecfb5f9a9bd152c8c2ca6590ecb476ee1d236891d109e2bdf",
+      "content_chars": 131,
+      "fetched_at": "2027-01-01T02:40:51.246Z",
+      "published_at": "2026-12-17T08:45:00.000Z",
+      "cached": false,
+      "backend": "local-fixture"
+    }
+  ]
+}

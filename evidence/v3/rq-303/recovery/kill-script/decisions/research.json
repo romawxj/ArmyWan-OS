@@ -1,0 +1,59 @@
+{
+  "schema": "armywan.director.decision-log.v1",
+  "run_id": "rq303-drill-20270101",
+  "stage": "research",
+  "decisions": [
+    {
+      "id": "dec-pipeline-01",
+      "stage": "research",
+      "subject": "选择本次运行的流水线",
+      "alternatives": [
+        {
+          "id": "armywan-seven-stage",
+          "label": "ArmyWan 七段导演流水线（本地确定性） (1.0.0)",
+          "summary": "已选：available，4 场景 / 45s 目标，预算上限 $0.5。"
+        },
+        {
+          "id": "openmontage-explainer-port",
+          "label": "OpenMontage animated-explainer 移植（未就绪） (0.1.0)",
+          "summary": "未选：状态 planned；Remotion 渲染适配器与真实旁白管线尚未接入；本地剖面只提供 SVG 故事板预览。。"
+        }
+      ],
+      "selected": "armywan-seven-stage",
+      "confidence": 0.9,
+      "rationale": "仅状态 available 的流水线可被执行；armywan-seven-stage 是默认本地剖面，七段齐全、零付费零外呼，其余候选或未就绪或不适配本次范围。",
+      "cost": {
+        "usd": 0,
+        "kind": "free_local",
+        "note": "registry lookup, no tool call"
+      },
+      "timestamp": "2027-01-01T02:30:00.000Z"
+    },
+    {
+      "id": "dec-research-01",
+      "stage": "research",
+      "subject": "选择本次讲解的叙事角度",
+      "alternatives": [
+        {
+          "id": "angle-01",
+          "label": "证据链优先",
+          "summary": "沿七段先后顺序讲清可检查、先估后花、事实挂来源与断点可恢复，四点都有本地卡片支撑。"
+        },
+        {
+          "id": "angle-02",
+          "label": "快剪速览",
+          "summary": "只讲零成本本地故事板路径，钩子更短，但恢复机制与审批门的细节会被压缩。"
+        }
+      ],
+      "selected": "angle-01",
+      "confidence": 0.86,
+      "rationale": "创始人第一次看这条流水线，最需要先看到每条承诺都能被审计；angle-01 能把三张卡片上的四个机制串成一条线，再留一个可复查的问题作结尾。",
+      "cost": {
+        "usd": 0,
+        "kind": "free_local",
+        "note": "4 local cards, 8 facts, 0 network calls"
+      },
+      "timestamp": "2027-01-01T02:30:00.000Z"
+    }
+  ]
+}

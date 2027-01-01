@@ -1,0 +1,33 @@
+{
+  "schema": "armywan.director.decision-log.v1",
+  "run_id": "rq303-drill-20270101",
+  "stage": "proposal",
+  "decisions": [
+    {
+      "id": "dec-proposal-01",
+      "stage": "proposal",
+      "subject": "在进入脚本前选定一个概念方案并向创始人报价",
+      "alternatives": [
+        {
+          "id": "opt-evidence-first",
+          "label": "证据链优先版：七段流水线的一次完整走查",
+          "summary": "事实链完整，四张卡片全部用到，风险低；需要跟随四个概念。"
+        },
+        {
+          "id": "opt-quick-take",
+          "label": "快剪速览版：一分钟看懂七段顺序",
+          "summary": "钩子更短、节奏更快，但会压缩引用与恢复机制的说明，风险中。"
+        }
+      ],
+      "selected": "opt-evidence-first",
+      "confidence": 0.82,
+      "rationale": "验收要求可检查、可恢复；证据链优先版让每个机制都有事实句和来源支撑，并且报价为 $0，创始人无需为一次验证付费。",
+      "cost": {
+        "usd": 0,
+        "kind": "estimated_paid",
+        "note": "7 local tools, cap $0.5, 0 paid / 0 external"
+      },
+      "timestamp": "2027-01-01T02:31:00.000Z"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "upstream_clone_present": true,
+  "upstream_path": "E:/dsh-workspace/.scratch/upstream/video-shotcraft",
+  "commit": "7c8f06b6720833a48809f2201d8085b78fa4a486",
+  "expected_commit": "7c8f06b6720833a48809f2201d8085b78fa4a486",
+  "baseline_counts": {
+    "cards": 124,
+    "categories": 10,
+    "styles": 150,
+    "sample_refs": 150,
+    "reference_paths": 151,
+    "reference_files": 151,
+    "artifacts": 3
+  },
+  "checks": [
+    {
+      "id": "schema",
+      "ok": true,
+      "detail": "baseline schema armywan.shot-upstream-reconciliation.v1"
+    },
+    {
+      "id": "commit_pinned",
+      "ok": true,
+      "detail": "commit 7c8f06b6720833a48809f2201d8085b78fa4a486"
+    },
+    {
+      "id": "counts.cards",
+      "ok": true,
+      "detail": "124 cards (expected 124)"
+    },
+    {
+      "id": "counts.categories",
+      "ok": true,
+      "detail": "10 categories"
+    },
+    {
+      "id": "counts.styles",
+      "ok": true,
+      "detail": "150 gallery styles/samples"
+    },
+    {
+      "id": "counts.samples",
+      "ok": true,
+      "detail": "150 sample refs with media"
+    },
+    {
+      "id": "counts.reference_paths",
+      "ok": true,
+      "detail": "151 reference demo paths"
+    },
+    {
+      "id": "cards.match_baseline",
+      "ok": true,
+      "detail": "124/124 cards match baseline name/energy/refs/samples/sha256"
+    },
+    {
+      "id": "cards.no_extras",
+      "ok": true,
+      "detail": "124 cards vs 124 baseline"
+    },
+    {
+      "id": "cards.reference_links_pinned",
+      "ok": true,
+      "detail": "all reference links pinned to commit"
+    },
+    {
+      "id": "cards.reference_paths_wellformed",
+      "ok": true,
+      "detail": "all reference paths are demos/*.tsx"
+    },
+    {
+      "id": "cards.sample_refs_present",
+      "ok": true,
+      "detail": "every card carries gallery sample media URLs"
+    },
+    {
+      "id": "cards.energy_normalised",
+      "ok": true,
+      "detail": "all energy raw values parsed to a level or curve"
+    },
+    {
+      "id": "cards.required_sections",
+      "ok": true,
+      "detail": "all cards have ## 意图 and ## 参考实现"
+    },
+    {
+      "id": "categories.on_disk",
+      "ok": true,
+      "detail": "shot dirs: camera, data, effects, interaction, opening, outro, rhythm, transition, typography, ui-entrance"
+    },
+    {
+      "id": "attribution.present",
+      "ok": true,
+      "detail": "shots/ATTRIBUTION.md copied"
+    },
+    {
+      "id": "upstream.reference_files",
+      "ok": true,
+      "detail": "151/151 referenced demo TSX files match upstream hashes"
+    },
+    {
+      "id": "upstream.cards",
+      "ok": true,
+      "detail": "124/124 card Markdown files byte-identical to upstream"
+    },
+    {
+      "id": "upstream.artifacts",
+      "ok": true,
+      "detail": "3/3 upstream artifacts match (LICENSE, ATTRIBUTION, gallery index)"
+    }
+  ],
+  "errors": [],
+  "ok": true,
+  "fresh_reconciliation_counts": {
+    "cards": 124,
+    "categories": 10,
+    "styles": 150,
+    "sample_refs": 150,
+    "reference_paths": 151,
+    "reference_files": 151,
+    "artifacts": 3
+  }
+}
