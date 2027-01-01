@@ -66,10 +66,10 @@ function makeFixture() {
   writeArchive(archiveRoot, 'plugins/fixture-plugin/lib/index.js', 'export const fixture = true;\n');
   fs.writeFileSync(path.join(archiveRoot, 'catalog.json'), JSON.stringify({
     skills: [{
-      id: 'fixture-skill', name: 'Fixture Skill', description: 'Fixture skill used by tests.', source: 'fixture', source_url: 'https://example.test/fixture-skill', archive_dir: 'corps-archive/skills/fixture-skill',
+      id: 'fixture-skill', name: 'Fixture Skill', description: 'Fixture skill used by tests.', source: 'fixture', source_url: 'https://example.test/fixture-skill', archive_dir: 'archive/skills/fixture-skill',
     }],
     plugins: [{
-      id: 'fixture-plugin', package_name: 'fixture-dsh-plugin', name: 'Fixture Plugin', title: 'Fixture DSH Plugin', version: '1.2.3', description: 'Fixture plugin used by tests.', archive_dir: 'corps-archive/plugins/fixture-plugin', has_cordis_patch: true,
+      id: 'fixture-plugin', package_name: 'fixture-dsh-plugin', name: 'Fixture Plugin', title: 'Fixture DSH Plugin', version: '1.2.3', description: 'Fixture plugin used by tests.', archive_dir: 'archive/plugins/fixture-plugin', has_cordis_patch: true,
     }],
   }, null, 2));
   return { tmp, dshHome, profileDir, archiveRoot, workOrdersDir, packagePath, patchPath, credentialsPath };
@@ -764,8 +764,7 @@ test('profile snapshot exports non-secret config to Git archive and refuses susp
     let state = await portal.getState();
     assert.equal(state.snapshot.exists, false, 'fresh repo has no profile snapshot yet');
 
-    const syntheticOldRoot = 'E:/' + '\u6570\u5b57\u519b\u56e2' + '/ArmyWan/org/knowledge/test.md';
-    fs.appendFileSync(fixture.patchPath, "\n# local tooling lives under C:\\Users\\Alice\\AppData\\Local\\Tools\n# knowledge " + syntheticOldRoot + "\n");
+    fs.appendFileSync(fixture.patchPath, "\n# local tooling lives under C:\\Users\\Alice\\AppData\\Local\\Tools\n");
     const exported = await portal.write('POST', '/api/dsh/profile-snapshot');
     assert.equal(exported.status, 200);
     const result = exported.json().result;
@@ -778,8 +777,7 @@ test('profile snapshot exports non-secret config to Git archive and refuses susp
     assert.ok(!/C:[\\/]+Users[\\/]+Alice/i.test(manifestText), 'manifest must not persist a local username path');
     assert.ok(snapshotPatch.includes('<USER_HOME>'), 'personal home path should be replaced with a placeholder');
     assert.ok(!/C:[\\/]+Users[\\/]+Alice/i.test(snapshotPatch), 'snapshot config must not persist a local username path');
-    assert.ok(snapshotPatch.includes('<CORPS_HOME>/org/knowledge/test.md'), 'old development root should be replaced with a placeholder');
-    assert.equal(snapshotPatch.toLowerCase().includes(syntheticOldRoot.toLowerCase()), false, 'snapshot config must not persist the old development root');
+    assert.ok(snapshotPatch.includes('local tooling lives under <USER_HOME>'), 'home path should be replaced with a placeholder while other text stays intact');
     const refsText = fs.readFileSync(path.join(snapshotDir, 'credentials.refs.txt'), 'utf8');
     assert.ok(refsText.includes('EXISTING_API_KEY') && refsText.includes('OTHER_KEY'));
     assert.equal(refsText.includes(INITIAL_SECRET), false, 'secret value must never reach the snapshot');

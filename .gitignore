@@ -1,6 +1,5 @@
 node_modules/
 backups/
-upgrade-reports/
 evidence/
 # Delivery archives stay local; only the reviewed final report/manifest/checksum
 # are tracked so a clean clone can evaluate the final contract.
@@ -14,7 +13,6 @@ deliverables/*
 !deliverables/SHA256SUMS.txt
 var/
 *.sqlite*
-.worktrees/
 coverage/
 # codebase-memory-mcp graph indexes are local build artifacts, never source.
 .codebase-memory/

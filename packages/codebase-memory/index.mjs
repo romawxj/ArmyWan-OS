@@ -27,7 +27,7 @@ export const CODEBASE_MEMORY_TOOLS = Object.freeze([
 ]);
 
 const FALLBACK_SKIP_DIRS = new Set([
-  '.git', 'node_modules', 'evidence', 'backups', 'upgrade-reports', 'var',
+  '.git', 'node_modules', 'evidence', 'backups', 'var',
   'coverage', '.worktrees', '.codebase-memory', 'work-orders', 'deliverables',
 ]);
 const BINARY_SUFFIXES = new Set([

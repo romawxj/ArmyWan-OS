@@ -116,8 +116,8 @@ export class DeliverablesError extends Error {
  * with in-flight case worktrees; the ledger is authoritative for status, never guessed.
  */
 export function createDeliverables({ root, orgRoot = undefined, worktreesRoot = undefined, now = () => new Date() } = {}) {
-  const resolvedOrgRoot = orgRoot || process.env.ARMYWAN_CORPS_ORG_ROOT || path.resolve(root, '..', '数字军团', 'ArmyWan');
-  const resolvedWorktreesRoot = worktreesRoot || process.env.ARMYWAN_WORKTREES_ROOT || path.resolve(root, '..', 'dsh-workspace', 'worktrees');
+  const resolvedOrgRoot = orgRoot || process.env.ARMYWAN_CORPS_ORG_ROOT || '';
+  const resolvedWorktreesRoot = worktreesRoot || process.env.ARMYWAN_WORKTREES_ROOT || '';
   const tokens = new Map();
 
   function addDirectory(caseRec, dir, scope) {
@@ -150,12 +150,12 @@ export function createDeliverables({ root, orgRoot = undefined, worktreesRoot = 
   function getState() {
     tokens.clear();
     const warnings = [];
-    const orgExists = Boolean(safeRealDir(resolvedOrgRoot));
-    const worktreesExists = Boolean(safeRealDir(resolvedWorktreesRoot));
-    if (!orgExists) warnings.push(`找不到军团组织仓库：${resolvedOrgRoot}。可设置 ARMYWAN_CORPS_ORG_ROOT 指向它。`);
-    if (!worktreesExists) warnings.push(`找不到工作树目录：${resolvedWorktreesRoot}。未验收草稿可能无法展示；可设置 ARMYWAN_WORKTREES_ROOT。`);
+    const orgExists = Boolean(resolvedOrgRoot) && Boolean(safeRealDir(resolvedOrgRoot));
+    const worktreesExists = Boolean(resolvedWorktreesRoot) && Boolean(safeRealDir(resolvedWorktreesRoot));
+    if (!orgExists) warnings.push(resolvedOrgRoot ? `找不到军团组织仓库：${resolvedOrgRoot}。可设置 ARMYWAN_CORPS_ORG_ROOT 指向它。` : '未配置军团组织仓库。可设置 ARMYWAN_CORPS_ORG_ROOT 指向它。');
+    if (!worktreesExists) warnings.push(resolvedWorktreesRoot ? `找不到工作树目录：${resolvedWorktreesRoot}。未验收草稿可能无法展示；可设置 ARMYWAN_WORKTREES_ROOT。` : '未配置工作树目录。未验收草稿可能无法展示；可设置 ARMYWAN_WORKTREES_ROOT。');
 
-    const ledgerFile = path.join(resolvedOrgRoot, 'org', 'knowledge', '05-台账.md');
+    const ledgerFile = resolvedOrgRoot ? path.join(resolvedOrgRoot, 'org', 'knowledge', '05-台账.md') : '';
     const rows = orgExists ? parseLedger(ledgerFile) : [];
     if (orgExists && !rows.length) warnings.push('台账里暂未找到 RQ 记录。');
     const byId = new Map();

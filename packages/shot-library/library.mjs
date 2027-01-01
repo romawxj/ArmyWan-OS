@@ -70,7 +70,7 @@ export const EXPECTED_COUNTS = Object.freeze({
 
 export function defaultUpstreamRoot() {
   if (process.env.ARMYWAN_SHOTCRAFT_UPSTREAM) return process.env.ARMYWAN_SHOTCRAFT_UPSTREAM;
-  return path.resolve(REPO_ROOT, '..', '.scratch', 'upstream', 'video-shotcraft');
+  return path.resolve(REPO_ROOT, 'var', 'upstream', 'video-shotcraft');
 }
 
 export function readJson(file) {

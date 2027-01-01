@@ -1,5 +1,5 @@
 # RQ-302 · 只读调研渠道策略
-# 渠道名 / actions / 分级 取自本机 Agent-Reach clone（commit 6b0b283ef90c6078ba1e49d84bfd8b1b24b05722，
+# 渠道名 / actions / 分级 取自 Agent-Reach 公开源码（commit 6b0b283ef90c6078ba1e49d84bfd8b1b24b05722，
 # agent_reach/channels/*.py 的注册表）。本文件是"是否允许调用"的策略真源；packages/research 运行时
 # 只按这里列出的只读动作放行，任何写动作在进入适配器之前就被拒绝（fail-closed）。
 schema: armywan.research-channels.v1
@@ -7,7 +7,6 @@ schema: armywan.research-channels.v1
 upstream:
   repo: https://github.com/Panniantong/Agent-Reach
   commit: 6b0b283ef90c6078ba1e49d84bfd8b1b24b05722
-  clone: .scratch/upstream/Agent-Reach
   borrowed:
     - channel/action 注册表（14 渠道）
     - 只读定位："只搜索和读取，不发帖、不评论、不点赞、不私信"

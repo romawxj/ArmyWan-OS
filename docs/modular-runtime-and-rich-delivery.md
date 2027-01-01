@@ -30,7 +30,7 @@
 - `packages/recovery`：分支基线门、旧路径映射/残留门、SQLite 备份恢复、安全文件操作和迁移工具。
 - `packages/connectors`：云盘适配器接口；默认禁用。
 
-原有 `core/`、`governance/`、`integrations/`、`tools/` 不与新结构抢写权限，分支基线门阻止基于落后 main 的修改。没有删除旧目录、旧仓、旧 profile 或历史交付。
+原有 `core/`、`governance/`、`integrations/`、`tools/` 不与新结构抢写权限，分支基线门阻止基于落后 main 的修改。旧军团目录、旧仓与旧 profile 已于 2027-01-01 另行清理，本仓不保留外部旧依赖；历史交付仍保留在本仓 Git 历史与 deliverables/ 中。
 
 ## 3. 事务状态与受控任务图
 

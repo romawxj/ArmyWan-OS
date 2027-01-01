@@ -506,7 +506,7 @@ export function evaluateFinalRequirements(docs = readControlDocs()) {
     if (flags[key] !== false) invariantErrors.push(`${key} must remain false`);
   }
   required(c.contract_version === 2 && c.version === 2, 'settings contract must be v2');
-  required(c.environment_roles?.map((e) => e.id).sort().join(',') === 'archive,legacy-production,production,staging', 'four environment roles are required');
+  required(c.environment_roles?.map((e) => e.id).sort().join(',') === 'archive,production,staging', 'three environment roles are required');
   required(c.environment_roles?.find((e) => e.id === 'production')?.accepts_new_business === false, 'production must not accept business before founder release');
   required(c.publication_policy?.real_publication_is_not_enabled_by_this_repository === true, 'publication must be disabled by this repository');
 

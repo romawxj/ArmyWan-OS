@@ -1,5 +1,0 @@
-interface:
-  display_name: "库存供应链预警｜郭亿易"
-  short_description: "库存供应链预警：将输入整理为可复核、可执行、可追踪的电商业务结果"
-  default_prompt: "Use $inventory-supply-chain-alert-guoyiyi-ecom to turn my business data into 缺货滞销预警、风险分级和处置清单."
-  brand_color: "#16A34A"

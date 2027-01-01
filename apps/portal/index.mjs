@@ -174,7 +174,7 @@ export function createPortalServer({
   runtime = null,
   repository = null,
   dshHome = undefined,
-  dshArchiveRoot = path.join(root, 'corps-archive'),
+  dshArchiveRoot = path.join(root, 'archive'),
   dshInstallDir = undefined,
   deliverablesReader = undefined,
   creativeDraftsDir = process.env.ARMYWAN_CREATIVE_DRAFT_DIR || path.join(root, 'var', 'creative-drafts'),

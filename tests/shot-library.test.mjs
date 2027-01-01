@@ -14,7 +14,7 @@ import { runCli, verifyLibrary } from '../packages/shot-library/cli.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const LIB_DIR = join(ROOT, 'skills', 'pipelines', 'shot-library');
-const UPSTREAM = process.env.SHOTCRAFT_UPSTREAM || 'E:/dsh-workspace/.scratch/upstream/video-shotcraft';
+const UPSTREAM = process.env.SHOTCRAFT_UPSTREAM || join(ROOT, 'var', 'upstream', 'video-shotcraft');
 const library = loadLibrary({ root: LIB_DIR });
 const byName = new Map(library.cards.map((c) => [c.name, c]));
 

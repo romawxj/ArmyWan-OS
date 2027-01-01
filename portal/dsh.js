@@ -702,7 +702,7 @@
     const snapshotChanged = snapshot?.exists ? (snapshot.changed.length + snapshot.added.length + snapshot.removed.length) : 0;
     let snapshotHtml;
     if (!snapshot || !snapshot.exists) {
-      snapshotHtml = `<p><strong>本机 profile 配置尚未导出到 Git</strong>：cordis.patch.yml、package.json 等目前只在这台电脑上。点“导出 profile 配置快照”会写入仓库 <code>corps-archive/profile-snapshot/</code>（不含任何密钥值），之后用 git 提交即完成备份。</p>`;
+      snapshotHtml = `<p><strong>本机 profile 配置尚未导出到 Git</strong>：cordis.patch.yml、package.json 等目前只在这台电脑上。点“导出 profile 配置快照”会写入仓库 <code>archive/profile-snapshot/</code>（不含任何密钥值），之后用 git 提交即完成备份。</p>`;
     } else if (snapshotChanged > 0) {
       snapshotHtml = `<p><strong>profile 配置与上次快照有 ${snapshotChanged} 处差异</strong>（${[...snapshot.changed, ...snapshot.added].slice(0, 4).map((name) => `<code>${esc(name)}</code>`).join('、')}${snapshotChanged > 4 ? ' 等' : ''}${snapshot.removed.length ? ` · 归档多余 ${snapshot.removed.length} 个` : ''}）。建议重新导出并提交，避免换机时丢配置。</p>`;
     } else {
@@ -900,7 +900,7 @@
       try {
         const data = await api('POST', '/api/dsh/profile-snapshot');
         const result = data.result || {};
-        toast(`profile 配置快照已写入 corps-archive/profile-snapshot/（${(result.written || []).length} 个文件，凭据仅名单 ${result.refCount ?? 0} 条）。记得 git commit。`);
+        toast(`profile 配置快照已写入 archive/profile-snapshot/（${(result.written || []).length} 个文件，凭据仅名单 ${result.refCount ?? 0} 条）。记得 git commit。`);
       } catch (error) {
         toast(error.message, { bad: true });
       } finally {

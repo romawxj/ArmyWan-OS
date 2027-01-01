@@ -19,11 +19,6 @@ runtime_state:
   evaluated_at: "2026-12-30"
 
 environment_roles:
-  - id: legacy-production
-    purpose: "frozen old DSH, old ArmyWan and old profile for rollback and history"
-    write_policy: read_only_after_freeze
-    accepts_new_business: false
-    actual_state: NOT_FROZEN_BY_THIS_CHANGE
   - id: staging
     purpose: "isolated candidate DSH, ArmyWan staging, harmless tests and internal exercises"
     write_policy: controlled_write

@@ -56,7 +56,7 @@ DSH 页不直接把 `~/.dsh/.credentials.yaml` 原样发给浏览器：它只展
 - **默认模型** → 同文件 `agent-default-model` 行；只能选择已存在 Provider 的已登记模型。写回前保存 `patch` 自动备份。模型路由和 MCP/Provider 改动通常需要在 DSH 重新加载后生效。
 - **MCP 服务器** → 页面读取 profile bundle 提供和用户 overlay 的配置；内置/插件提供的服务器只可开关（写入 disabled overlay）或恢复，不能在此改命令。自定义 MCP 可新增/编辑/删除，使用 `custom-mcp-*` 行；状态只返回环境变量的**键名**，不回显值。编辑时环境变量输入留空会保留旧值，填写则替换。写入前备份 `cordis.patch.yml`。这属于改 DSH profile 配置，不是在 ArmyWan 里另造一套 MCP 管理器。
 - **插件** → `~/.dsh/skills` 与 profile `package.json`/`node_modules` 的包登记状态会被列出；归档插件仅在本机未登记、无残留且归档文件不含 `<CORPS_HOME>` 占位符时一键安装到 profile 的 `node_modules`，并按归档中是否存在 `cordis.patch.yml` 决定是否追加 bundle。含占位符的快照在页面会标为不可一键安装，直接调用安装 API 也会返回 409 并保持 profile 不变。安装前自动备份 `package.json`；不覆盖 live 版本，不卸载/禁用插件（仍去 DSH 官方插件页）。安装结果是“已安装到文件”，需重启 DSH 后加载；归档外的 npm 依赖不由本页代为联网安装。
-- **Skill** → 列出 DSH 安装包内置、已启用插件的运行时静态登记（如 `dshmarket` 注册的安装卡片）、插件附带、本机 `~/.dsh/skills`、Agents/Codex 外部目录与 Git 归档。内置/运行时项只读，不改写成可安装归档项；归档安装只把 `corps-archive/skills/<id>` 复制到 `~/.dsh/skills/<id>`。若目标已存在且内容一致则幂等成功；若已存在但内容不同返回 409，**不覆盖本机改动**。新技能通常在新会话或重启 DSH 后出现。运行时登记是基于已启用插件源码的只读静态识别，不执行插件代码；安装包或插件后来移除了某个 Skill，页面会以新的探测结果为准。
+- **Skill** → 列出 DSH 安装包内置、已启用插件的运行时静态登记（如 `dshmarket` 注册的安装卡片）、插件附带、本机 `~/.dsh/skills`、Agents/Codex 外部目录与 Git 归档。内置/运行时项只读，不改写成可安装归档项；归档安装只把 `archive/skills/<id>` 复制到 `~/.dsh/skills/<id>`。若目标已存在且内容一致则幂等成功；若已存在但内容不同返回 409，**不覆盖本机改动**。新技能通常在新会话或重启 DSH 后出现。运行时登记是基于已启用插件源码的只读静态识别，不执行插件代码；安装包或插件后来移除了某个 Skill，页面会以新的探测结果为准。
 - **图像与视频生成模型** → 单列本机生成插件（如 `dsh-qwen-image-generate`）当前端点支持的全部目录模型与视频端点映射，包括 `happywan` / `happywan-prime` / `happywan-prime-us` 这些当前视频端点模型，以及使用另一端点的 `wan3.0-video*`/`happyhorse-*` 模型；标明每个模型所属端点、是否匹配本机配置的视频端点，以及缺失的凭据引用。这里只读展示，不发生成请求，不证明账号配额/付费可用。插件源码、preset 与模型目录变更后刷新页面；后端进程是旧版本时需重启控制台。
 - **Agent 预设** → 读取 profile 的 `cordis.patch.yml` overlay 与当前用户 Agent 预设数据源，分类展示本机生效、用户覆盖/自定义和内置项，不把内置默认数当作已持久化的用户自定义项。
 
@@ -66,15 +66,15 @@ DSH 页不直接把 `~/.dsh/.credentials.yaml` 原样发给浏览器：它只展
 
 ## 4. 军团档案与一键安装
 
-`corps-archive/` 是随 Git 备份的军团本地档案，不依赖 `E:` 原目录或网络下载。索引 `corps-archive/catalog.json` 记录 59 个 Skill 与 3 个本地插件（约 5.9 MB、370 个文件）；README 说明来源、许可与安全边界。第三方 Skill 的来源与链接按原元数据保留，不假称全部为军团原创。
+`archive/` 是随 Git 备份的军团归档目录（2027-01-01 清理后重建，不依赖外部旧目录或网络下载）。索引 `archive/catalog.json` 当前登记 0 个 Skill、0 个本地插件（0 文件、0 字节）：旧军团档案已随清理移除，不再保留旧快照。README 说明目录约定与安全边界；之后由维护者放入并登记的条目才出现在归档中。
 
-- 59 个**归档** Skill 快照包含 `SKILL.md`、脚本、参考资料和图片；实时 Skills 总数还会加上 **DSH 安装包内置/运行时**、**插件附带**、**本机 Agents/全局目录** 与 **Codex 外部只读**项，互不重算。页面可按全部/已在本地/Git 归档/DSH 内置或运行时/插件附带/本机外部只读筛选并搜索，来源、状态与安装数都列出。例如 `happywan-director` 当前属于“Git 归档 · 可安装”，而 `computer-use`、`dsh-doc`、`office` 等属于“DSH 内置/运行时 · 可用”。
-- 本地插件为 `dsh-blender-mcp`、`dsh-digital-corps`、`dsh-qwen-image-generate`；源码、测试、许可证和 package.json 一并入仓。页面分别列出本机已登记插件（内置/第三方）、本机可用 Skill（插件附带/外部目录）和归档差异；未收入归档的上游 npm 插件只标明来源，不声称已 Git 备份。
-- 归档不含 `.git`、`node_modules`、`.env`、Cookie、账号或真实密钥；构建与使用不会启动外部网络下载或把本机原始目录写进清单。源文件中遗留的本机旧根路径已统一脱敏为 `<CORPS_HOME>` 占位符；其中 `dsh-digital-corps` 有 12 个文件含占位符（含生成好的 `cordis.patch.yml`/`presets.js`），仅设置 `DSH_CORPS_HOME` 不会替换这些字面量，所以不会被列为可一键安装。归档也**不包含**开发根目录的 `org/` 知识库、提示词、运行数据或依赖安装结果。归档可能来自比本机已装版本更新的开发源，页面只对照差异，不用 live 反向覆盖。临时导入清单 `.archive-import.json` 由 `.gitignore` 忽略。
+- 当前没有**归档** Skill 快照（0 个）；实时 Skills 总数来自 **DSH 安装包内置/运行时**、**插件附带**、**本机 Agents/全局目录** 与 **Codex 外部只读**项，互不重算。页面可按全部/已在本地/Git 归档/DSH 内置或运行时/插件附带/本机外部只读筛选并搜索，来源、状态与安装数都列出。
+- 本机当前已启用插件为 `dsh-qwen-image-generate` 与 `dsh-blender-mcp`，其源码位于 desktop profile 的本地 `local-plugins/` 目录（不再依赖旧军团仓库）；旧 `dsh-digital-corps` 插件与三个归档插件快照已随清理移除。页面列出本机已登记插件（内置/第三方）、本机可用 Skill（插件附带/外部目录）与归档差异；归档外的插件只标明来源，不声称已 Git 备份。
+- 当前 `archive/` 为空：不含旧 `dsh-digital-corps` 等任何旧插件快照，也不含占位符文件。后续归档不得包含 `.git`、`node_modules`、`.env`、Cookie、账号、真实密钥、本机原始目录或运行数据；临时导入清单 `.archive-import.json` 由 `.gitignore` 忽略。归档也**不包含** `org/` 知识库、提示词、运行数据或依赖安装结果。页面只对照归档与本机差异，不用 live 反向覆盖。
 
 ## 4.1 交付物索引
 
-`GET /api/deliverables` 是只读聚合，默认读取 `../数字军团/ArmyWan/org/knowledge/05-台账.md` 与 `../数字军团/ArmyWan/org/deliverables/`，并合并 `../dsh-workspace/worktrees/<RQ编号>/org/deliverables/` 中尚未验收的工作树文件。可用环境变量 `ARMYWAN_CORPS_ORG_ROOT` 与 `ARMYWAN_WORKTREES_ROOT` 指向别处的组织仓库与工作树目录；默认路径不存在时接口仍返回可用页面并给出告警，不会猜测或编造交付物。
+`GET /api/deliverables` 是只读聚合，默认不读取任何外部目录。需显式设置 `ARMYWAN_CORPS_ORG_ROOT` 指向含 `org/knowledge/05-台账.md` 与 `org/deliverables/` 的组织仓库，并设置 `ARMYWAN_WORKTREES_ROOT` 指向待验收工作树目录（`<RQ编号>/org/deliverables/`）；未配置时接口仍返回可用页面并给出告警与空索引，不会猜测、回退旧路径或编造交付物。
 
 - 状态严格取自台账第 10/11 列：已完成且独立复核通过为“已验收通过”；复核含“不通过”为“复核未通过 · 待返工”；台账“进行中/待验收/待批准”为进行中；其他保持“未识别”。没有对应交付目录的历史台账行单独显示数量，不混入任务卡片。
 - 每个任务展示唯一负责人（如 `顾言 / DC-04`）、交付路径、状态、最后修改时间、来源（主仓或工作树）和文件明细。只有工作树草稿、且台账未通过的草稿会标注“尚未验收”，防止把 v01/v02 草稿误当最终交付。
@@ -103,7 +103,7 @@ node --test tests/dsh-settings-portal.test.mjs
 
 ### 6.1 通用顺序
 
-1. **记版本、先备份。** 记下页面顶部检测到的版本；退出 DSH 后，把旧 profile 与工作区数据备份到受控的本机位置，并准备旧安装包用于回退。备份不要进 Git，也不要发到对话里。
+1. **记版本、先备份。** 记下页面顶部检测到的版本；退出 DSH 后，把当前 profile 与工作区数据备份到受控的本机位置，并保留升级前的安装包用于回退。备份不要进 Git，也不要发到对话里。
 2. **读官方的发行/迁移说明与本仓兼容性登记。** 确认你所在渠道的更新时间、Node 要求、旧插件与 profile 的兼容性。破坏性变更在开发者预览阶段会出现；不要只因为版本号更大就直接替换。
 3. **只在隔离环境试候选。** 把候选安装包或 npm 预览版本放到新的隔离 `DSH_HOME` / 非 `desktop` profile 中验证，复跑仓库的适配探针、测试与最终检查。不要改动或指向唯一的 desktop/live profile，也不要手工改安装目录里的 `app.asar`。
 4. **按你的安装渠道更新。** 见下面“两条渠道”。
@@ -115,11 +115,11 @@ node --test tests/dsh-settings-portal.test.mjs
    node tools/check-final-requirements.mjs
    ```
 
-   这些命令验证 ArmyWan 的策略、登记、手工内容链、运行时与本机控制台，不会自动证明新 DSH 的所有工具都已验证，也不会把 `production_dispatch_allowed`、`live_profile_switch_allowed` 等发布旗标改为 `true`。若升级后手工发布链或本页的 DSH 配置接口不可用，先停下并用旧安装包与旧 profile 回退；不要强行写不兼容版本的 profile。
+   这些命令验证 ArmyWan 的策略、登记、手工内容链、运行时与本机控制台，不会自动证明新 DSH 的所有工具都已验证，也不会把 `production_dispatch_allowed`、`live_profile_switch_allowed` 等发布旗标改为 `true`。若升级后手工发布链或本页的 DSH 配置接口不可用，先停下并用升级前备份的安装包与 profile 回退；不要强行写不兼容版本的 profile。
 
 ### 6.2 两条渠道
 
-- **桌面端**：从 [DeepSeek Harness 官网](https://deepseek.com/harness/) 或 [官方文档](https://deepseek-harness.github.io/deepseek-harness/) 获取当前桌面端发布说明与安装包；退出正在运行的 DSH 后，按官方步骤安装新版到原位置，保留旧安装包。桌面端 profile 名称由应用保留，普通 npm CLI 不应管理它。
+- **桌面端**：从 [DeepSeek Harness 官网](https://deepseek.com/harness/) 或 [官方文档](https://deepseek-harness.github.io/deepseek-harness/) 获取当前桌面端发布说明与安装包；退出正在运行的 DSH 后，按官方步骤安装新版到原位置，并保留升级前的安装包。桌面端 profile 名称由应用保留，普通 npm CLI 不应管理它。
 - **npm / npx 预览渠道**：官方 README 的启动方式是 `npx @deepseek-ai/dsh web`；需要明确使用最新版时可运行 `npx @deepseek-ai/dsh@latest web`。要复现某次验证，请固定 `@版本号`，不要把 `latest` 的结果当成已验证版本。升级后先用隔离 profile 验证，再另行决定是否切换。
 
 官方资源：[官网（桌面端下载）](https://deepseek.com/harness/) · [官方文档](https://deepseek-harness.github.io/deepseek-harness/) · [GitHub 仓库](https://github.com/deepseek-ai/deepseek-harness) · [README（启动说明）](https://github.com/deepseek-ai/deepseek-harness/blob/master/README.zh.md)

@@ -1,6 +1,0 @@
-{
-  "meta": {
-    "title": "Blender MCP",
-    "description": "Connects DeepSeek Harness to the official Blender Lab MCP add-on at 127.0.0.1:9876 through the upstream blender-mcp server. Adds mcp__blender__* tools for running Python in the open Blender scene, inspecting blend files and objects, searching bundled Blender API and manual docs, taking screenshots, navigating the UI, and rendering. Requires Blender 5.1+ with the Blender Lab MCP add-on enabled and its TCP server running on port 9876, plus the blender-mcp command on PATH. Tool calls fail while Blender is closed or the add-on server is stopped. Edit BLENDER_MCP_HOST or BLENDER_MCP_PORT in the bundle patch to use another endpoint. Disable this plugin to remove the connection."
-  }
-}

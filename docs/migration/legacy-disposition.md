@@ -1,56 +1,39 @@
-# 旧资产处置契约（ArmyWan staging）
+# 旧资产处置记录（ArmyWan staging）
 
-状态日期：2026-12-30（Asia/Shanghai）。本文是**处置契约和当前观察**，不是“旧资产已经封存”的证明。`integrations/dsh-settings/settings-contract.yaml` 的 `legacy-production.actual_state` 仍为 `NOT_FROZEN_BY_THIS_CHANGE`。
+状态日期：2027-01-01（Asia/Shanghai）。根据创始人当日明确指令，ArmyWan OS（新军团）只保留本仓库及其独立隔离 profile；旧军团历史遗留已从本机清理，不再作为本仓的运行、回滚或取证依赖。
 
-## 1. 四类环境、一个事实源
+## 1. 三环境、一个事实源
 
-| 环境 | 用途 | 允许写入 | 本轮实际状态 |
+| 环境 | 用途 | 允许写入 | 实际状态 |
 |---|---|---|---|
-| `legacy-production` | 旧 DSH、旧 ArmyWan、旧 profile，供回滚与历史核查 | 仅冻结后只读；不再接收新业务 | `NOT_FROZEN_BY_THIS_CHANGE` |
 | `staging` | 隔离候选 DSH、ArmyWan staging、无害测试与内部演练 | 受控写入 | `ACTIVE_ISOLATED` |
 | `production` | 只有创始人签署正式放行卡后才承接真实业务 | `founder_release_only` | `NOT_ENABLED`，`accepts_new_business=false` |
-| `archive` | Git bundle、加密 profile 备份、审计证据、交付物与迁移报告 | 受控追加，不就地覆盖 | `PRESENT` |
+| `archive` | 本仓 Git 归档、脱敏 profile 快照、审计与交付证据 | 受控追加，不就地覆盖 | `PRESENT`（`archive/`，当前为空） |
 
-每个真实任务必须携带 `environment_id`、`case_id`、`actor_id`、`commit_sha`、`profile_id`、`settings_fingerprint`。同一 `case_id` 只允许一个活动执行环境；切换必须保留旧环境的审批回执与任务状态，不允许两个环境双跑。仓库里没有任何已签发切换令。
+每个真实任务必须携带 `environment_id`、`case_id`、`actor_id`、`commit_sha`、`profile_id`、`settings_fingerprint`。同一 `case_id` 只允许一个活动执行环境，不允许两个环境双跑。仓库里没有任何已签发切换令。
 
-## 2. 保留旧 Git，不删除历史
+## 2. 已清理内容（2027-01-01）
 
-隔离新仓为审查对象；不删除旧仓、不删历史分支，也不把 staging 验收写成生产迁移。获得创始人授权后，按以下顺序冻结：
+- 旧 ArmyWan 仓库（原 E: 盘旧军团目录，含其 `.worktrees` 与根工作树）；
+- 旧工作区中的旧工作树、临时上游/探针缓存、旧归档与旧工具残留；其中 RQ-305 镜头库的上游只读参照 `video-shotcraft` 已迁入本仓 Git 忽略目录 `var/upstream/video-shotcraft`；
+- 旧 DSH profile（`gate-verify-20261223`、`verify-corps`）与旧军团 `dsh-digital-corps` 插件（含 junction 与 profile 内本地副本、presets 与 MCP 条目）；
+- 本仓内的旧 `corps-archive/` 快照与 `upgrade-reports/`（仅在本仓 Git 历史中可见，不再是活动文件）。
 
-1. 在旧仓记录最终提交、`git status --porcelain` 空结果、子模块/大文件清单和环境版本。
-2. 打 `legacy-final-before-migration-20261230` tag（若同日重试，使用新的时间戳名称，不移动旧 tag），创建包含全引用的 `git bundle`，并测试 `git bundle verify` 与全新目录可恢复。
-3. 在旧仓根放置只读说明：已冻结、活动事实源位置、回滚恢复命令、禁止新业务和搬移目录提示。
-4. 旧 GitHub 仓库不删除。为它保留 archive 状态/历史迁移说明，指向新仓；敏感历史先撤销/轮换并在双备份后由创始人批准清理。清理历史不等于删旧仓。
-5. 新 GitHub 仓库实际配置保护后才可称为新事实源；本仓库内的工作流文件不证明远端保护生效。
+本仓 Git 历史不重写；历史提交与 `deliverables/` 中的旧路径、旧环境描述仅作为当时事实，不再代表当前环境。桌面 `desktop` profile 只保留 `dsh-qwen-image-generate` 与 `dsh-blender-mcp` 两个本地源码插件，不再加载任何旧军团插件、preset 或 MCP 条目。
 
-**当前观察：** 本轮未执行旧 Git 冻结、tag、bundle 或旧 GitHub 归档操作；这些动作需要单独授权和可复核证据。
+## 3. 回滚与恢复
 
-## 3. 保留旧本地目录与旧 profile，不删除用户资产
+- 回滚对象是本仓 Git 提交与本机隔离 profile 的脱敏快照（`archive/profile-snapshot/`）；不再存在可切回的旧军团环境。
+- 旧仓删除前已生成临时备份用于删除前核对；删除后不以备份重新引入旧目录，如未来需要旧源码仅从本仓 Git 历史查看。
+- 本仓的 `verify` 硬门会阻止旧根路径、秘密、超大文件与旧临时残留重新进入候选文件集。
 
-1. 冻结前确认旧进程停止、无写入者，记录 `git rev-parse HEAD`、remote、status、Node/DSH 版本、profile 路径、环境变量覆盖、workspace 路径。
-2. 对旧本地目录生成逐文件清单（路径、字节、SHA-256、修改时间）和顶层 `LEGACY-READONLY`/清单指引。只读受限在实际文件权限上声明并验证，不能只因写了 `NOTES` 就宣称生效。
-3. 旧 profile 在停写后快照到 archive，加密后校验可还原性；若日志在活动期间变化，如实标成“活动期间快照”，不得宣称静止一致。新 DSH 使用新的 `DSH_HOME`/隔离 profile 路径，绝不原地升级或写入旧 profile。
-4. 切换前复查：旧 profile 路径、环境变量、remote、Skill、MCP 配置、workspace 和交付证据不得成为活动系统的隐式引用；旧密钥不被新 staging 读取或复制。
-5. 旧仓/旧目录最终哈希与迁移前后清单进入归档。回退时只切回旧环境，不在两个环境写入同一 case。
-
-## 4. 临时缓存与证据/备份分开
-
-| 类别 | 例子 | 保留与清理 |
-|---|---|---|
-| 可重建临时缓存 | 编译缓存、临时解包目录、已归档的临时输出 | 仅在不含证据、且可从锁定依赖重建时清理；记清理清单 |
-| DSH 运行时／候选包 | DSH bundle、Electron、rc2、批准的 MCP 依赖 | 至少完成三个内部任务、全新目录恢复与回滚演练前保留 |
-| 任务状态与证据 | 状态机、审批/回执、审计链、交付报告、manifest、bundle、加密备份、profile 快照、迁移报告 | 0–7 天全留；7–30 天只清已核验可重建缓存；30–90 天保留关键证据；90 天后由创始人决定。正式业务证据按法律、平台与合同要求长期保存，不得用“缓存清理”误删 |
-
-本轮未删除任何旧仓、旧 profile、备份或关键证据。任何删除都必须另行匹配已批准范围、清单和恢复能力。
-
-## 5. 退出硬门
+## 4. 退出硬门（保持）
 
 在以下全部有证据前，`migration_ready` 保持 `false`：
 
-- 旧 Git、旧目录与旧 profile 的冻结事实、校验和、独立备份恢复测试；
-- 四环境隔离和 case 单活实测；
+- 本仓独立 staging 的恢复演练与 case 单活实测；
 - 新 GitHub 保护、必需检查、Secret Scanning/Push Protection 等实际启用证据；
 - 候选 DSH 的真实兼容加载、真实 LLM 工具循环、Electron host、新目录恢复与运行中回滚证据；
 - 创始人签署的迁移决定与放行卡。
 
-仓库内 `integrations/stage-control/control-plane.mjs` 只验证声明和纯控制面，不会删除、冻结或切换任何资产。
+仓库内 `integrations/stage-control/control-plane.mjs` 只验证声明与纯控制面，不会删除、冻结或切换任何资产。

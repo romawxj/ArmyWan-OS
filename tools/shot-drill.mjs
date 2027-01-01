@@ -28,7 +28,7 @@ const SELF = fileURLToPath(import.meta.url);
 export const REPO_ROOT = resolve(dirname(SELF), '..');
 export const DEFAULT_OUT = join(REPO_ROOT, 'evidence', 'v3', 'rq-305');
 export const DEFAULT_LIBRARY_DIR = join(REPO_ROOT, 'skills', 'pipelines', 'shot-library');
-export const DEFAULT_UPSTREAM = 'E:/dsh-workspace/.scratch/upstream/video-shotcraft';
+export const DEFAULT_UPSTREAM = join(REPO_ROOT, 'var', 'upstream', 'video-shotcraft');
 export const DEFAULT_IDEA = '给一款 AI 会议纪要硬件做 30 秒发布片';
 
 function writeJson(dir, name, value) {

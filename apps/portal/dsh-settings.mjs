@@ -44,7 +44,7 @@ export class DshSettingsError extends Error {
 
 export function createDshSettings(options = {}) {
   const dshHome = path.resolve(options.dshHome ?? process.env.DSH_HOME ?? path.join(os.homedir(), '.dsh'));
-  const archiveRoot = path.resolve(options.archiveRoot ?? path.join(REPO_ROOT, 'corps-archive'));
+  const archiveRoot = path.resolve(options.archiveRoot ?? path.join(REPO_ROOT, 'archive'));
   const profileDir = path.join(dshHome, 'profiles', 'desktop');
   const patchPath = path.join(profileDir, 'cordis.patch.yml');
   const packagePath = path.join(profileDir, 'package.json');
@@ -274,10 +274,10 @@ export function createDshSettings(options = {}) {
     return resolved;
   }
 
-  // catalog.json 的 archive_dir 以仓库相对路径 corps-archive/... 记录。
+  // catalog.json 的 archive_dir 以仓库相对路径 archive/... 记录。
   function catalogArchivePath(value) {
     const normalized = String(value || '').replace(/\\/g, '/').replace(/^\.\//, '');
-    return safeArchivePath(normalized.startsWith('corps-archive/') ? normalized.slice('corps-archive/'.length) : normalized);
+    return safeArchivePath(normalized.startsWith('archive/') ? normalized.slice('archive/'.length) : normalized);
   }
 
   /* ---------------- credentials ---------------- */
@@ -1189,7 +1189,7 @@ export function createDshSettings(options = {}) {
   }
 
   /* ---------------- profile snapshot (Git archive of local runtime state) ---------------- */
-  // 把本机 profile 的“非密钥配置”导出进仓库 corps-archive/profile-snapshot/：
+  // 把本机 profile 的“非密钥配置”导出进仓库 archive/profile-snapshot/：
   // cordis.patch.yml、package.json、pnpm-workspace.yaml、cordis.yml 与 .credentials.yaml 的
   // 引用名单。凭据值、账号授权记录、会话、日志、缓存、node_modules 一律不进 Git。
   const SNAPSHOT_DIR_NAME = 'profile-snapshot';
@@ -1200,7 +1200,7 @@ export function createDshSettings(options = {}) {
     return path.join(archiveRoot, SNAPSHOT_DIR_NAME);
   }
 
-  // 快照目录是 archiveRoot（默认仓库内 corps-archive/），但测试夹具会把它指到系统临时目录；
+  // 快照目录是 archiveRoot（默认仓库内 archive/），但测试夹具会把它指到系统临时目录；
   // 守卫只要求目标落在快照根内，防止名称越界写盘。
   function withinSnapshot(candidate) {
     const relative = path.relative(snapshotRoot(), candidate);
@@ -1230,9 +1230,7 @@ export function createDshSettings(options = {}) {
   // （盘符:/Users/<用户名> 的 Windows 用户目录），其余路径段保留供人工改用。
   function sanitizeSnapshotText(text) {
     return text
-      .replace(/[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s"'`]+/gi, '<USER_HOME>')
-      // 开发期根目录同样不进入 Git；保留其他路径段，恢复前需替换为真实仓库位置。
-      .replace(/[A-Za-z]:[\\/]+数字军团[\\/]+ArmyWan/gi, '<CORPS_HOME>');
+      .replace(/[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s"'`]+/gi, '<USER_HOME>');
   }
 
   function credentialRefNames() {
@@ -1329,7 +1327,7 @@ export function createDshSettings(options = {}) {
       missing: bundle.missing,
       refCount: bundle.refCount,
       previousChanged: before.changed.length + before.added.length + before.removed.length,
-      gitHint: '用 git add corps-archive/profile-snapshot && git commit 提交；门户不会自动改写 Git 历史。',
+      gitHint: '用 git add archive/profile-snapshot && git commit 提交；门户不会自动改写 Git 历史。',
     };
   }
 

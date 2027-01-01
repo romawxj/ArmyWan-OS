@@ -7,7 +7,7 @@
 
 > **想现在就开始做生意？可以先用“你本人手工发布”的模式。** 不需要先配账号、YAML 或 API Key，没有平台账号资料也能产出策划、文案、脚本和本地交付包；最后登录与点发布由你本人完成。直接看 **[老板开工指南](docs/operator/start-here.md)**，或用 `node tools/steward.mjs "你的业务需求"` 生成本地工作单。手工模式不会把系统自动发布/生产派发从 BLOCKED 改为放行。
 
-> **想先看看军团的家底和怎么开工？** 在仓库根目录运行 **`npm start`**（Windows PowerShell 若禁止运行 `npm.ps1`，用 `npm.cmd start`；也可以直接双击 `start-armywan.cmd`）即可打开根目录 [`index.html`](index.html) 的本地控制台：查看实时 DSH 模型/Provider/API Key 引用/MCP/全部 Skill 与插件，在军团档案中区分 DSH 安装包内置/运行时注册、插件附带、本机外部只读、Git 归档和不可移植快照；还可看到 HappyWan 等全部媒体模型目录、当前用户 Agent 预设，浏览 59 个归档 Skill 与 3 个本地开发插件源码快照并安装可用项；**交付物**页实时汇总每位责任人的已验收主仓交付与待验收/返工工作树草稿，可只读预览正文；同时支持快速保存沟通偏好与 Worker 池设置、查看能力与 DSH 升级指引。本地控制台的用法、安全边界和排障见 [控制台指南](docs/operator/portal-guide.md)。
+> **想先看看军团的家底和怎么开工？** 在仓库根目录运行 **`npm start`**（Windows PowerShell 若禁止运行 `npm.ps1`，用 `npm.cmd start`；也可以直接双击 `start-armywan.cmd`）即可打开根目录 [`index.html`](index.html) 的本地控制台：查看实时 DSH 模型/Provider/API Key 引用/MCP/全部 Skill 与插件，在军团档案中区分 DSH 安装包内置/运行时注册、插件附带、本机外部只读、Git 归档和不可移植快照；还可看到 HappyWan 等全部媒体模型目录、当前用户 Agent 预设，Git 归档位于 `archive/`（当前为空，不保留旧军团快照）；**交付物**页在显式配置组织仓库与工作树目录后汇总已验收主仓交付与待验收/返工工作树草稿，可只读预览正文；同时支持快速保存沟通偏好与 Worker 池设置、查看能力与 DSH 升级指引。本地控制台的用法、安全边界和排障见 [控制台指南](docs/operator/portal-guide.md)。
 
 ## 当前发布旗标
 
@@ -22,16 +22,15 @@
 
 实时取值由 [`integrations/dsh-settings/effective-settings-fingerprint.json`](integrations/dsh-settings/effective-settings-fingerprint.json)、[`integrations/dsh-settings/settings-contract.yaml`](integrations/dsh-settings/settings-contract.yaml) 和最终检查器给出；任何一篇说明文档都不能覆盖它们。
 
-## 四环境
+## 三环境
 
 | 环境 | 用途 | 写入边界 | 当前状态 |
 |---|---|---|---|
-| `legacy-production` | 保留旧 DSH、旧 ArmyWan、旧 profile，供回退与历史取证 | 冻结后只读；不能承接新业务 | 契约角色；本轮不修改 |
 | `staging` | 隔离候选 DSH、受控测试、内部演练与真实验证的第 1 站 | 受控写入 | **当前活动环境，仅隔离 staging** |
 | `production` | 唯一可承接真实业务的环境 | 只有创始人签署正式放行后才可启用 | 未启用 |
 | `archive` | Git bundle、加密 profile 备份、审计证据与交付归档 | 受控、只增不改 | 已存在 |
 
-任何案例任一时刻只能绑定一个活动环境。当前证据只证明 `staging` 的有限范围；不删除旧 Git、旧目录、旧 profile、备份或关键缓存，也不切换 live profile。
+任何案例任一时刻只能绑定一个活动环境。当前证据只证明 `staging` 的有限范围；旧军团资产已于 2027-01-01 清理，本仓不再声明 `legacy-production` 环境角色，也不把 live profile 切换到候选 DSH 内核。
 
 ## 多模型与 HappyWan
 
@@ -41,7 +40,7 @@ DSH 把模型、能力与执行权限分开管理：
 - **HappyWan 是独立视频模型登记**，不担任 `primary-planner` 或 `internal-test`。ArmyWan staging 的默认分辨率为 480P，登记允许未来显式选择 720P 或 1080P。
 - 隔离 staging 已用无客户数据的内部无害素材真实调用 HappyWan：文本生成视频与图片加文本生成视频均以 480P、5 秒成功返回。模型 ID、配置来源、输入/输出哈希与结果记录在验证材料中。**费用金额未从账单确认，720P/1080P 生产路径与账号配额未验收，不代表可对外使用。**
 
-详见 [`docs/happywan-staging-verification.md`](docs/happywan-staging-verification.md)、[`docs/dsh-real-text-model-verification.md`](docs/dsh-real-text-model-verification.md) 和 [`docs/dsh-adapter.md`](docs/dsh-adapter.md)。
+详见 [`docs/dsh-real-text-model-verification.md`](docs/dsh-real-text-model-verification.md) 和 [`docs/dsh-adapter.md`](docs/dsh-adapter.md)。
 
 ## 内容生产与多平台发布
 
@@ -99,11 +98,11 @@ node tools/check-v3-delivery.mjs
 
 **DSH 设置 / 军团档案是真实的本地配置入口。** 它从当前 DSH home 的 `desktop` profile 读取状态，并只展示脱敏凭据指纹、账号记录名与真实类型、Provider 路由（含默认模型、继承目录的协议提示）、MCP 服务器（含开关）、已安装/归档插件以及全部 Skill/来源；军团档案页直接展示这份实时清单，历史 staging 登记默认折叠审计。可在页面里：保存/删除 API Key 引用（表单提交后写入 DSH 的 `.credentials.yaml`，明文不回显、不进 `GET /api/dsh/state`、不入 Git）；新增/编辑/删除 Provider 路由（`api` 与 `baseURL` 可留空继承 pi-ai 目录，保存保留未展示的扩展字段）并选择默认模型；新增/编辑/删除自定义 MCP 与开关已有 MCP；安装归档 Skill 和路径完整的本地插件。含 `<CORPS_HOME>` 的插件不会被显示为可一键安装，服务端也会拒绝复制。路由、模型、MCP 与插件的配置文件修改前会在 profile 下自动备份；凭据写入是原子替换，不自动备份且不导出。模型/路由/MCP 和插件改动何时被运行中的 DSH 加载由 DSH 自身决定，插件安装结果会提示需要重启；本页不冒充 DSH 官方设置页以外的账号或付费授权入口——**平台 OAuth、账号授权、付款/充值不在这里办，也不会自动改发布、迁移或付费旗标**。
 
-**交付物页是只读的真实交付索引。** 默认读取 `../数字军团/ArmyWan/org/knowledge/05-台账.md` 及 `../数字军团/ArmyWan/org/deliverables/`（可用 `ARMYWAN_CORPS_ORG_ROOT` 覆盖），并合并 `../dsh-workspace/worktrees/<RQ编号>/` 中尚未验收的工作树成果（可用 `ARMYWAN_WORKTREES_ROOT` 覆盖）。每位责任人的状态严格取台账，不根据文件存在与否猜测；同一 RQ 的“已完成/通过”与“复核未通过·待返工”会区分，工作树有草稿但尚未通过时显著标为待验收/返工。每张卡列出交付路径、文件大小、修改时间与来源（主仓 / 工作树），正文（Markdown/TXT/JSON/HTML 等）可经本页只读预览，二进制只列路径；预览内容始终按文本转义，不作为网页执行。没有实际交付目录的历史台账记录单独计数，不计入页面任务数；服务只读，不修改组织仓库、不提交、不推送。
+**交付物页是只读的真实交付索引，默认不指向任何外部目录。** 需显式设置 `ARMYWAN_CORPS_ORG_ROOT` 指向含 `org/knowledge/05-台账.md` 与 `org/deliverables/` 的组织仓库，并设置 `ARMYWAN_WORKTREES_ROOT` 指向待验收工作树目录（`<RQ编号>/org/deliverables/`）；未配置时页面给出提示并展示空索引，不读取旧军团路径。每位责任人的状态严格取台账，不根据文件存在与否猜测；同一 RQ 的“已完成/通过”与“复核未通过·待返工”会区分，工作树有草稿但尚未通过时显著标为待验收/返工。每张卡列出交付路径、文件大小、修改时间与来源（主仓 / 工作树），正文（Markdown/TXT/JSON/HTML 等）可经本页只读预览，二进制只列路径；预览内容始终按文本转义，不作为网页执行。没有实际交付目录的历史台账记录单独计数，不计入页面任务数；服务只读，不修改组织仓库、不提交、不推送。
 
 **不把“没扫到”当成“没有”。** 运行时内置 Skill 分布在 DSH 安装包（Windows 桌面的 `resources/app.asar`）与已启用插件中；控制台会只读识别安装包内置文件，并静态识别已启用 `dshmarket` 源码注册的安装卡片 Skill，不执行第三方代码。媒体生成单列全部图像/视频目录（如 `qwen-image-*`、`wan3.0-video*`、`happywan*`），同时明确标注凭据引用缺口、端点不匹配与“未做生成探测”。详情见 [控制台指南](docs/operator/portal-guide.md)。
 
-归档位于 [`corps-archive/`](corps-archive/README.md)：59 个 Skill、3 个本地开发插件源码快照，索引为 `catalog.json`。Skill 可一键复制到 `~/.dsh/skills/<id>`（已存在且不同不覆盖）；归档插件仅在 DSH profile 未登记、无残留且文件不含 `<CORPS_HOME>` 占位路径时安装，并保留 `package.json` 备份。归档是开发源快照，可能比本机已装版本新，也可能缺少开发根目录的 `org/` 数据与依赖，不保证开箱运行；页面只对照差异，不自动覆盖 live。归档只含脱敏源码/文档，不含账号、Cookie、真实密钥或运行数据。
+归档位于 [`archive/`](archive/README.md)，是当前唯一的 Git 归档目录；旧军团档案已随 2027-01-01 清理移除，不再保留旧 Skill/插件快照。`archive/catalog.json` 当前登记 0 个 Skill、0 个插件；之后把内容放入 `archive/skills/<id>` 或 `archive/plugins/<id>` 并登记 catalog 的条目，才可在此页查看与一键安装。Skill 可一键复制到 `~/.dsh/skills/<id>`（已存在且不同不覆盖）；归档插件仅在 DSH profile 未登记、无残留且文件不含 `<CORPS_HOME>` 占位路径时安装，并保留 `package.json` 备份。归档只含脱敏源码/文档，不含账号、Cookie、真实密钥或运行数据；归档来源由登记者负责说明。
 
 除 DSH 配置外，另外三类本地写入是：`config/portal-settings.yaml` 的非敏感沟通偏好、`policies/worker-pools.yaml` 里现有池的并发/超时，以及 Git 忽略的 `work-orders/<编号>/` 手工工作单。所有写 API 强制 loopback `Host`、同源 `Origin`、CSRF 令牌、JSON Content-Type 与 64 KB 上限。凭据表单经过本机 loopback 页面提交到本机服务，而不会写进 ArmyWan 仓库；请不要用端口转发或反向代理暴露控制台。直接双击 `index.html` 会提示先启动本机服务，这是浏览器的本地文件安全限制，不是页面故障。
 
@@ -116,7 +115,7 @@ node --test tests/portal.test.mjs tests/dsh-settings-portal.test.mjs # 控制台
 
 ## 模块化运行时与本地富媒体交付（staging）
 
-分支 `feat/modular-runtime-rich-delivery` 在保留旧目录和旧功能路径的前提下，新增 `apps/`、`packages/`、声明式登记表、SQLite 迁移与本地交付流水线。受控任务图支持并行依赖、局部重试、幂等副作用、暂停恢复、独立 worker 池、超时与熔断；正式交付格式为 `report.html + report.pdf + report.md + 原始媒体 + manifest.json + index.json`，HTML 仅使用已登记的本地相对资源。
+分支 `feat/modular-runtime-rich-delivery` 新增 `apps/`、`packages/`、声明式登记表、SQLite 迁移与本地交付流水线；旧军团目录、旧仓与旧 profile 已另行清理，模块化运行时只依赖本仓。受控任务图支持并行依赖、局部重试、幂等副作用、暂停恢复、独立 worker 池、超时与熔断；正式交付格式为 `report.html + report.pdf + report.md + 原始媒体 + manifest.json + index.json`，HTML 仅使用已登记的本地相对资源。
 
 ```powershell
 npm run deliver
@@ -173,6 +172,7 @@ GitHub 上的 [`verify`](.github/workflows/verify.yml) 工作流在 `windows-lat
 | [`integrations/dsh-settings/`](integrations/dsh-settings/) | DSH 设置契约、模型与能力登记、设置健康门与脱敏指纹 |
 | [`integrations/content-knowledge/`](integrations/content-knowledge/)、[`integrations/content-platforms/`](integrations/content-platforms/) | 七类知识源、六平台约束、账号引用、发布/撤回政策 |
 | [`skills/`](skills/)、[`tools/`](tools/)、[`tests/`](tests/) | 受控 Skill、可复验探针/生成器与正负向测试 |
+| [`archive/`](archive/README.md) | Git 归档目录：Skill/插件源码快照与脱敏 profile 快照索引（当前为空） |
 | [`docs/`](docs/) | 验收、DSH 适配、内容/平台矩阵、迁移与恢复边界 |
 | [`deliverables/`](deliverables/) | 审计报告、发布清单与校验和（大体积原始证据与归档不入仓） |
 | [`SECURITY.md`](SECURITY.md)、[`CONTRIBUTING.md`](CONTRIBUTING.md)、[`GOVERNANCE.md`](GOVERNANCE.md)、[`OPERATIONS.md`](OPERATIONS.md) | 安全、贡献、治理与运行规则 |
@@ -187,6 +187,6 @@ GitHub 上的 [`verify`](.github/workflows/verify.yml) 工作流在 `windows-lat
 
 ## 边界与许可
 
-本仓是基于独立审计建立的 staging 重建，不是旧军团原地改名，也不替创始人登录、付款、改生产账号或做最终商业批准。历史交付文件中的“已验证”只适用于其注明的环境、模型、命令与时间；新环境、新模型、新账号必须重新取证。
+本仓是独立审计后建立的 staging 重建；旧军团资产已整体清理，本仓不再保留或回退到旧环境，也不替创始人登录、付款、改生产账号或做最终商业批准。历史交付文件中的“已验证”只适用于其注明的环境、模型、命令与时间；新环境、新模型、新账号必须重新取证。
 
 版权与许可见 [`LICENSE`](LICENSE)。ArmyWan 为专有软件；仓库公开用于审计、复验与经授权的协作，**公开可见不构成开源许可**。

@@ -1,0 +1,13 @@
+{
+  "schema": "armywan.archive.v1",
+  "generated_at": "2027-01-01T04:25:00.000Z",
+  "archive_root": "archive",
+  "summary": {
+    "skills": 0,
+    "plugins": 0,
+    "files": 0,
+    "bytes": 0
+  },
+  "skills": [],
+  "plugins": []
+}
