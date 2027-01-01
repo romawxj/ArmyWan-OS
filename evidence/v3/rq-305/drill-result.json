@@ -1,7 +1,7 @@
 {
   "schema": "armywan.shot-drill.v1",
   "drill": "RQ-305 shot-library + selector",
-  "built_at": "2027-01-01T03:08:39.577Z",
+  "built_at": "2027-01-01T03:54:12.349Z",
   "verdict": "PASS",
   "idea": "给一款 AI 会议纪要硬件做 30 秒发布片",
   "upstream": {

@@ -21,20 +21,20 @@
     "license": {
       "file": "LICENSE",
       "upstream_file": "LICENSE",
-      "sha256": "02da8ccd8ddb6946940ccc99494c04992a8cf4b9835bcc32f70ae985ef160f59",
-      "bytes": 11542
+      "sha256": "b2ce9877a55547ada9b870150664d1468ff777e67cc9888806a73927d31c5771",
+      "bytes": 11340
     },
     "attribution": {
       "file": "shots/ATTRIBUTION.md",
       "upstream_file": "references/shots/ATTRIBUTION.md",
-      "sha256": "f595aacb7563d793bf3c73d0fbceed8001a24c006b23df38771903d7195260e1",
-      "bytes": 5286
+      "sha256": "cb1639407e36439d57ef5fbc2808199d1bf9b397f3ce88a42598ed94734015a5",
+      "bytes": 5224
     },
     "gallery_index": {
       "file": "gallery/api/library.json",
       "upstream_file": "gallery/api/library.json",
-      "sha256": "0f2164bf52ada0d33e1e0571288f8afcc105b0de5f6a4d2558a35048f205a9a0",
-      "bytes": 206606
+      "sha256": "1adcdf77a3681eac6f94a3c180dcd52f7483e84f4ac33b8aef013b48a12ed590",
+      "bytes": 206605
     }
   },
   "cards": [
@@ -42,7 +42,7 @@
       "name": "brand-ink-open",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/brand-ink-open.md",
-      "sha256": "b9f5402c5afb47607fcd6324835d95215a901b2adfb0293c828c2eae6104e2cf",
+      "sha256": "3fce12ba7ff5c8dcdf59f8c4a7add5ae52f9f29e38c82a6c95ffe34626458de8",
       "energy_raw": "低（起步位，为后续镜头留爬升空间）",
       "energy_level": "low",
       "energy_score": 0.2,
@@ -61,7 +61,7 @@
       "name": "crane-rise-reveal",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/crane-rise-reveal.md",
-      "sha256": "081a20d3cee54456108185a1b3aa3fcf718fbf60d1a97f25165ce76fee1d46ec",
+      "sha256": "e7bc3da0dcf0d0723aec0e99b0e047d7a129048f06b7d49f6ba1ada38a2902c6",
       "energy_raw": "中高（持续单向运动，无冲击拍）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -80,7 +80,7 @@
       "name": "dataviz-landscape-open",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/dataviz-landscape-open.md",
-      "sha256": "55d6a9ffc368801d1d30b3aee964a26270657a733a4c61f93c062662028f9aea",
+      "sha256": "0fff32dd3323c39bbced42f552473f71510c06bf32d01e0eb24f0fb17907648b",
       "energy_raw": "低开缓升（起步位，为后续爬升留空间）",
       "energy_level": "curve",
       "energy_score": 0.35,
@@ -99,7 +99,7 @@
       "name": "fracture",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/fracture.md",
-      "sha256": "62de428e8d982569ab095ab0b3289bab4c6773fb85065676118b9f10b124ee09",
+      "sha256": "cbcdd001ba74f63e5ce16c669c8f5b637fbd3b4617b6e970e932daae27bf3b73",
       "energy_raw": "高（两头高能、中段静止，适合压 BGM 重音起收）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -118,7 +118,7 @@
       "name": "icon-field-colorize",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/icon-field-colorize.md",
-      "sha256": "cfd3373a3014b029281838e906ae75cf8d9bb4706bd8e6d3ec42637afb0816c3",
+      "sha256": "7daafcb511f49afb7b3935c67c306a8918f628a1ef716f6c523ec49cec1658c9",
       "energy_raw": "中（浮现是铺垫，翻色瞬间是唯一爆点）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -137,7 +137,7 @@
       "name": "letterspace-materialize",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/letterspace-materialize.md",
-      "sha256": "910d848c6e925a7287f17905e94c109962353bbc4120d752b8fb327d431d59b8",
+      "sha256": "8a55c513c80d0fe23ed297d4e198f66d694a627b9154e794e7ea20f384eaa867",
       "energy_raw": "低（静谧仪式感，一次呼吸完成）",
       "energy_level": "low",
       "energy_score": 0.2,
@@ -156,7 +156,7 @@
       "name": "magician-card-flourish",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/magician-card-flourish.md",
-      "sha256": "92def0c771f360b4feaa9bb08c954df2a6fa9102b4273f5a60af20d23f45925f",
+      "sha256": "c5423fce4e4eb32c8df85c71d5704be65fc2cd15f321174b2750e6d0f46e8f64",
       "energy_raw": "高（一次性爆点，定格后即静）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -175,7 +175,7 @@
       "name": "orbit-ring-title-open",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/orbit-ring-title-open.md",
-      "sha256": "54025976b3e66d500591af9b1f7e3dfb512f3622ce99ca6aeddff482c0e4cf64",
+      "sha256": "9c554533d4cf8831f75fa68c34989f970854b5053ac55e11a5b9de4fab6d6ea6",
       "energy_raw": "中（唯一的持续运动是匀速公转，全片只有马克块横扫一次冲击）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -194,7 +194,7 @@
       "name": "spotlight-hero-card",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/spotlight-hero-card.md",
-      "sha256": "85e698e973dea676b529ce627842c0b3715a82ae68deff4a774fc48db113e4b6",
+      "sha256": "1b3ff6146e51d32c5e8219399fdad6a1dbcaf938da77d60fd4a3a71b1f46a7cb",
       "energy_raw": "中（质感最高的一镜，节奏慢而稳）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -213,7 +213,7 @@
       "name": "stroke-segment-build",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/stroke-segment-build.md",
-      "sha256": "82575a4e988a95503539a05ecc1e681d763fbda1f7a8dff1099ac60c878824f3",
+      "sha256": "6b83d7840d8b2ee78ffc67d7aa190ef8248b08af2c091232a2db208ae9eef82d",
       "energy_raw": "低起中收（悬念型，落位帧是能量点）",
       "energy_level": "curve",
       "energy_score": 0.375,
@@ -232,7 +232,7 @@
       "name": "text-as-mask",
       "category": "opening",
       "file": "skills/pipelines/shot-library/shots/opening/text-as-mask.md",
-      "sha256": "fc5b2fe1b703667e7267352493a9992a953b9058676c6ee3168efadc7b05d33e",
+      "sha256": "75fcfe12effe6508c516f042e4d2547c5ba13485f15847322e0c736559ce4c18",
       "energy_raw": "中高（漂移段沉稳，接管段一次爆发）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -251,7 +251,7 @@
       "name": "blur-slide",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/blur-slide.md",
-      "sha256": "ef244292adea7d2f4a284a5599fb2f01893d3c50197b3a1f8ade9d3a4cc9ea7d",
+      "sha256": "feb73479174b0ff073a6d774c6ed3bd250591439fbd750e1167c2f39b27a05d4",
       "energy_raw": "低（一次性收敛，无峰值无循环）",
       "energy_level": "low",
       "energy_score": 0.2,
@@ -270,7 +270,7 @@
       "name": "brace-expand",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/brace-expand.md",
-      "sha256": "7540d542a5ccd573fec946e1757ba4b5f5d1fa3e3bf909301176dcc05aae637f",
+      "sha256": "008d0af8a11ef5fbde3d5f92c877e26daf246136e39223cc66b208cdb00cc78b",
       "energy_raw": "中（单次过冲是唯一峰值，其余静止）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -289,7 +289,7 @@
       "name": "countdown-arc-scatter",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/countdown-arc-scatter.md",
-      "sha256": "220d28834fb78a7fd09cfebf3a7ad134e0d2158f46ebd0448692fcf3df03f1dc",
+      "sha256": "135e186d82b2b93cf3e192087e131b7a010623760786cfa2af30131f67cb9a75",
       "energy_raw": "高（96° 大幅扫动压进 ~20 帧，纯冲击）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -308,7 +308,7 @@
       "name": "document-typewriter-reveal",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/document-typewriter-reveal.md",
-      "sha256": "bbaf22b6a62066b478818a47f316aeaf93886abb550e65bcbe6ce40c748f8cbd",
+      "sha256": "fef71272875828c4300b3cd24e7298b1029d3461a085b7a261129527ed0aedd9",
       "energy_raw": "低中（信息密度最高，节奏放稳让观众读字）",
       "energy_level": "mid_low",
       "energy_score": 0.35,
@@ -327,7 +327,7 @@
       "name": "flying-words",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/flying-words.md",
-      "sha256": "13a625386e65d9d548d09a582e467b898f4600050c710d13a17ce54dd27739a3",
+      "sha256": "5a5ae0a822719cc75fe810554ee0c4f5e4d4008a4fed32bc8641065e0d307e83",
       "energy_raw": "高（全屏持续 3D 位移，画面无一刻静止）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -346,7 +346,7 @@
       "name": "glitch-cycle",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/glitch-cycle.md",
-      "sha256": "dadc9b4663bdb6955e5f838d6ff886d1238683cd05bb526d993fafea1b2b4e68",
+      "sha256": "3b785e46e0481dc581268c19eb3a55f39c4d19fdac90c8da288a6cddc91d1906",
       "energy_raw": "中高（持续的高频噪声脉冲，切换点是峰值）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -365,7 +365,7 @@
       "name": "gradient-word-sweep",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/gradient-word-sweep.md",
-      "sha256": "7a29e0fbcd3c3207b050ca1d33c0c38647d46641c9d5201d04fa449ad9717b6b",
+      "sha256": "9b703bca40d0f01e26c69d29b510c19d76a4d77455df9f60758deba2040dd39c",
       "energy_raw": "高（一词爆点，前后都该让位）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -384,7 +384,7 @@
       "name": "lead-word-zoom-assemble",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/lead-word-zoom-assemble.md",
-      "sha256": "6d3854a15d2311176b2fc87e98b9baffa45f9e7c54ea6405c992b8bf90da4c27",
+      "sha256": "bd5495bc055d134f1de7d27816d67c2ba5449ca27a5838437e03c6a03972167d",
       "energy_raw": "中高（起手就是满画面的大字，但全程只有一次运动，没有二次冲击）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -403,7 +403,7 @@
       "name": "marker-underline-title",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/marker-underline-title.md",
-      "sha256": "7d42483e006ecd6bb6bb0e983b3815e21726a1428792df5ad3974b44b8754b2e",
+      "sha256": "024ec66b6861408e6242f4718962ef0fc3fa3d700b8697d192beaa9ce350991b",
       "energy_raw": "低（一笔点睛，不抢标题的戏）",
       "energy_level": "low",
       "energy_score": 0.2,
@@ -422,7 +422,7 @@
       "name": "outline-word-fill",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/outline-word-fill.md",
-      "sha256": "062ffd426dfb518a6c0fa926e4b73e5f4355e4fd706b59f576ed31a977c76206",
+      "sha256": "153886c99510897f59dcf898204c782e613740e21c8f511a32bd306fd33e020e",
       "energy_raw": "高（3.2 倍收缩 + 瞬时点亮，短时高冲击）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -441,7 +441,7 @@
       "name": "paper-title-card",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/paper-title-card.md",
-      "sha256": "b64de54f010f46da6f2ab0da484b05c0121672f71a0dea344ffeba23ad4479b0",
+      "sha256": "0a38d1887e18f5426277d27c1da590f8870c96790b569219cdf48b6a34ef65d3",
       "energy_raw": "低（呼吸位，隔开两段高能镜头）",
       "energy_level": "low",
       "energy_score": 0.2,
@@ -460,7 +460,7 @@
       "name": "pill-chip-slot-cycle-handled",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/pill-chip-slot-cycle-handled.md",
-      "sha256": "4fa55f4633c4d194001382a8a8448df713b913bff2f92a380ac09b36e29af628",
+      "sha256": "9744b9b58584d9170862e14d1d409888c1523adc05fe0ab3e17b1b984e071651",
       "energy_raw": "中（三拍稳定节拍，宽度伸缩是唯一的连续运动）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -479,7 +479,7 @@
       "name": "pill-slot-cycle",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/pill-slot-cycle.md",
-      "sha256": "d521b8436f383ab5eed6fcd6c1eab2ee099cd8d9785bb7c304253e7d1a76ce6c",
+      "sha256": "7720056c58042d7d6753d4adc7ef9725a705fe9c526fdf6e41db3764143db736",
       "energy_raw": "中（稳定节拍器，无峰值）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -498,7 +498,7 @@
       "name": "text-column-converge",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/text-column-converge.md",
-      "sha256": "1805ed635b77fa6686c1101e507bb5e7a3f1856d1dea8f7961ece1cb6786d247",
+      "sha256": "d05c33be140216544c35f999b8fe546299b240132f372bfd14f2227254c6e2da",
       "energy_raw": "中低（机器节奏、小字规格清单气质，不是砸字）",
       "energy_level": "mid_low",
       "energy_score": 0.35,
@@ -517,7 +517,7 @@
       "name": "title-demote-to-label",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/title-demote-to-label.md",
-      "sha256": "544097b9f7a00ac0addb680a9ec1bdbc320536e6cf45208a0b1cbefa334f59f5",
+      "sha256": "4e01c04c76d9f6a3f1b18e9c75ac1502cb1aefe1ac08ef47426b8628ea9fa08f",
       "energy_raw": "低中（版式变换型，氛围镜头）",
       "energy_level": "mid_low",
       "energy_score": 0.35,
@@ -536,7 +536,7 @@
       "name": "type-assembly-moves",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/type-assembly-moves.md",
-      "sha256": "acb3bb884c49bb19288df1b4b00afc673f92d55e579d08d5194a4f02778afc20",
+      "sha256": "48aeb3a6ec8b284cd774a96ef27dad8c752317c6ba7d27bc34fe012eddbce388",
       "energy_raw": "A 中 / B 中高 / C 中",
       "energy_level": "variant",
       "energy_score": 0.617,
@@ -561,7 +561,7 @@
       "name": "type-entrance-moves",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/type-entrance-moves.md",
-      "sha256": "fe757ae9b42fb5e251da58104766adfdc4aa2b170b0c40a38ea30f6da54310d2",
+      "sha256": "813410bca34f0f8bfe02c0ef78fcecaec70a7bcc73b228012fef8a58496676b7",
       "energy_raw": "中高（物理趣味）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -580,7 +580,7 @@
       "name": "type-rhythm-sync",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/type-rhythm-sync.md",
-      "sha256": "c2d729fb8e8f491e5cdc83171b0896e862b9ec25b1f5e93a923572f5c52f3a08",
+      "sha256": "aa6bd4fb39d8f898d2e84330a6e666c4658d9ffc01932b3a9789487dbb8ef099",
       "energy_raw": "A 高（蹦迪感）/ B 中（跟读引导）",
       "energy_level": "variant",
       "energy_score": 0.725,
@@ -602,7 +602,7 @@
       "name": "typewriter-moves",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/typewriter-moves.md",
-      "sha256": "b635864059f247034261a38bb436e664ff938c89b17a15868a7ba73a06d7e998",
+      "sha256": "e0228ab4223362dfacf62c1b0777ad881fbf93cac4e4c48b0f7b035c99fa1180",
       "energy_raw": "中低",
       "energy_level": "mid_low",
       "energy_score": 0.35,
@@ -621,7 +621,7 @@
       "name": "vertical-word-roll-blur-cycle",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/vertical-word-roll-blur-cycle.md",
-      "sha256": "e36192eb94946cf498c984f7876e623f0dc71d454281457671017b5a1f73f989",
+      "sha256": "1183e607f2adcf76ecb3ced74c4b85f10f3b587d704bb27f0f61511a676fcb33",
       "energy_raw": "中（稳定三拍，无峰值）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -640,7 +640,7 @@
       "name": "word-relay-filmstrip",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/word-relay-filmstrip.md",
-      "sha256": "e6fa5bfe5c207fe84fc984b4c95a42bf7e22def2abf8c3bf139d0535cf12e35c",
+      "sha256": "c3e8ce278b9fca823b86eeb3fc11bc09530b833db8b8fecc76345cc1ec445894",
       "energy_raw": "中低（编辑部气质，节奏靠切词的\"咔哒\"感）",
       "energy_level": "mid_low",
       "energy_score": 0.35,
@@ -659,7 +659,7 @@
       "name": "word-relay-geometry",
       "category": "typography",
       "file": "skills/pipelines/shot-library/shots/typography/word-relay-geometry.md",
-      "sha256": "e88b51c807feecc87a959aa35913a32871c4719265e82df96fe1d604fa4b45ec",
+      "sha256": "e2738da1f13d2dcaa8b3436908287a09e55d791187c0403380a5c1ddb7be411c",
       "energy_raw": "中高（三拍推进 + 全程几何运动 + 背景粒子，无静止帧）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -678,7 +678,7 @@
       "name": "avatar-bracket-carousel",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/avatar-bracket-carousel.md",
-      "sha256": "410c66547ca1a7d69f87786d241e89208e289f0d11edb34f1fec462026814a9d",
+      "sha256": "f4f741f6634972dde7fe9152531dbba320016dcff709b82ad64d52da535ddd42",
       "energy_raw": "中（三次等距切换构成稳定节拍器，对焦框脉冲是唯一装饰性动作）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -697,7 +697,7 @@
       "name": "bezier-source-converge-merge",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/bezier-source-converge-merge.md",
-      "sha256": "2ab3e1993b49803c3089018c0802bae413b479f26d26c11cae542a8efe252e85",
+      "sha256": "5ccbbe0970128584b45014cac204da862fde611932470bbba869d3bdb7d44c8e",
       "energy_raw": "中（长镜慢速推进，靠数据包滑行维持活性；吞并瞬间是唯一小高点）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -716,7 +716,7 @@
       "name": "card-stack",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/card-stack.md",
-      "sha256": "c656aafdd705ce2cad029e6a8a26f997837bc84a6f36dba077a304ebebf10095",
+      "sha256": "3f6bdc5c5b10e4c9d6a6d844feecc3451d38d858abce893e8a3df56f51ac5a63",
       "energy_raw": "中高（入场是连续小爆发，展开段收成一次平滑的整体动作）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -735,7 +735,7 @@
       "name": "carousel-3d",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/carousel-3d.md",
-      "sha256": "30346eb0d0521e64f61d7b1c8d371a61d94a6c3e7f8942bed1718748a1ed47a6",
+      "sha256": "b4d7033263bc670718df2c72127c5cab57c75aab2e3a9d80255b6e743cd05258",
       "energy_raw": "中（可无限循环的稳态运动，每 45° 一次停靠给出节拍）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -754,7 +754,7 @@
       "name": "cloner-depth-echo",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/cloner-depth-echo.md",
-      "sha256": "13f4a98c6a0816e55693c5644351616500e8b946b711332b4d4b4396238b2632",
+      "sha256": "e20c8d15cf2655062e5792e8b55604b3ee34a707c933b20caa1ccad67e374087",
       "energy_raw": "中（陈列-收束型）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -773,7 +773,7 @@
       "name": "deck-deal-flyin",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/deck-deal-flyin.md",
-      "sha256": "eed5b9585bf80a7566b776ca16a5926ec6b35417803090e9a0756726315b039b",
+      "sha256": "7f72c46cf51c896a36014acdf63e13fca3b03f6380a69ecf2cd3b1aaae7e1459",
       "energy_raw": "高（节奏爬升段主力，不放开场第一镜）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -792,7 +792,7 @@
       "name": "doc-park-left-pill-deal",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/doc-park-left-pill-deal.md",
-      "sha256": "b1cca04e44384e21d79ebb947b6bec70aa1003f7e8e53d497709348a238dd57c",
+      "sha256": "7eb4286069c90809d017dcd4ca4b03ca80de5bdbc193e1758094d501bcc16743",
       "energy_raw": "低（慢发牌节奏，全片无峰值；靠自动滚动维持活性）",
       "energy_level": "low",
       "energy_score": 0.2,
@@ -811,7 +811,7 @@
       "name": "draw-svg-trace",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/draw-svg-trace.md",
-      "sha256": "10badc80ed577324083366142a5a6d99021b67b5b81a41e1ea29b759b2dcfd0a",
+      "sha256": "ff01903bfc3b66cb379a05c21fde03fdd42406e9e31947334358230bc0771952",
       "energy_raw": "中",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -830,7 +830,7 @@
       "name": "element-body-moves",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/element-body-moves.md",
-      "sha256": "940931d0f1858c7bcbc0679b68bbc56b7fde1ab324b8d7b71d9cccf0ae1a0f5a",
+      "sha256": "675a6b286c094313b69ccf337d2398abe67dc9d6528eadcdcbc5bcb99df1a84e",
       "energy_raw": "A 低中",
       "energy_level": "variant",
       "energy_score": 0.35,
@@ -849,7 +849,7 @@
       "name": "integration-hub-map",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/integration-hub-map.md",
-      "sha256": "a1474661f0e4158fd2223868742473cee903d9a33bdb51557638204c47522a09",
+      "sha256": "ebaec72ec69d2bbf5a94d4a10d95300b4710db4cc815fe04c1ac881281c711e1",
       "energy_raw": "中高（翻面是爆点，输送段是余韵）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -868,7 +868,7 @@
       "name": "list-reveal",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/list-reveal.md",
-      "sha256": "68b655b516fe96b714b5c798d7c50068741ceea570bc11c80db8513def83f4e9",
+      "sha256": "c8b818cc0a3e1e2a71a8709cedd2eaddae6d4fc9a89ba095f8fc5fa47112f8fe",
       "energy_raw": "低（稳定节拍，无峰值；靠漂移维持画面不死）",
       "energy_level": "low",
       "energy_score": 0.2,
@@ -887,7 +887,7 @@
       "name": "list-stack-press",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/list-stack-press.md",
-      "sha256": "079565fe5134b2ff97eb472203b49e8a4e21749afae6d8329fa41b5eee8c4732",
+      "sha256": "16dbf521e84adb0935fd82992ca42d31fc3e2c44d8dc5ad99d35480313b8e6de",
       "energy_raw": "中",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -906,7 +906,7 @@
       "name": "neon-frame-forerun",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/neon-frame-forerun.md",
-      "sha256": "ee53fd6e931383bc51ccdc4c710379df0867c97fc5b98e217e55c74f47d7dfd2",
+      "sha256": "6550bbb0c075f200dcd766eeb3bd7803684f4e6a106ac69804f59ee73f858533",
       "energy_raw": "中高（三层动作叠进，但都服务同一次登场）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -925,7 +925,7 @@
       "name": "neon-frame-orbit-drop",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/neon-frame-orbit-drop.md",
-      "sha256": "6f5ecdaabd2700a7aee4feebacdd4dd5415f0d82cd09fe52e80211b8ddb959d2",
+      "sha256": "c23c1b0f4abf9eca186bf6f59456f0fd76437bd1d5a81e6c8e315fb24afb1089",
       "energy_raw": "中高（一次性的大动作，落定即静）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -944,7 +944,7 @@
       "name": "page-waterfall-wall",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/page-waterfall-wall.md",
-      "sha256": "fc4cd282ef0f7d2c5c36b2f192ddc9d5e318ff60b6c3007305e439161db06cef",
+      "sha256": "2666f4800354164dfd54f90ebbd5741865dd299defb5cbffa83ae666bef3a0c5",
       "energy_raw": "中（流动陈列型）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -964,7 +964,7 @@
       "name": "product-card-progressive-assemble",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/product-card-progressive-assemble.md",
-      "sha256": "b33c0702e9a5fcd66fad7b26b890ea5f5c5a8e389466e597b19752e7f1397839",
+      "sha256": "f0aa2f12ff4a597527c1634f28c3958de44db39d535467d6fc80ad67a426ae17",
       "energy_raw": "中（连续小事件密集排布，无单点爆发；靠前推保持推进感）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -983,7 +983,7 @@
       "name": "radial-wave",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/radial-wave.md",
-      "sha256": "587f58625f5815e0376101b35ac552e977e5a57622959bed594d1decb9b53dc0",
+      "sha256": "d4bfb9bb8f0a0983442d6a98cff830674d995ee8dd65584563e65d78ee8bcf9a",
       "energy_raw": "中高（起手爆发一次，波前过后转为常亮低能量底子）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1002,7 +1002,7 @@
       "name": "research-card-stack-scroll",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/research-card-stack-scroll.md",
-      "sha256": "afb2c4d35007fde738bbf2a0c7a3e337de19b4b9254790878c1577eca6f904bb",
+      "sha256": "89ad86b38e7216d61fa62fe5c4f32c9881a0363c51fcfe4bcaf28e791d49b4d7",
       "energy_raw": "中高（匀速高频，无爆发但持续压迫）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1021,7 +1021,7 @@
       "name": "row-embed",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/row-embed.md",
-      "sha256": "c6e6026bc4e2c74b77e76c636752a6b5afe9cfb9740c0ffca2c39e091bf999f8",
+      "sha256": "fea67fd6cb7954c7ba0f38a5b040ca288c7681383e0210c900b3f66f791bb6b7",
       "energy_raw": "中",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1040,7 +1040,7 @@
       "name": "value-stagger-gradient",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/value-stagger-gradient.md",
-      "sha256": "59cff036d152a0f4448b7faee355f197e41c60226f726389f122dd3253e9e9fc",
+      "sha256": "4c71ac50e2c7d1b5c14ce75fe19f207fc9e6b01f81ed63e57c25def59894a5cb",
       "energy_raw": "中高（第一拍是连续铺开，第二拍中心脉冲是明确的一次峰值）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1059,7 +1059,7 @@
       "name": "wall-reveal-moves",
       "category": "ui-entrance",
       "file": "skills/pipelines/shot-library/shots/ui-entrance/wall-reveal-moves.md",
-      "sha256": "8cf1a3f63d45f507ac9fe4db580079a0ed0ae48c4db5d641e36010055debaa15",
+      "sha256": "d507a73575bba3347d226f0aa32b587d0ca4a544eec14097bdcdc9eeaf6524b7",
       "energy_raw": "中",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1081,7 +1081,7 @@
       "name": "basic-3d-scene",
       "category": "camera",
       "file": "skills/pipelines/shot-library/shots/camera/basic-3d-scene.md",
-      "sha256": "83c7cacdac78b4db949ccf0c0f842a8676016aeeea9f5d2c67c25b8f4475be13",
+      "sha256": "8230006b553336f3db55e074769a933f979356418bbf5bc11d448d62560b26ec",
       "energy_raw": "中（每次转场有空间惊喜，停留段安静读卡）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1100,7 +1100,7 @@
       "name": "crash-zoom-punch",
       "category": "camera",
       "file": "skills/pipelines/shot-library/shots/camera/crash-zoom-punch.md",
-      "sha256": "b683d6bb83546680b0381e999adfd0c38d39a167b9bad8b28a19f9652454344b",
+      "sha256": "5086b762de6fb7fa7af45944c488b27117f7667ef29af20c07569eac13fe8a37",
       "energy_raw": "高（瞬时冲击，非持续高能）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -1120,7 +1120,7 @@
       "name": "cursor-flyover",
       "category": "camera",
       "file": "skills/pipelines/shot-library/shots/camera/cursor-flyover.md",
-      "sha256": "dbda78e0054ca4ca9e83c09bea4e23fbbb68c2331ab40da765eb77ca8c73d1cb",
+      "sha256": "2cc2f7ebcff90af1c45896d52a1e2748c2531406de4c08e3821c5d0bb76ac6aa",
       "energy_raw": "中（等距巡航，节奏靠点击涟漪打点）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1139,7 +1139,7 @@
       "name": "depth-layer-moves",
       "category": "camera",
       "file": "skills/pipelines/shot-library/shots/camera/depth-layer-moves.md",
-      "sha256": "54cfc27b32b008c121e4bb2f26d626f503547c6c1fb91f1d286446feee7998d1",
+      "sha256": "80131fdf2b562c3ee38a9a2eb24dbbf66ccce7a5e4a4a0fc1ae8c3af55807fd7",
       "energy_raw": "中（质感型）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1158,7 +1158,7 @@
       "name": "graze-face-tour",
       "category": "camera",
       "file": "skills/pipelines/shot-library/shots/camera/graze-face-tour.md",
-      "sha256": "7247d4c1f19ab50204536a98af2e42b39da8023e2881c58d75ec8d8e774559c7",
+      "sha256": "09f920f517d9a0a24fc618104116efa007f9bfbca38e475394fd4169c03bdae2",
       "energy_raw": "中高（运镜持续推进+元素连续落位，信息密度高）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1177,7 +1177,7 @@
       "name": "overhead-camera-moves",
       "category": "camera",
       "file": "skills/pipelines/shot-library/shots/camera/overhead-camera-moves.md",
-      "sha256": "ad56813514c854f0289ba5a7e6f8c68ead34de190bc7ebd594c42c6a6dd58d5b",
+      "sha256": "3011490baefdcef187cad9f29cb6d405437e02ea72df9020e767c7aec898736d",
       "energy_raw": "A 中 / B 中高",
       "energy_level": "variant",
       "energy_score": 0.65,
@@ -1199,7 +1199,7 @@
       "name": "space-camera-moves",
       "category": "camera",
       "file": "skills/pipelines/shot-library/shots/camera/space-camera-moves.md",
-      "sha256": "41225e87d157bb11e89c4cfea8cebded3258ef0a208ba940573df3be369ac04d",
+      "sha256": "69b8c433cbd92ea073b84922cfae7a2c541f31df73cb54d2a115c3116b3f1fba",
       "energy_raw": "高",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -1221,7 +1221,7 @@
       "name": "steep-tilt-glide",
       "category": "camera",
       "file": "skills/pipelines/shot-library/shots/camera/steep-tilt-glide.md",
-      "sha256": "c0e8f5efd8658042b1722d408fa79e664c141c129cb3053120597acdef907a2c",
+      "sha256": "fc1dc79b4a75baa383c3a44a5227542bacb41293554c4a3744fe80d69eab66b1",
       "energy_raw": "中高（透视炫技+持续运动，但节奏是匀的）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1240,7 +1240,7 @@
       "name": "tension-camera-moves",
       "category": "camera",
       "file": "skills/pipelines/shot-library/shots/camera/tension-camera-moves.md",
-      "sha256": "a9058e6c280eae8d567b18259fc375346376a058a24bd83d3545d44b27eeb3c3",
+      "sha256": "14f3c8f027e070d48cb09194eaad8e10e81b3dc9c633a6c651db387729df4126",
       "energy_raw": "A 高 / B 低收",
       "energy_level": "variant",
       "energy_score": 0.55,
@@ -1262,7 +1262,7 @@
       "name": "terminal-3d",
       "category": "camera",
       "file": "skills/pipelines/shot-library/shots/camera/terminal-3d.md",
-      "sha256": "57812e6bf786498afbe4c3771dd3b70208b6bd4182d26423fd67e233e06e63c1",
+      "sha256": "829aff175b156811f849b00f4c700a280a6455e603d201a1d8ff4b2bf6f387d9",
       "energy_raw": "中（飞行给动感、打字给节奏，整体是沉稳的技术叙事；收在 ● READY 一记亮点）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1281,7 +1281,7 @@
       "name": "before-after-slider-scrub",
       "category": "data",
       "file": "skills/pipelines/shot-library/shots/data/before-after-slider-scrub.md",
-      "sha256": "5c585d6a4d1df4c43bcc3cc501b3e1141d87ab8977c273ec136c67e56d897d9f",
+      "sha256": "af4fbfb90c9d69d1951397c732852f9383d789c6ceca2f9ed659a865ea64d2f3",
       "energy_raw": "中（快甩是打击点，慢扫是阅读期）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1300,7 +1300,7 @@
       "name": "chart-live-moves",
       "category": "data",
       "file": "skills/pipelines/shot-library/shots/data/chart-live-moves.md",
-      "sha256": "f1641e2daee76148f6ebb0019620d500fbb25c0518b963c87b4f56289ce68b17",
+      "sha256": "2aa7cefcc4b98450717a43d92a53aba9ec8910e3e25b92cd11154d53147dfc01",
       "energy_raw": "中高（数据即剧情）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1325,7 +1325,7 @@
       "name": "gauge-readout-moves",
       "category": "data",
       "file": "skills/pipelines/shot-library/shots/data/gauge-readout-moves.md",
-      "sha256": "f6eb9c44389dad9704863cd64cb2e104ba0c14d4fba7fbe0b932e51e3a348ca0",
+      "sha256": "9c0628d530bf1fb7a8e4334d7aedfea205d32b36894ddd26dd7e55f3c356a54c",
       "energy_raw": "中高（机械仪式型）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1347,7 +1347,7 @@
       "name": "scroll-brake-moves",
       "category": "data",
       "file": "skills/pipelines/shot-library/shots/data/scroll-brake-moves.md",
-      "sha256": "da8381402f9528a0b5a2063be6ea5aaac0b41574554351cc5d0f4cdd5cba527d",
+      "sha256": "78a5cf01ef87d6dcd2e3b1690654d60cf5621a401eec709c60d9d84db8564fa6",
       "energy_raw": "高开中收（速度对比型）",
       "energy_level": "curve",
       "energy_score": 0.725,
@@ -1369,7 +1369,7 @@
       "name": "timeline-travel",
       "category": "data",
       "file": "skills/pipelines/shot-library/shots/data/timeline-travel.md",
-      "sha256": "c5f7ceceaf74cb9b88368e9a89d7006afdf53734ec5919ea6d79f4a0ca77fe14",
+      "sha256": "724840cde4d7bd72374da2a943ac94aee0255a4d1bef055dda6ddf4a6764e227",
       "energy_raw": "中高（加速→急刹的节奏型镜头）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1388,7 +1388,7 @@
       "name": "autolayout-gap-dial",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/autolayout-gap-dial.md",
-      "sha256": "3d7488afd21ccc6a73013ecc1ea9d31e1b189905808e3f0fa2a0086ae60ea233",
+      "sha256": "4f354bd50036850f6a7a419474b30fd2a7ae2034757f3e3f4cc45fff8b3db5bb",
       "energy_raw": "中（工具理性型，爽点在数字与位移的锁定同步）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1407,7 +1407,7 @@
       "name": "canvas-materialize-moves",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/canvas-materialize-moves.md",
-      "sha256": "075d26cb0c4d5b9413a1b63dabc8a42699ba6e63e23529e3a66962a6a4f21770",
+      "sha256": "d1e76d2a56f7dffb1724ff2beae7e122cd4b2b41dd7e5e1bc0ce522153680646",
       "energy_raw": "中",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1429,7 +1429,7 @@
       "name": "chip-grid-single-select-blackout",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/chip-grid-single-select-blackout.md",
-      "sha256": "3a72dccb3c29a3c39a32cfeb4078cfba6023e1d3975e677bb200307aff8dc90a",
+      "sha256": "1924219516694be7ec7f83388443bd03d01a7f27baa2721a06f095a6442b418a",
       "energy_raw": "中低（唯一的爆点是那一帧灰闪，其余都在收）",
       "energy_level": "mid_low",
       "energy_score": 0.35,
@@ -1448,7 +1448,7 @@
       "name": "collab-cursor-moves",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/collab-cursor-moves.md",
-      "sha256": "76854683f4888afc309317833b837a43b4fce0963598f20d2c999369b6fa2628",
+      "sha256": "2caf512d4b5aa2c938bd32f76206f401bad0c7dce68f789af951c17787c175d0",
       "energy_raw": "A 低中（氛围层，可垫任何时长）",
       "energy_level": "variant",
       "energy_score": 0.35,
@@ -1467,7 +1467,7 @@
       "name": "glass-pill-dictation-typing",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/glass-pill-dictation-typing.md",
-      "sha256": "27b85011e4c19df5f5dc96ae382fd5fb1be7f9b12a1eed7279f06869ff04cc5d",
+      "sha256": "a6163a4714e75320b0ff3c40906d587cfd756f6e6843b012e0d6a67161f5f182",
       "energy_raw": "低（全片最安静的一拍，只有光在退）",
       "energy_level": "low",
       "energy_score": 0.2,
@@ -1486,7 +1486,7 @@
       "name": "hashtag-to-pill-materialize",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/hashtag-to-pill-materialize.md",
-      "sha256": "1d770cd02ca835027d14099140239efe037963a7d0528845cae787e5b486d7ed",
+      "sha256": "9e239a7a6e20aeefcca8e13e7496726b33eaf95ba4a2f98ca74effbe3f3ad19e",
       "energy_raw": "中（干脆利落，靠硬切给劲，不靠弹跳）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1505,7 +1505,7 @@
       "name": "picker-carousel-feature-cycle",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/picker-carousel-feature-cycle.md",
-      "sha256": "e21ed5876c49e23f2bbeb5ff5caff53efd82070fb184c9cd60c61baa2db37a86",
+      "sha256": "485572d5fb3953ce0df2625572e75a7c67dfdaf2bfa1da02fa0a55e8b1dfa742",
       "energy_raw": "中（每一次吸附都是一个节拍点，5 拍匀速推进）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1524,7 +1524,7 @@
       "name": "segmented-thumb-hero",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/segmented-thumb-hero.md",
-      "sha256": "5ac8152358e7dc151473f4881b05497cc5aeea821343e369fedd5b640b84598e",
+      "sha256": "1208adc0dde1370acdbf3956dde771aaf5a28fb1dabbe3a4f3ec22136766a239",
       "energy_raw": "中（微交互特写，精致不轰）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1543,7 +1543,7 @@
       "name": "theme-switch-moves",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/theme-switch-moves.md",
-      "sha256": "982c7d1127e3db56b518eff645662c195c84d983881d11fa11f932e5e0054618",
+      "sha256": "c7f9c80b1e92a840f6e9d05919ba437f667c190b24ca48eec4bc4fdbfa2e2f04",
       "energy_raw": "A 中 / B 中高（组合款有完整因果链）",
       "energy_level": "variant",
       "energy_score": 0.65,
@@ -1565,7 +1565,7 @@
       "name": "type-and-filter",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/type-and-filter.md",
-      "sha256": "a3dcc73f8cf96271e971bad2377295a7856d1903885bbcc6c47401311aa193de",
+      "sha256": "79b05ce0692ee9d19b12742d9413ad5d56a4bef94f0f829264a2ed0bfbdadb1a",
       "energy_raw": "中（发牌高能段之后的从容一拍）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1584,7 +1584,7 @@
       "name": "voice-waveform-live",
       "category": "interaction",
       "file": "skills/pipelines/shot-library/shots/interaction/voice-waveform-live.md",
-      "sha256": "062a71b8e70b65a5b41084de65a56b8c572cef8a67bb3ff250c6925c83b7f8eb",
+      "sha256": "a212915c2226da07d78645e6fa364fb929af56336da7ca1feb4b2466c3111f61",
       "energy_raw": "中（功能性活性，不是炫技）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1603,7 +1603,7 @@
       "name": "bottom-push-stack-wipe",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/bottom-push-stack-wipe.md",
-      "sha256": "070ed6e3f804786579d0d6e1a80fa5ad407824f053c1d327857ccb4a3f2626c8",
+      "sha256": "2a2a6bfcb4d0772f76e7b590396af03a34d7b519b3c5e593737bbe97d251919a",
       "energy_raw": "中",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1622,7 +1622,7 @@
       "name": "card-flip-reveal",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/card-flip-reveal.md",
-      "sha256": "34ab2b0d738881dd51f34c96f94a82d153f7176e119a3a6f0a0d1fd954df5f5f",
+      "sha256": "40d36c15ac82ed0dace8c931940a3513512acea495942ab336ec67d806bcf40f",
       "energy_raw": "中高",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1641,7 +1641,7 @@
       "name": "card-flock-tumble",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/card-flock-tumble.md",
-      "sha256": "85f7e09b5102406dbe7b395435424edaabea6193b98d5359b15360dc956fae09",
+      "sha256": "f22992e27739c1925e8a6a84fc68073f1d5e1f4c980652d76c5cc5cdab8a8887",
       "energy_raw": "极高（全片能量顶点用）",
       "energy_level": "peak",
       "energy_score": 1,
@@ -1660,7 +1660,7 @@
       "name": "circle-match-iris",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/circle-match-iris.md",
-      "sha256": "ca2ac559d8d0359f8067696524dff1cf216fb3d1dfa00e5668faf86943516293",
+      "sha256": "dff013d6789e25fb2be1e687922d7a42b54f4390bad5952d76f93c8ed8c31778",
       "energy_raw": "中高",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1679,7 +1679,7 @@
       "name": "gradient-transition",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/gradient-transition.md",
-      "sha256": "80cbaf73406e51ef49dd5bb0dabffe6df0df4824a38c23953da7684743bdcc00",
+      "sha256": "81d0bf56b4d4a941bfad2ddf807011def39e84daa382e20d76b045b0ca69990a",
       "energy_raw": "低（纯背景运动，为前景内容让路）",
       "energy_level": "low",
       "energy_score": 0.2,
@@ -1698,7 +1698,7 @@
       "name": "line-carry-transition",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/line-carry-transition.md",
-      "sha256": "83c7e8a7638cf4cb179a82c0b387849c9fe95981c751af017c18391cf16bbe5a",
+      "sha256": "9713a493ec37da5b2820cc4151bdf577d121d4b4a40bc322f9e4995ff6f27da5",
       "energy_raw": "中",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1717,7 +1717,7 @@
       "name": "mosaic-reframe",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/mosaic-reframe.md",
-      "sha256": "110cd5871844c173d519d3730c85757e0e13e8a31232ac15c8647c103da5826f",
+      "sha256": "b81cc15aa34b8db62394d95130614cc3231cbeeda7754376d61f35ecfde6ab00",
       "energy_raw": "中（连续流动的重排，无爆点，气质从容）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1736,7 +1736,7 @@
       "name": "page-turn-transitions",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/page-turn-transitions.md",
-      "sha256": "389653bbf110a629c5da62af52af6aec8929880765b589df3dbedfe0edd78eb4",
+      "sha256": "ed033a25be0a21c444b2bdf5c905ef45792be9bc4bbba6eb63199d964b376ff3",
       "energy_raw": "中高",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1755,7 +1755,7 @@
       "name": "print-texture-transitions",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/print-texture-transitions.md",
-      "sha256": "a805d29ad25b142d28c4cf0041947c8f17ff4f27300c48abe9fd7bd57adf2c62",
+      "sha256": "c50eda507367e44539dc6580debc6956e0b56bfa3bb9b8586a306381e4f666fe",
       "energy_raw": "中（渐进显形，无冲击拍）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1774,7 +1774,7 @@
       "name": "shot-transitions",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/shot-transitions.md",
-      "sha256": "8d5b79d8d20ab09ab76b25a75ba08c80bae41486728807d440bf5de3b765e314",
+      "sha256": "decd7714d0c853c76d3be4ba18d8cc4acbdaead9ccec9964c0c9a5899b4f6ca5",
       "energy_raw": "n/a（技法卡，不占能量位）",
       "energy_level": "na",
       "energy_score": null,
@@ -1798,7 +1798,7 @@
       "name": "tear-streak-transitions",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/tear-streak-transitions.md",
-      "sha256": "bf6f373e543935fb8145936a8bbaeb928f7d795175e412d78870eb1449a831d4",
+      "sha256": "df802fdfd0608900635cb6f6a46cc40ddd98770d130469ca71e6354695c1e5ac",
       "energy_raw": "高",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -1817,7 +1817,7 @@
       "name": "transition-hidden-cut",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/transition-hidden-cut.md",
-      "sha256": "5ba4e973caa1fcf657cd9b65b23960fe93d952f100511ec5f05eaa7256479249",
+      "sha256": "82ac434c10ded1c51b648f0c4171bc565039b476154470789b7499c179ed5290",
       "energy_raw": "n/a（技法卡，不占能量位）",
       "energy_level": "na",
       "energy_score": null,
@@ -1842,7 +1842,7 @@
       "name": "transition-travel",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/transition-travel.md",
-      "sha256": "0ee4fedf950bbda436a9491bcfe581233cac333dc29e68655edaba52c6b3eabe",
+      "sha256": "20750c3ad096108caacc833e2d73b494ec4cebbbd6ba2c6587a6d649c091a7ef",
       "energy_raw": "n/a（技法卡，不占能量位）",
       "energy_level": "na",
       "energy_score": null,
@@ -1861,7 +1861,7 @@
       "name": "white-flash-logo-simplify-cut",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/white-flash-logo-simplify-cut.md",
-      "sha256": "a5f8a0aadfd16006e6109bfbff48025319f423c4c66ea5473833609d88819ba9",
+      "sha256": "12b19162c8a46e901da4d591f322ac40c22813453f620c6ba9668e1d61f3b297",
       "energy_raw": "中高（一次脉冲式重音，前后都是静场）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1880,7 +1880,7 @@
       "name": "wipe-transitions",
       "category": "transition",
       "file": "skills/pipelines/shot-library/shots/transition/wipe-transitions.md",
-      "sha256": "ec0338aaff0208789495ba72b2f70e6031092b8bb47c2d3061f742cfe99e1702",
+      "sha256": "ca2484a1a47d8db59cd4a2b13b0803d7b5a74a91f10f95a3ff080250978f5db4",
       "energy_raw": "中",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -1899,7 +1899,7 @@
       "name": "beat-cut-moves",
       "category": "rhythm",
       "file": "skills/pipelines/shot-library/shots/rhythm/beat-cut-moves.md",
-      "sha256": "76a8ab1be31d4aeb7c4456a7c069f9a5fe697a6c6fc08fe0eff49bcc7a8ed0cd",
+      "sha256": "c22660a8512b01548dd80642ac9543bffecba383683c90166b75c7f5b135d81e",
       "energy_raw": "高",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -1918,7 +1918,7 @@
       "name": "beat-step-list-theme-cycle",
       "category": "rhythm",
       "file": "skills/pipelines/shot-library/shots/rhythm/beat-step-list-theme-cycle.md",
-      "sha256": "2c6d48ddeafd6514a2809be9c94dadb9823df97913df9d3ceee3c3d19ac538e6",
+      "sha256": "bcb5eea838e06f48ea9448aa887c456e9cdf104d9f9fb6b2a014f8ad0df3af3d",
       "energy_raw": "高（0.6s 一拍三通道齐跳，密度型高能）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -1937,7 +1937,7 @@
       "name": "panel-grid-moves",
       "category": "rhythm",
       "file": "skills/pipelines/shot-library/shots/rhythm/panel-grid-moves.md",
-      "sha256": "230ceb38ca2c4c157b28c5fbc129cd5e68b03e24f9ce8534f6e980f6f6886d7e",
+      "sha256": "521206136207e616cce9b715a20b5578713160d07d8e9e156b645592496f8aac",
       "energy_raw": "中高",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -1956,7 +1956,7 @@
       "name": "quad-split-parallel-scenes",
       "category": "rhythm",
       "file": "skills/pipelines/shot-library/shots/rhythm/quad-split-parallel-scenes.md",
-      "sha256": "1424d5692906ceaee7bc9626b92c1f6c0a0203346c1103745fdba3fcaf7c3606",
+      "sha256": "66f2ff3d790434152f1af2b8a6f887943c41ff7948cf1f1f631657cba5a40510",
       "energy_raw": "高（四线并行 + 错拍冲击，标准的 BGM 副歌位）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -1975,7 +1975,7 @@
       "name": "rhythm-interrupt-moves",
       "category": "rhythm",
       "file": "skills/pipelines/shot-library/shots/rhythm/rhythm-interrupt-moves.md",
-      "sha256": "b16bb150d0d4ec69c513dc783b787ed42cf17aa2460bf0a5d6585c387ab087ff",
+      "sha256": "c52651681ebf67f477b9e5e24e696c3a19671d450b220754fa24f11ca8795d0c",
       "energy_raw": "A 中",
       "energy_level": "variant",
       "energy_score": 0.55,
@@ -1994,7 +1994,7 @@
       "name": "sakuga-timing-shift",
       "category": "rhythm",
       "file": "skills/pipelines/shot-library/shots/rhythm/sakuga-timing-shift.md",
-      "sha256": "a35518f88b06db937d87529a1906be2d224a314c4cc8ba4d3a90edbe3e00a935",
+      "sha256": "a7d79605c9cb64ea22224a4c9945dc96a551a77d1f2d33fdb5287ab2266cda17",
       "energy_raw": "中高",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -2013,7 +2013,7 @@
       "name": "speed-ramp-freeze",
       "category": "rhythm",
       "file": "skills/pipelines/shot-library/shots/rhythm/speed-ramp-freeze.md",
-      "sha256": "e0256a63e0f96b798a60171ac53a319ba87eacc552925fd117d4578ee9b69b7b",
+      "sha256": "31c7939fbfdd6c1ae98c9f004297641d33652c2fc1efb6641cd788305372cc7d",
       "energy_raw": "中高（速度反差本身即energy beat）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -2032,7 +2032,7 @@
       "name": "trailer-grammar-moves",
       "category": "rhythm",
       "file": "skills/pipelines/shot-library/shots/rhythm/trailer-grammar-moves.md",
-      "sha256": "92a1be277b568298708c7a0c0d09c7f5c405038db48b78995cf023f0fffae67a",
+      "sha256": "ba1be26b36dabd864b0e2627811cfa49f0dc6ed0e94fb9a218ef0518616be4c4",
       "energy_raw": "A 高",
       "energy_level": "variant",
       "energy_score": 0.9,
@@ -2051,7 +2051,7 @@
       "name": "assemble-then-type-flyin",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/assemble-then-type-flyin.md",
-      "sha256": "e33b01043347d8d4aa2156a3895e692b868afa351ac59480d7ad327cf162ecd8",
+      "sha256": "1dfb56764032e08d8c6f84fcb05ca292e19af946a622ef5f4f8e5b29ba8330c9",
       "energy_raw": "中高（骨架段稀疏、文字段密集，能量单调上升到收尾）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -2070,7 +2070,7 @@
       "name": "aurora-bloom-bg-flip",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/aurora-bloom-bg-flip.md",
-      "sha256": "dba493d8aca20bf45ad2dd41998f0d5dc856559e367212843fe44768b80029fc",
+      "sha256": "dd5c6d138fc2e585faebe64cd8771a4446c858a5f4154c5502f5da9cad7cad5a",
       "energy_raw": "由低到高（前 2/3 是酝酿，压暗那一瞬是全片重音）",
       "energy_level": "curve",
       "energy_score": 0.55,
@@ -2089,7 +2089,7 @@
       "name": "brand-frame-snap",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/brand-frame-snap.md",
-      "sha256": "e057f60567fc5f696a65fe8b7a3c1bd14b9d205ffa7ba972520f3c169a2471f7",
+      "sha256": "9300aebf7aac595b3eecef18964c27f104535ea4876d05fc5ce9fac8789a6273",
       "energy_raw": "中（翻色瞬间高，其余时间是安静的包装层）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -2108,7 +2108,7 @@
       "name": "fui-hud-moves",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/fui-hud-moves.md",
-      "sha256": "014baed764a43a5eee27bcb760ea9e9b815bb3e004bda7fcd755c8876b2c62fa",
+      "sha256": "f8ae555276ad787efe4d0c98b70191b53dfaccd09c3ae650d3c48f84af0c6d88",
       "energy_raw": "中高（咬合帧是打击点）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -2127,7 +2127,7 @@
       "name": "glow-flyline-moves",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/glow-flyline-moves.md",
-      "sha256": "27a769378a5523df1cfb8a24502982ff8d288663916c97d1aa31f0d28cf937b7",
+      "sha256": "ed62ae1e719b48e2d498c3ee12bc3b69ead74931fe4bbec59dc008eea4053ae3",
       "energy_raw": "A 低（底噪级）/ B 中 / C 中高",
       "energy_level": "variant",
       "energy_score": 0.5,
@@ -2152,7 +2152,7 @@
       "name": "icon-performance-moves",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/icon-performance-moves.md",
-      "sha256": "626e4833a2d994a572ad71214e74ef1f8d95d294ad9b13075be2da595405b293",
+      "sha256": "1cf5c67f439116a25b7ef45280b11a9c50829947f2b67df09c031dac7eb0634a",
       "energy_raw": "蓄势引入",
       "energy_level": "curve",
       "energy_score": 0.375,
@@ -2171,7 +2171,7 @@
       "name": "impact-feedback",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/impact-feedback.md",
-      "sha256": "ce76e43e1f90b252601d5af8afea995a6f760e1a12b3a26315f6a252800c1c98",
+      "sha256": "2b36e383250e6ec1a88e372ccc9ef7cdab8274eb06a441505222984cc931a397",
       "energy_raw": "高（瞬时冲击）",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -2193,7 +2193,7 @@
       "name": "light-play-moves",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/light-play-moves.md",
-      "sha256": "cb89525d47fe9c7450ae8b80264f5fa625ac99b8f8c78dabd6a7bcc5bd9eb343",
+      "sha256": "6fb42f2676d7f394e1d566ecbfd9ceb8bb306e510e36d5d74900a8d4b5cb14a5",
       "energy_raw": "A 中 / B 低",
       "energy_level": "variant",
       "energy_score": 0.375,
@@ -2215,7 +2215,7 @@
       "name": "radial-ripple-phone-chips",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/radial-ripple-phone-chips.md",
-      "sha256": "51acf92b06f92c9aa9dfdea12af0efcc5e75347689e07c123c749d423a57e3e5",
+      "sha256": "4b54d28e434468d90a5b2b33e9a29a45dc112753374fe2cdf2b644f2070742dc",
       "energy_raw": "低（安静、有呼吸感，靠同心圆的持续起伏撑住不冷场）",
       "energy_level": "low",
       "energy_score": 0.2,
@@ -2234,7 +2234,7 @@
       "name": "riso-print-hits",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/riso-print-hits.md",
-      "sha256": "00c69e305c984f56eb2080d53fd0123c88120ef1b93d93092e21b6a8d8dcff16",
+      "sha256": "0d875ff094bebf0457ff90b25b67e67530669f7f3257967c363c61af3903e0e1",
       "energy_raw": "高",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -2253,7 +2253,7 @@
       "name": "scan-bracket-sweep",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/scan-bracket-sweep.md",
-      "sha256": "ba3464faafc3ada5a64c4e29e8bcbc4ebe5f4ffb8ef3567f488be5121385a06f",
+      "sha256": "a20a1c22199467f4501b3eb24e2e35e258337a6e8bd756900d990ad9a03d29e7",
       "energy_raw": "中低（机械、克制，节奏全在往复扫掠的呼吸上）",
       "energy_level": "mid_low",
       "energy_score": 0.35,
@@ -2272,7 +2272,7 @@
       "name": "scanline-annotate-focus",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/scanline-annotate-focus.md",
-      "sha256": "4b20f8d91d999cd3f9a0a7922f0fc6b118691ba083bbcd5582dfebe65e75d8e4",
+      "sha256": "63526d1e29812533d5f7a86a4c7ebbf99cd44c2a73bc16f7751c2f88a3b991ce",
       "energy_raw": "中（机械冷静，节奏由扫描线匀速推动，标注是节拍点）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -2291,7 +2291,7 @@
       "name": "scanline-assemble-flyin",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/scanline-assemble-flyin.md",
-      "sha256": "b634451c0c997974e99bf6149362015b103f8b8be0ea6c0b00d02cceb1098fb0",
+      "sha256": "0261769582122650acef43373dbc8ea562a4206a5da16f629bd1766e082904ef",
       "energy_raw": "中高（扫描线是稳的，但每次组件飞入都是一个爆点，密度递进）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -2310,7 +2310,7 @@
       "name": "slam-entrance-moves",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/slam-entrance-moves.md",
-      "sha256": "40f656e15b47270a5ef82f8a8319d500402357ea468869626a9cb688903e2409",
+      "sha256": "84e6c1c8ab4564f1939d93797c8d18cdd5f87fe12ba7484207372a4ee8fdc266",
       "energy_raw": "高",
       "energy_level": "high",
       "energy_score": 0.9,
@@ -2335,7 +2335,7 @@
       "name": "spotlight-sweep-moves",
       "category": "effects",
       "file": "skills/pipelines/shot-library/shots/effects/spotlight-sweep-moves.md",
-      "sha256": "39657d09b90009f4a18190664820b6cfd28d6808cbd65d47f5f5e4a1b43cdf7d",
+      "sha256": "35b5a5bde17662af0e303315c5a34f9d79bce89b4779e0c74f0452a80c99af94",
       "energy_raw": "中低（克制、神秘感，爆点在\"亮起\"瞬间）",
       "energy_level": "mid_low",
       "energy_score": 0.35,
@@ -2360,7 +2360,7 @@
       "name": "grain-dissolve",
       "category": "outro",
       "file": "skills/pipelines/shot-library/shots/outro/grain-dissolve.md",
-      "sha256": "67e66e904e1ee5b6e848fe66aba1d4919a75cf947988e4f817080107d3c3c1a7",
+      "sha256": "f7fb055876757980bd80ab72f07816408b6eb9c0d3a743999761cc1ca3e2f89b",
       "energy_raw": "中高（短促、一次性的能量脉冲，天然的 outro 卡点）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -2379,7 +2379,7 @@
       "name": "logo-shrink-wordmark-lockup",
       "category": "outro",
       "file": "skills/pipelines/shot-library/shots/outro/logo-shrink-wordmark-lockup.md",
-      "sha256": "c0909921a97b4db59145161dfad725875a0137aa7d38835ce94774c8cbf8953f",
+      "sha256": "6ad3c6912bf2d4e8e1670b149df0adab8ddc886240181dbb58af8d1e625c13cf",
       "energy_raw": "中（收束段有冲击力，整体是沉稳的落定节奏）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -2398,7 +2398,7 @@
       "name": "neon-triple-marquee",
       "category": "outro",
       "file": "skills/pipelines/shot-library/shots/outro/neon-triple-marquee.md",
-      "sha256": "435d95881b7d0b54119153f08efe7c9f05f33a46606db97501a37a49d555f21f",
+      "sha256": "05e38325e27c2a2ee296493887c5c613a06db0f75b75e63e009a30e46ca41d19",
       "energy_raw": "中高（持续流动 + 逐行脉冲，无瞬时冲击）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -2417,7 +2417,7 @@
       "name": "outro-group-photo-launch",
       "category": "outro",
       "file": "skills/pipelines/shot-library/shots/outro/outro-group-photo-launch.md",
-      "sha256": "99a1f4231965a01dc653e7fe869d778f87a9210028230d76743cd16d599e5146",
+      "sha256": "d7ac195072fc102cb9753f1fd22f7b846c4a34547fbf7a47e801505b967e17ea",
       "energy_raw": "峰值（全片最高点）",
       "energy_level": "peak",
       "energy_score": 1,
@@ -2436,7 +2436,7 @@
       "name": "ui-strip-away-outro",
       "category": "outro",
       "file": "skills/pipelines/shot-library/shots/outro/ui-strip-away-outro.md",
-      "sha256": "ce7471ee2db9baa32b90754ad470cc04f4ec5e3e59bb9594b435d815a7f9762f",
+      "sha256": "b59fa421f1b041d72d27acedf6b555bccef0ba3d5898eb1dcbb3e790c4a85343",
       "energy_raw": "中（前段安静操作，中段持续退场，无瞬时冲击）",
       "energy_level": "mid",
       "energy_score": 0.55,
@@ -2455,7 +2455,7 @@
       "name": "ui-to-brand-morph",
       "category": "outro",
       "file": "skills/pipelines/shot-library/shots/outro/ui-to-brand-morph.md",
-      "sha256": "365d75cdc0f2ca564fa599580825eeec5c454222986fec65f037dc5897e96bb4",
+      "sha256": "a87cedcdbc6a7d9a5a6acddefe73667ff943b731de2fb3a0c4014fc6d24751cd",
       "energy_raw": "中高（收尾点睛，一次完整变形讲完）",
       "energy_level": "mid_high",
       "energy_score": 0.75,
@@ -2477,758 +2477,758 @@
   "reference_files": [
     {
       "path": "demos/camera/basic-3d-scene/Basic3DScene.tsx",
-      "sha256": "5c06728fca57abb7d6416ce6dd7ff92642ebedbe590e5459e63d5a0082691016",
-      "bytes": 14534
+      "sha256": "2d4ace04bb9762a2cb5e2145bee035b52b094684f1104bec00c0823c506f0d7a",
+      "bytes": 14284
     },
     {
       "path": "demos/camera/crash-zoom-punch/CrashImpactReal.tsx",
-      "sha256": "e44839c7d1e43a25978bededa58573478aeb95e94f2b1b830542fd55f693bc49",
-      "bytes": 19862
+      "sha256": "a25a66fa5b0ecefae0bbd9e12ec4251ef0193f05c25c67496b6465bf3257be94",
+      "bytes": 19557
     },
     {
       "path": "demos/camera/crash-zoom-punch/CrashZoomReal.tsx",
-      "sha256": "f226b81b8f970b7d0a38ae3fb0d86cefc27a2ab1aa0334cf3cbf30b172563f45",
-      "bytes": 17240
+      "sha256": "57c76c951193b8b741fbb08ac9035e63044eef0565b3bcfb8d8e27fa0df7f72f",
+      "bytes": 16994
     },
     {
       "path": "demos/camera/cursor-flyover/CursorFlyover.tsx",
-      "sha256": "f234775365ecb93f9576db4715c66bb21513bfb158e71112c1efa63b121ab826",
-      "bytes": 22099
+      "sha256": "5d26e3224fd1c822cdb863612ad137b344070c1cfc273e8dfd014c3700c777e5",
+      "bytes": 21709
     },
     {
       "path": "demos/camera/depth-layer-moves/MultiplaneReal.tsx",
-      "sha256": "4566d05a98022ce52d09b2292bf0d81e04f0ea5d40f5cfe71455e3266fb19bd7",
-      "bytes": 8875
+      "sha256": "e8e37c70be5ff62eaba0000b82886b7c0411a47d9a9fbb8c94e7fee5278017b3",
+      "bytes": 8737
     },
     {
       "path": "demos/camera/graze-face-tour/GrazeFaceTour.tsx",
-      "sha256": "27e816d7b33051f677e5472276fcdcf9fe8832aeef8780cb16644724c4377db4",
-      "bytes": 28498
+      "sha256": "9b2848f27d04f8609fffa6fb9a19103feb3e53409399a7c5d32cb959f8a11cfd",
+      "bytes": 27956
     },
     {
       "path": "demos/camera/overhead-camera-moves/OverheadTabletopDrop.tsx",
-      "sha256": "2a8e3d5241d68d2a4b77eb2bc51d69cfe644baf51d673564871600eeaac872e7",
-      "bytes": 19252
+      "sha256": "c0c8be56ff994e021ca803e0f4277c1199740202bc8e88845cb56b0566f6c882",
+      "bytes": 18937
     },
     {
       "path": "demos/camera/overhead-camera-moves/TiltReveal.tsx",
-      "sha256": "2621fbf6a60d2c89175156c9e6b6c28c2c741b011f9c6dffcd4d267714ae5568",
-      "bytes": 17897
+      "sha256": "5dce23480efe79fdf56a393e62322c4a4228d7e17a382b708a3d01eae2631d41",
+      "bytes": 17598
     },
     {
       "path": "demos/camera/space-camera-moves/DroneDiveLanding.tsx",
-      "sha256": "8cafe8fc6011a5ced57765916e4f1be7bbfffbf83973a94f2eda34292ccc91af",
-      "bytes": 7824
+      "sha256": "a363f81025bd7d008865198d1881d00e58ff7bbd5264006f79901d9d1d939a91",
+      "bytes": 7651
     },
     {
       "path": "demos/camera/space-camera-moves/ExplodedView.tsx",
-      "sha256": "5127dc596bd5557b3cd093ed5fb983f6d00ff3a05bae9344702a69215783aec4",
-      "bytes": 21135
+      "sha256": "1e33668457721ab90f8d99135dd5d44fd508a20ca0b573f195b790bf5f60706e",
+      "bytes": 20787
     },
     {
       "path": "demos/camera/steep-tilt-glide/SteepTiltGlide.tsx",
-      "sha256": "a99a4f838a0f33bb963e5de0845597973b4712ccb7f4ffab955be3bcd141f67d",
-      "bytes": 20630
+      "sha256": "fd217ff6e7a78ea885cd693ebdd550fbad68fcf6c8b54d440d845d8358b4b6ab",
+      "bytes": 20264
     },
     {
       "path": "demos/camera/tension-camera-moves/BulletTimeFreezeOrbit.tsx",
-      "sha256": "87e2ae1248a724cebbc6642bbea013fb000a1bd9841a51221129af7b9026d273",
-      "bytes": 15322
+      "sha256": "dff8c86593812fcfb6a40806c4e5afc7e28bc96e797ea1766d8b0157469c2e74",
+      "bytes": 15043
     },
     {
       "path": "demos/camera/tension-camera-moves/PullBackIsolation.tsx",
-      "sha256": "f6e909d64453b9da0b484bd34d3c7d03cee0fabd407286aad6b4ff0681c9de39",
-      "bytes": 7978
+      "sha256": "21c63b3c6e8a74762cdff6682afb2cf0c4352b4fc02256c1cd987edbb056c7f8",
+      "bytes": 7794
     },
     {
       "path": "demos/camera/terminal-3d/Terminal3D.tsx",
-      "sha256": "74a96bcb19e4e65a9822703f5907b3e7357f39ee15e69d5867a23ef86f220300",
-      "bytes": 20888
+      "sha256": "d90f1e774980fd53e0d74669cf9506e4b13e3ca231ed8a10d6859e7461bfb196",
+      "bytes": 20498
     },
     {
       "path": "demos/data/before-after-slider-scrub/BeforeAfterSliderScrub.tsx",
-      "sha256": "924435426b3e0f3378ab05ca5a04e66b8b1a7ab198410b8bc2ee1ddb69458359",
-      "bytes": 6984
+      "sha256": "ce1f3ada646c2649c2029a1fb1abbd9436667f328b40baf1ebcdc88d4a8b1f0d",
+      "bytes": 6829
     },
     {
       "path": "demos/data/chart-live-moves/AxisRescaleShockV2.tsx",
-      "sha256": "7f6003c967329cc7d9bd5e9c78cd4924ca2ffec84aedc1d6537b865b0a529c94",
-      "bytes": 16409
+      "sha256": "30d6c0f033f23b8ba801107560c8af95d50e6affd19ef01652466bd2cd53e863",
+      "bytes": 16106
     },
     {
       "path": "demos/data/chart-live-moves/OscilloscopeStreamV2.tsx",
-      "sha256": "00548471ea812de87e3e010cb45a2c0722dd0ca4eaa3146eb7e8ad6d82b3b30a",
-      "bytes": 16928
+      "sha256": "e50a149f034ff84ba90828fc7297b37a6c1abc8cbb2bad7817ecc937dcd4bdec",
+      "bytes": 16638
     },
     {
       "path": "demos/data/chart-live-moves/UnitDotSwarmRegroupV2.tsx",
-      "sha256": "9898bae674ed759eb9d888dcae1ec2a556463d9854dbbf870e44cd324945f496",
-      "bytes": 14281
+      "sha256": "74a158876239314dbd9c633219b37b86a7a40a915ee12613b6d09d6fb08c9330",
+      "bytes": 14003
     },
     {
       "path": "demos/data/gauge-readout-moves/NeedleSweepSelftest.tsx",
-      "sha256": "7d869f984b89fe0d6c2b339737990faceb3556ff0489bf03404fe72042f3e577",
-      "bytes": 12899
+      "sha256": "203b9c4c11f6e1861e0f12134e63c17fbef013472f1c7833775f5c58746d097d",
+      "bytes": 12592
     },
     {
       "path": "demos/data/gauge-readout-moves/TapeScrollFixedPointer.tsx",
-      "sha256": "0fd3fd8cf726f75852ac3d6d02509252e8d806bf82e96b502d81207f0d7f4204",
-      "bytes": 12892
+      "sha256": "c7c9ed5f4ee77765efd470c56aff0095a948b0be9c0f994fe105b70efa3d38e4",
+      "bytes": 12677
     },
     {
       "path": "demos/data/scroll-brake-moves/BrakeReticleLock.tsx",
-      "sha256": "d7a835169382d630a6a0c76922a75eee7ff7d66d78fa0b47e9c8a7580eb3f63b",
-      "bytes": 13304
+      "sha256": "37a1e44ef1ba452c0760561259500f9fe137bb21d0bd56d0cecde906d353c7b3",
+      "bytes": 13005
     },
     {
       "path": "demos/data/scroll-brake-moves/ChangelogScrollBrake.tsx",
-      "sha256": "624034efec290edb04c789f5b96c1c6aac5cdffa18417fc5f2ff6f547c68f75c",
-      "bytes": 9761
+      "sha256": "8a3bfe8a7fb53258e8c78f26e041f178b66ce246d50a24837d2016b09e08d7ab",
+      "bytes": 9529
     },
     {
       "path": "demos/data/timeline-travel/TimelineTravel.tsx",
-      "sha256": "d93d1b33db8ad29f69a913b15662670121031f5be2df90188c5680527b8eccf7",
-      "bytes": 12868
+      "sha256": "2512f3702cafba6c6f10feee65639a78c612b67ef9d0253ca75c917b6bad0d73",
+      "bytes": 12578
     },
     {
       "path": "demos/effects/assemble-then-type-flyin/AssembleThenTypeFlyin.tsx",
-      "sha256": "ddf865a26f5309e00ae13d64428341f36c4f44054027b2fdd86fbe5679fe6519",
-      "bytes": 18020
+      "sha256": "ada3917b46dd4d3aae63b8bd2c8188845daa6acb068169d4e999b252d7147f9b",
+      "bytes": 17747
     },
     {
       "path": "demos/effects/aurora-bloom-bg-flip/AuroraBloomBgFlip.tsx",
-      "sha256": "2c663caf82bfbb2b564c897bb205ba8e8b65d09ac827e590f62357f08195893f",
-      "bytes": 8262
+      "sha256": "32c90797da8de592672d2803cdcf7613e7d2f79c3b87aabd9b02fe9ccc179c58",
+      "bytes": 8095
     },
     {
       "path": "demos/effects/brand-frame-snap/BrandFrameSnap.tsx",
-      "sha256": "52247e0eafc647a86b1ef7cd7408ddf6fcfe6d02b4d5057907a69e02005fc2d4",
-      "bytes": 30489
+      "sha256": "7281d60b90c5bbdc59fe1de9f08750f8559aeb0679373e3ac062099a110ee8a7",
+      "bytes": 29953
     },
     {
       "path": "demos/effects/fui-hud-moves/ReticleLockOn.tsx",
-      "sha256": "f24845551c2a68a9393bd527c065acf9062ac2d2b125e97079d6392ec56b013d",
-      "bytes": 9413
+      "sha256": "e4909eaf38443051e4bfa132492e304f0f50bb1061e654c9ecbd06ba8ade0c2e",
+      "bytes": 9249
     },
     {
       "path": "demos/effects/glow-flyline-moves/FlylineArc.tsx",
-      "sha256": "325b9e9e4b946b0750e1ea45a6049b245cf6bda21a046908647a5065c5e50a00",
-      "bytes": 9113
+      "sha256": "c4f0aba3f9510093bff7327c49f5283ab9d1e0e33e015aa77fc21cf9bce3faff",
+      "bytes": 8938
     },
     {
       "path": "demos/effects/glow-flyline-moves/GlowOrbAmbient.tsx",
-      "sha256": "c7d1b04d7587a96bfd348dd60589424a0b3311aa92b470b0be0dccaa51e9908f",
-      "bytes": 11915
+      "sha256": "c94b4d32bf051bfb09a3c10249818ae7e2cb339aec5f51db933e391b33e05785",
+      "bytes": 11718
     },
     {
       "path": "demos/effects/glow-flyline-moves/OrbFlylineRelay.tsx",
-      "sha256": "bb05cd2c495585fc1635cdf7a09cf55fb372eda77c9210edd105aa646e7bb974",
-      "bytes": 13727
+      "sha256": "3fc38b43e9a570645ff274fdf8072bee65a7be2e9ef563555dd0a9f495ede9c8",
+      "bytes": 13486
     },
     {
       "path": "demos/effects/icon-performance-moves/AttentionBounce.tsx",
-      "sha256": "8fbb1fab7c2165dc3e68b9d012425687b1d1285ea314fdd9138491e3ca45db56",
-      "bytes": 15695
+      "sha256": "ae0d36ce0b7276dba1637212d1b3eb43654727317fbc1ec4517453940926ef12",
+      "bytes": 15416
     },
     {
       "path": "demos/effects/impact-feedback/AnimeImpact.tsx",
-      "sha256": "8552991a4632b1df974b25898cd3299d2f06f85e5b9a132dce2058cb5f917bd9",
-      "bytes": 10863
+      "sha256": "7911197255683d326edc0ba4ca2478868da1b94a10dc7293fe97f86e217766f5",
+      "bytes": 10633
     },
     {
       "path": "demos/effects/impact-feedback/HitCounter.tsx",
-      "sha256": "ccb3a3234faa19b366a3468fbd3e4a9a0d7d3b881f28e47f3db18edbaaf17dce",
-      "bytes": 17210
+      "sha256": "898c2e48656673560ef49c253ad973a2e2c462b1e723c861afd729db54a126cf",
+      "bytes": 16865
     },
     {
       "path": "demos/effects/light-play-moves/SheenSweepRetry.tsx",
-      "sha256": "5067474b225197224ed0a95fc38e71228fd96de5faee1436501e7d53a798c1df",
-      "bytes": 14729
+      "sha256": "5e61c7d03210ae7c43c3e719b55cb94204b3bce9f87bd64260aaf9d09de993f7",
+      "bytes": 14454
     },
     {
       "path": "demos/effects/light-play-moves/SpotlightSweepReveal.tsx",
-      "sha256": "48095a947ebea7c7dafc4e50a77064cd26afe29092aaf2660789f9d51f6d98f3",
-      "bytes": 12299
+      "sha256": "07b5e80a2f5fee59effa9afd079a894d810757a7569de94a3830fb2c8ff7355b",
+      "bytes": 12070
     },
     {
       "path": "demos/effects/radial-ripple-phone-chips/RadialRipplePhoneChips.tsx",
-      "sha256": "2ca99b1ccb2431bf4b2050a32f60f52d764e72839f5594c1f6e58f751116d0ee",
-      "bytes": 20633
+      "sha256": "164094a21b3d59fe24ce8828138528095107b8eb865d2dbc7f8595c684134074",
+      "bytes": 20321
     },
     {
       "path": "demos/effects/riso-print-hits/RisoMisregistrationHit.tsx",
-      "sha256": "913226ac62d954206dad1f107626d9eca1a09e1ef8acd1c1ed4476e30738be77",
-      "bytes": 12134
+      "sha256": "9debd279e8ac4b959a4b0188fa486f22168d86c1f92c693d57008bb20d134720",
+      "bytes": 11912
     },
     {
       "path": "demos/effects/scan-bracket-sweep/ScanBracketSweep.tsx",
-      "sha256": "64900312007e27b0e7e7ea02b225c86934a07523b093dfedca3d026ffd6a4f3b",
-      "bytes": 13716
+      "sha256": "5924a0f19495714037003e6c2a2f4dd74d0c9bc118cfabc97b6338673c8869c9",
+      "bytes": 13421
     },
     {
       "path": "demos/effects/scanline-annotate-focus/ScanlineAnnotateFocus.tsx",
-      "sha256": "da414a1e1ba71dfe59221dafb35a98836d54e79b0aa0ef00e080a1cb7bba4bc9",
-      "bytes": 20670
+      "sha256": "ef09c34e150c8a34ddb32e762f653ed245746f18d1ab12fa0681d5b6e9f1d0e2",
+      "bytes": 20341
     },
     {
       "path": "demos/effects/scanline-assemble-flyin/ScanlineAssembleFlyin.tsx",
-      "sha256": "899214f8b124d489d8cd033f2c3ea61c91de21650527e3e8ab30145b44467778",
-      "bytes": 20530
+      "sha256": "cf128708cff35930a8e2e4f838659dee5dbfd944315439dc2c5931999721c2d6",
+      "bytes": 20215
     },
     {
       "path": "demos/effects/slam-entrance-moves/ImpactBurstKit.tsx",
-      "sha256": "88d8c85161612d7e5c55c8698b7fdd86577303080356c558d6ff1a85e59a7461",
-      "bytes": 15349
+      "sha256": "f1c8e291bfdea6b698948323b03449d33e91e3dbc12c05d76089141ed64b9242",
+      "bytes": 15085
     },
     {
       "path": "demos/effects/slam-entrance-moves/KanadaPerspectiveSnap.tsx",
-      "sha256": "05327068ad0dc691c1cadd1b64ff029d6fbe77a7897779106a549b1342dfffae",
-      "bytes": 15399
+      "sha256": "aec84261b760287f99f7fc7e95fa17e5cf58e5bcb908ad2ab51dd8f3bee4589d",
+      "bytes": 15139
     },
     {
       "path": "demos/effects/slam-entrance-moves/ScoreSlam.tsx",
-      "sha256": "3809e6e77a381b486fe94461e968f5138d196d80fcc12d1eba10a25ea99f4bad",
-      "bytes": 16253
+      "sha256": "db9fd6c805c12a1aa86f8cf327dc710f5ded0b043fbef63c2268156e36c5b557",
+      "bytes": 15990
     },
     {
       "path": "demos/effects/spotlight-sweep-moves/CornerSpotlightReveal.tsx",
-      "sha256": "8cbc0e970a19d439e45799f1a0efd0a5a95139fb4ba331f2a772945deff9a461",
-      "bytes": 5191
+      "sha256": "006911a189dbc3d3802fc6657c2880c7aae48475eea3f60fcefa3679f175d0a6",
+      "bytes": 5068
     },
     {
       "path": "demos/effects/spotlight-sweep-moves/GlowWakeSleepPanel.tsx",
-      "sha256": "b99e33200908716c8c451c4b23845099331cafd4ffb558c578c25c5d39b2f188",
-      "bytes": 10395
+      "sha256": "6dde9902c9b005d1b458ed0073bbecaae840a1659fcd1b66869601f3aa58ce13",
+      "bytes": 10208
     },
     {
       "path": "demos/effects/spotlight-sweep-moves/SlideSpotlightPan.tsx",
-      "sha256": "38b59eedab291378ea42b867220ddb2b8e7d08d0eebf3a26b2c8324e1808c446",
-      "bytes": 9194
+      "sha256": "4e75559f03ef76b6971d64b6af40afb5c1c6d7469713c705fbbb5a6fa637d209",
+      "bytes": 9019
     },
     {
       "path": "demos/interaction/autolayout-gap-dial/AutolayoutGapDial.tsx",
-      "sha256": "72378447c389fa250361344a29c4fc74ba62002e962b9b05a8466477c7273d89",
-      "bytes": 16903
+      "sha256": "8afd9b942c790f91c4ae9d8a508419e817717d474244dcceafa997c1480cf313",
+      "bytes": 16598
     },
     {
       "path": "demos/interaction/canvas-materialize-moves/DiagramCascadeBuild.tsx",
-      "sha256": "ffe489f7c357aec64769da9944452479e4f9b5014a9bab6d487d981a878e3a8e",
-      "bytes": 20519
+      "sha256": "463078282639d24ee2a56c35cfa4ef857f27b0821d3128bb914de7680fb6ea42",
+      "bytes": 20169
     },
     {
       "path": "demos/interaction/canvas-materialize-moves/PanelToCanvasMaterialize.tsx",
-      "sha256": "3013fedfaaa05cd540235a1d7ca11d19b391959c7d6d3d519b6c8abab8d62aa4",
-      "bytes": 20404
+      "sha256": "1d13ae39162e472da6e115c9ecf50aac2b1b6aad0cae8b6b382df24a7c29ccf7",
+      "bytes": 20052
     },
     {
       "path": "demos/interaction/chip-grid-single-select-blackout/ChipGridSingleSelectBlackout.tsx",
-      "sha256": "b3333477dce8f7b0541b96e8783b0ac74b6fdfd269f866b312a2015cffcb80d3",
-      "bytes": 13049
+      "sha256": "5c417c9dd0c9744c1266b4a4e49693c7403bbbbfe0897a3ff244d98c23ad1b34",
+      "bytes": 12831
     },
     {
       "path": "demos/interaction/collab-cursor-moves/CursorCastEnsemble.tsx",
-      "sha256": "292d966103221e31fecaaffc53777807970546e1d36f5931167147eee84c4103",
-      "bytes": 18418
+      "sha256": "dee8daf6e0c01cf7d4e281f3616166efecac25d681f48ee9d83cefd3915276a3",
+      "bytes": 18121
     },
     {
       "path": "demos/interaction/glass-pill-dictation-typing/GlassPillDictationTyping.tsx",
-      "sha256": "a9690f5bd857ceafad5146ae61a3d8ca9c03f2ae32e9db620e29c057ff050284",
-      "bytes": 9750
+      "sha256": "37a206635fb32c89f62123ad7fd42b543a0f005f7aed0d477026fbe8852ef2b6",
+      "bytes": 9593
     },
     {
       "path": "demos/interaction/hashtag-to-pill-materialize/HashtagToPillMaterialize.tsx",
-      "sha256": "80185c9ce559fe2b2f99064e56b7d2c84f5e6f58619523ab70f9d7cb8f7e2e0f",
-      "bytes": 11164
+      "sha256": "dd82a94f8493744b0314e5d3e3274d67e4966eab5488495ca972b701da74e7e5",
+      "bytes": 10946
     },
     {
       "path": "demos/interaction/picker-carousel-feature-cycle/PickerCarouselFeatureCycle.tsx",
-      "sha256": "2106dfe5f69329e5580825db5f3bd41f46cfd6b455667bc5632556886a3a71fa",
-      "bytes": 9624
+      "sha256": "4cc0529e29cb45ec5fd74e40429f25fbb11f1b1afe497d0ac03511b300a02a9f",
+      "bytes": 9422
     },
     {
       "path": "demos/interaction/segmented-thumb-hero/SegmentedThumbHero.tsx",
-      "sha256": "8426ee1879c2e30105579668f8cbbd9421da902fce6ecb391a8b04a24590aa5a",
-      "bytes": 11429
+      "sha256": "b9f4ed0a0ed3024e0d18f93615d9d46e9751a3a54b934771409b9d629325e727",
+      "bytes": 11164
     },
     {
       "path": "demos/interaction/theme-switch-moves/PaletteThemeRipple.tsx",
-      "sha256": "5999463f193470d83f0d89c3ffe96efeabb0c624b0b984e58ede7ab61ce5963c",
-      "bytes": 29254
+      "sha256": "bfd6e5811bdd393b3a536d761ee6fcdd7370a76a198547cc57c24457153974c9",
+      "bytes": 28797
     },
     {
       "path": "demos/interaction/theme-switch-moves/ThemeSweepToggle.tsx",
-      "sha256": "44898999ea91bb2be4e27ea12514d0ad055e37336ddd002c0b9ad1f63bc073f5",
-      "bytes": 26958
+      "sha256": "2d71682b85d45aff9f00cb09c3847636381bd8ec109aaa62f2882ad75d0512b5",
+      "bytes": 26512
     },
     {
       "path": "demos/interaction/type-and-filter/TypeAndFilter.tsx",
-      "sha256": "6669feb5a5b71d6dd11b194c385bbf7c0ef78c5f89c05e14aae94b8f84ac5e11",
-      "bytes": 13193
+      "sha256": "94a5e9496b3dd877d8f6e3d2cc99fd7cb0fa31c9aca485665ac82522731486e7",
+      "bytes": 12944
     },
     {
       "path": "demos/interaction/voice-waveform-live/VoiceWaveformLive.tsx",
-      "sha256": "57167645eb3846e6c9055c901261911c03ef75207fff3212b9ebb57463b8891f",
-      "bytes": 15468
+      "sha256": "7b57e345cdb31968e7b686afb6fc65938b52dd315ed3ff0a5eaa95cfe7b5be05",
+      "bytes": 15190
     },
     {
       "path": "demos/opening/crane-rise-reveal/CraneRiseReveal.tsx",
-      "sha256": "53b084c01bc32f70a570396b8fad6babb637128527dbb53829ecbf9269441baa",
-      "bytes": 19635
+      "sha256": "c55ac11efab78af5625cf6a82a4e8556d4e76224b05d5300f65e6f587ade1648",
+      "bytes": 19303
     },
     {
       "path": "demos/opening/dataviz-landscape-open/DatavizLandscapeOpen.tsx",
-      "sha256": "fb8105f2f0772193bb5a051409070a6693ee433a38f3ef15efc7b6d22da1c724",
-      "bytes": 19455
+      "sha256": "745c27b41f0fec0a2439eda51fe380fc257749c836baf59d59e8ab37b5e29e25",
+      "bytes": 19097
     },
     {
       "path": "demos/opening/fracture/Fracture.tsx",
-      "sha256": "4c97ecb444364c4ece38747d3677662eed906c14d2914c6c3cfcd510b59b0084",
-      "bytes": 9655
+      "sha256": "d5c843e6ab8d1a8044e1268f0353b01488fc214a23d8592bee6ed5e3e15044c9",
+      "bytes": 9454
     },
     {
       "path": "demos/opening/icon-field-colorize/IconFieldColorize.tsx",
-      "sha256": "5df1ee5bb62e58ec64cfb9a44d398ecb88ae45c5ad03677a84296ac4398bd452",
-      "bytes": 12809
+      "sha256": "3afa5339de7c967d94f8f3aedcb388210c8343a0fcc329fe0c71206c7953a9a9",
+      "bytes": 12609
     },
     {
       "path": "demos/opening/letterspace-materialize/LetterspaceMaterialize.tsx",
-      "sha256": "f78ad285592bc7f641c80a701ad3c1dc4afe34a66ce8eec576d91b304fb338b4",
-      "bytes": 10931
+      "sha256": "37f9933fb756cd3cf1b1c0ae552d8fe883184bc69b10afa6814aba900d20fff7",
+      "bytes": 10723
     },
     {
       "path": "demos/opening/magician-card-flourish/MagicianCardFlourish.tsx",
-      "sha256": "a4747bd1b2d851cc6e13f0aeffe701175948dca499fc5880200062166d6ad769",
-      "bytes": 20102
+      "sha256": "3fd16babdeb1e9500e22bb5e05f62918c9d5e91ff98ab69faa0faeea44bce625",
+      "bytes": 19761
     },
     {
       "path": "demos/opening/orbit-ring-title-open/OrbitRingTitleOpen.tsx",
-      "sha256": "03ddc9b013139a35cb147242f4c9398aab860bc5faf0b97aa476109bc364908d",
-      "bytes": 23112
+      "sha256": "5d209d0aa6b24e64cec0586a99067635deac0badb2b3ff7e15999cc90a1d5e8d",
+      "bytes": 22723
     },
     {
       "path": "demos/opening/spotlight-hero-card/SpotlightHeroCard.tsx",
-      "sha256": "84191de88c8ed3518ab1605fd4773d19446bf1fd07c912f93a0cfa3424e8490c",
-      "bytes": 20694
+      "sha256": "9cbd6248c7bc104b8ed1687048a3e1356ce1ca055ebbdbb3d2bebcc5a95def27",
+      "bytes": 20401
     },
     {
       "path": "demos/opening/stroke-segment-build/StrokeSegmentBuild.tsx",
-      "sha256": "22b98c0579012cb90ad36d2e9eef9f229b84bce11573bb45e3956e57e8d37499",
-      "bytes": 11317
+      "sha256": "47064c23b6479922377c0c16fd13442e9a03ee3640c68e407e5c10d1ab65741b",
+      "bytes": 11134
     },
     {
       "path": "demos/opening/text-as-mask/TextAsMask.tsx",
-      "sha256": "6f743450fce0437d2aa2f7797d7d62dbb6e0d4b63fac94e05bb6bb0660ab63f2",
-      "bytes": 15727
+      "sha256": "0915a383f148c43792221c009df2b452a99478534486dde14162864ae6a209f9",
+      "bytes": 15482
     },
     {
       "path": "demos/outro/grain-dissolve/GrainDissolve.tsx",
-      "sha256": "7e06c6de29f7c860b884a2befe4f905541e1446d784ece6539a108fb287092e6",
-      "bytes": 10708
+      "sha256": "bc683a13bf8ee34494dd836dec2feb1533e3d76f18b41f4a6f1891778b61fae7",
+      "bytes": 10486
     },
     {
       "path": "demos/outro/logo-shrink-wordmark-lockup/LogoShrinkWordmarkLockup.tsx",
-      "sha256": "f32087814fa84d1d51b53a82840cf35a6d25e055445c9a615691ba68903eff85",
-      "bytes": 10676
+      "sha256": "2420827d399e0d72d88bdaa3d7ab1b7a79d506579bafdb1b962fbac0abfcb6a9",
+      "bytes": 10453
     },
     {
       "path": "demos/outro/neon-triple-marquee/NeonTripleMarquee.tsx",
-      "sha256": "da5df96cdbd6e13f7789a44525ea9215ee7c8f03549c5efe0c08c94cb9bfe561",
-      "bytes": 12207
+      "sha256": "d505f3538591de2ba1679fdb114f2b8296909ab36aa21d0ba865cf8d40255174",
+      "bytes": 11990
     },
     {
       "path": "demos/outro/outro-group-photo-launch/OutroGroupPhotoLaunch.tsx",
-      "sha256": "bdfa8d1a3262b3e7d1fda66627cd4eba386c04258d47bb7eb16bfbe79480a527",
-      "bytes": 17282
+      "sha256": "bc14b09d049bc2e2e8d6ec0db83c141e8c83416950a56ae3114e7868559d507b",
+      "bytes": 16939
     },
     {
       "path": "demos/outro/ui-strip-away-outro/UiStripAwayOutro.tsx",
-      "sha256": "dccfd1580a18c5fa126830f47f22e10f2d7f97f59ac607812edbbf59512a18ee",
-      "bytes": 18839
+      "sha256": "984f9411801536808d20a713091f5cceed8aa8522996ca2e349f3290dcfa628f",
+      "bytes": 18482
     },
     {
       "path": "demos/outro/ui-to-brand-morph/IconFlipBloomLogo.tsx",
-      "sha256": "29cfa27f8663cc6eb32e80d37529771c05d5d146f11b91ce1e31cd6244ee933a",
-      "bytes": 8156
+      "sha256": "3a8479b9092be522e22c3996186d246bf3b71b6f56db15fcbe54bca747587e6e",
+      "bytes": 7969
     },
     {
       "path": "demos/outro/ui-to-brand-morph/InputMorphsIntoLogo.tsx",
-      "sha256": "024131a8cfb5ed46f3096767727708714da4fa500593a9257d10ca0d64befd23",
-      "bytes": 20039
+      "sha256": "a394c1e4c1232e3d0c553fb0ca33b6967a0612c9004590f5289c04729135aeed",
+      "bytes": 19706
     },
     {
       "path": "demos/rhythm/beat-cut-moves/PaparazziFlash.tsx",
-      "sha256": "a3a8b637ad57f1815dc77c725dc64349b09627c7b6be24b61a5f4ba04a7610e4",
-      "bytes": 16742
+      "sha256": "5b8c3fa1e0e8eb371ae08abd18cc9b8448e551b90bc72c2af4148f39b27c3b36",
+      "bytes": 16468
     },
     {
       "path": "demos/rhythm/beat-step-list-theme-cycle/BeatStepListThemeCycle.tsx",
-      "sha256": "191ac2d5081ac0ba3d04da19cc9af00ce5caf82178c2fddc56f9576f38348b18",
-      "bytes": 16771
+      "sha256": "b8e9b1f2f4f73847ebdfa488a8dd348f2de47f84d951717acfc85f7af885e8dd",
+      "bytes": 16501
     },
     {
       "path": "demos/rhythm/panel-grid-moves/ComicPanelSplit.tsx",
-      "sha256": "ebca2dde478a1a0e2b80cf0105c1c33ee97eaf673e6ace9dfb687d8d255e7c53",
-      "bytes": 24758
+      "sha256": "6ac154099690f69d7000c5952bba4bd75cc2b7c4e5498a31fb89df23c3358fbd",
+      "bytes": 24328
     },
     {
       "path": "demos/rhythm/quad-split-parallel-scenes/QuadSplitParallelScenes.tsx",
-      "sha256": "e16fd0689c64625264ec1faa10edd10a18efec3fa2cb822c6ac4c08c1a50c025",
-      "bytes": 15742
+      "sha256": "fc2b19301919ed7de6e93c678bf361ffe360c8b7c4e40515eb3a8a5fc72471a5",
+      "bytes": 15490
     },
     {
       "path": "demos/rhythm/rhythm-interrupt-moves/JumpCutPunchIn.tsx",
-      "sha256": "861708d44cc69d06ea57d93302ea6e24a15a67f518b83dae66658382c8f1fb25",
-      "bytes": 5115
+      "sha256": "a193238c06a5bc111e7e5c80af6f43339aaa328c0714449e5b30bbf0858bbec8",
+      "bytes": 5009
     },
     {
       "path": "demos/rhythm/sakuga-timing-shift/SakugaTimingShift.tsx",
-      "sha256": "d7137c703e302b42ac9e6fd4c11f4f894110b6a67d4c889aab0d94051c70ca4e",
-      "bytes": 15956
+      "sha256": "ba661838158885ec7914e7e2bb9b7f06f82c5a9b23bc2f628e1e936affed4055",
+      "bytes": 15668
     },
     {
       "path": "demos/rhythm/speed-ramp-freeze/FreezeAnnotateReal.tsx",
-      "sha256": "2998edc6c8009cb329e9e66dad1a26d26d55b11baea1212029f0912014b2a282",
-      "bytes": 16276
+      "sha256": "418f0a71f80d2c42aa763ecab6ea3103c75279bffed03d0222afb9c6d11ee880",
+      "bytes": 15914
     },
     {
       "path": "demos/rhythm/trailer-grammar-moves/TrailerBumper.tsx",
-      "sha256": "7fc3f3e622830076d80f3b5d271b292ce145428d7dc79e4b0d552ca04d5ca267",
-      "bytes": 6527
+      "sha256": "159d01a6ddbf73d925e1932f7403b6b5f05d504305c41672bd73baea5e77cd00",
+      "bytes": 6359
     },
     {
       "path": "demos/transition/bottom-push-stack-wipe/BottomPushStackWipe.tsx",
-      "sha256": "2e5502f1ea0a72674b791ce4d7478426ee502b81927b211ec9b5f92fd6d0a571",
-      "bytes": 18838
+      "sha256": "3f4e2e20d972e436031a4ca05c93bb40e8bc907e854b15d4c534345f6fdb23e9",
+      "bytes": 18528
     },
     {
       "path": "demos/transition/card-flip-reveal/CardFlipReveal.tsx",
-      "sha256": "8f865de560e44f96e950340099dc240c5a351168f9b5ca861ecb88c434a5e5ed",
-      "bytes": 15518
+      "sha256": "14b2c471993adb40100e41d3c817d9fc566e379ec88876b51e195682f44bca4e",
+      "bytes": 15257
     },
     {
       "path": "demos/transition/card-flock-tumble/CardFlockTumble.tsx",
-      "sha256": "d5f7c6f39a24866fb05fb3011cd514449fd3906105a05b822746f0f4d09a1aeb",
-      "bytes": 26541
+      "sha256": "6d1e16821b3d245d4fb7ecd735d3748bce120db744fb6b6053dc2842a6317502",
+      "bytes": 26082
     },
     {
       "path": "demos/transition/circle-match-iris/CircleMatchIris.tsx",
-      "sha256": "4ea5457af4a57589edee36239824e78de7ec8cc792c9a3430af3acdb04b3d17c",
-      "bytes": 18894
+      "sha256": "a9b0104f0fd70e310ea1e1cbccab54f665f240a7abbaa79ec0865b121562de25",
+      "bytes": 18600
     },
     {
       "path": "demos/transition/gradient-transition/GradientTransition.tsx",
-      "sha256": "0481d8ef6d0e7fdcb1dd4890721b7631b7fb5b1b7ff2cf768f054861db36a6a4",
-      "bytes": 9584
+      "sha256": "be0fc8c9d9f8f3be775877e08db9e7ff7e0d8ed7e867acd8fe889689fe2daeb1",
+      "bytes": 9423
     },
     {
       "path": "demos/transition/line-carry-transition/LineCarryTransition.tsx",
-      "sha256": "bc4c0135279070f08061d236cab03e7716d1c89d7d295e76ea5c848850a50640",
-      "bytes": 13894
+      "sha256": "34f5a0f1c78ba5f136f2dd04b9c05455fa5797bfaf1bc998ae3d87bb8d75a701",
+      "bytes": 13646
     },
     {
       "path": "demos/transition/mosaic-reframe/MosaicReframe.tsx",
-      "sha256": "bb0bc5a847754500f5f2a7a5c4681f93f5013f017cacc8c65cb33c88385fc227",
-      "bytes": 20473
+      "sha256": "b01d5e7040bce1afca3ecea4e85f3f710e8a3c7c44a583c5d4574851263570a8",
+      "bytes": 20114
     },
     {
       "path": "demos/transition/page-turn-transitions/BarnDoorSplit.tsx",
-      "sha256": "b042f3ab98c81ff2b1067952ad4e747466caad1e2a0176b51aaa6d4b7a1e2ee9",
-      "bytes": 12957
+      "sha256": "1daad8ddc411158a40cea430517125b9913576710080003bbc13a9121389b68c",
+      "bytes": 12730
     },
     {
       "path": "demos/transition/print-texture-transitions/InkBleedReveal.tsx",
-      "sha256": "a77edfadac12bbb1c02f726f056e62364d0d84c1aced13a644571490a0c4babd",
-      "bytes": 9882
+      "sha256": "dcf6ef855d5fe655fdf2649e25ed33053ec7076d8078c3afc08caab921724be1",
+      "bytes": 9720
     },
     {
       "path": "demos/transition/shot-transitions/PortalWipeV2.tsx",
-      "sha256": "cde13bd5cbb445985dbc97c537a3f81c13d4a69d400b2d8e46fa7a1f6576fdef",
-      "bytes": 18105
+      "sha256": "9f7b738bc2c49d58f18cd8f877dd37c37b9d60cdfcd6702b9f243f99f6959908",
+      "bytes": 17857
     },
     {
       "path": "demos/transition/shot-transitions/WhipBrakeReal.tsx",
-      "sha256": "9544f3decc2402e90b7992a7f99c3ddf999bce7d9faf87a15f14d08644a33123",
-      "bytes": 10164
+      "sha256": "eef7e15e3a53e8fa69affa28b403985600f09b408eeb1149b6c4e6202f4c0ada",
+      "bytes": 9978
     },
     {
       "path": "demos/transition/tear-streak-transitions/GlitchDisplace.tsx",
-      "sha256": "b3b21babba48440ecb5b113857e3564572bb4b2130d4a8ed814c6b82d2b886c3",
-      "bytes": 19748
+      "sha256": "39bd49f0a73785f01dcacb675a710f45be786f76be39fd9ef616e19d1d20a627",
+      "bytes": 19393
     },
     {
       "path": "demos/transition/transition-hidden-cut/InvisibleCut.tsx",
-      "sha256": "f87a3b32c1d279891a739ba24f873380947f8e63036c200230b0b308104bcb4c",
-      "bytes": 17221
+      "sha256": "e1fc6742c3e185c01dd12e5d21d7ca39498b17c42b8d8be56e57076ff7e6de90",
+      "bytes": 16949
     },
     {
       "path": "demos/transition/transition-hidden-cut/LightLeakBurn.tsx",
-      "sha256": "fe1d3dcbcf0be3dbbe2a1f7fee628219d5533dcb3da6ff7e5a16d78365297af4",
-      "bytes": 14556
+      "sha256": "112625b8ae8e38624dd00379aac4c4f5a63419b84d56f2bb8991853ee6fe71da",
+      "bytes": 14294
     },
     {
       "path": "demos/transition/transition-hidden-cut/VersusSlam.tsx",
-      "sha256": "70cbdded004034ab63408de5b7b70d642067fe4a7f1fe5b1151a0081d57b1249",
-      "bytes": 12672
+      "sha256": "9ed4fcc28efd3603e926627725832aab9588461daefe0389d643af1b2520b471",
+      "bytes": 12455
     },
     {
       "path": "demos/transition/transition-travel/LetterformZoom.tsx",
-      "sha256": "6aeade1667107bc2ee15c77dd2d5c7bf4377dc54e1816012806ceebfc4166a19",
-      "bytes": 16577
+      "sha256": "413a545a03a67066857e329298f0a3f70635512c9f91f0dbedf8404bd0a02891",
+      "bytes": 16292
     },
     {
       "path": "demos/transition/white-flash-logo-simplify-cut/WhiteFlashLogoSimplifyCut.tsx",
-      "sha256": "d128b08190ab8ea2cc91f8d1a8801556ca3cff5232eee7717fa54b5744be4521",
-      "bytes": 12423
+      "sha256": "f02083cd8d78768f5434e9251519835b49b6d1f7f12226b11018b5e77332d46f",
+      "bytes": 12218
     },
     {
       "path": "demos/transition/wipe-transitions/BlindsSlice.tsx",
-      "sha256": "88683b602f5d149024b5231da5b8e28df33fb7b325d7409fbd5a8ad4bec2afb3",
-      "bytes": 10456
+      "sha256": "65a85647f8b86df7cad7c01af58a2cbc70bd6cceb118dc0b76dd7347856aa2cc",
+      "bytes": 10278
     },
     {
       "path": "demos/typography/blur-slide/BlurSlide.tsx",
-      "sha256": "c7bc3640f882a05755b5c41989a7a10eb9306b8cf598629a3027997d17296ae1",
-      "bytes": 9120
+      "sha256": "4e7227b050b4f9fdd0c8762f308aaf2a152f8c476fa3e11efe84b3a23cc43a91",
+      "bytes": 8973
     },
     {
       "path": "demos/typography/brace-expand/BraceExpand.tsx",
-      "sha256": "f1a6fcdc389f844c0370ed18a7b40acb8f9e766b4fcbce53ca5f9085430b2b9c",
-      "bytes": 8259
+      "sha256": "63a252124f377ff5e7c700b27bffd981a1e5116144bfb406c6e80ffb964eba25",
+      "bytes": 8116
     },
     {
       "path": "demos/typography/brand-ink-open/BrandInkOpen.tsx",
-      "sha256": "9a1b82feadfdf20b1c4b7b59ec9b1ca34d5d8d190eb4669209a5de0b4dadcb4d",
-      "bytes": 6408
+      "sha256": "54d4533d13e387edf577b7cd813e988222cd12d21f5f177280fb13c3a7dbf8fc",
+      "bytes": 6274
     },
     {
       "path": "demos/typography/countdown-arc-scatter/CountdownArcScatter.tsx",
-      "sha256": "b990c81d4e93890f0113d9a80351eef782d38d6994da2073cf9ba8f88c069843",
-      "bytes": 11422
+      "sha256": "f4a2c629833580bc1f7de241c5ef6f09c02c50636114dcdb2ae2f99fb46a5807",
+      "bytes": 11205
     },
     {
       "path": "demos/typography/flying-words/FlyingWords.tsx",
-      "sha256": "28b5bd14044e8af6b4488715012a627d9354245bbb4ead5cc40c21fa47c2d572",
-      "bytes": 10524
+      "sha256": "94d7327be1e42d2a4d76bcf7494272fe5564178112e9b2e7f76f3f99cfc00366",
+      "bytes": 10326
     },
     {
       "path": "demos/typography/glitch-cycle/GlitchCycle.tsx",
-      "sha256": "43a37b5c7cd6d8d475884acffcb1dd1d3db1ec1e9b42a8824ba5333a7230448f",
-      "bytes": 11838
+      "sha256": "516aa8cad69d5220d8b81712d88a4030dcd4b1dcfe9edf462633009c81b47d14",
+      "bytes": 11617
     },
     {
       "path": "demos/typography/gradient-word-sweep/GradientWordSweep.tsx",
-      "sha256": "44d0f358dbdfe6489ceb923ae0431f7a8e64d8ad59152399f99bc6ed8c3c879a",
-      "bytes": 12973
+      "sha256": "c06753c6d6ebc74be632607de648e0ed1edc0961334c0bf7903e780c05114691",
+      "bytes": 12661
     },
     {
       "path": "demos/typography/lead-word-zoom-assemble/LeadWordZoomAssemble.tsx",
-      "sha256": "4da4b0d0310e38100cb1166985af54fb43136f1a26a18f8b5d1d07c18b73b8e7",
-      "bytes": 10988
+      "sha256": "7f344745da762ad9eb5f3073963adda41e16dffec707b46b397eaac6a9c4ab35",
+      "bytes": 10727
     },
     {
       "path": "demos/typography/marker-underline-title/MarkerUnderlineTitle.tsx",
-      "sha256": "7b098cd880837603ceadd434b8a280b6bf1671ef5b37e8643ab09cfc166d9305",
-      "bytes": 6283
+      "sha256": "09d2e594365fcfe59afa937665a31b7702fd17b86d083756a9d0cff7e664c362",
+      "bytes": 6162
     },
     {
       "path": "demos/typography/outline-word-fill/OutlineWordFill.tsx",
-      "sha256": "784e01369effad879abb99fbac3ae2cc12d6c2d99dc012b18e4140c86046c44b",
-      "bytes": 10134
+      "sha256": "111f2ce444f68bb7196adef9c10fca62c7f19a4add79abaaf69bd2ab3ab99786",
+      "bytes": 9981
     },
     {
       "path": "demos/typography/paper-title-card/PaperTitleCard.tsx",
-      "sha256": "0a6f6a16e377e71e14e46956284f039f42707a066cd70352dcf201f0c1587c1a",
-      "bytes": 6454
+      "sha256": "2d0fb1fa6533e11e0ae2b86e1af0b5c406f177bdc0d9e078c6ca22c29b3e41fe",
+      "bytes": 6275
     },
     {
       "path": "demos/typography/pill-chip-slot-cycle-handled/PillChipSlotCycleHandled.tsx",
-      "sha256": "408f6d1eeebfe0eb8057a761e4e615e9b145a96497b8bc1e12410931cfaad127",
-      "bytes": 5373
+      "sha256": "6bd53f3fda0de8b60e6476a23f02165137d3865dfd09f08d6eb805ae0734c472",
+      "bytes": 5233
     },
     {
       "path": "demos/typography/pill-slot-cycle/PillSlotCycle.tsx",
-      "sha256": "70239ba5505e79dd1d2b9d27ccc6afa68482f1631949fd0f192f7f7b52e73490",
-      "bytes": 12635
+      "sha256": "3b143d667c8e8013455da6a2689562e8122fc6c2112f919b67149a4bcb54b803",
+      "bytes": 12326
     },
     {
       "path": "demos/typography/text-column-converge/TextColumnConverge.tsx",
-      "sha256": "d9f8d7235c0fa6f87f32ae654f77ea72aa9f0b4a3638bdc85f55563185f5aab1",
-      "bytes": 8637
+      "sha256": "e7611863d8f195f5c3e0e16aa012bead142f7135b71df8d7a13eec3e88722feb",
+      "bytes": 8446
     },
     {
       "path": "demos/typography/title-demote-to-label/TitleDemoteToLabel.tsx",
-      "sha256": "8ac70ad306246e2638fb66ef57a8bff37b8c2b2d7d7db2211509fc30e01fb0cf",
-      "bytes": 17464
+      "sha256": "5448cdf76c9eb57ebc4de46ae0f2e9bd399275e9600181afb26fe5dfbf0eeff5",
+      "bytes": 17172
     },
     {
       "path": "demos/typography/type-assembly-moves/LetterformDriftAssembly.tsx",
-      "sha256": "485730a498141df7e0498ff8460c0a1c5115ff1f47433ebb0722642aa7d9a37f",
-      "bytes": 5839
+      "sha256": "c49d3086cd6388e88da1e506c6281b67c57bdeaab2d174bb91fa6adae2877a89",
+      "bytes": 5704
     },
     {
       "path": "demos/typography/type-assembly-moves/SplitTextStagger.tsx",
-      "sha256": "d1eab61db0ccc06071acf599f0557c86927db829b0caf85a4505571c7749a618",
-      "bytes": 5531
+      "sha256": "fa9c7cbc572a39e8daf5b86c77b5a93a00721a514316439d219ffdfeed5e08c5",
+      "bytes": 5407
     },
     {
       "path": "demos/typography/type-assembly-moves/TextOnPath.tsx",
-      "sha256": "1db95ca24c4d7428728ebbc640e2ac799d5756badc34b3f296468761324c8ed3",
-      "bytes": 13969
+      "sha256": "8d7e6c0ba0d3c78ed9d70a8a544b7b489b0fc8942036318ee45ea1272c5a8da8",
+      "bytes": 13714
     },
     {
       "path": "demos/typography/type-entrance-moves/LetterDropPhysics.tsx",
-      "sha256": "9c8402993e4bfdb909a74eec5962ae91ffb1928aad4e6d5d055eb7b2f40fc4fa",
-      "bytes": 8784
+      "sha256": "40e134562cd661e63db28c7025195e98da9a67daa303ac36ae239dc61d57f1b5",
+      "bytes": 8611
     },
     {
       "path": "demos/typography/type-rhythm-sync/FontWeightPump.tsx",
-      "sha256": "8e5f12b05844599109a6e567c4e730146e96396e91b9cb2535befbd1571710c1",
-      "bytes": 12039
+      "sha256": "7f76be0ec955af36bc7c92fba68bab89503c84e5f179c578943bf4a80353633f",
+      "bytes": 11814
     },
     {
       "path": "demos/typography/type-rhythm-sync/KaraokeFillSync.tsx",
-      "sha256": "c2725c7aa3ce92df8dd09306f7af4765ae90035129f99130e95b0839720bf29d",
-      "bytes": 6158
+      "sha256": "1643902b3173494f4f488658febc91a83440692df09af62bd93fda9b9dafd6cf",
+      "bytes": 6017
     },
     {
       "path": "demos/typography/typewriter-moves/TypewriterErrorRetype.tsx",
-      "sha256": "dd96cc07d19af6884e5d2034d63a8ba46e065a03874fe32cc35c856b6289ef2b",
-      "bytes": 6206
+      "sha256": "aa999c3cddc314eb5770234876f67e048d15974303a193079f235912d8e3557a",
+      "bytes": 6069
     },
     {
       "path": "demos/typography/vertical-word-roll-blur-cycle/VerticalWordRollBlurCycle.tsx",
-      "sha256": "a39720c6bdde7c88f5aea1e5d7a109f5efa1fe89f655849981ce67451d7c52df",
-      "bytes": 6295
+      "sha256": "d22d85f29f3bcb2ea6fcb23a70a4525780a0a0a10abfdb0066cdae272c321f1f",
+      "bytes": 6148
     },
     {
       "path": "demos/typography/word-relay-filmstrip/WordRelayFilmstrip.tsx",
-      "sha256": "3f8a10adccf6ded4bda050aecd04da0fc749821b4d0566d31405521a4eabebc7",
-      "bytes": 27653
+      "sha256": "1ae56135370ff353b1d20c3fb62d0839da0f6aec68a91dbed1f74f0e38de5041",
+      "bytes": 27244
     },
     {
       "path": "demos/typography/word-relay-geometry/WordRelayGeometry.tsx",
-      "sha256": "ea418e0ca9f78fe491e086728587c5795b55b1a106d39f12d3d9a21c96c5b725",
-      "bytes": 16108
+      "sha256": "3c756dc6cf83b96b674caeefede30b0beb8a131f971f8c2d40231af5aafeb3b4",
+      "bytes": 15828
     },
     {
       "path": "demos/ui-entrance/avatar-bracket-carousel/AvatarBracketCarousel.tsx",
-      "sha256": "b22ce4f7d1d57f78ec367ea88a0a10780579c4e93c9f7142fbef0a01fb9eb000",
-      "bytes": 11349
+      "sha256": "14ffbfe2d5b319b63f2cdc85196bb64a8465125b811aedf99520083ef8a7d0e3",
+      "bytes": 11078
     },
     {
       "path": "demos/ui-entrance/bezier-source-converge-merge/BezierSourceConvergeMerge.tsx",
-      "sha256": "016d60301b2592aab161e1fbd22ee536653c1ef63bd06a12e27357226771434c",
-      "bytes": 17817
+      "sha256": "c35a9bebbb71eb73fb77db49cafba4a96a963b4a2749946a39ba5295d8bf130f",
+      "bytes": 17432
     },
     {
       "path": "demos/ui-entrance/card-stack/CardStack.tsx",
-      "sha256": "e3d720d6990ca04183906d78c19df7ec5f8f8284021aee50307131457c15df56",
-      "bytes": 18213
+      "sha256": "c02e6c060cee3145384f151eaed89018a60275a1430bd34d31aecac9b33a5a7d",
+      "bytes": 17901
     },
     {
       "path": "demos/ui-entrance/carousel-3d/Carousel3D.tsx",
-      "sha256": "64bcd4d730abd63abff1906223f2b858965c395f95f04f794a2e612021ee338e",
-      "bytes": 16623
+      "sha256": "668d302c60605cc156537635c2fb481a2006bf0b5877511324a25410220fc9d4",
+      "bytes": 16320
     },
     {
       "path": "demos/ui-entrance/cloner-depth-echo/ClonerDepthEcho.tsx",
-      "sha256": "6ebdff4cb7174a3f0874746945c4e822665d827d37af9678dc3d34be2589b495",
-      "bytes": 17468
+      "sha256": "7f1358e6c96c7f99ef2b0aa559edcc41b9e61ea511bc8c79001b9c0aaf09a065",
+      "bytes": 17157
     },
     {
       "path": "demos/ui-entrance/deck-deal-flyin/DeckDealFlyin.tsx",
-      "sha256": "162a502aa7b7ec6ad39d12c6c6574f918e95e710686289e643ca0bba84326fdd",
-      "bytes": 19115
+      "sha256": "c41d55b9287d6dc268540b535e495cf1857f0db220de69165fc6de9b0410cd04",
+      "bytes": 18808
     },
     {
       "path": "demos/ui-entrance/doc-park-left-pill-deal/DocParkLeftPillDeal.tsx",
-      "sha256": "e1b1277d9f594c89e39af47a7482bf9e84fc9a462bd78db0c05ef79a566009b8",
-      "bytes": 17170
+      "sha256": "d56f8da45386fdfd2604f7739dc0d43ac378b7c27b8c2d1376f8b3529851006e",
+      "bytes": 16821
     },
     {
       "path": "demos/ui-entrance/document-typewriter-reveal/DocumentTypewriterReveal.tsx",
-      "sha256": "8399fe6b10f948c21415737b3380b4b445739b6825c3cabba00197ae0a0b2047",
-      "bytes": 15779
+      "sha256": "415032c2b4d58d42ba85b985e0fa9f988a07b6e802eba53cc13189c4514752dd",
+      "bytes": 15524
     },
     {
       "path": "demos/ui-entrance/draw-svg-trace/DrawSvgTrace.tsx",
-      "sha256": "c963b464b302069604e98ce2fb13d03239a6b41d6085ff764e6c48144c2121bd",
-      "bytes": 14616
+      "sha256": "86b936da678d13f99205c6df14f99161af70ccf0f19a5e67b67a39e1b959939f",
+      "bytes": 14372
     },
     {
       "path": "demos/ui-entrance/element-body-moves/ContactShadowLift.tsx",
-      "sha256": "06e2c7e4d12915a3c0aecc55031078f428a50dc15ca92bf134ccf68cd6b52be1",
-      "bytes": 12963
+      "sha256": "c7b2d04b3c34a35075687ba1ed6147e8728087f3d4bac79edf3bbfb459e8a24b",
+      "bytes": 12746
     },
     {
       "path": "demos/ui-entrance/integration-hub-map/IntegrationHubMap.tsx",
-      "sha256": "ccc7c43fafae77e2edf9ab21aef5abfd0b860f71f6587ac57fdb5472a3ca001b",
-      "bytes": 32173
+      "sha256": "92b0f4851905cd3b4af0c5e7db7f80f7f22d416c357026241b0bf937d988b779",
+      "bytes": 31521
     },
     {
       "path": "demos/ui-entrance/list-reveal/ListReveal.tsx",
-      "sha256": "5efe5fa7fc9332f573b56cf7c2946a4fc4644ad3513653205e982ff4b0ef66a9",
-      "bytes": 9227
+      "sha256": "7cbaad7308ac39258458bc69c39211c1cab2665dc03d7eeb1475d21fcb4fef77",
+      "bytes": 9074
     },
     {
       "path": "demos/ui-entrance/list-stack-press/ListStackPress.tsx",
-      "sha256": "20fa86e51a1a47354dd43e6a2b6b5217a5aa818805e9ffcd50d6588be6566d25",
-      "bytes": 12670
+      "sha256": "a08c9a12ebc797f03883b5e87a651e2fcbfab9782f2da7a39f2c12afef4d6556",
+      "bytes": 12432
     },
     {
       "path": "demos/ui-entrance/neon-frame-forerun/NeonFrameForerun.tsx",
-      "sha256": "d4f3e76bcba8dc7c7d0a50bef96db92018728fc56684d41e11d9c3653957a4c3",
-      "bytes": 18932
+      "sha256": "dcba96dbf39daccf977f4c339350afdecba86a6a5acd7181231be9a51900c850",
+      "bytes": 18608
     },
     {
       "path": "demos/ui-entrance/neon-frame-orbit-drop/NeonFrameForerunOrbit.tsx",
-      "sha256": "11e9a6225e98be88011dcd9cd6d42748e97da7fa010d9dbd05a9cc4f9613d9c1",
-      "bytes": 20942
+      "sha256": "ba113537a5ec3696d2714d933ca92709be9774967eba2332f9d0e5836bd52a80",
+      "bytes": 20588
     },
     {
       "path": "demos/ui-entrance/page-waterfall-wall/PageWaterfallWall.tsx",
-      "sha256": "c1cc793244dd55c3746ce67e60080e61970426f5ec8845809255d89a443cf989",
-      "bytes": 5199
+      "sha256": "42b380c4d604224a80ed49dbcedd79bf12957aba8342b3cd7283480deae73bfd",
+      "bytes": 5098
     },
     {
       "path": "demos/ui-entrance/page-waterfall-wall/VerticalTicker.tsx",
-      "sha256": "1de3a6ee447eb5afc5cd7339bf32aa82b78a6e0b8e6850f0cf7d4efa3bad7791",
-      "bytes": 4211
+      "sha256": "e4f90b838559beae465c6bb08736c00097bb0107d6dd4a378f64308e2acf1bae",
+      "bytes": 4082
     },
     {
       "path": "demos/ui-entrance/product-card-progressive-assemble/ProductCardProgressiveAssemble.tsx",
-      "sha256": "f72cab79cf90e6efd1ef46c3713839302970371eb6852ad38089c4d3238d7e6e",
-      "bytes": 17439
+      "sha256": "4ff466dfbb2071f8fc90b71e8d3e8db882f8a9397034ccfd6ac418a487b8b993",
+      "bytes": 17142
     },
     {
       "path": "demos/ui-entrance/radial-wave/RadialWave.tsx",
-      "sha256": "c4d372a60355be61148d9a84cd8bfa125f59163bbfe00856639ff172c24a0a64",
-      "bytes": 2067
+      "sha256": "e0c954b2c9d400f68933e7f58c1edd2120493271f46a768fe638b3c8cba6809c",
+      "bytes": 2010
     },
     {
       "path": "demos/ui-entrance/research-card-stack-scroll/ResearchCardStackScroll.tsx",
-      "sha256": "7fb916c96b9fc759d97797e6eba15328ceb5bffa08e5af103f8a3ae9c9343c50",
-      "bytes": 6222
+      "sha256": "a9747d38a761cb499d9b7c1c41eecbc151fae9bf767edc0818b11a57a92d7983",
+      "bytes": 6067
     },
     {
       "path": "demos/ui-entrance/row-embed/RowEmbed.tsx",
-      "sha256": "bf075225041ee750b9859215b4aa13f3b700da923a94bbd8fb7780b8a5d7fd6f",
-      "bytes": 9340
+      "sha256": "b2ba109f25afede1ffc98f507ad97cd3ef2180ea8a5532b1c860a393e5985b2a",
+      "bytes": 9165
     },
     {
       "path": "demos/ui-entrance/value-stagger-gradient/ValueStaggerGradient.tsx",
-      "sha256": "e8aaa1aadbe9ac05712baf3965f9b95281c5149ee86e3576d69b5d6c787ae4cb",
-      "bytes": 8158
+      "sha256": "d1e1aadb9032cecc65ad92ddcb4c5f3bd3b3a65b5413a3191cd581650150d32a",
+      "bytes": 8005
     },
     {
       "path": "demos/ui-entrance/wall-reveal-moves/BentoLightUp.tsx",
-      "sha256": "088ca4e82490e88206f4595dec9274a354e1d1da2b1ad925aa287e0561d63cf5",
-      "bytes": 7789
+      "sha256": "81edac410716f6730363229fdec9e16eb49ea519a24336c945c5998636907caa",
+      "bytes": 7643
     },
     {
       "path": "demos/ui-entrance/wall-reveal-moves/WireframeDrawOn.tsx",
-      "sha256": "d8e6607d0fe5629fb3130d34804595b4335039cc8ceb0e9f47f905a1b9a26f31",
-      "bytes": 12543
+      "sha256": "92f8928e96ce5a98fcd110ddc285e08ef3e88adec55c721703606f8f1dc7b078",
+      "bytes": 12317
     }
   ]
 }

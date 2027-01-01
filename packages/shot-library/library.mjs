@@ -2,7 +2,7 @@
  * ArmyWan-OS v3 / RQ-305 — shot-library loader, manifest builder and upstream
  * reconciler.
  *
- * The library is a byte-intact copy of video-shotcraft's `references/shots`
+ * The library is a source-identical copy of video-shotcraft's `references/shots`
  * (124 cards in 10 categories + ATTRIBUTION.md) plus the upstream guides,
  * Ink Press template, the default promo energy arc and the gallery index that
  * carries style keys, preview samples and live media URLs.
@@ -29,6 +29,23 @@ export const REPO_ROOT = path.resolve(HERE, '..', '..');
 export const SHOT_LIBRARY_DIR = path.join(REPO_ROOT, 'skills', 'pipelines', 'shot-library');
 export const MANIFEST_FILE = 'card-manifest.json';
 export const RECONCILIATION_FILE = 'upstream-reconciliation.json';
+
+/**
+ * Text hashes in this library are canonical-LF hashes: CRLF from a Windows
+ * checkout and LF from a clean clone or CI must describe the same card. The
+ * repository's .gitattributes stores text as LF, while the upstream checkout
+ * on this machine is CRLF, so hashing raw working-tree bytes made the checked-in
+ * manifest pass only on the machine that generated it.
+ */
+function canonicalText(data) {
+  const text = Buffer.isBuffer(data) ? data.toString('utf8') : String(data);
+  return Buffer.from(text.replace(/\r\n/g, '\n'), 'utf8');
+}
+
+function canonicalDigest(data) {
+  const bytes = canonicalText(data);
+  return { sha256: sha256Hex(bytes), bytes: bytes.length };
+}
 
 export const CATEGORY_ORDER = Object.freeze([
   'opening',
@@ -108,7 +125,7 @@ export function loadLibrary({ root = SHOT_LIBRARY_DIR } = {}) {
     for (const file of files) {
       const abs = path.join(dir, file);
       const raw = fs.readFileSync(abs, 'utf8');
-      // Preserve upstream CRLF bytes; normalise only for parsing.
+      // Parse and hash the canonical-LF text so Windows and clean clones agree.
       const normalized = raw.replace(/\r\n/g, '\n');
       const name = file.replace(/\.md$/i, '');
       const galleryCard = galleryByName.get(name) ?? null;
@@ -127,8 +144,9 @@ export function loadLibrary({ root = SHOT_LIBRARY_DIR } = {}) {
         throw new ShotLibraryError('CARD_DUPLICATE', `duplicate card name: ${card.name}`);
       }
       seen.add(card.name);
-      card.sha256 = sha256Hex(raw);
-      card.bytes = Buffer.byteLength(raw);
+      const digest = canonicalDigest(raw);
+      card.sha256 = digest.sha256;
+      card.bytes = digest.bytes;
       card.gallery_updated_at = galleryCard.updatedAt ?? null;
       card.styles = card.styles.map((s, i) => ({
         ...s,
@@ -243,8 +261,7 @@ function fileDigest(root, rel) {
   if (!fs.existsSync(abs)) {
     throw new ShotLibraryError('UPSTREAM_FILE_MISSING', `expected upstream file not found: ${abs}`, { file: rel });
   }
-  const data = fs.readFileSync(abs);
-  return { sha256: sha256Hex(data), bytes: data.length };
+  return canonicalDigest(fs.readFileSync(abs));
 }
 
 const ARTIFACT_FILES = Object.freeze({
@@ -380,7 +397,7 @@ export function reconcileLibrary({ library, baseline, root = SHOT_LIBRARY_DIR, u
   check('counts.samples', library.counts.samples === EXPECTED_COUNTS.samples, `${library.counts.samples} sample refs with media`);
   check('counts.reference_paths', library.counts.reference_paths === baseline.counts.reference_paths && library.counts.reference_paths === EXPECTED_COUNTS.reference_paths, `${library.counts.reference_paths} reference demo paths`);
 
-  // Every baseline card must be present with identical bytes, energy, refs and samples.
+  // Every baseline card must be present with identical canonical text, energy, refs and samples.
   const byName = indexLibrary(library);
   let cardMismatch = 0;
   for (const b of baseline.cards) {
@@ -469,11 +486,11 @@ export function reconcileLibrary({ library, baseline, root = SHOT_LIBRARY_DIR, u
           errors.push(`upstream.card.${b.name}: missing upstream source ${upRel}`);
           continue;
         }
-        if (sha256Hex(fs.readFileSync(abs)) !== b.sha256) {
+        if (canonicalDigest(fs.readFileSync(abs)).sha256 !== b.sha256) {
           errors.push(`upstream.card.${b.name}: upstream md differs from local copy`);
         } else cardOk += 1;
       }
-      check('upstream.cards', cardOk === baseline.cards.length, `${cardOk}/${baseline.cards.length} card Markdown files byte-identical to upstream`);
+      check('upstream.cards', cardOk === baseline.cards.length, `${cardOk}/${baseline.cards.length} card Markdown files canonical-LF identical to upstream`);
 
       let artOk = 0;
       for (const [key, info] of Object.entries(baseline.artifacts)) {
