@@ -32,7 +32,7 @@ jobs:
           git rev-parse --verify --quiet main
           if ($LASTEXITCODE -ne 0) { git branch main origin/main }
           if ($LASTEXITCODE -ne 0) { throw 'could not create the local main baseline ref' }
-      - uses: actions/setup-node@cdca7365b2dadb8aad0a33bc7601856ffabcc48e # v4.4.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v4.4.0
         with:
           node-version: "24.5.0"
           cache: npm
