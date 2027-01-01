@@ -90,7 +90,7 @@
 
 ```powershell
 # 全量
-npm test                         # 347 tests / 347 pass / 0 fail (2027-01-01 17:13)
+npm test                         # 347 tests / 347 pass / 0 fail (2027-01-01 17:54 CST，CI 可移植性修复后)
 npm run verify                   # 18/18 pass
 node tools/check-v5-delivery.mjs --json   # ok=true, verdict=可试用(TRIAL_ONLY), violations=0, gaps=5, warnings=1
 # 聚焦路由
@@ -101,7 +101,8 @@ node integrations/dsh-armywan-v5/scripts/build_presets.cjs --check  # fresh, 35
 ```
 
 - `v5:check` 的 5 个 gaps 仍是既有的：创始人签字 PENDING ×3、DSH 桌面重启未验证、Qwen 凭据未验证；`warnings` 为 `AUDIT_BASELINE_HEAD_DIFFERS`。**没有任何违规（violations=0）**，但这不等于模型路由验收全过。
-- 新增/修改的路由文件必须随本报告一并提交；本报告写成后需刷新 `docs/v5/delivery-ledger.json` 与 `evidence/v5/ledger/check-run.json`，再复核 `npm test`/`npm run verify`、CI 与干净 clone。
+- **最终 CI（2027-01-01 17:57 CST）**：run [`53122097454`](https://github.com/romawxj/ArmyWan-OS/actions/runs/53122097454) @ `cd02d74` — **success**；`npm ci`、`npm run generate`、生成物已提交检查、`npm test`、`npm run verify`、staging gates、drill、recovery 全部通过。此前的 CI 暴露了仅在干净环境出现的路径/凭据耦合（硬编码 `E:/ArmyWan` 技能目录、临时副本无 legacy cache、无本地凭据断言），已由 `b414816` 与 `cd02d74` 修复并以隔离测试回归。
+- **最终干净 clone（2027-01-01 17:58 CST）**：`E:\dsh-workspace\.scratch\clone-routing-final` @ `cd02d74` — `npm ci` exit 0；`npm test` **347 tests / 345 pass / 2 skipped / 0 fail**；`npm run verify` **18/18 pass**；`node tools/check-final-requirements.mjs` exit 0（`configuration_valid=true`, `ready=false`, `verdict=BLOCKED`）；`git status --short` 为空。`v5:check` 在 clone 中按设计 exit 1（3× `LEDGER_OVERCLAIMS_ORDER`，`gaps=27`，`warnings=4`，secretScan 470/0），因为 `deliverables/v5` 本来就只在本地、未纳入 Git，不是追踪合同门槛。证据：[`evidence/v5/routing/clean-clone/summary.json`](../../evidence/v5/routing/clean-clone/summary.json) 及同目录日志。
 
 ## 9. 未验证项与未完成项（逐项）
 
@@ -124,4 +125,5 @@ node integrations/dsh-armywan-v5/scripts/build_presets.cjs --check  # fresh, 35
 - Portal：[`routing-portal.md`](routing-portal.md)、[`evidence/v5/routing/portal/routing.png`](../../evidence/v5/routing/portal/routing.png)、[`screens.json`](../../evidence/v5/routing/portal/screens.json)、[`routing-top.png`](../../evidence/v5/routing/portal/routing-top.png)
 - 生成器/指南：[`routing-registry.md`](routing-registry.md)、[`routing-trials.md`](routing-trials.md)、[`routing-provider-onboarding.md`](routing-provider-onboarding.md)、`tools/{routing-engine,routing-trial,routing-evidence,routing-trials-runner,validate-routing-provider}.mjs`、`integrations/dsh-armywan-v5/scripts/{routing-registry,rebuild_from_registry}.cjs`
 - 测试：`tests/v5-routing-registry.test.mjs`、`tests/v5-routing-trials.test.mjs`、`tests/v5-routing-provider.test.mjs`、`tests/v5-portal-routing.test.mjs`、`tests/v5-presets.test.mjs`
+- CI 与干净 clone：run [`53122097454`](https://github.com/romawxj/ArmyWan-OS/actions/runs/53122097454)、[`evidence/v5/routing/clean-clone/summary.json`](../../evidence/v5/routing/clean-clone/summary.json)
 - 台账与总报告：[`delivery-ledger.json`](delivery-ledger.json)、[`final-report.md`](final-report.md)、`evidence/v5/ledger/check-run.json`

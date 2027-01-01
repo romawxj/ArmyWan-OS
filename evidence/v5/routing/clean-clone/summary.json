@@ -1,0 +1,117 @@
+{
+  "schema": "armywan.v5.routing-clean-clone-verification.v1",
+  "generated_at_utc": "2027-01-01T09:59:09.157Z",
+  "repository": "https://github.com/romawxj/ArmyWan-OS.git",
+  "branch": "main",
+  "commit": "cd02d7486caf8b05eae18514b4feb575ad2ebcc7",
+  "clone_path": "E:/dsh-workspace/.scratch/clone-routing-final",
+  "checkout": "existing clean clone refreshed with git fetch origin main + git reset --hard origin/main; working tree clean before npm ci",
+  "environment": {
+    "node": "v24.5.0",
+    "npm": "11.5.1",
+    "platform": "win32",
+    "shell": "PowerShell via npm.cmd (same npm CLI)"
+  },
+  "commands": [
+    {
+      "step": 1,
+      "command": "npm ci --ignore-scripts",
+      "exit_code": 0,
+      "log": "npm-ci.log"
+    },
+    {
+      "step": 2,
+      "command": "npm test",
+      "exit_code": 0,
+      "log": "test.log",
+      "counts": {
+        "tests": 347,
+        "pass": 345,
+        "fail": 0,
+        "skipped": 2,
+        "todo": 0
+      },
+      "skipped": [
+        "optional generated staging delivery package check",
+        "optional RQ-305 upstream clone reconcile check"
+      ]
+    },
+    {
+      "step": 3,
+      "command": "npm run verify",
+      "exit_code": 0,
+      "log": "verify.log",
+      "observed": "ArmyWan verify: PASS (18 passed, 0 failed)"
+    },
+    {
+      "step": 4,
+      "command": "node tools/check-final-requirements.mjs",
+      "exit_code": 0,
+      "log": "final-requirements.log",
+      "observed": {
+        "configuration_valid": true,
+        "ready": false,
+        "verdict": "BLOCKED",
+        "blockers": [
+          "CONTENT_BLOCKED_KNOWLEDGE_MISSING",
+          "PLATFORMS_NOT_VALIDATED_IN_STAGING_6",
+          "PLATFORM_ACCOUNTS_NOT_VALIDATED_6",
+          "PLATFORM_ACCOUNTS_NOT_COLLECTED"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "command": "node tools/check-v5-delivery.mjs --json",
+      "exit_code": 1,
+      "log": "v5-check.json",
+      "by_design": true,
+      "observed": {
+        "ok": false,
+        "violations": [
+          "LEDGER_OVERCLAIMS_ORDER",
+          "LEDGER_OVERCLAIMS_ORDER",
+          "LEDGER_OVERCLAIMS_ORDER"
+        ],
+        "gaps": 27,
+        "warnings": 4,
+        "secretScan": {
+          "filesScanned": 470,
+          "findings": 0
+        }
+      },
+      "note": "The full-work checkout check is not a tracked clean-clone gate: deliverables/v5 is intentionally local-only. This clone failure is expected and recorded, not claimed as a pass."
+    }
+  ],
+  "ci": {
+    "workflow": "verify",
+    "run_id": 53122097454,
+    "head_sha": "cd02d7486caf8b05eae18514b4feb575ad2ebcc7",
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/romawxj/ArmyWan-OS/actions/runs/53122097454"
+  },
+  "scope_note": "Tracked clean-clone gates are npm ci, npm test, npm run verify and check-final-requirements. v5:check in a clone correctly reports missing untracked deliverables; run it in the main working checkout for the full local reading.",
+  "logs": {
+    "npm-ci.log": {
+      "bytes": 292,
+      "sha256": "7b4883223d624a41c2f09a7d60cf208229745d960a726ae6694b1fc56b31eda5"
+    },
+    "test.log": {
+      "bytes": 81834,
+      "sha256": "c482322ea5839724d554739af10b1ba5820011e476e7d2e1bfa3e3d5fd1352ee"
+    },
+    "verify.log": {
+      "bytes": 1372,
+      "sha256": "c6df7f79cbc7bb20b88b3d007476097798b8c4e35a41c14b724393b87e84e928"
+    },
+    "final-requirements.log": {
+      "bytes": 980,
+      "sha256": "2a7d2b8f1814ce65c2e907a6d780ac0303d2a4bd76a7ff2497f78b4e89594794"
+    },
+    "v5-check.json": {
+      "bytes": 98008,
+      "sha256": "cab63fcf934f8acad60ee029ca209a79b329c7f444064c1ce86dd1cbf6a75819"
+    }
+  }
+}
