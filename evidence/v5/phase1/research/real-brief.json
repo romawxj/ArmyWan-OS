@@ -55,8 +55,8 @@
       ],
       "item_count": 1,
       "raw_file": "evidence/v5/phase1/research/raw/bilibili-read.stdout.txt",
-      "raw_bytes": 2579,
-      "raw_sha256": "bb516a03ea12297de185ac6a2968b1eee35d9b2c1749f8bd167b29bfd52c420e",
+      "raw_bytes": 2578,
+      "raw_sha256": "b993c73ea472e2ae8539578b4c6234a8af96c8df700f09016267269f9299ccf0",
       "stderr": null
     },
     {
@@ -87,8 +87,8 @@
       ],
       "item_count": 10,
       "raw_file": "evidence/v5/phase1/research/raw/bilibili-search.stdout.txt",
-      "raw_bytes": 6025,
-      "raw_sha256": "5ad6c088514be4473bd5c176c8dc391bee0dc9f43e1b8515b0d44f50b8f05572",
+      "raw_bytes": 6024,
+      "raw_sha256": "805193989bd6db99f372d073237d6c4ac4392ed3387794f4025c6d17ae168418",
       "stderr": null
     },
     {
@@ -117,8 +117,8 @@
       ],
       "item_count": 1,
       "raw_file": "evidence/v5/phase1/research/raw/youtube-read.stdout.txt",
-      "raw_bytes": 3521,
-      "raw_sha256": "c605b8324fbb7cae0876155ae17a9d1cd3d63edbeacf2ce893348e59528b635d",
+      "raw_bytes": 3520,
+      "raw_sha256": "9a3c44434bc40f0adf80372b7b71a17586679b3404fd661a3da09724d987a23c",
       "stderr": null
     },
     {
@@ -149,8 +149,8 @@
       ],
       "item_count": 1,
       "raw_file": "evidence/v5/phase1/research/raw/youtube-subtitle.stdout.txt",
-      "raw_bytes": 6503,
-      "raw_sha256": "8640a7ab79a0ff35ffbb8f8b10103a17529619fcc4a4b9a4f3d4f557cd1b1e01",
+      "raw_bytes": 6502,
+      "raw_sha256": "08fbb34e46db2400e3a03cbcb7a7954e007b9ad50da93472f736093266d96b68",
       "stderr": null
     },
     {
@@ -181,8 +181,8 @@
       ],
       "item_count": 5,
       "raw_file": "evidence/v5/phase1/research/raw/web-search.stdout.txt",
-      "raw_bytes": 37838,
-      "raw_sha256": "584f855bc2bcfdeb946725b47725e2338ce36fbe86d0f21575a0191c20d831c7",
+      "raw_bytes": 37837,
+      "raw_sha256": "9bba130dccee47709191ef64086af0626842946af083760874d479019f7ee017",
       "stderr": null
     }
   ],
@@ -224,7 +224,7 @@
       ],
       "quotes_display": "集齐58款热门枕头，价格从30元到3000元全覆盖，记忆棉、乳胶、羽绒、棉花全材质一网打尽 …… 肌电仪实测+百人试睡，从贴合度、支撑力、透气性、舒适度四个维度综合测评，最终筛选出4款最佳枕头。",
       "raw_file": "evidence/v5/phase1/research/raw/bilibili-read.stdout.txt",
-      "raw_sha256": "bb516a03ea12297de185ac6a2968b1eee35d9b2c1749f8bd167b29bfd52c420e",
+      "raw_sha256": "b993c73ea472e2ae8539578b4c6234a8af96c8df700f09016267269f9299ccf0",
       "caveat": "创作者在标题与简介中的自述；未独立验证样本来源、仪器与试睡设计。它是内容供给/营销话术证据，不是产品功效证据。"
     },
     {
@@ -260,7 +260,7 @@
       ],
       "quotes_display": "【从夯到拉】锐评2026热门枕头！100-500全价位覆盖，真人试睡30天，看看谁谁更值得买？枕头｜枕头推荐｜枕头测评｜乳胶枕｜记忆棉枕｜亚朵｜眠同学深度测评",
       "raw_file": "evidence/v5/phase1/research/raw/bilibili-search.stdout.txt",
-      "raw_sha256": "5ad6c088514be4473bd5c176c8dc391bee0dc9f43e1b8515b0d44f50b8f05572",
+      "raw_sha256": "805193989bd6db99f372d073237d6c4ac4392ed3387794f4025c6d17ae168418",
       "caveat": "搜索排序、标题和播放量是抓取时快照，会随时间变化；标题为创作者自述，不代表独立评价。"
     },
     {
@@ -295,7 +295,7 @@
       ],
       "quotes_display": "At Sleep Doctor, our team of mattress testing experts does the hard work of testing each pillow we can get our hands on. …… we may earn affiliate commissions that support our work",
       "raw_file": "evidence/v5/phase1/research/raw/youtube-read.stdout.txt",
-      "raw_sha256": "c605b8324fbb7cae0876155ae17a9d1cd3d63edbeacf2ce893348e59528b635d",
+      "raw_sha256": "9a3c44434bc40f0adf80372b7b71a17586679b3404fd661a3da09724d987a23c",
       "caveat": "品牌联盟导购视频（简介含返佣链接），属编辑推荐/营销材料；不是独立临床或疗效证据。"
     },
     {
@@ -329,7 +329,7 @@
       ],
       "quotes_display": "If you're a strict side sleeper dealing with neck or shoulder tension, the Eli & Elm Cotton Side Sleeper Pillow was clearly designed with you in mind. …… It's also adjustable with fill options like latex or memory foam, so you can tweak the support level to match your body type.",
       "raw_file": "evidence/v5/phase1/research/raw/youtube-subtitle.stdout.txt",
-      "raw_sha256": "8640a7ab79a0ff35ffbb8f8b10103a17529619fcc4a4b9a4f3d4f557cd1b1e01",
+      "raw_sha256": "08fbb34e46db2400e3a03cbcb7a7954e007b9ad50da93472f736093266d96b68",
       "caveat": "口播/字幕来自含联盟返佣的视频；表达的是视频作者主张，未在独立样本上复测。字幕由 yt-dlp 获取，原句已做空白归一化后逐字匹配。"
     },
     {
@@ -363,7 +363,7 @@
       ],
       "quotes_display": "I always tell people, neck alignment is everything, and this pillow lets you really fine-tune it. …… The breathable Tencel cover combined with naturally airy latex helps with airflow and moisture control.",
       "raw_file": "evidence/v5/phase1/research/raw/youtube-subtitle.stdout.txt",
-      "raw_sha256": "8640a7ab79a0ff35ffbb8f8b10103a17529619fcc4a4b9a4f3d4f557cd1b1e01",
+      "raw_sha256": "08fbb34e46db2400e3a03cbcb7a7954e007b9ad50da93472f736093266d96b68",
       "caveat": "创作者/导购视频观点；未提供对照试验数据，只能说明头部内容如何表述卖点。"
     },
     {
@@ -402,7 +402,7 @@
       ],
       "quotes_display": "晚上睡觉时候不可能一个姿势到天亮，一般晚上都要翻身15-30次，智能枕头能够在我们改变睡姿的时候自动调整高度，让颈椎整晚都处在一个舒服的状态。 …… 内置100μm超薄压力传感器，可以通过感应压力变化来判断睡姿，从而根据预设数值调节枕头高度。 …… 小白鲸智能枕侧睡可调节的高度范围是4-14cm，仰睡可调节的高度范围是2-7cm …… 内置5000mAh的18650可充电电池 …… 充放气声音仅有23.1dB",
       "raw_file": "evidence/v5/phase1/research/raw/web-search.stdout.txt",
-      "raw_sha256": "584f855bc2bcfdeb946725b47725e2338ce36fbe86d0f21575a0191c20d831c7",
+      "raw_sha256": "9bba130dccee47709191ef64086af0626842946af083760874d479019f7ee017",
       "caveat": "单篇 2022-09-09 新浪众测体验稿（作者 Cool说数码），非独立实验室、非同行评审；参数与体验为作者/品牌口径，本次未复测，不能当作性能结论。"
     },
     {
@@ -440,7 +440,7 @@
       ],
       "quotes_display": "对伸缩睡者无效，除非改为压感背心 …… 适高也有个别人反馈充气声音影响睡眠 …… 短期忘充电，会充满气囊让人早起不舒服，提醒充电 …… 长期忘充电的适高智能枕",
       "raw_file": "evidence/v5/phase1/research/raw/web-search.stdout.txt",
-      "raw_sha256": "584f855bc2bcfdeb946725b47725e2338ce36fbe86d0f21575a0191c20d831c7",
+      "raw_sha256": "9bba130dccee47709191ef64086af0626842946af083760874d479019f7ee017",
       "caveat": "单一用户 2021-04-28 帖子（含 2025-10-04 追加），自述样本为二手/个人使用，非对照研究；只能作为待验证的用户痛点线索。"
     }
   ],
