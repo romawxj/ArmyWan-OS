@@ -36,6 +36,9 @@ jobs:
         with:
           node-version: "24.5.0"
           cache: npm
+      - name: Install ffmpeg for QA / refine fixture tests
+        shell: pwsh
+        run: choco install ffmpeg -y --no-progress
       - run: npm ci --ignore-scripts
       - run: npm run generate
       - name: Generated files must be committed
