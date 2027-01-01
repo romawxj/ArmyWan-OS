@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import YAML from 'yaml';
@@ -348,6 +348,15 @@ test('rebuild_from_registry.cjs is deterministic, fresh-checked and idempotent',
     fs.symlinkSync(path.join(REPO, 'node_modules'), path.join(tmp, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir');
 
     const at = (rel) => path.join(tmp, ...rel.split('/'));
+    // The isolated copy intentionally excludes .git. CI has no local legacy
+    // preset cache, so materialize the archived legacy source from the (full
+    // history) checkout and point the generator at it explicitly.
+    const TMP_LEGACY = path.join(tmp, 'legacy-presets.mjs');
+    fs.writeFileSync(
+      TMP_LEGACY,
+      execFileSync('git', ['show', 'e6cb164:corps-archive/plugins/dsh-digital-corps/presets.js'], { cwd: REPO, maxBuffer: 64 * 1024 * 1024 }).toString('utf8').replace(/^\uFEFF/, ''),
+      'utf8',
+    );
     const TMP_META = at('integrations/dsh-armywan-v5/meta/preset-meta.json');
     const TMP_PRESETS = at('integrations/dsh-armywan-v5/presets.js');
     const TMP_PATCH = at('integrations/dsh-armywan-v5/cordis.patch.yml');
@@ -357,7 +366,7 @@ test('rebuild_from_registry.cjs is deterministic, fresh-checked and idempotent',
     const TMP_REBUILD = at('integrations/dsh-armywan-v5/scripts/rebuild_from_registry.cjs');
     const snapshot = () => Object.fromEntries([TMP_META, TMP_PRESETS, TMP_PATCH, TMP_ROSTER, TMP_MAPPING, TMP_REGISTRY].map((f) => [path.basename(f), crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex')]));
     const run = () => {
-      const res = spawnSync(process.execPath, [TMP_REBUILD], { cwd: tmp, encoding: 'utf8', timeout: 120000 });
+      const res = spawnSync(process.execPath, [TMP_REBUILD], { cwd: tmp, encoding: 'utf8', timeout: 120000, env: { ...process.env, ARMYWAN_LEGACY_PRESETS: TMP_LEGACY } });
       assert.equal(res.status, 0, `rebuild failed: ${res.stderr || res.stdout}`);
       const out = String(res.stdout || '').trim();
       // The CLI prints one pretty JSON summary; tolerate any leading log lines.
