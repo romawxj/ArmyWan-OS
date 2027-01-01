@@ -21,7 +21,7 @@
       "id": "version",
       "command": "agent-reach version",
       "raw_file": "evidence/v5/phase1/research/raw/version.json",
-      "raw_sha256": "0da852631c502c5bd934c5c11d9091a83e2c9c9ad08845936f1101ed238e65e0",
+      "raw_sha256": "ecabc454dbea30e4fd68c5a2b4dd8fac84cb490028f98a9dfcd68a0dde66a9ce",
       "fetched_at_utc": "2027-01-01T05:37:30.456Z",
       "ok": true,
       "result": {

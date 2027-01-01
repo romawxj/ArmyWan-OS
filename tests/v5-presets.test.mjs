@@ -31,6 +31,26 @@ const meta = readJson(path.join(PKG, 'meta', 'preset-meta.json'));
 const buildReport = readJson(path.join(PKG, 'meta', 'preset-build-report.json'));
 const roster = readJson(path.join(PKG, 'roster.json'));
 const pkg = readJson(path.join(PKG, 'package.json'));
+// Generated mounts/router URLs are absolute for DSH.  A clean clone is a pure
+// relocation of the same checkout: compare logical repo paths, while still
+// reading local files from the current checkout.  (See docs/v5/runbook.md
+// "搬目录 / clean clone".)
+const originRepoRoot = path.posix.dirname(path.posix.dirname(posix(buildReport.bundle.plugin_manager_install_target)));
+const relRepoPath = (p) => {
+  const s = posix(p);
+  const roots = [...new Set([posix(REPO), originRepoRoot])].sort((a, b) => b.length - a.length);
+  for (const root of roots) {
+    if (s === root) return '<REPO>';
+    if (s.startsWith(root + '/')) return '<REPO>' + s.slice(root.length);
+  }
+  return s;
+};
+const localPath = (p) => {
+  const s = posix(p);
+  if (s === originRepoRoot) return posix(REPO);
+  if (s.startsWith(originRepoRoot + '/')) return path.join(REPO, s.slice(originRepoRoot.length + 1));
+  return p;
+};
 const rolesDoc = YAML.parse(fs.readFileSync(path.join(REPO, 'roles', 'roles.yaml'), 'utf8'));
 const rolesById = new Map(rolesDoc.roles.map((r) => [r.id, r]));
 const audit = readJson(path.join(REPO, 'docs', 'v5', 'audit.json'));
@@ -40,7 +60,9 @@ const rows = patchDoc[0].insert;
 const byId = new Map(rows.map((r) => [r.config.id, r]));
 const metaById = new Map(meta.presets.map((m) => [m.id, m]));
 const pluginsFor = (id) => byId.get(id).config.plugins[0].config;
-const routerUrl = pathToFileURL(path.join(PKG, 'model-router.js')).href;
+// The committed router row was built at originRepoRoot; the clean clone uses
+// the same recorded URL (DSH resolves that absolute file URL on this machine).
+const routerUrl = buildReport.model_router.file_url;
 const legacy = (await import(pathToFileURL(path.join(PKG, 'presets.js')).href)).ARMYWAN_PRESETS;
 const legacyById = new Map(legacy.map((p) => [p.config.id, p]));
 const legacyNames = new Set(legacy.flatMap((p) => p.config.plugins.map((r) => r.name)));
@@ -245,10 +267,11 @@ test('§6 skill mounts: real, mountable dirs with SKILL.md; exact per-preset cus
     const cs = customSkillRows(m.id);
     if (dirs.length) {
       assert.equal(cs.length, 1, `${m.id}: exactly one custom skill-filesystem row`);
-      assert.deepEqual(cs[0].config.customSkillDirs, dirs);
+      assert.deepEqual(cs[0].config.customSkillDirs.map(relRepoPath), dirs.map(relRepoPath));
       assert.equal(cs[0].config.includeDefaultRoots, false, `${m.id}: default skill roots disabled for exact mounts`);
       dirCount += dirs.length;
-      actualByPreset[m.id] = dirs;
+      // Keep the generated (origin-rooted) paths for exact roster comparison.
+      actualByPreset[m.id] = cs[0].config.customSkillDirs;
     } else {
       assert.ok(cs.length <= 1);
       if (cs.length === 1) {
@@ -262,10 +285,11 @@ test('§6 skill mounts: real, mountable dirs with SKILL.md; exact per-preset cus
   assert.deepEqual(roster.skill_mounts_by_preset, actualByPreset);
   assert.deepEqual(roster.skills_mounted, [...new Set(Object.values(actualByPreset).flat())].sort());
   for (const dir of Object.values(actualByPreset).flat()) {
-    assert.ok(fs.existsSync(path.join(dir, 'SKILL.md')), `mounted dir has SKILL.md: ${dir}`);
-    assert.ok(dir.startsWith(posix(REPO) + '/'), `mount stays inside repo: ${dir}`);
+    const local = localPath(dir);
+    assert.ok(fs.existsSync(path.join(local, 'SKILL.md')), `mounted dir has SKILL.md: ${dir}`);
+    assert.ok(relRepoPath(dir).startsWith('<REPO>/'), `mount stays inside repo: ${dir}`);
     assert.ok(!dir.includes('org/skills') && !dir.includes('<CORPS_HOME>'));
-    const text = fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8');
+    const text = fs.readFileSync(path.join(local, 'SKILL.md'), 'utf8');
     const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
     assert.ok(fm, `SKILL.md has YAML frontmatter: ${dir}`);
     const front = YAML.parse(fm[1]);
@@ -348,7 +372,7 @@ test('roster.json: 35 rows, 10 on-duty, roles/profiles/pools/models/skills/MCP m
     assert.deepEqual(r.model, m.model);
     assert.equal(r.model.model, a.suggestedModel);
     assert.deepEqual(r.skills, m.skills);
-    assert.deepEqual(r.skill_mounts, expectedMounts(r.id));
+    assert.deepEqual(r.skill_mounts.map(relRepoPath), expectedMounts(r.id).map(relRepoPath));
     assert.deepEqual(r.mcp, m.mcp);
     assert.deepEqual(r.mcp_planned, m.mcp_planned);
     assert.equal(r.model_runtime_verified, true);

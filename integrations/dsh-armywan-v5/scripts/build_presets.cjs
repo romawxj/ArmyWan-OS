@@ -68,6 +68,32 @@ function sha256(buf) {
   return crypto.createHash('sha256').update(buf).digest('hex');
 }
 
+// The router row needs an absolute file URL (see docs/v5/phase0.md §3), and
+// skill mounts are absolute dirs.  Those two facts make a *byte-fresh* check
+// depend on where the repo lives.  A clean clone is a relocation by
+// definition, so --check normalises the current repo root and the root
+// recorded in the committed report before deciding whether anything other
+// than the install location changed.  A real relocation prints
+// `fresh-after-relocation` and still tells you to rebuild before installing.
+function originRepoRoot() {
+  try {
+    const old = JSON.parse(fs.readFileSync(REPORT_PATH, 'utf8'));
+    const target = toPosix(old?.bundle?.plugin_manager_install_target || '');
+    if (target.endsWith('/integrations/dsh-armywan-v5')) {
+      return target.slice(0, -'/integrations/dsh-armywan-v5'.length);
+    }
+  } catch { /* first build: no report yet */ }
+  return toPosix(REPO_ROOT);
+}
+
+function normalizeRelocation(text) {
+  const roots = [...new Set([toPosix(REPO_ROOT), originRepoRoot()])]
+    .sort((a, b) => b.length - a.length);
+  let out = text;
+  for (const root of roots) out = out.split(root).join('<REPO>');
+  return out;
+}
+
 async function main() {
   const checkOnly = process.argv.includes('--check');
   const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
@@ -201,7 +227,7 @@ async function main() {
       patch: 'integrations/dsh-armywan-v5/cordis.patch.yml',
       patch_sha256: sha256(Buffer.from(patchText, 'utf8')),
       patch_bytes: Buffer.byteLength(patchText, 'utf8'),
-      plugin_manager_install_target: 'E:/ArmyWan/integrations/dsh-armywan-v5',
+      plugin_manager_install_target: toPosix(PKG_DIR),
     },
     counts: {
       presets: rows.length,
@@ -229,6 +255,18 @@ async function main() {
   if (checkOnly) {
     const current = fs.existsSync(PATCH_PATH) ? fs.readFileSync(PATCH_PATH, 'utf8') : null;
     if (current !== patchText) {
+      if (current !== null && normalizeRelocation(current) === normalizeRelocation(patchText)) {
+        console.log(JSON.stringify({
+          ok: true,
+          check: 'fresh-after-relocation',
+          note: 'content is fresh; absolute repo paths differ from the checkout that generated it - rebuild before installing from this path',
+          recorded_repo_root: originRepoRoot(),
+          current_repo_root: toPosix(REPO_ROOT),
+          patch_sha256: report.bundle.patch_sha256,
+          presets: rows.length,
+        }));
+        return;
+      }
       console.error('cordis.patch.yml is STALE - run: node integrations/dsh-armywan-v5/scripts/build_presets.cjs');
       process.exit(1);
     }

@@ -32,6 +32,28 @@ function mountDirFor(skill) {
 }
 const toPosix = (p) => p.replace(/\\/g, '/');
 
+// See build_presets.cjs: skill_mounts in roster.json and mapping.md are
+// absolute for the DSH skill loader.  --check accepts a clean clone as a pure
+// relocation, comparing after replacing the recorded and current repo roots.
+function originRepoRoot() {
+  try {
+    const build = JSON.parse(fs.readFileSync(path.join(PKG_DIR, 'meta', 'preset-build-report.json'), 'utf8'));
+    const target = toPosix(build?.bundle?.plugin_manager_install_target || '');
+    if (target.endsWith('/integrations/dsh-armywan-v5')) {
+      return target.slice(0, -'/integrations/dsh-armywan-v5'.length);
+    }
+  } catch { /* fall through */ }
+  return toPosix(REPO_ROOT);
+}
+
+function normalizeRelocation(text) {
+  const roots = [...new Set([toPosix(REPO_ROOT), originRepoRoot()])]
+    .sort((a, b) => b.length - a.length);
+  let out = text;
+  for (const root of roots) out = out.split(root).join('<REPO>');
+  return out;
+}
+
 async function main() {
   const checkOnly = process.argv.includes('--check');
   const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
@@ -175,7 +197,7 @@ async function main() {
   md.push('');
   md.push('> 由 `integrations/dsh-armywan-v5/scripts/build_roster.cjs` 从 `meta/preset-meta.json`、`presets.js`、`roles/roles.yaml` 生成；**不要手改**，改源头后重跑构建。');
   md.push('> 生成器：`integrations/dsh-armywan-v5/scripts/build_roster.cjs`；机器可读版本：`integrations/dsh-armywan-v5/roster.json`。');
-  md.push('> 仓库根：`E:/ArmyWan`（下表路径均相对仓库根；bundle 根为 `E:/ArmyWan/integrations/dsh-armywan-v5`）。');
+  md.push('> 仓库根：`' + toPosix(REPO_ROOT) + '`（下表路径均相对仓库根；bundle 根为 `' + toPosix(PKG_DIR) + '`）。');
   md.push('');
   md.push('## 口径');
   md.push('');
@@ -183,7 +205,7 @@ async function main() {
   md.push('- **仓库角色**：`roles/roles.yaml` 的 8 个角色之一（steward / researcher / analyst / copywriter / reviewer / producer / auditor / publisher）。**profiles 档案**：`roles/profiles/*.md`（7 份；auditor 共用 `qa.md` 档案见下）。');
   md.push('- **绑定模型**：§5.2 —— `qwen-token-plan-cn` provider 下的 `glm-5.3`（管家/DC-12/DC-16-01）、`qwen3.8-flash`（看图岗 DC-13/14/15/17 + DC-16-02）、其余 `deepseek-v4.1-flash-1214`。每个预设在 `cordis.patch.yml` 末尾都有 `armywan-model-router` 行，在 `agent/created` 时调用 `agent.model.select({provider, model})`；`presets.js` 中同位置是 `armywan:model-router` 占位行（name 由 bundle 构建替换为绝对 file URL）。');
   md.push('- **worker 池**：该角色在 `roles/roles.yaml` 的 `allowed_pools`（本表每行只列该岗位使用的池；steward 列出全部 7 个池）。');
-  md.push('- **已挂载技能**：`cordis.patch.yml` 的 `skill-filesystem.customSkillDirs` 与 `roster.json.skill_mounts` 完全一致（`includeDefaultRoots: false`）。`director` 通过 bundle 桥接技能 `integrations/dsh-armywan-v5/skills/director-pipeline/SKILL.md` 挂载，正文指向仓库真实七阶段文档 `E:/ArmyWan/skills/pipelines/director/{research,proposal,script,scene_plan,assets,compose,qa}.md`。');
+  md.push('- **已挂载技能**：`cordis.patch.yml` 的 `skill-filesystem.customSkillDirs` 与 `roster.json.skill_mounts` 完全一致（`includeDefaultRoots: false`）。`director` 通过 bundle 桥接技能 `integrations/dsh-armywan-v5/skills/director-pipeline/SKILL.md` 挂载，正文指向仓库真实七阶段文档 `' + toPosix(REPO_ROOT) + '/skills/pipelines/director/{research,proposal,script,scene_plan,assets,compose,qa}.md`。');
   md.push('- **已挂载 MCP**：`jianying` 由已安装的 `dsh-jianying-mcp` bundle 全局提供（mcp-client `serverName=jianying` + jianying skill 行）；按审计 D12，5 个 dc-16 家族预设**不再重复**携带旧 `mcp-client`/jianying skill 行，直接复用 bundle。“计划未挂”列是 §6/审计里计划但 Phase 0 **尚未实现**的 server（`openfilm` / `codebase-memory` / `agent-reach`），不承诺可用。');
   md.push('- **在岗/休眠**：`on-duty` 10 个（§4.4 字面清单 + portal `DEFAULT_ON_DUTY`）：`' + onDuty.join('`, `') + '`；其余 ' + sleeping.length + ' 个 `sleeping`。休眠预设可手动选用，但不随默认在岗清单出勤。');
   md.push('- **模型真实调用**：35/35 在 DSH SDK 无头 profile `sdk-preset` 各跑了一次真实单轮冒烟（预设挂载 / `model/selection` 与绑定一致 / `<available_skills>` 目录与挂载一致），`model_runtime_verified=true`（35/35）；证据见 `evidence/v5/phase0/runtime-smoke.json` 与 `records/`。但 **`dispatch_ready=false`（35/35）**：这只是挂载与路由冒烟（未调用工具、未产出可验收工作物），不等于“能干活”，且三单创始人签字仍 PENDING；桌面重启、MCP 握手、Qwen 生图生视频仍未验证。');
@@ -250,7 +272,10 @@ async function main() {
   if (checkOnly) {
     const cur = fs.existsSync(ROSTER_PATH) ? fs.readFileSync(ROSTER_PATH, 'utf8') : '';
     const curMd = fs.existsSync(MAPPING_PATH) ? fs.readFileSync(MAPPING_PATH, 'utf8') : '';
-    if (curMd !== mappingText) { console.error('roles/mapping.md is stale - run build_roster.cjs'); process.exit(1); }
+    if (curMd !== mappingText && normalizeRelocation(curMd) !== normalizeRelocation(mappingText)) {
+      console.error('roles/mapping.md is stale - run build_roster.cjs');
+      process.exit(1);
+    }
     // generated_at changes each run; only structural fields are compared.
     const parsed = cur ? JSON.parse(cur) : null;
     if (!parsed || parsed.preset_count !== 35 || parsed.rows.length !== 35) { console.error('roster.json missing/stale'); process.exit(1); }
