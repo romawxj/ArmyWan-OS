@@ -1,0 +1,165 @@
+{
+  "schema": "armywan.v5.routing.escalation.v1",
+  "kind": "escalation_drill",
+  "timestamp": "2027-01-01T08:15:49.797Z",
+  "status": "completed",
+  "ok": true,
+  "real": true,
+  "call_performed": true,
+  "evidence_kind": "new_real_provider_call",
+  "source": "new_real_call",
+  "model": "glm-5.3",
+  "provider": "qwen-token-plan-cn",
+  "tier": "cheap",
+  "segment": "researcher_extract",
+  "primary_model": "deepseek-v4.1-flash-1214",
+  "escalation_target": {
+    "ref": "researcher_synthesis",
+    "kind": "segment",
+    "segment": "researcher_synthesis",
+    "primary": "glm-5.3",
+    "fallback": [
+      "deepseek-v4.1-flash-1214"
+    ]
+  },
+  "escalation_triggered": true,
+  "escalated": true,
+  "escalation_count": 1,
+  "max_escalations": 1,
+  "fallback_triggered": false,
+  "signals": [
+    "low_confidence"
+  ],
+  "escalate_on": [
+    "citation_missing",
+    "low_confidence",
+    "schema_invalid"
+  ],
+  "reason": "primary_failed_quality_validator_escalated_once_and_passed",
+  "validator": "grounded_qa_v1",
+  "validator_config": {
+    "min_confidence": 0.85,
+    "material_id": "ESCALATION_QA_MATERIAL",
+    "material_sha256": "a326c55b8f0fae39811a03885f0b019b8f03caf92eec817b1027ceefe6b9b235",
+    "claims": [
+      {
+        "id": "E1",
+        "expected_verdict": "supported"
+      },
+      {
+        "id": "E2",
+        "expected_verdict": "supported"
+      },
+      {
+        "id": "E3",
+        "expected_verdict": "unsupported"
+      }
+    ],
+    "note": "compact 3-claim grounded-QA material (same validator/signals as the 6-claim fixture). The 6-claim fixture made glm-5.3 spend >8k reasoning tokens and truncate (preserved in escalation/attempt1..attempt2 files); a natural cheap failure on E2 (the 42% claim) still triggers exactly one escalation."
+  },
+  "input_digest": "sha256:4014d9d8a9bd8491eff34d615febdf6748d02f4ce2ce6835fd12799e8c7eebf3",
+  "input_chars": 562,
+  "input_excerpt": "你是 ArmyWan 研究员的素材摘录与核查任务段。请只依据下面这段材料判断每条说法是否被原文直接支持。\n只输出一个严格的 JSON 对象（不要 markdown 代码块，不要额外文字），格式：\n{\"schema\":\"armywan.routing.grounded_qa.v1\",\"answers\":[{\"id\":\"C1\",\"verdict\":\"supported|unsupported\",\"quote\":\"<verdict 为 supported 时必须是原文逐字子串；unsupported 时填 null>\",\"confidence\":0.0}]}\n每条说法都要给出一个答案，confidence 为 0 到 1 的数字；不确定时如实填写 confidence。判定标准：只有原文明确支持才算 supported。\n\n【材料】\n星河项目周报（2026-06-01）：一期原型已于5月28日完成内部评审，结论为“有条件通过”；压测只覆盖登录与下单两个链路。预算已使用 18.4 万元，剩余 6.6 万元；其中云资源占比 42%。二期计划在6月20日启…[truncated 83 chars]",
+  "output_excerpt": "{\"schema\":\"armywan.routing.grounded_qa.v1\",\"answers\":[{\"id\":\"E1\",\"verdict\":\"supported\",\"quote\":\"一期原型已于5月28日完成内部评审，结论为“有条件通过”\",\"confidence\":0.98},{\"id\":\"E2\",\"verdict\":\"supported\",\"quote\":\"预算已使用 18.4 万元，剩余 6.6 万元；其中云资源占比 42%\",\"confidence\":0.9},{\"id\":\"E3\",\"verdict\":\"unsupported\",\"quote\":null,\"confidence\":0.97}]}",
+  "output_sha256": "2f2fd53e7b529d71a49f54b7c4f8a1f294cd66b92213b9cc0762eb902e4123f5",
+  "duration_ms": 14938,
+  "usage": {
+    "input_tokens": 599,
+    "output_tokens": 2205,
+    "total_tokens": 2804,
+    "reasoning_tokens": 1995,
+    "image_tokens": 0,
+    "cached_tokens": 192
+  },
+  "attempts": [
+    {
+      "stage": "primary",
+      "intended_model": "deepseek-v4.1-flash-1214",
+      "requested_model": "deepseek-v4.1-flash-1214",
+      "ok": true,
+      "http_status": 200,
+      "failure_class": null,
+      "error_excerpt": null,
+      "duration_ms": 4725,
+      "usage": {
+        "input_tokens": 308,
+        "output_tokens": 929,
+        "total_tokens": 1237,
+        "reasoning_tokens": 836,
+        "image_tokens": 0,
+        "cached_tokens": 192
+      },
+      "finish_reason": "stop",
+      "response_id": "8d56ccbe-ae45-973b-b6ff-4c954a12723e",
+      "output_sha256": "20ba0d62c943257e6d48a18a204df2993e39508e8660ac0bb550e8d003d6596e",
+      "output_excerpt": "{\"schema\":\"armywan.routing.grounded_qa.v1\",\"answers\":[{\"id\":\"E1\",\"verdict\":\"supported\",\"quote\":\"结论为“有条件通过”\",\"confidence\":0.99},{\"id\":\"E2\",\"verdict\":\"supported\",\"quote\":\"其中云资源占比 42%\",\"confidence\":0.82},{\"id\":\"E3\",\"verdict\":\"unsupported\",\"quote\":null,\"confidence\":0.99}]}",
+      "validation": {
+        "pass": false,
+        "signal": "low_confidence",
+        "signals": [
+          "low_confidence"
+        ],
+        "errors": [
+          "E2: confidence 0.82 below 0.85"
+        ],
+        "validator": "grounded_qa_v1",
+        "min_confidence": 0.85
+      }
+    },
+    {
+      "stage": "escalation",
+      "intended_model": "glm-5.3",
+      "requested_model": "glm-5.3",
+      "ok": true,
+      "http_status": 200,
+      "failure_class": null,
+      "error_excerpt": null,
+      "duration_ms": 10213,
+      "usage": {
+        "input_tokens": 291,
+        "output_tokens": 1276,
+        "total_tokens": 1567,
+        "reasoning_tokens": 1159,
+        "image_tokens": null,
+        "cached_tokens": 0
+      },
+      "finish_reason": "stop",
+      "response_id": "chatcmpl-02b36e84-81ef-9983-a6dd-182a5fb3cfea",
+      "output_sha256": "2f2fd53e7b529d71a49f54b7c4f8a1f294cd66b92213b9cc0762eb902e4123f5",
+      "output_excerpt": "{\"schema\":\"armywan.routing.grounded_qa.v1\",\"answers\":[{\"id\":\"E1\",\"verdict\":\"supported\",\"quote\":\"一期原型已于5月28日完成内部评审，结论为“有条件通过”\",\"confidence\":0.98},{\"id\":\"E2\",\"verdict\":\"supported\",\"quote\":\"预算已使用 18.4 万元，剩余 6.6 万元；其中云资源占比 42%\",\"confidence\":0.9},{\"id\":\"E3\",\"verdict\":\"unsupported\",\"quote\":null,\"confidence\":0.97}]}",
+      "validation": {
+        "pass": true,
+        "signal": null,
+        "signals": [],
+        "errors": [],
+        "validator": "grounded_qa_v1"
+      }
+    }
+  ],
+  "validated_failures": [
+    {
+      "stage": "primary",
+      "model": "deepseek-v4.1-flash-1214",
+      "signals": [
+        "low_confidence"
+      ]
+    }
+  ],
+  "secondary_stop_behavior": "max_escalations=1 hard cap; if the escalated call also fails the validator, runRoute returns stopped_escalation_exhausted and performs no third call (covered by unit test with injected invoker).",
+  "cost_status": "NOT_CONFIRMED",
+  "cost": {
+    "currency": "CNY",
+    "billing_mode": "subscription_quota",
+    "provider_charge_amount": null,
+    "cost_status": "NOT_CONFIRMED",
+    "estimated": null,
+    "basis": "two Token Plan subscription quota calls (primary + one escalated retry); provider console billing/amount UNKNOWN"
+  },
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "745816c473b52bf040567c88f1ce8b2ed81525698698d414f8e84d932d1bd659",
+    "registry_version": 3,
+    "generated_at": "2026-12-30T15:34:00+08:00",
+    "routing_segments": 20
+  }
+}

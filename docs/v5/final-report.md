@@ -4,6 +4,12 @@
 > 机器可读快照：[`docs/v5/delivery-ledger.json`](delivery-ledger.json)；重跑 `npm run v5:check` 会重新核对并刷新它。
 > **任何"现状"以重跑后的台账为准**；本报告中的数字是生成时点（`generatedAt` 见台账）的读数。
 > v5 **不改变 v3 的放行旗标与历史证据**。
+>
+> **模型路由修订（2027-01-01 后续）**：创始人批准的
+> [`model-routing-plan.md`](model-routing-plan.md) 以 **registry v3** 的层级/分段主备、升级与预算门
+> 取代旧 §5.2 固定绑定。当前模型路由的实现、真实试跑读数与**未通过项**以
+> [`model-routing-report.md`](model-routing-report.md) 为准；本页 §3 保留的 3/27/5 计数是 Phase 0 时点的
+> 历史快照，不再代表当前绑定。总台账的"可试用"结论没有因此被放宽。
 
 ## §11 固定格式结论块
 
@@ -60,6 +66,7 @@ npm test                                          # 全仓测试
 - **仍 OPEN（不给 true）**：`mcp_handshake_observed=false`、`qwen_image_video_real_call_observed=false`、**`dsh_restarted=false`**。当前 DSH 桌面主程序未重启，因此 `phase0.complete=false`，gap `PHASE0_DESKTOP_RESTART_UNVERIFIED`；`dispatch_ready` 35/35 仍 false。另记录 `qa_caveats`：少数模型回复把提示词中的 `motion-graphics-packaging`（`presets.js` 仍 7 处旧 prose）或通用技能说成已挂载，实际目录只有 7 个技能；属质量/静态 prose 残余，不能拿自述当挂载证据。
 - **Qwen**：只做了按创始人 2026-12-26 权益决策的文案清理；审计 D7 仍 OPEN —— `QWEN_HAPPYWAN_API_KEY` 凭据名/来源未验证、未发起真实 Qwen 图像/视频调用；gap `PHASE0_QWEN_CREDENTIALS_UNVERIFIED`。不要宣称"图像/视频就绪"。
 - 注意：三单中 T1/T2 实际能调通 `happywan` 视频模型是运行期事实（见 §6），但这不等于审计 D7 的凭据名与图像路径已验证；两者分别记录，不互相覆盖。
+- **后续修订（2027-01-01 16:25 +08:00 起）**：35 个预设已按 `model-registry.yaml` v3 重新生成（20 个职责段、7 个层级），旧 3/27/5 绑定、`dc-12` 旧固定模型与 Qwen 媒体未验证等均已按新契约调整；当前默认映射与真实/受阻试跑见 [`model-routing-report.md`](model-routing-report.md)。本页上文描述的是 Phase 0 当时状态。
 
 ## 4. Phase 1（能力三闸矩阵：仓库注册 / DSH 挂载 / 真实调用）
 
@@ -150,6 +157,7 @@ npm test                                          # 全仓测试
 - Phase 2：[`docs/v5/phase2.md`](phase2.md)、`evidence/v5/phase2/**`、`apps/portal/`、`apps/steward/v5-chat.mjs`、`tests/v5-portal*.test.mjs`
 - 三单：[`docs/v5/T1.md`](T1.md)、[`docs/v5/T2.md`](T2.md)、[`docs/v5/T3.md`](T3.md)；`evidence/v5/T1|T2|T3/`；`deliverables/v5/T1|T2|T3/`
 - 台账：[`docs/v5/delivery-ledger.json`](delivery-ledger.json)、`evidence/v5/ledger/`（最近运行输出/历史快照）；校验器 `tools/check-v5-delivery.mjs`；测试 `tests/v5-delivery-ledger.test.mjs`
+- 模型路由专项：[`docs/v5/model-routing-plan.md`](model-routing-plan.md)、[`docs/v5/model-routing-report.md`](model-routing-report.md)、[`docs/v5/routing-registry.md`](routing-registry.md)、[`docs/v5/routing-trials.md`](routing-trials.md)、[`docs/v5/routing-billing.md`](routing-billing.md)、[`docs/v5/routing-portal.md`](routing-portal.md)、[`docs/v5/routing-provider-onboarding.md`](routing-provider-onboarding.md)；`evidence/v5/routing/**`
 - 使用与排障：[`README.md`](../../README.md)「ArmyWan-OS v5：如何下达第一个任务」、[`docs/v5/troubleshooting.md`](troubleshooting.md)、[`docs/v5/runbook.md`](runbook.md)
 
 ## 11. 建议给创始人的一句话

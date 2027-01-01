@@ -48,29 +48,45 @@ Invoke-WebRequest http://127.0.0.1:4318/api/v5/state -UseBasicParsing | Select-O
 
 ---
 
-## 2. 模型没绑（岗位卡片 model 是 `—`，或执行阶段报"模型未绑"）
+## 2. 模型没绑 / 路由或配额问题（岗位卡片 model 是 `—`，或执行阶段报"模型未绑"）
+
+> **2027-01-01 修订**：旧 §5.2 的固定"角色 → 单一模型"表已被 [`model-routing-plan.md`](model-routing-plan.md) 取代。
+> 当前唯一事实源是 [`integrations/dsh-settings/model-registry.yaml`](integrations/dsh-settings/model-registry.yaml)（registry v3：
+> provider / 5 个模型 / 7 个 tier / 20 个职责段），DSH 预设、roster 与 `roles/mapping.md` 由它生成。
 
 **你会看到**
 
-- 军团页某岗位卡片上 `模型 —`，或模型不是 §5.2 要求的那一档；
-- 管家在执行播报/阻塞原因里写"模型未绑"；方案可以拟，但那一岗不能派单；
-- `npm run v5:check -- --json` 的 `phase0.modelBindings.mismatches` 非空，或 `gaps` 有 `PHASE0_MODEL_BINDING_MISMATCH`、`CAPABILITIES_*` 相关项。
+- 军团页某岗位卡片上 `模型 —`，或显示的模型与 [`roles/mapping.md`](roles/mapping.md)、`roster.json` 的当前 registry 派生值不一致；
+- Portal **`#routing` 模型与配额**页的三处一致性（registry ↔ DSH presets ↔ roster）出现 `不一致`，或保存草稿/确认时报错；
+- 管家在执行播报/阻塞原因里写"模型未绑"或预算门 blocked；方案可以拟，但被闸门挡住的段不能派单；
+- `node tools/check-v5-delivery.mjs --json` 的 `gaps`、`violations` 或 `phases.phase0` 给出缺口/不一致。
 
-**为什么**：v5 的模型绑定是"源头写进 → 重建产物"：`presets.js` / roster 源头重建，不回写产物；绑定按岗位组走现有模型池（管家/DC-12/DC-16-01 → `glm-5.3`；看图岗 DC-13/14/15/17、DC-16-02 → `qwen3.8-flash`；其余 → `deepseek-v4.1-flash-1214`，以 `integrations/dsh-armywan-v5/roster.json` 与 `roles/mapping.md` 为准）。**Portal 设置页的"模型绑定（只读）"只展示，不写凭据，也不能绑定模型**；凭据库和模型路由属于 DSH 设置，不归 v5 服务管。
+**为什么**：现在不存在"按岗位组写死 glm / qwen / deepseek"的规则。默认段、主模型、同级备选、升级目标都在 `model-registry.yaml` 的 `routing_segments` / `routing_policy.default_segment_by_preset` 里；生成物不得手改。**所有模型当前都是 `UNVALIDATED` / `NOT_CONFIRMED` / `gated:true`，预算门 `allow_paid=false`、caps=0**，因此 text 之外的图像/视频/语音与任何付费动作会被有意挡住。**Portal `#routing` 没有密钥输入框，也不能绑凭据**；凭据只来自本机环境变量或 DSH 本机凭据库。
 
 **怎么做**
 
-1. 看是不是"没装/没连"：Portal **设置 → MCP / 工具连接状态**、DSH 设置页的模型与工具；`node tools/check-v5-delivery.mjs --json` 的 `phase0.modelBindings` 会给出 `{id, expected, actual}` 的不匹配清单。
-2. 模型档位/凭据问题在 **DSH 设置**里处理：确认对应模型有可用路由与已保存的凭据（不要把 Key 发到对话或 Portal）。
-3. 若是 roster/预设的绑定本身写错：改 `integrations/dsh-armywan-v5/presets.js`（源头）并重建营地/预设，不要手改生成文件；重跑 Phase 0 验证并更新 `evidence/v5/phase0/` 证据，再 `npm run v5:check`。
-4. 暂时补不齐时：在阻塞说明里如实标"模型未验证/未绑"，该岗位摘出派单名单；不要用别的模型悄悄顶替后宣称验证通过。
+1. 只读核查：`npm run v5:check`；机器读 `node tools/check-v5-delivery.mjs --json`。看三处一致性是否 `CONSISTENT`，再分别看 `phases.phase0`、`gaps`、`violations`（不要只看退出码 0，它只表示无不变量违规）。
+2. 要改路由：只编辑 `integrations/dsh-settings/model-registry.yaml`（schema 见 `schemas/v5/model-routing.schema.json`），然后重建，**不要手改** `presets.js` / `cordis.patch.yml` / `roster.json` / `roles/mapping.md`：
+
+   ```powershell
+   node integrations/dsh-armywan-v5/scripts/rebuild_from_registry.cjs
+   node integrations/dsh-armywan-v5/scripts/build_roster.cjs --check
+   node integrations/dsh-armywan-v5/scripts/build_presets.cjs --check
+   npm test
+   ```
+
+   也可以在 Portal `#routing` 里保存**草稿** → 确认并提交重建（会留确认回执与审计记录）；页面草稿落 `var/v5/routing-draft.json`，不是直接改注册表。详见 [`routing-portal.md`](routing-portal.md)。
+3. 凭据/通道问题在 **DSH 设置**里处理：确认对应 provider 已有可用路由与已保存凭据（不要把 Key 发到对话或 Portal）。当前文本路由的 baseURL 是 `dashscope.aliyuncs.com` 且用 legacy `sk-` 凭据，**不能**当作已确认的 Token Plan 订阅；先由创始人按 [`routing-billing.md`](routing-billing.md) 的 C1–C5 在控制台核实计费形态。未核实前不要打开 `allow_paid` 或提高 cap。
+4. 媒体段无模型/被预算门挡住是诚实状态：`media_image` / `media_video` 未过闸、`media_speech` primary=null；不要用别的模型悄悄顶替或伪造成功。若补不上，按阻塞说明摘出派单名单。
 
 **怎么确认好了**
 
 ```powershell
-npm run v5:check -- --json   # 看 phase0.modelBindings.mismatches 为空、能力矩阵对应行不再 false
-node --test tests/v5-delivery-ledger.test.mjs
+npm run v5:check
+node --test tests/v5-presets.test.mjs tests/v5-routing-registry.test.mjs tests/v5-routing-trials.test.mjs tests/v5-portal-routing.test.mjs
 ```
+
+并确认 Portal `#routing` 的三处一致性为 `CONSISTENT`；若改了注册表，按上面的重建命令重新生成并重跑检查。当前整体读数、真实试跑范围与未通过项见 [`model-routing-report.md`](model-routing-report.md)。
 
 ---
 

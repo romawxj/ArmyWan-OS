@@ -31,6 +31,25 @@ const path = require('path');
 const crypto = require('crypto');
 const { pathToFileURL } = require('url');
 const { stringifyPatch, parsePatch } = require('./js-yaml-tag.cjs');
+const { loadRegistry, validateRegistry, buildRouterPluginConfig, findModelMentions } = require('./routing-registry.cjs');
+
+function promptModelMentions(legacy, registry) {
+  const perPreset = {};
+  let total = 0;
+  for (const preset of legacy) {
+    const texts = [];
+    const cfg = preset && preset.config;
+    if (cfg && typeof cfg.description === 'string') texts.push(cfg.description);
+    for (const row of (cfg && cfg.plugins) || []) {
+      if (row && row.config && typeof row.config.prefix === 'string') texts.push(row.config.prefix);
+    }
+    let n = 0;
+    for (const t of texts) n += findModelMentions(t, registry).reduce((a, x) => a + x.count, 0);
+    perPreset[cfg.id] = n;
+    total += n;
+  }
+  return { total, perPreset };
+}
 
 const PKG_DIR = path.resolve(__dirname, '..');
 const REPO_ROOT = path.resolve(PKG_DIR, '..', '..');
@@ -97,6 +116,9 @@ function normalizeRelocation(text) {
 async function main() {
   const checkOnly = process.argv.includes('--check');
   const meta = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
+  const { registry, sha256: registrySha256 } = loadRegistry();
+  const registryValidation = validateRegistry(registry);
+  if (!registryValidation.ok) throw new Error('model-registry.yaml is invalid: ' + registryValidation.errors.slice(0, 10).join(' | '));
   const legacyMod = await import(pathToFileURL(PRESETS_PATH).href + '?build=' + Date.now());
   const legacy = legacyMod.ARMYWAN_PRESETS;
   if (!Array.isArray(legacy) || legacy.length !== 35) throw new Error('presets.js must export 35 ARMYWAN_PRESETS');
@@ -116,7 +138,16 @@ async function main() {
     const m = metaById.get(cfg.id);
     if (!m) throw new Error('preset not present in meta: ' + cfg.id);
     usedMeta.add(cfg.id);
-    if (!m.model || !m.model.provider || !m.model.model) throw new Error('meta missing model binding: ' + cfg.id);
+    const deterministic = m.routing && m.routing.deterministic === true;
+    if (deterministic) {
+      if (m.model && (m.model.provider != null || m.model.model != null)) {
+        throw new Error('deterministic preset has a model binding: ' + cfg.id);
+      }
+    } else if (!m.model || !m.model.provider || !m.model.model) {
+      throw new Error('meta missing model binding: ' + cfg.id);
+    }
+    if (!m.routing || !m.routing.segment || !m.routing.tier) throw new Error('meta missing routing config: ' + cfg.id);
+    const expectedRouterConfig = buildRouterPluginConfig(m);
 
     // Exact, auditable mount set: only the dirs listed by preset-meta.json.
     const mountDirs = Array.from(new Set((m.skills || []).map((s) => toPosix(mountDirFor(s)))));
@@ -138,7 +169,7 @@ async function main() {
         // still carries one router row per preset; the bundle replaces its
         // `name` with the resolved file URL and fills the §5.2 binding.
         if (routerSlot >= 0) throw new Error('duplicate armywan-model-router placeholder in ' + cfg.id);
-        if (!row.config || row.config.provider !== m.model.provider || row.config.model !== m.model.model) {
+        if (!row.config || JSON.stringify(row.config) !== JSON.stringify(expectedRouterConfig)) {
           throw new Error(`presets.js router placeholder config does not match preset-meta.json for ${cfg.id}`);
         }
         routerSlot = plugins.length;
@@ -167,7 +198,7 @@ async function main() {
     const routerRow = {
       id: 'armywan-model-router',
       name: ROUTER_FILE_URL,
-      config: { provider: m.model.provider, model: m.model.model },
+      config: expectedRouterConfig,
     };
     if (routerSlot >= 0) {
       plugins[routerSlot] = routerRow;
@@ -175,7 +206,20 @@ async function main() {
       if (plugins.some((p) => p && p.id === routerRow.id)) throw new Error('router row id collision in ' + cfg.id);
       plugins.push(routerRow);
     }
-    routerRows.push({ id: cfg.id, provider: m.model.provider, model: m.model.model });
+    routerRows.push({
+      id: cfg.id,
+      segment: m.routing.segment,
+      tier: m.routing.tier,
+      provider: m.model.provider ?? null,
+      model: m.model.model ?? null,
+      deterministic: m.routing.deterministic === true,
+      primary: m.routing.primary ?? null,
+      fallback: m.routing.fallback || [],
+      escalate_on: m.routing.escalate_on || [],
+      escalate_to: m.routing.escalate_to ?? null,
+      max_escalations: m.routing.max_escalations ?? 0,
+      dispatchable: m.routing.dispatchable === true,
+    });
 
     // Preserve every legacy config key and its order; only plugins is wrapped.
     const config = {};
@@ -219,6 +263,8 @@ async function main() {
       presets: 'integrations/dsh-armywan-v5/presets.js',
       presets_sha256: sha256(fs.readFileSync(PRESETS_PATH)),
       meta: 'integrations/dsh-armywan-v5/meta/preset-meta.json',
+      routing_registry: 'integrations/dsh-settings/model-registry.yaml',
+      routing_registry_sha256: registrySha256,
       legacy_commit: 'e6cb164',
       legacy_path: 'corps-archive/plugins/dsh-digital-corps/presets.js',
     },
@@ -234,18 +280,26 @@ async function main() {
       patch_rows: rows.length,
       wrapper_groups: rows.length,
       model_router_rows: routerRows.length,
-      provider: meta.provider || 'qwen-token-plan-cn',
+      provider: meta.provider ?? null,
       removed_local_plugin_rows: removedLocalRows.length,
       presets_with_custom_skill_dirs: mountReport.filter((x) => x.dirs.length > 0).length,
       custom_skill_mount_dirs: mountReport.reduce((n, x) => n + x.dirs.length, 0),
       skills_mounted: [...new Set(mountReport.flatMap((x) => x.dirs))].length,
+      deterministic_presets: [...metaById.values()].filter((p) => p.routing && p.routing.deterministic === true).length,
+      prompt_model_mentions: promptModelMentions(legacy, registry).total,
     },
     model_router: {
       module: 'integrations/dsh-armywan-v5/model-router.js',
       file_url: ROUTER_FILE_URL,
       event: 'agent/created',
       call: 'agent.model.select({ provider, model })',
-      note: 'Per-preset scoped row; see docs/v5/phase0.md §3 for why the name is an absolute file URL.',
+      note: 'Per-preset scoped row; config is rendered from model-registry.yaml (segment, tier, primary, fallback, escalation, segments). See docs/v5/phase0.md §3 for why the name is an absolute file URL.',
+    },
+    prompt_hygiene: {
+      fields_checked: ['config.description', 'config.plugins[].config.prefix'],
+      model_mentions: promptModelMentions(legacy, registry).total,
+      per_preset: promptModelMentions(legacy, registry).perPreset,
+      note: 'Concrete model/vendor names must appear only in config fields (armywan-model-router rows, meta, roster), never in prompt text.',
     },
     removed_local_plugins: removedLocalRows,
     mounted_skills_by_preset: mountReport.filter((x) => x.dirs.length > 0),

@@ -1,5 +1,5 @@
 /* ArmyWan-OS v5 Phase 2 — unified task desk UI (vanilla JS, same-origin only).
- * Routes: #desk (default) · #task/<order-id> · #legion · #settings · #delivery
+ * Routes: #desk (default) · #task/<order-id> · #legion · #settings · #delivery · #routing (模型与配额)
  * The legacy routes (#home, #config, #corps, #dsh, #deliverables, #assets, #guide)
  * are left untouched: handleRoute() hands back to portal.js when route() returns false.
  */
@@ -10,7 +10,7 @@
     data: null, view: 'desk', orderId: null, flash: null,
     filter: 'all', legionGroup: 'all', legionDuty: 'all', deliveryTab: 'founder', loading: null,
   };
-  const VIEWS = ['desk', 'task', 'legion', 'settings', 'delivery'];
+  const VIEWS = ['desk', 'task', 'legion', 'settings', 'delivery', 'routing'];
   const STATUS_LABEL = {
     awaiting_plan_approval: '待批准计划', awaiting_wake: '待唤醒岗位', in_progress: '执行中',
     awaiting_acceptance: '待验收', changes_requested: '待按批注修订', blocked: '已阻塞', completed: '已完成',
@@ -133,7 +133,7 @@
       if (link.dataset.route === navFor) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    const titles = { desk: '任务台', task: '工作单', legion: '军团', settings: '设置', delivery: '交付' };
+    const titles = { desk: '任务台', task: '工作单', legion: '军团', settings: '设置', delivery: '交付', routing: '模型与配额' };
     document.title = `ArmyWan 管家 · ${titles[DATA.view] || '任务台'}`;
   }
 
@@ -145,6 +145,16 @@
       else if (DATA.view === 'legion') renderLegion();
       else if (DATA.view === 'settings') renderSettings();
       else if (DATA.view === 'delivery') renderDelivery();
+      else if (DATA.view === 'routing') {
+        const root = document.getElementById('view-routing');
+        if (root) {
+          if (window.ArmyWanV5Routing && typeof window.ArmyWanV5Routing.render === 'function') {
+            window.ArmyWanV5Routing.render(root);
+          } else {
+            root.innerHTML = `<section class="v5-panel"><p class="v5-kicker">ROUTING</p><h2>模型与配额</h2><p class="v5-lead">正在加载路由视图…若长时间没有内容，请刷新页面。</p></section>`;
+          }
+        }
+      }
     } catch (err) {
       const root = document.getElementById(`view-${DATA.view}`);
       if (root) root.innerHTML = `<div class="v5-panel bad"><p class="v5-kicker">UI ERROR</p><h2>页面渲染出错了</h2><p class="v5-lead">${esc(err && err.message ? err.message : String(err))}</p><div class="v5-row"><button class="v5-btn primary" type="button" data-v5-action="refresh">重新读取</button></div></div>`;
@@ -174,7 +184,7 @@
     const raw = String(hash == null ? window.location.hash : hash).replace(/^#\/?/, '').trim();
     const parts = raw.split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
     const top = (parts[0] || 'desk').toLowerCase();
-    const alias = { desk: 'desk', tasks: 'desk', task: 'task', order: 'task', legion: 'legion', settings: 'settings', delivery: 'delivery' };
+    const alias = { desk: 'desk', tasks: 'desk', task: 'task', order: 'task', legion: 'legion', settings: 'settings', delivery: 'delivery', routing: 'routing' };
     if (!(top in alias)) return false;
     let view = alias[top];
     let orderId = view === 'task' ? (parts[1] || '') : null;
@@ -1130,7 +1140,7 @@
     }
   }, true);
 
-  window.ArmyWanV5 = { route: route, reload: refresh, get state() { return DATA.data; }, get view() { return DATA.view; } };
+  window.ArmyWanV5 = { route: route, rerender: render, reload: refresh, get state() { return DATA.data; }, get view() { return DATA.view; } };
 
   // When a v5 hash is already present at load time, route immediately (portal.js will also call route()).
   if (window.location.hash) route(window.location.hash);

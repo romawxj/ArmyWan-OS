@@ -1,0 +1,120 @@
+{
+  "schema": "armywan.v5.routing.segment_trial.v1",
+  "kind": "segment_trial",
+  "timestamp": "2027-01-01T08:14:23.698Z",
+  "segment": "steward_planning",
+  "role_key": "steward",
+  "role_label": "管家 · 拆单与派工计划",
+  "task": "拆单、派工计划、成本判断",
+  "preset_ids": [
+    "ai-steward"
+  ],
+  "tier": "strong",
+  "primary_model": "glm-5.3",
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "745816c473b52bf040567c88f1ce8b2ed81525698698d414f8e84d932d1bd659",
+    "registry_version": 3,
+    "generated_at": "2026-12-30T15:34:00+08:00",
+    "routing_segments": 20
+  },
+  "status": "completed",
+  "ok": true,
+  "real": true,
+  "call_performed": true,
+  "evidence_kind": "new_real_provider_call",
+  "source": "new_real_call",
+  "model": "glm-5.3",
+  "provider": "qwen-token-plan-cn",
+  "reason": "primary_passed_quality_validator",
+  "input_digest": "sha256:e97d20bfd38bde14b341cc213eb55511c1cc7bb475140ef3a244f3409b564797",
+  "input_chars": 199,
+  "input_excerpt": "这是 ArmyWan 的真实岗位任务段路由试跑（段：管家 · 拆单与派工计划；任务：拆单、派工计划、成本判断）。\n不要调用任何工具。请只输出一个严格的 JSON 对象（不要 markdown 代码块，不要额外文字），确认你能承担该任务段并复述其任务：\n{\"ack\":true,\"segment\":\"steward_planning\",\"summary\":\"<不超过 40 个字的中文任务复述>\"}。",
+  "output_excerpt": "{\"ack\":true,\"segment\":\"steward_planning\",\"summary\":\"承担拆单、制定派工计划并进行成本判断\"}",
+  "output_sha256": "86209f07aafa4496fbb5ce4531871d98a70ad56a09e8dd6c14b2e04d25b7abd2",
+  "duration_ms": 4822,
+  "usage": {
+    "input_tokens": 114,
+    "output_tokens": 499,
+    "total_tokens": 613,
+    "reasoning_tokens": 472,
+    "image_tokens": 0,
+    "cached_tokens": 0
+  },
+  "attempts": [
+    {
+      "stage": "primary",
+      "intended_model": "glm-5.3",
+      "requested_model": "glm-5.3",
+      "ok": true,
+      "http_status": 200,
+      "failure_class": null,
+      "error_excerpt": null,
+      "duration_ms": 4822,
+      "usage": {
+        "input_tokens": 114,
+        "output_tokens": 499,
+        "total_tokens": 613,
+        "reasoning_tokens": 472,
+        "image_tokens": null,
+        "cached_tokens": 0
+      },
+      "finish_reason": "stop",
+      "response_id": "chatcmpl-d61888d1-f3da-938e-b1ce-63f879807e6e",
+      "output_sha256": "86209f07aafa4496fbb5ce4531871d98a70ad56a09e8dd6c14b2e04d25b7abd2",
+      "output_excerpt": "{\"ack\":true,\"segment\":\"steward_planning\",\"summary\":\"承担拆单、制定派工计划并进行成本判断\"}",
+      "validation": {
+        "pass": true,
+        "signal": null,
+        "signals": [],
+        "errors": [],
+        "validator": "segment_ack_v1"
+      }
+    }
+  ],
+  "validator": "segment_ack_v1",
+  "validation": {
+    "pass": true,
+    "signal": null,
+    "signals": [],
+    "errors": [],
+    "validator": "segment_ack_v1"
+  },
+  "escalation_triggered": false,
+  "escalated": false,
+  "escalation_count": 0,
+  "max_escalations": 1,
+  "fallback_triggered": false,
+  "fallback_used": false,
+  "signals": [],
+  "validated_failures": [],
+  "cost_status": "NOT_CONFIRMED",
+  "cost": {
+    "currency": "CNY",
+    "billing_mode": "subscription_quota",
+    "provider_charge_amount": null,
+    "cost_status": "NOT_CONFIRMED",
+    "estimated": null,
+    "basis": "Token Plan subscription quota consumed; provider console billing/amount UNKNOWN (NOT_CONFIRMED)"
+  },
+  "budget_gate": {
+    "model_id": "glm-5.3",
+    "provider": "qwen-token-plan-cn",
+    "tier": "strong",
+    "billing_mode": "subscription_quota",
+    "cost_status": "NOT_CONFIRMED",
+    "media_kind": null,
+    "is_text": true,
+    "allow_paid": false,
+    "per_generation_cap": 0,
+    "per_task_cap": 0,
+    "currency": "CNY",
+    "paid_gate_reason": "所有模型 cost_status=NOT_CONFIRMED；预算门按付费档关闭（allow_paid=false），创始人书面批准前不发起按次付费调用。Portal 可编辑这些字段并留审批审计。",
+    "allowed": true,
+    "decision": "allow",
+    "reasons": [],
+    "reason": "subscription_quota_small_text_trial_allowed",
+    "detail": "billing_mode=subscription_quota; small text trial allowed under explicit token-plan instruction; cost_status=NOT_CONFIRMED (amount unconfirmed)"
+  },
+  "endpoint_host": "dashscope.aliyuncs.com"
+}

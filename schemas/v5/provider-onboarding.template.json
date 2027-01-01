@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:armywan:schema:v5:provider-onboarding:v1",
+  "title": "ArmyWan v5 provider onboarding request (template schema)",
+  "description": "Structural contract for an onboarding request that precedes a model-registry change. It never grants release. Semantic rules (trials, gates, evidence, secrets, OpenAI-compatible wiring) are enforced by tools/validate-routing-provider.mjs in addition to this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "request_id", "status", "trigger", "provider", "models", "approval", "release_effect"],
+  "properties": {
+    "schema": {"const": "armywan.routing-provider-onboarding.v1"},
+    "request_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT", "CAPABILITY_TRIAL_PENDING", "JOB_TRIAL_PENDING", "STAGING_VERIFIED", "REJECTED"]
+    },
+    "trigger": {"$ref": "#/$defs/trigger"},
+    "provider": {"$ref": "#/$defs/provider"},
+    "models": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/model"}},
+    "approval": {"$ref": "#/$defs/approval"},
+    "release_effect": {"const": "NONE", "description": "Onboarding never promotes a release flag and never enables production."},
+    "notes": {"type": "string", "maxLength": 4000}
+  },
+  "$defs": {
+    "envName": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{2,63}$",
+      "description": "Environment-variable / DSH credential reference name only. Never a credential value."
+    },
+    "billingMode": {"type": "string", "enum": ["subscription_quota", "per_generation", "free_local"]},
+    "costStatus": {"type": "string", "enum": ["NOT_CONFIRMED", "CONFIRMED"]},
+    "quotaStatus": {"type": "string", "enum": ["UNKNOWN", "NOT_CONFIRMED", "CONFIRMED"]},
+    "priceRef": {
+      "type": ["string", "null"],
+      "pattern": "^(https://[A-Za-z0-9._~:/?#\\[\\]@!$&'()*+,;=%-]+|evidence/[A-Za-z0-9._/-]+)$"
+    },
+    "nullNumber": {"type": ["number", "null"], "minimum": 0},
+    "nullNonNegativeInteger": {"type": ["integer", "null"], "minimum": 0},
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "detail", "evidence_refs"],
+      "properties": {
+        "type": {"type": "string", "enum": ["capability_gap", "quality_gap", "quota_gap", "speed_gap"]},
+        "detail": {"type": "string", "minLength": 12, "maxLength": 1000},
+        "evidence_refs": {"type": "array", "items": {"type": "string", "pattern": "^evidence/[A-Za-z0-9._/-]+$"}, "uniqueItems": true}
+      }
+    },
+    "quota": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "reset_cycle", "used_estimate", "used_actual", "status"],
+      "properties": {
+        "total": {"$ref": "#/$defs/nullNumber"},
+        "reset_cycle": {"type": ["string", "null"], "maxLength": 160},
+        "used_estimate": {"$ref": "#/$defs/nullNumber"},
+        "used_actual": {"$ref": "#/$defs/nullNumber"},
+        "status": {"$ref": "#/$defs/quotaStatus"}
+      }
+    },
+    "plugin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "mount", "default_model"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 160},
+        "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$"},
+        "mount": {"type": "string", "minLength": 1, "maxLength": 32},
+        "default_model": {"type": "string", "minLength": 1, "maxLength": 160}
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "display_name", "kind", "api_key_env", "credential_store", "default_model",
+        "billing_mode", "cost_status", "gated", "quota"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,62}$"},
+        "display_name": {"type": "string", "minLength": 1, "maxLength": 120},
+        "kind": {"type": "string", "enum": ["openai_compatible", "dsh_plugin"]},
+        "api": {"type": "string", "enum": ["openai-completions", "openai-responses"]},
+        "base_url": {"type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 500},
+        "compat": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["supports_developer_role"],
+          "properties": {"supports_developer_role": {"type": "boolean"}}
+        },
+        "plugin": {"$ref": "#/$defs/plugin"},
+        "api_key_env": {"$ref": "#/$defs/envName"},
+        "api_key_env_aliases": {"type": "array", "items": {"$ref": "#/$defs/envName"}, "uniqueItems": true, "maxItems": 8},
+        "credential_store": {"const": "dsh-local"},
+        "default_model": {"type": "string", "minLength": 1, "maxLength": 160},
+        "billing_mode": {"$ref": "#/$defs/billingMode"},
+        "cost_status": {"$ref": "#/$defs/costStatus"},
+        "gated": {"type": "boolean"},
+        "quota": {"$ref": "#/$defs/quota"},
+        "notes": {"type": "string", "maxLength": 1500}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "openai_compatible"}}, "required": ["kind"]},
+          "then": {
+            "required": ["api", "base_url", "compat"],
+            "properties": {
+              "api": {"type": "string", "enum": ["openai-completions", "openai-responses"]},
+              "base_url": {"type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 500}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"kind": {"const": "dsh_plugin"}}, "required": ["kind"]},
+          "then": {"required": ["plugin"]}
+        }
+      ]
+    },
+    "trials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability", "job"],
+      "properties": {
+        "capability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "real_provider_call", "provider_task_id", "completed_at", "evidence_paths"],
+          "properties": {
+            "status": {"type": "string", "enum": ["NOT_RUN", "PENDING", "PASS", "FAIL"]},
+            "real_provider_call": {"type": "boolean"},
+            "provider_task_id": {"type": ["string", "null"], "maxLength": 200},
+            "completed_at": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$"},
+            "evidence_paths": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "maxItems": 20}
+          }
+        },
+        "job": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "real_provider_call", "completed_at", "evidence_paths", "jobs_total", "jobs_passed", "criteria_ref", "pass_rate"],
+          "properties": {
+            "status": {"type": "string", "enum": ["NOT_RUN", "PENDING", "PASS", "FAIL"]},
+            "real_provider_call": {"type": "boolean"},
+            "completed_at": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]+)?(?:Z|[+-][0-9]{2}:[0-9]{2})$"},
+            "evidence_paths": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "maxItems": 20},
+            "jobs_total": {"type": "integer", "minimum": 0},
+            "jobs_passed": {"type": "integer", "minimum": 0},
+            "criteria_ref": {"type": ["string", "null"], "maxLength": 300},
+            "pass_rate": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "display_name", "modality", "capabilities", "context_tokens", "max_output_tokens",
+        "default_model", "billing_mode", "cost_status", "gated", "price_ref", "status", "trials"
+      ],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "maxLength": 160},
+        "display_name": {"type": "string", "minLength": 1, "maxLength": 160},
+        "modality": {"type": "string", "enum": ["text", "vision", "image", "video", "speech"]},
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "enum": ["text", "structured_output", "tool_call", "image_input", "image_generation", "video_generation", "speech_generation", "speech_recognition"]}
+        },
+        "context_tokens": {"$ref": "#/$defs/nullNonNegativeInteger"},
+        "max_output_tokens": {"$ref": "#/$defs/nullNonNegativeInteger"},
+        "default_model": {"type": "boolean"},
+        "billing_mode": {"$ref": "#/$defs/billingMode"},
+        "cost_status": {"$ref": "#/$defs/costStatus"},
+        "gated": {"type": "boolean"},
+        "price_ref": {"$ref": "#/$defs/priceRef"},
+        "status": {"type": "string", "enum": ["UNVALIDATED", "STAGING_VERIFIED", "REJECTED"]},
+        "trials": {"$ref": "#/$defs/trials"},
+        "notes": {"type": "string", "maxLength": 1500}
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["founder_approved", "paid_calls_approved", "approved_ref"],
+      "properties": {
+        "founder_approved": {"type": "boolean"},
+        "paid_calls_approved": {"type": "boolean"},
+        "approved_ref": {"type": ["string", "null"], "maxLength": 300}
+      }
+    }
+  }
+}

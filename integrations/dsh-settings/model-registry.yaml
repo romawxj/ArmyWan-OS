@@ -1,58 +1,82 @@
 schema: armywan.model-registry.v1
-registry_version: 2
-generated_at: "2026-12-30T15:34:00+08:00"
+registry_version: 3
+generated_at: 2027-01-01T16:25:00+08:00
 status: staging_text_and_video_paths_runtime_verified_not_released
 authority:
-  configured_models: "DSH Settings pages only"
-  secret_values: "DSH secure store only"
-  repository_role: "Non-secret model/capability contracts and evidence state; never a credential store."
+  configured_models: DSH Settings pages only
+  secret_values: DSH secure store only
+  repository_role: Non-secret model/capability contracts and evidence state; never
+    a credential store.
   provider_or_model_configured: true
-  scope: "isolated staging only; live profile was read-only for discovery and was not changed"
+  scope: isolated staging only; live profile was read-only for discovery and was
+    not changed
 role_assignments:
   primary-planner: deepseek-v4.1-flash-1214
   internal-test: deepseek-v4.1-flash-1214
-# RQ-310: workforce role -> model bindings. These are additive to the baseline
-# role_assignments above; they do not release any model. Every entry is staging-only
-# (production_available: false) and is backed by local deterministic synthetic trials
-# under evidence/v3/rq-310/. "model: null" means no model is assigned/available.
 assigned_roles:
   steward:
-    title: "大管家（创始人办公室）"
+    title: 大管家（创始人办公室）
     profile: roles/profiles/steward.md
     modality: text_reasoning
     difficulty: strong
     model: deepseek-v4.1-flash-1214
-    required_capabilities: [text, tool_call, structured_output]
+    required_capabilities:
+      - text
+      - tool_call
+      - structured_output
     routing:
       strategy: single_strong_model
-    constraints: [does_not_edit_deliverables, cannot_self_release, qa_gate_cannot_be_skipped, budget_gate_before_start, report_plan_and_cost]
-    advisor_default: "off"
+    constraints:
+      - does_not_edit_deliverables
+      - cannot_self_release
+      - qa_gate_cannot_be_skipped
+      - budget_gate_before_start
+      - report_plan_and_cost
+    advisor_default: off
     trial_evidence: evidence/v3/rq-310/trials/steward.json
     trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
-    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    binding_status: UNVALIDATED
     production_available: false
+    status_before_demotion: STAGING_VERIFIED_NOT_RELEASED
+    demotion_reason: Synthetic local deterministic fixture evidence is not a real
+      provider trial (model-routing-plan §6); rerun real per-role trials before
+      promotion.
   engineer:
-    title: "工程师（代码与代码记忆）"
+    title: 工程师（代码与代码记忆）
     profile: roles/profiles/engineer.md
     modality: text_reasoning
     difficulty: strong
     model: deepseek-v4.1-flash-1214
-    required_capabilities: [text, tool_call, structured_output]
+    required_capabilities:
+      - text
+      - tool_call
+      - structured_output
     routing:
       strategy: single_strong_model
-    constraints: [never_self_review_or_self_approve, graph_first_before_full_read, tests_required_with_change, registry_and_index_updates_required, no_destructive_git]
-    advisor_default: "off"
+    constraints:
+      - never_self_review_or_self_approve
+      - graph_first_before_full_read
+      - tests_required_with_change
+      - registry_and_index_updates_required
+      - no_destructive_git
+    advisor_default: off
     trial_evidence: evidence/v3/rq-310/trials/engineer.json
     trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
-    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    binding_status: UNVALIDATED
     production_available: false
+    status_before_demotion: STAGING_VERIFIED_NOT_RELEASED
+    demotion_reason: Synthetic local deterministic fixture evidence is not a real
+      provider trial (model-routing-plan §6); rerun real per-role trials before
+      promotion.
   researcher:
-    title: "研究员（带来源情报）"
+    title: 研究员（带来源情报）
     profile: roles/profiles/researcher.md
     modality: text_reasoning
     difficulty: mid
     model: deepseek-v4.1-flash-1214
-    required_capabilities: [text, structured_output]
+    required_capabilities:
+      - text
+      - structured_output
     routing:
       strategy: cheap_first_escalate_on_failure
       long_context: true
@@ -62,44 +86,79 @@ assigned_roles:
         model: null
         status: UNVALIDATED
         available: false
-        escalate_on: [schema_invalid, citation_missing, low_confidence]
+        escalate_on:
+          - schema_invalid
+          - citation_missing
+          - low_confidence
       synthesis:
         target_tier: strong
         model: deepseek-v4.1-flash-1214
-      note: "Long-context research is routed at the mid tier; batch extraction labels prefer a cheap tier but none is validated yet (model null), so failures escalate to the strong synthesis tier. The only validated staging text model is that escalation/synthesis model; its context window is not separately capability-verified in the registry."
-    constraints: [source_registry_with_sha256_required, no_conclusion_without_source_or_hypothesis, cheap_first_then_escalate_on_failure, hypothesis_must_be_labeled]
-    advisor_default: "off"
+      note: Long-context research is routed at the mid tier; batch extraction labels
+        prefer a cheap tier but none is validated yet (model null), so failures
+        escalate to the strong synthesis tier. The only validated staging text
+        model is that escalation/synthesis model; its context window is not
+        separately capability-verified in the registry.
+    constraints:
+      - source_registry_with_sha256_required
+      - no_conclusion_without_source_or_hypothesis
+      - cheap_first_then_escalate_on_failure
+      - hypothesis_must_be_labeled
+    advisor_default: off
     trial_evidence: evidence/v3/rq-310/trials/researcher.json
     trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
-    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    binding_status: UNVALIDATED
     production_available: false
+    status_before_demotion: STAGING_VERIFIED_NOT_RELEASED
+    demotion_reason: Synthetic local deterministic fixture evidence is not a real
+      provider trial (model-routing-plan §6); rerun real per-role trials before
+      promotion.
   screenwriter:
-    title: "编剧（短内容叙事）"
+    title: 编剧（短内容叙事）
     profile: roles/profiles/screenwriter.md
     modality: text_reasoning
     difficulty: mid
     model: deepseek-v4.1-flash-1214
-    required_capabilities: [text, structured_output]
+    required_capabilities:
+      - text
+      - structured_output
     routing:
       strategy: single_mid_model
-    constraints: [fact_sentences_must_bind_source_id, no_invented_facts, deliverable_requires_example_storyboard, hypothesis_must_be_labeled]
-    advisor_default: "off"
+    constraints:
+      - fact_sentences_must_bind_source_id
+      - no_invented_facts
+      - deliverable_requires_example_storyboard
+      - hypothesis_must_be_labeled
+    advisor_default: off
     trial_evidence: evidence/v3/rq-310/trials/screenwriter.json
     trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
-    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    binding_status: UNVALIDATED
     production_available: false
+    status_before_demotion: STAGING_VERIFIED_NOT_RELEASED
+    demotion_reason: Synthetic local deterministic fixture evidence is not a real
+      provider trial (model-routing-plan §6); rerun real per-role trials before
+      promotion.
   producer:
-    title: "制片（媒体执行）"
+    title: 制片（媒体执行）
     profile: roles/profiles/producer.md
     modality: media
     difficulty: media_specialist
     model: happywan
-    allowed_categories: [video]
-    required_capabilities: [video_generation]
-    disallowed_capabilities: [function_calling, structured_output]
+    allowed_categories:
+      - video
+    required_capabilities:
+      - video_generation
+    disallowed_capabilities:
+      - function_calling
+      - structured_output
     routing:
       strategy: local_free_first_then_budget_gated_paid
-      local_free_channels: [local_image_render, local_tts, local_compositing, local_render, existing_assets, free_stock]
+      local_free_channels:
+        - local_image_render
+        - local_tts
+        - local_compositing
+        - local_render
+        - existing_assets
+        - free_stock
       paid_video_model: happywan
       unvalidated_media_gaps:
         - modality: image_generation
@@ -110,77 +169,141 @@ assigned_roles:
           model: null
           status: UNVALIDATED
           available: false
-      note: "HappyWan is validated for video generation only (staging 480P/5s); planner/judge roles must never route to it. No image or speech model is validated."
+      note: HappyWan is validated for video generation only (staging 480P/5s);
+        planner/judge roles must never route to it. No image or speech model is
+        validated.
     planning_allowed: false
     review_allowed: false
     judging_allowed: false
     budget_gate_required_for_paid: true
     cost_status: NOT_CONFIRMED
-    constraints: [media_only_never_planning, media_only_never_judging, media_only_never_reviewing, local_free_first, budget_gate_required_for_paid, paid_render_above_cap_requires_founder_approval]
-    advisor_default: "off"
+    constraints:
+      - media_only_never_planning
+      - media_only_never_judging
+      - media_only_never_reviewing
+      - local_free_first
+      - budget_gate_required_for_paid
+      - paid_render_above_cap_requires_founder_approval
+    advisor_default: off
     trial_evidence: evidence/v3/rq-310/trials/producer.json
     trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
-    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    binding_status: UNVALIDATED
     production_available: false
+    status_before_demotion: STAGING_VERIFIED_NOT_RELEASED
+    demotion_reason: Synthetic local deterministic fixture evidence is not a real
+      provider trial (model-routing-plan §6); rerun real per-role trials before
+      promotion.
   qa:
-    title: "质检（双闸门评审）"
+    title: 质检（双闸门评审）
     profile: roles/profiles/qa.md
     modality: hybrid_deterministic_text
     difficulty: deterministic_first
     model: deepseek-v4.1-flash-1214
-    required_capabilities: [text, structured_output]
+    required_capabilities:
+      - text
+      - structured_output
     deterministic_first: true
-    deterministic_checks: [ffprobe, frame_sampling, audio_loudness, subtitle_coverage, schema_validation]
+    deterministic_checks:
+      - ffprobe
+      - frame_sampling
+      - audio_loudness
+      - subtitle_coverage
+      - schema_validation
     routing:
       strategy: deterministic_checks_then_independent_text_judge
       text_final_judge_model: deepseek-v4.1-flash-1214
       judge_must_be_independent_from_maker: true
-    constraints: [judge_only_never_edit, deterministic_checks_before_text_judging, verdicts_pass_conditional_pass_fail, fail_must_name_rework_stage, conditional_pass_triggers_advisor_not_release]
-    advisor_default: "off"
+    constraints:
+      - judge_only_never_edit
+      - deterministic_checks_before_text_judging
+      - verdicts_pass_conditional_pass_fail
+      - fail_must_name_rework_stage
+      - conditional_pass_triggers_advisor_not_release
+    advisor_default: off
     trial_evidence: evidence/v3/rq-310/trials/qa.json
     trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
-    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    binding_status: UNVALIDATED
     production_available: false
+    status_before_demotion: STAGING_VERIFIED_NOT_RELEASED
+    demotion_reason: Synthetic local deterministic fixture evidence is not a real
+      provider trial (model-routing-plan §6); rerun real per-role trials before
+      promotion.
   accountant:
-    title: "会计（预算门与台账）"
+    title: 会计（预算门与台账）
     profile: roles/profiles/accountant.md
     modality: text_reasoning
     difficulty: strong
     model: deepseek-v4.1-flash-1214
-    required_capabilities: [text, structured_output]
+    required_capabilities:
+      - text
+      - structured_output
     routing:
       strategy: single_strong_model
-    constraints: [approver_not_executor, budget_gate_before_paid_call, idempotent_ledger_no_duplicate_charge, no_real_payment_execution, synthetic_ledgers_must_be_labeled]
-    advisor_default: "off"
+    constraints:
+      - approver_not_executor
+      - budget_gate_before_paid_call
+      - idempotent_ledger_no_duplicate_charge
+      - no_real_payment_execution
+      - synthetic_ledgers_must_be_labeled
+    advisor_default: off
     trial_evidence: evidence/v3/rq-310/trials/accountant.json
     trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
-    binding_status: STAGING_VERIFIED_NOT_RELEASED
+    binding_status: UNVALIDATED
     production_available: false
+    status_before_demotion: STAGING_VERIFIED_NOT_RELEASED
+    demotion_reason: Synthetic local deterministic fixture evidence is not a real
+      provider trial (model-routing-plan §6); rerun real per-role trials before
+      promotion.
 assigned_roles_policy:
   schema: armywan.assigned-roles-policy.v1
-  status: STAGING_ASSIGNMENTS_NOT_RELEASED
-  assigned_at: "2027-01-01"
-  source: "RQ-310 workforce model bindings"
-  dimensions: [difficulty, modality]
-  difficulty_tiers: [strong, mid, media_specialist, deterministic_first]
-  availability_rule: "A role is shown as available only if its bound model exists, runtime_verified=true, status contains no UNVALIDATED token, and production_available=true. Every current role is staging-only with production_available=false, so no role is production-available."
+  status: UNVALIDATED_ASSIGNMENTS_NOT_RELEASED
+  assigned_at: 2027-01-01
+  source: RQ-310 workforce model bindings
+  dimensions:
+    - difficulty
+    - modality
+  difficulty_tiers:
+    - strong
+    - mid
+    - media_specialist
+    - deterministic_first
+  availability_rule: A role is shown as available only if its bound model exists,
+    runtime_verified=true, status contains no UNVALIDATED token, and
+    production_available=true. Every current role is staging-only with
+    production_available=false, so no role is production-available.
   unvalidated_models_never_available: true
   production_available_roles: []
   trial_evidence_dir: evidence/v3/rq-310/trials
   trial_evidence_kind: SYNTHETIC_LOCAL_DETERMINISTIC_FIXTURE_NOT_PROVIDER_BILLING
   real_provider_trials_completed: false
-  real_provider_trial_requirement: "20-50 real internal samples per role with quality and cost records before release; RQ-310 provides local deterministic synthetic fixture records only."
-  advisor_default: "off"
-  advisor_allowed_triggers: [founder_request, qa_conditional_pass]
+  real_provider_trial_requirement: 20-50 real internal samples per role with
+    quality and cost records before release; RQ-310 provides local deterministic
+    synthetic fixture records only.
+  advisor_default: off
+  advisor_allowed_triggers:
+    - founder_request
+    - qa_conditional_pass
   advisor_registry: packages/workforce/advisors/registry.yaml
   baseline_role_assignments_preserved: true
-  note: "Additive, non-secret role bindings derived from RQ-310 and REQUIREMENTS-v3 section 4. Baseline role_assignments and per-model assigned_roles are preserved unchanged. Synthetic trial records are not provider billing evidence and do not release any model."
+  note: Legacy RQ-310 role-level bindings are retained for traceability only.
+    Runtime routing is owned by routing_segments/routing_policy; every role
+    binding is UNVALIDATED and unavailable.
+  status_before_demotion: STAGING_ASSIGNMENTS_NOT_RELEASED
+  demoted_at: 2027-01-01
+  demotion_reason: 7 legacy assigned_roles were STAGING_VERIFIED based on
+    synthetic fixtures; per docs/v5/model-routing-plan.md §6/§10 they return to
+    UNVALIDATED. Synthetic evidence is retained but is not promotion evidence.
 categories:
-  - {id: text_reasoning, purpose: "planning, collaboration, review, code and governed tool loops"}
-  - {id: image, purpose: "brand images, product images, covers and posters"}
-  - {id: video, purpose: "video generation, extension and editing"}
-  - {id: speech_audio, purpose: "TTS, ASR, music and sound effects"}
-  - {id: embedding_retrieval, purpose: "embeddings and knowledge retrieval"}
+  - id: text_reasoning
+    purpose: planning, collaboration, review, code and governed tool loops
+  - id: image
+    purpose: brand images, product images, covers and posters
+  - id: video
+    purpose: video generation, extension and editing
+  - id: speech_audio
+    purpose: TTS, ASR, music and sound effects
+  - id: embedding_retrieval
+    purpose: embeddings and knowledge retrieval
 models:
   - id: deepseek-v4.1-flash-1214
     official_name: DeepSeek-V4.1-Flash
@@ -191,16 +314,26 @@ models:
     configured_in_dsh_settings: true
     runtime_verified: true
     verification_ref: integrations/dsh-real-text-model/verification.json
-    assigned_roles: [primary-planner, internal-test]
+    assigned_roles:
+      - primary-planner
+      - internal-test
     verified_scope:
       environment: staging
       profile_id: armywan-staging
       candidate_dsh: 0.4.0-rc.2
       route: qwen-token-plan-cn/deepseek-v4.1-flash-1214
-      runtime: "bundled Electron Node v24.22.3; configured through the candidate DSH Settings service"
+      runtime: bundled Electron Node v24.22.3; configured through the candidate DSH
+        Settings service
       real_model_requests: 15
-      model_loop_phases: [pre-unapproved, post-approved, wrong-actor, wrong-case, closed-case]
-      observed_tools: [read, write]
+      model_loop_phases:
+        - pre-unapproved
+        - post-approved
+        - wrong-actor
+        - wrong-case
+        - closed-case
+      observed_tools:
+        - read
+        - write
       exact_verification: RUNTIME_TEST_PASSED_STAGING_ONLY
       structured_json_text_observed: true
       provider_json_schema_enforced: false
@@ -214,19 +347,181 @@ models:
       speech_generation: false
       embedding: false
     capability_evidence_notes:
-      structured_output: "A separate real staging request returned parseable plain JSON text. Provider-enforced JSON Schema was not tested; tool-call arguments were also observed as structured JSON."
-      external_actions: "None. The model exercised only local guarded read/write tools on disposable staging fixtures."
+      structured_output: A separate real staging request returned parseable plain JSON
+        text. Provider-enforced JSON Schema was not tested; tool-call arguments
+        were also observed as structured JSON.
+      external_actions: None. The model exercised only local guarded read/write tools
+        on disposable staging fixtures.
     cost_record:
       model_inference_may_be_billable: true
       provider_charge_amount: null
-      reporting_basis: "15 loop status events plus one structured-output request; DSH reported 901 input, 992 output and 88,576 cache-read tokens for the loop; provider billing is NOT_CONFIRMED."
-    assigned_roles_scope: "Both logical roles point to the same real provider model; this is not multi-provider redundancy. Separate runtime role identities were not tested."
+      reporting_basis: 15 loop status events plus one structured-output request; DSH
+        reported 901 input, 992 output and 88,576 cache-read tokens for the
+        loop; provider billing is NOT_CONFIRMED.
+    assigned_roles_scope: Both logical roles point to the same real provider model;
+      this is not multi-provider redundancy. Separate runtime role identities
+      were not tested.
     missing_or_unverified_result: MODEL_CAPABILITY_BLOCKED
-    notes: "2026-12-30: the pre-existing legacy credential was rebound by DSH into the isolated staging secure store; no secret value is exported. A real provider model drove actual candidate DSH built-in read/write tools through the ArmyWan guard. Unapproved, wrong-actor, wrong-case and closed-case writes were refused with ARMYWAN_DISPATCH_REQUIRED and produced no file; a matching five-gate dispatch permitted exactly one guarded create with WRITE_OK. Reusing the same receipts was rejected with RECEIPT_REPLAY. This is staging evidence only; it does not make 0.4.0 stable, migrate the live profile, validate every model-driven tool, or authorize production."
+    notes: "2026-12-30: the pre-existing legacy credential was rebound by DSH into
+      the isolated staging secure store; no secret value is exported. A real
+      provider model drove actual candidate DSH built-in read/write tools
+      through the ArmyWan guard. Unapproved, wrong-actor, wrong-case and
+      closed-case writes were refused with ARMYWAN_DISPATCH_REQUIRED and
+      produced no file; a matching five-gate dispatch permitted exactly one
+      guarded create with WRITE_OK. Reusing the same receipts was rejected with
+      RECEIPT_REPLAY. This is staging evidence only; it does not make 0.4.0
+      stable, migrate the live profile, validate every model-driven tool, or
+      authorize production."
+    provider: qwen-token-plan-cn
+    modalities:
+      - text
+    capabilities:
+      - text
+      - tool_call
+      - structured_output
+    tiers:
+      - cheap
+      - strong
+    binding_status: UNVALIDATED
+    binding_status_reason: Formal per-tier real trial evidence not yet recorded;
+      synthetic/fixture evidence is not a trial. Runtime staging evidence
+      preserved separately in status/verified_scope.
+    cost_status: NOT_CONFIRMED
+    cost_status_source: Local DSH route pins dashscope.aliyuncs.com with a legacy sk-
+      credential; official Token Plan requires token-plan.maas.qianwenaiapi.com and an
+      sk-sp- key. Billing form, Credits quota and usage are unconfirmed; treat as paid
+      per generation until founder console verification (C1-C5).
+    cost_status_evidence_ref: evidence/v5/routing/billing/summary.json
+    context_tokens: 1000000
+    price_ref: null
+    price_ref_kind: none_available
+    price_evidence_ref: evidence/v5/routing/billing/sources.md
+    gated: true
+    billing_mode: per_generation
+    billing_mode_intended: subscription_quota
+    billing_mode_status: NOT_CONFIRMED
+  - id: glm-5.3
+    official_name: GLM-5.3
+    category: text_reasoning
+    provider: qwen-token-plan-cn
+    model_ref: glm-5.3
+    modalities:
+      - text
+    capabilities:
+      - text
+      - tool_call
+      - structured_output
+    tiers:
+      - strong
+    binding_status: UNVALIDATED
+    cost_status: NOT_CONFIRMED
+    cost_status_source: Local route uses legacy DashScope endpoint and sk- credential;
+      actual billing form, quota and price are NOT_CONFIRMED. Treat as paid per
+      generation until founder console verification (C1-C5).
+    cost_status_evidence_ref: evidence/v5/routing/billing/summary.json
+    context_tokens: null
+    price_ref: null
+    price_ref_kind: none_available
+    price_evidence_ref: evidence/v5/routing/billing/sources.md
+    gated: true
+    billing_mode: per_generation
+    billing_mode_intended: subscription_quota
+    billing_mode_status: NOT_CONFIRMED
+    status: UNVALIDATED
+    configured_in_dsh_settings: true
+    runtime_verified: false
+    verification_ref: null
+    assigned_roles: []
+    notes: Candidate strong-tier model per docs/v5/model-routing-plan.md §3. No real
+      trial evidence yet; not formal-route dispatchable until binding_status
+      becomes STAGING_VERIFIED.
+  - id: qwen3.8-flash
+    official_name: Qwen3.8-Flash
+    category: image
+    provider: qwen-token-plan-cn
+    model_ref: qwen3.8-flash
+    modalities:
+      - text
+      - image
+    capabilities:
+      - text
+      - image_input
+      - structured_output
+    tiers:
+      - vision
+    binding_status: UNVALIDATED
+    cost_status: NOT_CONFIRMED
+    cost_status_source: Local route uses legacy DashScope endpoint and sk- credential;
+      actual billing form, quota and price are NOT_CONFIRMED. Treat as paid per
+      generation until founder console verification (C1-C5).
+    cost_status_evidence_ref: evidence/v5/routing/billing/summary.json
+    context_tokens: null
+    price_ref: null
+    price_ref_kind: none_available
+    price_evidence_ref: evidence/v5/routing/billing/sources.md
+    gated: true
+    billing_mode: per_generation
+    billing_mode_intended: subscription_quota
+    billing_mode_status: NOT_CONFIRMED
+    status: UNVALIDATED
+    configured_in_dsh_settings: true
+    runtime_verified: false
+    verification_ref: null
+    assigned_roles: []
+    notes: Candidate vision-tier model per docs/v5/model-routing-plan.md §3 (image
+      input, text output); requires an actual image input. No real trial
+      evidence yet.
+  - id: wan2.7-image-pro
+    official_name: Wan 2.7 Image Pro
+    category: image
+    provider: happywan
+    model_ref: wan2.7-image-pro
+    modalities:
+      - text
+      - image
+    capabilities:
+      - image_generation
+    tiers:
+      - media_image
+    binding_status: UNVALIDATED
+    cost_status: NOT_CONFIRMED
+    cost_status_source: Actual charge, discount and free-quota consumption are
+      NOT_CONFIRMED. Public cn-beijing list price is CNY 0.50 per successful
+      generated image; a 50-image free quota is listed for cn-beijing only
+      (validity 90 days, applicability to this account NOT_CONFIRMED). Pending
+      founder console verification (C8).
+    cost_status_evidence_ref: evidence/v5/routing/billing/summary.json
+    context_tokens: null
+    price_ref: null
+    price_ref_kind: none_available
+    price_evidence_ref: evidence/v5/routing/billing/sources.md
+    price_snapshot:
+      currency: CNY
+      unit: per_successful_image
+      region: cn-beijing
+      list_unit_price: 0.5
+      list_price_status: PUBLIC_LIST_PRICE_ONLY_NOT_ACCOUNT_BILL
+      free_quota:
+        images: 50
+        region: cn-beijing
+        validity_days: 90
+        status: NOT_CONFIRMED
+      retrieved_at: '2027-01-01'
+    billing_mode_status: NOT_CONFIRMED
+    gated: true
+    billing_mode: per_generation
+    status: UNVALIDATED
+    configured_in_dsh_settings: true
+    runtime_verified: false
+    verification_ref: null
+    assigned_roles: []
+    notes: Candidate media_image-tier model per docs/v5/model-routing-plan.md §3
+      (Qwen image plugin, happywan-style config). Per-generation paid; gated by
+      budgets; never planning/review/judging.
   - id: happywan
     official_name: HappyWan
     category: video
-    provider: alibaba-cloud-model-studio
+    provider: happywan
     model_ref: happywan
     status: STAGING_RUNTIME_VERIFIED_VIDEO_ONLY_NOT_RELEASED
     configured_in_dsh_settings: true
@@ -234,14 +529,17 @@ models:
     verification_ref: integrations/happywan-staging/verification.json
     verified_scope:
       environment: staging
-      modes: [text_to_video, image_plus_text_to_video]
+      modes:
+        - text_to_video
+        - image_plus_text_to_video
       tested_resolution: 480P
       tested_duration_seconds: 5
       provider_tasks: 2
       exact_verification: RUNTIME_TEST_PASSED_STAGING_ONLY
       wider_use_verified: false
     assigned_roles: []
-    intended_use: "controlled reference-video generation or editing; never planning or tool calling"
+    intended_use: controlled reference-video generation or editing; never planning
+      or tool calling
     supports:
       video_generation: true
       text_to_video: true
@@ -257,17 +555,768 @@ models:
       fine_tuning: false
     claimed_limits:
       output_media: video
-      resolutions: [480P, 720P, 1080P]
+      resolutions:
+        - 480P
+        - 720P
+        - 1080P
       max_duration_seconds: 45
-      pricing_basis: [output_seconds, output_resolution]
-      region_rate_limits: "must be checked in the account's Model Studio console"
+      pricing_basis:
+        - output_seconds
+        - output_resolution
+      region_rate_limits: must be checked in the account's Model Studio console
     claims_review:
       status: OFFICIAL_DOCS_REVIEWED_AND_LIMITED_STAGING_RUNTIME_TESTED
-      evidence_kind: "official API reference plus two observed staging calls; not an account billing, production or full capability audit"
+      evidence_kind: official API reference plus two observed staging calls; not an
+        account billing, production or full capability audit
       official_sources:
         - https://docs.modelstudio.console.alibabacloud.com/en/model-studio/happywan
         - https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference
-      caveat: "Official docs list a provider default of 1080P; DSH staging explicitly configures and tested 480P. Official HappyWan docs require a workspace-specific domain, while the installed plugin's legacy dashscope.aliyuncs.com host actually passed both staging calls; treated as a migration/support risk, not production compliance."
-    required_before_use: [DSH Settings configuration, account validity, harmless staging call, cost record, output asset manifest]
+      caveat: Official docs list a provider default of 1080P; DSH staging explicitly
+        configures and tested 480P. Official HappyWan docs require a
+        workspace-specific domain, while the installed plugin's legacy
+        dashscope.aliyuncs.com host actually passed both staging calls; treated
+        as a migration/support risk, not production compliance.
+    required_before_use:
+      - DSH Settings configuration
+      - account validity
+      - harmless staging call
+      - cost record
+      - output asset manifest
     missing_or_unverified_result: MODEL_CAPABILITY_BLOCKED
-    notes: "2026-12-30 staging evidence: existing HappyWan config was found read-only in the old desktop profile; the key reference was rebound through the isolated staging DSH secure store. Real calls returned succeeded for text-to-video and image-plus-text-to-video at 480P/5s with no customer data or publication. Actual charge was absent from responses and remains NOT_CONFIRMED; real account identity, quota, 720P/1080P, longer clips and production use remain unverified. Never a planner or internal-test model. Registry verification is not production release."
+    notes: "2026-12-30 staging evidence: existing HappyWan config was found
+      read-only in the old desktop profile; the key reference was rebound
+      through the isolated staging DSH secure store. Real calls returned
+      succeeded for text-to-video and image-plus-text-to-video at 480P/5s with
+      no customer data or publication. Actual charge was absent from responses
+      and remains NOT_CONFIRMED; real account identity, quota, 720P/1080P,
+      longer clips and production use remain unverified. Never a planner or
+      internal-test model. Registry verification is not production release."
+    modalities:
+      - text
+      - video
+    capabilities:
+      - video_generation
+      - image_to_video
+    tiers:
+      - media_video
+    binding_status: UNVALIDATED
+    binding_status_reason: Existing staging runtime evidence is real but not a
+      per-tier formal trial; binding not released.
+    cost_status: NOT_CONFIRMED
+    cost_status_source: Actual charge, discount and quota are NOT_CONFIRMED. Public
+      cn-beijing list price is CNY 0.30/0.60/1.20 per video second (input or
+      output) at 480P/720P/1080P, no free quota listed; the two staging calls at
+      480P/5s imply a public-list estimate of about CNY 3.00, not an invoice.
+      Pending founder console verification (C6-C7).
+    cost_status_evidence_ref: evidence/v5/routing/billing/summary.json
+    context_tokens: null
+    price_ref: null
+    price_ref_kind: none_available
+    price_evidence_ref: evidence/v5/routing/billing/sources.md
+    price_snapshot:
+      currency: CNY
+      unit: per_video_second
+      region: cn-beijing
+      list_price_status: PUBLIC_LIST_PRICE_ONLY_NOT_ACCOUNT_BILL
+      input_video_per_second:
+        480P: 0.3
+        720P: 0.6
+        1080P: 1.2
+      output_video_per_second:
+        480P: 0.3
+        720P: 0.6
+        1080P: 1.2
+      free_quota: none_listed
+      retrieved_at: '2027-01-01'
+    billing_mode_status: NOT_CONFIRMED
+    gated: true
+    billing_mode: per_generation
+providers:
+  - id: qwen-token-plan-cn
+    display_name: Qwen Token Plan（文本）
+    billing_mode: per_generation
+    billing_mode_intended: subscription_quota
+    billing_mode_status: NOT_CONFIRMED
+    api_key_env: QWEN_TOKEN_PLAN_CN_API_KEY
+    endpoint_ref: dsh-existing-config
+    endpoint_observed: https://dashscope.aliyuncs.com/compatible-mode/v1
+    official_token_plan_endpoint: https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1
+    quota:
+      total: null
+      reset_cycle: null
+      used_estimate: null
+      status: NOT_CONFIRMED
+    cost_status: NOT_CONFIRMED
+    cost_status_source: Local DSH route qwen-token-plan-cn pins dashscope.aliyuncs.com
+      and a legacy sk- credential; official Token Plan requires
+      token-plan.maas.qianwenaiapi.com and an sk-sp- key. Billing form, Credits
+      quota and usage are unconfirmed; treat as paid. Pending founder console
+      verification (C1-C5).
+    cost_status_evidence_ref: evidence/v5/routing/billing/summary.json
+    price_ref: null
+    price_evidence_ref: evidence/v5/routing/billing/sources.md
+    billing_evidence_ref: evidence/v5/routing/billing/summary.json
+    founder_console_verification: PENDING
+    gated: true
+    configured_in_dsh_settings: true
+    note: API Key 只登记环境变量名，密钥值仅在 DSH 本机凭据库。本地路由与官方 Token Plan 的域名/密钥形态不一致；计费形态、额度与单价待创始人控制台核对（C1-C5），保守按按次付费并受预算门限制。
+  - id: happywan
+    display_name: HappyWan（生图/生视频，按次）
+    billing_mode: per_generation
+    api_key_env: QWEN_HAPPYWAN_API_KEY
+    api_key_env_status: declared_absent_locally_effective_static_fallback_QWEN_TOKEN_PLAN_CN_API_KEY
+    endpoint_ref: dsh-plugin-config
+    quota:
+      total: null
+      reset_cycle: null
+      used_estimate: null
+      status: NOT_CONFIRMED
+    cost_status: NOT_CONFIRMED
+    cost_status_source: Actual charge, discount and quota are NOT_CONFIRMED. Public
+      cn-beijing list prices exist for HappyWan video and Wan 2.7 Image Pro;
+      account tariff and invoice are unknown. Pending founder console
+      verification (C6-C8).
+    cost_status_evidence_ref: evidence/v5/routing/billing/summary.json
+    price_ref: null
+    price_evidence_ref: evidence/v5/routing/billing/sources.md
+    billing_evidence_ref: evidence/v5/routing/billing/summary.json
+    founder_console_verification: PENDING
+    gated: true
+    configured_in_dsh_settings: true
+    note: Qwen 插件 happywan 式配置；生图与生视频均按次付费，预算门默认关闭（未确认计费）。
+tiers:
+  cheap:
+    label: cheap 快档
+    purpose: 摘录、分流、分类、格式化、初稿、批量打标
+    primary: deepseek-v4.1-flash-1214
+    fallback: []
+    eligible:
+      - deepseek-v4.1-flash-1214
+    requires:
+      - text
+      - structured_output
+    gated: true
+    status: UNVALIDATED
+    note: 长上下文优先（deepseek 1M）；计费未确认，保守按付费档受预算门限制。；全部模型 UNVALIDATED，暂不可正式派发。
+  strong:
+    label: strong 强档
+    purpose: 拆单、判稿、定分镜、复杂推理、代码、终审
+    primary: glm-5.3
+    fallback:
+      - deepseek-v4.1-flash-1214
+    eligible:
+      - glm-5.3
+      - deepseek-v4.1-flash-1214
+    requires:
+      - text
+      - tool_call
+      - structured_output
+    gated: true
+    status: UNVALIDATED
+    note: fallback 为同层降级备用（plan §3 示例）；段可用 no_fallback 覆盖并写明理由。
+  vision:
+    label: vision 看图档
+    purpose: 看校样、看图判读、图文一致性检查
+    primary: qwen3.8-flash
+    fallback: []
+    eligible:
+      - qwen3.8-flash
+    requires:
+      - image_input
+    gated: true
+    status: UNVALIDATED
+    note: 当前池中唯一支持图片输入的候选；无图输入时不派单。
+  media_image:
+    label: media_image 生图档
+    purpose: 封面、产品图、配图生成
+    primary: wan2.7-image-pro
+    fallback: []
+    eligible:
+      - wan2.7-image-pro
+    requires:
+      - image_generation
+    gated: true
+    status: UNVALIDATED
+    billing_mode: per_generation
+    note: 按次付费，过预算门；永远不做规划、判稿、验收。
+  media_video:
+    label: media_video 生视频档
+    purpose: 分镜视频生成
+    primary: happywan
+    fallback: []
+    eligible:
+      - happywan
+    requires:
+      - video_generation
+    gated: true
+    status: UNVALIDATED
+    billing_mode: per_generation
+    note: 按次付费，480P 档位以创始人书面批准为准；永远不做规划、判稿、验收。
+  media_speech:
+    label: media_speech 语音档
+    purpose: 口播配音
+    primary: null
+    fallback: []
+    eligible: []
+    requires:
+      - speech_generation
+    gated: true
+    status: UNVALIDATED
+    billing_mode: null
+    note: 语音档未定：无候选模型（null / UNVALIDATED），不得冒称已接入。
+  deterministic:
+    label: deterministic 程序检查
+    purpose: schema / 哈希 / 预算 / 程序复核，不调模型
+    primary: null
+    fallback: []
+    eligible: []
+    requires: []
+    gated: false
+    calls_model: false
+    status: DETERMINISTIC_ONLY
+    note: 伪层级：只表示确定性程序复核，不选模型、不消耗配额。
+routing_segments:
+  - id: steward_triage
+    role_key: steward
+    role_label: 管家 · 分流与轻咨询
+    preset_ids:
+      - ai-steward
+    task: 分流、复述意图、轻咨询
+    tier: cheap
+    primary: deepseek-v4.1-flash-1214
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on:
+      - intent_ambiguous
+      - spending_involved
+      - schema_invalid
+      - low_confidence
+    max_escalations: 1
+    escalate_to: steward_planning
+    default: false
+    requires: []
+    gated: true
+    note: 默认段为 steward_planning（保留旧 glm-5.3 主绑定）；本段是便宜起步段：意图含糊或涉及花钱时升 strong。
+  - id: steward_planning
+    role_key: steward
+    role_label: 管家 · 拆单与派工计划
+    preset_ids:
+      - ai-steward
+    task: 拆单、派工计划、成本判断
+    tier: strong
+    primary: glm-5.3
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: true
+    requires: []
+    gated: true
+    tier_override_reason: 管家规划失败重试一次后卡住报创始人，不得静默降到便宜档拍板（plan §4）。
+    note: 失败重试一次，再失败卡住报创始人。
+  - id: qa_program_review
+    role_key: qa
+    role_label: 验收 · 程序复核（不调模型）
+    preset_ids:
+      - dc-12
+      - dc-01-01
+    task: 程序复核：schema / 哈希 / 预算 / 格式检查
+    tier: deterministic
+    primary: null
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on:
+      - semantic_dispute
+      - qa_overturn
+    max_escalations: 1
+    escalate_to: qa_semantic_review
+    default: true
+    requires: []
+    gated: false
+    note: 确定性程序不调模型；DC-12 默认走本段（不加模型调用），只有语义争议才升 qa_semantic_review 做 strong 终审。dc-01-01 仍默认 batch_qa_report。
+  - id: qa_semantic_review
+    role_key: qa
+    role_label: 验收 · 语义终审
+    preset_ids:
+      - dc-12
+    task: 程序判不了的语义争议终审
+    tier: strong
+    primary: glm-5.3
+    fallback:
+      - deepseek-v4.1-flash-1214
+    allow_fallback: true
+    fallback_policy: tier_default
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: false
+    requires: []
+    gated: true
+    note: DC-12 仅在程序复核遇到语义争议时升级到本段（strong 终审）；本段不再是 DC-12 默认段。
+  - id: director_storyboard_plan
+    role_key: director
+    role_label: DC-16-01 编导 · 分镜与制作方案
+    preset_ids:
+      - dc-16-01
+    task: 分镜与制作方案
+    tier: strong
+    primary: glm-5.3
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: true
+    requires: []
+    gated: true
+    tier_override_reason: plan §4：DC-16-01 无备用，失败卡住。
+    note: 无备用；失败卡住上报，不得降级到其他模型。
+  - id: researcher_extract
+    role_key: researcher
+    role_label: 研究员 · 素材摘录与结构化抽取
+    preset_ids: &a1
+      - digital-worker
+      - dc-01
+      - dc-02
+      - dc-04
+      - dc-06
+      - dc-07
+      - dc-02-01
+      - dc-02-02
+      - dc-04-01
+      - dc-06-01
+      - dc-06-03
+    task: 素材摘录、结构化抽取（长上下文）
+    tier: cheap
+    primary: deepseek-v4.1-flash-1214
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on:
+      - citation_missing
+      - low_confidence
+      - schema_invalid
+    max_escalations: 1
+    escalate_to: researcher_synthesis
+    default: true
+    requires: []
+    gated: true
+    note: 默认段保留旧 deepseek 主绑定；citation_missing 或低置信时升 strong 综合。
+  - id: researcher_synthesis
+    role_key: researcher
+    role_label: 研究员 · 结论综合与简报定稿
+    preset_ids: *a1
+    task: 结论综合、简报定稿
+    tier: strong
+    primary: glm-5.3
+    fallback:
+      - deepseek-v4.1-flash-1214
+    allow_fallback: true
+    fallback_policy: tier_default
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: false
+    requires: []
+    gated: true
+    note: 无来源结论强制标 hypothesis，不许升级洗白。
+  - id: copywriter_draft
+    role_key: copywriter
+    role_label: 编剧/文本岗 · 初稿与标题
+    preset_ids: &a2
+      - dc-05
+      - dc-08
+      - dc-06-02
+    task: 初稿、标题、排期
+    tier: cheap
+    primary: deepseek-v4.1-flash-1214
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on:
+      - qa_failed
+      - founder_rework
+      - schema_invalid
+    max_escalations: 1
+    escalate_to: copywriter_revise
+    default: true
+    requires: []
+    gated: true
+    note: 默认段保留旧 deepseek 主绑定；质检不过或创始人返工时升 strong 改稿。
+  - id: copywriter_revise
+    role_key: copywriter
+    role_label: 编剧/文本岗 · 强档改稿
+    preset_ids: *a2
+    task: 质检不过或创始人返工时的改稿
+    tier: strong
+    primary: glm-5.3
+    fallback:
+      - deepseek-v4.1-flash-1214
+    allow_fallback: true
+    fallback_policy: tier_default
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: false
+    requires: []
+    gated: true
+  - id: engineer_code_qa
+    role_key: engineer
+    role_label: 工程师 · 代码问答与索引维护
+    preset_ids: &a3
+      - dc-09
+      - dc-10
+      - dc-10-01
+      - dc-10-02
+      - dc-10-03
+    task: 代码问答、摘要、索引维护
+    tier: cheap
+    primary: deepseek-v4.1-flash-1214
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on:
+      - code_change_required
+      - schema_invalid
+    max_escalations: 1
+    escalate_to: engineer_code_change
+    default: true
+    requires: []
+    gated: true
+    note: 默认段保留旧 deepseek 主绑定；实际改码任务显式走 engineer_code_change（strong，必须带测试）。
+  - id: engineer_code_change
+    role_key: engineer
+    role_label: 工程师 · 强档改码
+    preset_ids: *a3
+    task: 实际改码（必须带测试）
+    tier: strong
+    primary: glm-5.3
+    fallback:
+      - deepseek-v4.1-flash-1214
+    allow_fallback: true
+    fallback_policy: tier_default
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: false
+    requires: []
+    gated: true
+    note: 实际改码走 strong，且必须带测试。
+  - id: accountant_ledger
+    role_key: accountant
+    role_label: 账房 · 台账格式化与单据归类
+    preset_ids:
+      - dc-03
+    task: 台账格式化、单据归类
+    tier: cheap
+    primary: deepseek-v4.1-flash-1214
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on:
+      - variance_analysis_required
+      - schema_invalid
+      - low_confidence
+    max_escalations: 1
+    escalate_to: accountant_analysis
+    default: true
+    requires: []
+    gated: true
+    note: 默认段保留旧 deepseek 主绑定。
+  - id: accountant_analysis
+    role_key: accountant
+    role_label: 账房 · 测算与差异分析
+    preset_ids:
+      - dc-03
+    task: 测算与差异分析（金额结论须程序复算）
+    tier: strong
+    primary: glm-5.3
+    fallback:
+      - deepseek-v4.1-flash-1214
+    allow_fallback: true
+    fallback_policy: tier_default
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: false
+    requires: []
+    gated: true
+    note: 金额结论须程序复算。
+  - id: vision_review
+    role_key: vision
+    role_label: 看图岗 · 校样判读与图文核对
+    preset_ids:
+      - dc-13
+      - dc-14
+      - dc-15
+      - dc-17
+      - dc-16-02
+    task: 校样判读、图文核对
+    tier: vision
+    primary: qwen3.8-flash
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: true
+    requires:
+      - image_input
+    gated: true
+    note: 无图输入时不派单，报缺图；默认段保留旧 qwen3.8-flash 主绑定。
+  - id: batch_qa_report
+    role_key: batch_qa
+    role_label: 批量校验 · 报告判读与差评归因
+    preset_ids: &a4
+      - dc-01-01
+      - dc-16-04
+      - dc-06-04
+    task: 报告判读、差评归因（只读程序报告）
+    tier: cheap
+    primary: deepseek-v4.1-flash-1214
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on:
+      - qa_overturn
+      - schema_invalid
+      - low_confidence
+    max_escalations: 1
+    escalate_to: batch_qa_rejudge
+    default: true
+    requires: []
+    gated: true
+    note: 默认段保留旧 deepseek 主绑定；只读程序报告。
+  - id: batch_qa_rejudge
+    role_key: batch_qa
+    role_label: 批量校验 · 强档复判
+    preset_ids: *a4
+    task: 结论被质检推翻时强档复判
+    tier: strong
+    primary: glm-5.3
+    fallback:
+      - deepseek-v4.1-flash-1214
+    allow_fallback: true
+    fallback_policy: tier_default
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: false
+    requires: []
+    gated: true
+  - id: producer_coordination
+    role_key: producer
+    role_label: 制片 · 本地免费通道编排与合成
+    preset_ids:
+      - dc-11
+      - dc-16
+      - dc-16-03
+      - dc-04-02
+    task: 本地免费通道优先、素材编排与合成计划（不规划/不判稿/不验收）
+    tier: cheap
+    primary: deepseek-v4.1-flash-1214
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: true
+    requires: []
+    gated: true
+    note: 默认段保留旧 deepseek 主绑定；媒体模型永远不做规划、判稿、验收。
+  - id: producer_image
+    role_key: producer
+    role_label: 制片 · 生图（按次付费）
+    preset_ids: &a5
+      - dc-13
+      - dc-14
+      - dc-15
+      - dc-17
+      - dc-16-02
+      - dc-16
+      - dc-16-03
+      - dc-11
+      - dc-04-02
+    task: 封面、产品图、配图生成
+    tier: media_image
+    primary: wan2.7-image-pro
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: false
+    requires:
+      - image_generation
+    gated: true
+    note: 本地免费通道优先；付费走预算门；未确认计费前被 allow_paid=false 阻断。
+  - id: producer_video
+    role_key: producer
+    role_label: 制片 · 生视频（按次付费）
+    preset_ids: *a5
+    task: 分镜视频生成
+    tier: media_video
+    primary: happywan
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: false
+    requires:
+      - video_generation
+    gated: true
+    note: 480P 档位以创始人书面批准为准；超单单预算上限自动冻结待批。
+  - id: producer_speech
+    role_key: producer
+    role_label: 制片 · 口播配音（未接入）
+    preset_ids: *a5
+    task: 口播配音
+    tier: media_speech
+    primary: null
+    fallback: []
+    allow_fallback: false
+    fallback_policy: no_fallback
+    escalate_on: []
+    max_escalations: 1
+    escalate_to: null
+    default: false
+    requires:
+      - speech_generation
+    gated: true
+    note: 语音档未定：primary null / UNVALIDATED，不得冒称已接入。
+routing_policy:
+  schema: armywan.routing-policy.v1
+  source: docs/v5/model-routing-plan.md
+  default_selection: routing_policy.default_segment_by_preset is the authoritative
+    default lookup for every preset. A segment marked default:true MUST be the
+    mapped default of at least one of its preset_ids; a preset may also have
+    other default:false segments reachable only by escalation. Each preset has
+    exactly one mapped default segment (a deterministic no-model default is
+    allowed when that segment tier has calls_model:false).
+  default_segment_by_preset:
+    ai-steward: steward_planning
+    digital-worker: researcher_extract
+    dc-01: researcher_extract
+    dc-02: researcher_extract
+    dc-03: accountant_ledger
+    dc-04: researcher_extract
+    dc-05: copywriter_draft
+    dc-06: researcher_extract
+    dc-07: researcher_extract
+    dc-08: copywriter_draft
+    dc-09: engineer_code_qa
+    dc-10: engineer_code_qa
+    dc-12: qa_program_review
+    dc-13: vision_review
+    dc-14: vision_review
+    dc-15: vision_review
+    dc-16: producer_coordination
+    dc-17: vision_review
+    dc-01-01: batch_qa_report
+    dc-02-01: researcher_extract
+    dc-02-02: researcher_extract
+    dc-04-01: researcher_extract
+    dc-04-02: producer_coordination
+    dc-06-01: researcher_extract
+    dc-06-02: copywriter_draft
+    dc-06-03: researcher_extract
+    dc-06-04: batch_qa_report
+    dc-10-01: engineer_code_qa
+    dc-10-02: engineer_code_qa
+    dc-10-03: engineer_code_qa
+    dc-11: producer_coordination
+    dc-16-01: director_storyboard_plan
+    dc-16-02: vision_review
+    dc-16-03: producer_coordination
+    dc-16-04: batch_qa_report
+  deterministic_default_presets:
+    - dc-12
+  require_verified_for_dispatch: true
+  dispatchable_binding_statuses:
+    - STAGING_VERIFIED
+    - PRODUCTION_VERIFIED
+  unvalidated_models_may_dispatch: false
+  dispatch_gate:
+    status: STAGING_ONLY_BLOCKED_UNTIL_VERIFIED
+    formal_dispatch_ready: false
+    reason: All current candidate models are binding_status UNVALIDATED; generated
+      routing is a staging mirror. dc-12 defaults to the deterministic
+      qa_program_review segment (no model call) and only semantic disputes
+      escalate to a paid model segment; the model-router refuses to select an
+      UNVALIDATED primary for formal dispatch. No model route is dispatchable
+      until binding_status is STAGING_VERIFIED.
+  escalation:
+    signals:
+      - schema_invalid
+      - citation_missing
+      - low_confidence
+      - qa_failed
+      - founder_rework
+    max_per_segment: 1
+    on_exhausted: block_and_report_founder
+    default_escalate_to_policy: segment.escalate_to; null means no higher tier, stop and report
+  fallback:
+    on:
+      - timeout
+      - quota_exhausted
+      - provider_unavailable
+    scope: same_tier_only
+    cross_billing_requires_approval: true
+    allow_cross_tier: false
+    tier_default_policy: segment.fallback must equal tier.fallback unless
+      fallback_policy is no_fallback with tier_override_reason
+    allow_fallback_semantics: allow_fallback is true iff fallback is non-empty;
+      fallback_policy "no_fallback" always has fallback [] and allow_fallback
+      false; "tier_default" uses tiers[tier].fallback unless overridden, and
+      allow_fallback equals fallback.length>0.
+  budget_gate:
+    allow_paid: false
+    paid_requires_founder_approval: true
+    unknown_cost_treated_as_paid: true
+    over_cap: freeze_pending_founder_approval
+    media_requires_approval: true
+    all_models_gated_until_cost_confirmed: true
+    unknown_billing_form_treated_as_paid: true
+  media:
+    never_plans: true
+    never_reviews: true
+    never_judges: true
+    local_free_first: true
+  retry:
+    same_segment_retries: 1
+    then: block_and_report_founder
+  prompt_policy:
+    authoritative_declaration_only: true
+    single_declaration_per_preset: true
+    remove_hardcoded_model_examples: true
+    concrete_model_names_in_prompts: 0
+    note: Generated prompts carry one routing declaration (tiers, escalation
+      signals, budget gate, cross-billing approval); concrete model names live
+      only in routing config fields.
+budgets:
+  schema: armywan.routing-budgets.v1
+  currency: CNY
+  allow_paid: false
+  per_task_cap: 0
+  per_generation_cap: 0
+  per_task_cap_enabled: false
+  per_generation_cap_enabled: false
+  strong_quota_warning_percent: 80
+  unknown_cost_policy: treat_as_paid_and_block
+  over_cap_action: freeze_pending_founder_approval
+  paid_gate_reason: 所有模型
+    cost_status=NOT_CONFIRMED；预算门按付费档关闭（allow_paid=false），创始人书面批准前不发起按次付费调用。Portal
+    可编辑这些字段并留审批审计。
+  updated_at: 2027-01-01
+  updated_by: rq-320-initial-conservative
+model_routing_schema: schemas/v5/model-routing.schema.json

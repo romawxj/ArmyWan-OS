@@ -1,0 +1,674 @@
+{
+  "schema": "armywan.v5.routing.coverage.v1",
+  "generated_at": "2027-01-01T08:40:18.668Z",
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "a169f7d8105852d7142f74fd1699de341463545edbc4394503b7a0bf81cd2694",
+    "registry_version": 3,
+    "generated_at": "2027-01-01T16:25:00+08:00",
+    "routing_segments": 20
+  },
+  "billing_caveat": {
+    "status": "NOT_CONFIRMED",
+    "note": "All trials in this round were small text calls made through the existing, user-authorised DSH credential BEFORE the billing investigation completed and BEFORE the final gating correction. At call time the provider route had not been verified as a Token Plan (sk-sp / token-plan) domain and could be pay-as-you-go. No subscription allowance is claimed; actual billing basis and charge are unverified. cost_status in every evidence file remains NOT_CONFIRMED. See final_gating: all 23 calls predate the conservative per_generation/gated=true correction; no provider calls were made afterwards.",
+    "billing_evidence": "evidence/v5/routing/billing/"
+  },
+  "final_gating": {
+    "applied_after_trials": true,
+    "registry_sha256": "a169f7d8105852d7142f74fd1699de341463545edbc4394503b7a0bf81cd2694",
+    "registry_generated_at": "2027-01-01T16:25:00+08:00",
+    "note": "After the billing investigation the registry was conservatively corrected (registry v3, generated 2027-01-01T16:25:00+08:00, sha256 a169f7d8105852d7142f74fd1699de341463545edbc4394503b7a0bf81cd2694): every model and provider is per_generation, gated=true, cost_status=NOT_CONFIRMED, allow_paid=false, per_generation_cap=0, per_task_cap=0. ALL real calls in this evidence set occurred BEFORE this gating correction; no provider call was made after it and none was made to regenerate this coverage. Under the final registry the budget gate blocks every model before any provider contact, so a rerun of routing-trial / segments / escalation / fallback is expected to be blocked (no spend). Historical evidence files keep the registry hash that was current when each call was made; the attempted gate probe below reflects the FINAL registry.",
+    "model_gate_probe": {
+      "model": "glm-5.3",
+      "allowed": false,
+      "decision": "block",
+      "reason": "paid_or_media_model_gated",
+      "reasons": [
+        "paid_or_media_model_gated",
+        "cost_status_not_confirmed",
+        "allow_paid_false",
+        "cap_zero"
+      ],
+      "billing_mode": "per_generation",
+      "cost_status": "NOT_CONFIRMED"
+    },
+    "models": [
+      {
+        "id": "deepseek-v4.1-flash-1214",
+        "provider": "qwen-token-plan-cn",
+        "effective_billing_mode": "per_generation",
+        "effective_cost_status": "NOT_CONFIRMED",
+        "gated": true,
+        "media_kind": null
+      },
+      {
+        "id": "glm-5.3",
+        "provider": "qwen-token-plan-cn",
+        "effective_billing_mode": "per_generation",
+        "effective_cost_status": "NOT_CONFIRMED",
+        "gated": true,
+        "media_kind": null
+      },
+      {
+        "id": "qwen3.8-flash",
+        "provider": "qwen-token-plan-cn",
+        "effective_billing_mode": "per_generation",
+        "effective_cost_status": "NOT_CONFIRMED",
+        "gated": true,
+        "media_kind": null
+      },
+      {
+        "id": "wan2.7-image-pro",
+        "provider": "happywan",
+        "effective_billing_mode": "per_generation",
+        "effective_cost_status": "NOT_CONFIRMED",
+        "gated": true,
+        "media_kind": "image"
+      },
+      {
+        "id": "happywan",
+        "provider": "happywan",
+        "effective_billing_mode": "per_generation",
+        "effective_cost_status": "NOT_CONFIRMED",
+        "gated": true,
+        "media_kind": "video"
+      }
+    ],
+    "providers": [
+      {
+        "id": "qwen-token-plan-cn",
+        "billing_mode": "per_generation",
+        "cost_status": "NOT_CONFIRMED"
+      },
+      {
+        "id": "happywan",
+        "billing_mode": "per_generation",
+        "cost_status": "NOT_CONFIRMED"
+      }
+    ],
+    "budgets": {
+      "allow_paid": false,
+      "per_generation_cap": 0,
+      "per_task_cap": 0,
+      "currency": "CNY"
+    }
+  },
+  "totals": {
+    "routing_segments": 20,
+    "segments_with_new_real_primary_call": 16,
+    "segments_with_primary_model": 18,
+    "segments_primary_covered_new_real": 16,
+    "segments_primary_blocked_budget_gate": 2,
+    "segments_with_any_real_evidence": 16,
+    "segments_blocked_by_budget_gate": 2,
+    "segments_no_model_by_design": 2,
+    "default_presets": 35,
+    "preset_default_rows_reused_real_smoke": 34,
+    "preset_default_rows_new": 0
+  },
+  "tiers": {
+    "cheap": {
+      "tier": "cheap",
+      "primary": "deepseek-v4.1-flash-1214",
+      "gated": true,
+      "latest_trial": {
+        "evidence_path": "evidence/v5/routing/trials/trial--deepseek-v4.1-flash-1214--tier-cheap--20270101T081005733Z-b29f.json",
+        "status": "completed",
+        "real": true,
+        "call_performed": true,
+        "model": "deepseek-v4.1-flash-1214",
+        "duration_ms": 1554,
+        "usage_total_tokens": 241,
+        "validation_pass": true,
+        "source": "new_real_call",
+        "reason": null
+      },
+      "evidence_paths": [
+        "evidence/v5/routing/trials/trial--deepseek-v4.1-flash-1214--tier-cheap--20270101T080931622Z-7d7f.json",
+        "evidence/v5/routing/trials/trial--deepseek-v4.1-flash-1214--tier-cheap--20270101T081005733Z-b29f.json"
+      ]
+    },
+    "strong": {
+      "tier": "strong",
+      "primary": "glm-5.3",
+      "gated": true,
+      "latest_trial": {
+        "evidence_path": "evidence/v5/routing/trials/trial--glm-5.3--tier-strong--20270101T081007675Z-978e.json",
+        "status": "completed",
+        "real": true,
+        "call_performed": true,
+        "model": "glm-5.3",
+        "duration_ms": 3486,
+        "usage_total_tokens": 316,
+        "validation_pass": true,
+        "source": "new_real_call",
+        "reason": null
+      },
+      "evidence_paths": [
+        "evidence/v5/routing/trials/trial--glm-5.3--tier-strong--20270101T081007675Z-978e.json"
+      ]
+    },
+    "vision": {
+      "tier": "vision",
+      "primary": "qwen3.8-flash",
+      "gated": true,
+      "latest_trial": {
+        "evidence_path": "evidence/v5/routing/trials/trial--qwen3.8-flash--tier-vision--20270101T081011549Z-06f7.json",
+        "status": "completed",
+        "real": true,
+        "call_performed": true,
+        "model": "qwen3.8-flash",
+        "duration_ms": 2316,
+        "usage_total_tokens": 346,
+        "validation_pass": true,
+        "source": "new_real_call",
+        "reason": null
+      },
+      "evidence_paths": [
+        "evidence/v5/routing/trials/trial--qwen3.8-flash--tier-vision--20270101T081011549Z-06f7.json"
+      ]
+    },
+    "media_image": {
+      "tier": "media_image",
+      "primary": "wan2.7-image-pro",
+      "gated": true,
+      "latest_trial": {
+        "evidence_path": "evidence/v5/routing/trials/blocked--wan2.7-image-pro--tier-media_image--20270101T081014212Z-6270.json",
+        "status": "blocked",
+        "real": false,
+        "call_performed": false,
+        "model": "wan2.7-image-pro",
+        "duration_ms": 0,
+        "usage_total_tokens": null,
+        "validation_pass": null,
+        "source": "budget_gate_blocked_no_call",
+        "reason": "paid_or_media_model_gated"
+      },
+      "evidence_paths": [
+        "evidence/v5/routing/trials/blocked--wan2.7-image-pro--tier-media_image--20270101T081014212Z-6270.json"
+      ]
+    },
+    "media_video": {
+      "tier": "media_video",
+      "primary": "happywan",
+      "gated": true,
+      "latest_trial": {
+        "evidence_path": "evidence/v5/routing/trials/blocked--happywan--tier-media_video--20270101T081628276Z-5da6.json",
+        "status": "blocked",
+        "real": false,
+        "call_performed": false,
+        "model": "happywan",
+        "duration_ms": 0,
+        "usage_total_tokens": null,
+        "validation_pass": null,
+        "source": "budget_gate_blocked_no_call",
+        "reason": "paid_or_media_model_gated"
+      },
+      "evidence_paths": [
+        "evidence/v5/routing/trials/blocked--happywan--tier-media_video--20270101T081628276Z-5da6.json"
+      ]
+    },
+    "media_speech": {
+      "tier": "media_speech",
+      "primary": null,
+      "gated": true,
+      "latest_trial": {
+        "evidence_path": "evidence/v5/routing/trials/no_model--media_speech--tier-media_speech.json",
+        "status": "not_applicable_no_model",
+        "real": false,
+        "call_performed": false,
+        "model": null,
+        "validation_pass": null,
+        "reason": null
+      },
+      "evidence_paths": [
+        "evidence/v5/routing/trials/no_model--media_speech--tier-media_speech.json"
+      ]
+    }
+  },
+  "segments": [
+    {
+      "id": "steward_triage",
+      "tier": "cheap",
+      "primary": "deepseek-v4.1-flash-1214",
+      "default": false,
+      "preset_count": 1,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/steward_triage.json",
+      "model": "deepseek-v4.1-flash-1214",
+      "duration_ms": 1376,
+      "usage_total_tokens": 240,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "steward_planning",
+      "tier": "strong",
+      "primary": "glm-5.3",
+      "default": true,
+      "preset_count": 1,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/steward_planning.json",
+      "model": "glm-5.3",
+      "duration_ms": 4822,
+      "usage_total_tokens": 613,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "qa_program_review",
+      "tier": "deterministic",
+      "primary": null,
+      "default": true,
+      "preset_count": 2,
+      "status": "not_applicable_no_model",
+      "new_real_call": false,
+      "evidence_path": "evidence/v5/routing/segments/qa_program_review.json",
+      "model": null,
+      "duration_ms": null,
+      "usage_total_tokens": null,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": "no model call by design (null/deterministic)"
+    },
+    {
+      "id": "qa_semantic_review",
+      "tier": "strong",
+      "primary": "glm-5.3",
+      "default": false,
+      "preset_count": 1,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/qa_semantic_review.json",
+      "model": "glm-5.3",
+      "duration_ms": 5305,
+      "usage_total_tokens": 619,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "director_storyboard_plan",
+      "tier": "strong",
+      "primary": "glm-5.3",
+      "default": true,
+      "preset_count": 1,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/director_storyboard_plan.json",
+      "model": "glm-5.3",
+      "duration_ms": 4281,
+      "usage_total_tokens": 484,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "researcher_extract",
+      "tier": "cheap",
+      "primary": "deepseek-v4.1-flash-1214",
+      "default": true,
+      "preset_count": 11,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/researcher_extract.json",
+      "model": "deepseek-v4.1-flash-1214",
+      "duration_ms": 1091,
+      "usage_total_tokens": 230,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "researcher_synthesis",
+      "tier": "strong",
+      "primary": "glm-5.3",
+      "default": false,
+      "preset_count": 11,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/researcher_synthesis.json",
+      "model": "glm-5.3",
+      "duration_ms": 5238,
+      "usage_total_tokens": 554,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "copywriter_draft",
+      "tier": "cheap",
+      "primary": "deepseek-v4.1-flash-1214",
+      "default": true,
+      "preset_count": 3,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/copywriter_draft.json",
+      "model": "deepseek-v4.1-flash-1214",
+      "duration_ms": 730,
+      "usage_total_tokens": 194,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "copywriter_revise",
+      "tier": "strong",
+      "primary": "glm-5.3",
+      "default": false,
+      "preset_count": 3,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/copywriter_revise.json",
+      "model": "glm-5.3",
+      "duration_ms": 4853,
+      "usage_total_tokens": 569,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "engineer_code_qa",
+      "tier": "cheap",
+      "primary": "deepseek-v4.1-flash-1214",
+      "default": true,
+      "preset_count": 5,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/engineer_code_qa.json",
+      "model": "deepseek-v4.1-flash-1214",
+      "duration_ms": 1053,
+      "usage_total_tokens": 221,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "engineer_code_change",
+      "tier": "strong",
+      "primary": "glm-5.3",
+      "default": false,
+      "preset_count": 5,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/engineer_code_change.json",
+      "model": "glm-5.3",
+      "duration_ms": 5660,
+      "usage_total_tokens": 760,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "accountant_ledger",
+      "tier": "cheap",
+      "primary": "deepseek-v4.1-flash-1214",
+      "default": true,
+      "preset_count": 1,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/accountant_ledger.json",
+      "model": "deepseek-v4.1-flash-1214",
+      "duration_ms": 901,
+      "usage_total_tokens": 214,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "accountant_analysis",
+      "tier": "strong",
+      "primary": "glm-5.3",
+      "default": false,
+      "preset_count": 1,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/accountant_analysis.json",
+      "model": "glm-5.3",
+      "duration_ms": 3479,
+      "usage_total_tokens": 426,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "vision_review",
+      "tier": "vision",
+      "primary": "qwen3.8-flash",
+      "default": true,
+      "preset_count": 5,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/vision_review.json",
+      "model": "qwen3.8-flash",
+      "duration_ms": 1317,
+      "usage_total_tokens": 333,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "batch_qa_report",
+      "tier": "cheap",
+      "primary": "deepseek-v4.1-flash-1214",
+      "default": true,
+      "preset_count": 3,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/batch_qa_report.json",
+      "model": "deepseek-v4.1-flash-1214",
+      "duration_ms": 1047,
+      "usage_total_tokens": 234,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "batch_qa_rejudge",
+      "tier": "strong",
+      "primary": "glm-5.3",
+      "default": false,
+      "preset_count": 3,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/batch_qa_rejudge.json",
+      "model": "glm-5.3",
+      "duration_ms": 4290,
+      "usage_total_tokens": 543,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "producer_coordination",
+      "tier": "cheap",
+      "primary": "deepseek-v4.1-flash-1214",
+      "default": true,
+      "preset_count": 4,
+      "status": "completed",
+      "new_real_call": true,
+      "evidence_path": "evidence/v5/routing/segments/producer_coordination.json",
+      "model": "deepseek-v4.1-flash-1214",
+      "duration_ms": 1355,
+      "usage_total_tokens": 418,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": null
+    },
+    {
+      "id": "producer_image",
+      "tier": "media_image",
+      "primary": "wan2.7-image-pro",
+      "default": false,
+      "preset_count": 9,
+      "status": "blocked",
+      "new_real_call": false,
+      "evidence_path": "evidence/v5/routing/segments/producer_image.json",
+      "model": "wan2.7-image-pro",
+      "duration_ms": null,
+      "usage_total_tokens": null,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": "budget gate blocked: paid_or_media_model_gated"
+    },
+    {
+      "id": "producer_video",
+      "tier": "media_video",
+      "primary": "happywan",
+      "default": false,
+      "preset_count": 9,
+      "status": "blocked",
+      "new_real_call": false,
+      "evidence_path": "evidence/v5/routing/segments/producer_video.json",
+      "model": "happywan",
+      "duration_ms": null,
+      "usage_total_tokens": null,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": "budget gate blocked: paid_or_media_model_gated"
+    },
+    {
+      "id": "producer_speech",
+      "tier": "media_speech",
+      "primary": null,
+      "default": false,
+      "preset_count": 9,
+      "status": "not_applicable_no_model",
+      "new_real_call": false,
+      "evidence_path": "evidence/v5/routing/segments/producer_speech.json",
+      "model": null,
+      "duration_ms": null,
+      "usage_total_tokens": null,
+      "escalation_triggered": false,
+      "fallback_triggered": false,
+      "signals": [],
+      "note": "no model call by design (null/deterministic)"
+    }
+  ],
+  "segment_gaps": {
+    "blocked": [
+      {
+        "segment": "producer_image",
+        "model": "wan2.7-image-pro",
+        "reason": "budget_gate",
+        "note": "budget gate blocked: paid_or_media_model_gated"
+      },
+      {
+        "segment": "producer_video",
+        "model": "happywan",
+        "reason": "budget_gate",
+        "note": "budget gate blocked: paid_or_media_model_gated"
+      }
+    ],
+    "no_model_by_design": [
+      {
+        "segment": "qa_program_review",
+        "tier": "deterministic",
+        "note": "no model call by design (null/deterministic)"
+      },
+      {
+        "segment": "producer_speech",
+        "tier": "media_speech",
+        "note": "no model call by design (null/deterministic)"
+      }
+    ],
+    "not_run": []
+  },
+  "escalation": {
+    "triggered": true,
+    "ok": true,
+    "status": "completed",
+    "segment": "researcher_extract",
+    "primary_model": "deepseek-v4.1-flash-1214",
+    "escalation_target": "glm-5.3",
+    "signals": [
+      "low_confidence"
+    ],
+    "attempts": [
+      {
+        "stage": "primary",
+        "model": "deepseek-v4.1-flash-1214",
+        "ok": true,
+        "http_status": 200,
+        "validation_pass": false,
+        "signals": [
+          "low_confidence"
+        ]
+      },
+      {
+        "stage": "escalation",
+        "model": "glm-5.3",
+        "ok": true,
+        "http_status": 200,
+        "validation_pass": true,
+        "signals": []
+      }
+    ],
+    "evidence_path": "evidence/v5/routing/escalation/real-escalation.json"
+  },
+  "fallback": {
+    "triggered": true,
+    "ok": true,
+    "status": "completed",
+    "segment": "researcher_synthesis",
+    "primary_model": "glm-5.3",
+    "fallback_model": "deepseek-v4.1-flash-1214",
+    "failure_class": "model_unavailable",
+    "evidence_path": "evidence/v5/routing/fallback/real-fallback.json"
+  },
+  "preset_defaults": {
+    "source": "existing_real_smoke_reused",
+    "new_calls": 0,
+    "total": 35,
+    "matched": 34,
+    "mismatched": 1,
+    "evidence_path": "evidence/v5/routing/preset-default-coverage.json",
+    "phase0_smoke": "evidence/v5/phase0/runtime-smoke.json",
+    "mismatches": [
+      {
+        "preset": "dc-12",
+        "segment": "qa_program_review",
+        "current_primary_model": null,
+        "reused_smoke_selected_model": "qwen-token-plan-cn/glm-5.3",
+        "reasons": [
+          "registry_changed_since_smoke: phase0 smoke selected qwen-token-plan-cn/glm-5.3 but current mapped segment qa_program_review primary is null"
+        ],
+        "source": "existing_real_smoke_reused",
+        "new_call": false,
+        "evidence_path": "evidence/v5/phase0/runtime-smoke/records/dc-12.json"
+      }
+    ]
+  },
+  "gaps": [
+    "Billing caveat: all 23 headline successful provider responses (plus 1 rejected HTTP 404 fallback probe, 4 responses from two aborted escalation drills and earlier development probes) were made before the billing investigation completed and before the final gating correction, via the existing user-authorised DSH credential; whether they were Token Plan quota or pay-as-you-go is NOT_CONFIRMED. Actual charge is unverified; no subscription allowance is claimed.",
+    "Final gating correction came AFTER all real calls: every model and provider is now per_generation/gated=true/cost NOT_CONFIRMED with allow_paid=false and caps 0. No new calls were made to regenerate evidence; a rerun under the final registry is expected to be blocked by the budget gate before provider contact.",
+    "media_image (wan2.7-image-pro) and media_video (happywan) real trials are budget-gate blocked: cost_status=NOT_CONFIRMED, allow_paid=false, caps 0; no spend attempted (also gated under the final conservative registry).",
+    "media_speech has no model (primary null / UNVALIDATED); no call possible.",
+    "qa_program_review is a deterministic pseudo-tier and calls no model by design.",
+    "Preset default coverage after the final registry change is 34/35 matched: 1 mismatch (dc-12 -> qa_program_review: phase0 reused smoke selected qwen-token-plan-cn/glm-5.3 but current primary is null). Reused phase0 calls are prior evidence only (no token usage recorded there); 0 new DSH-preset-bound calls were made.",
+    "New direct-provider primary-model coverage remains 16/20 segments from the pre-correction calls (evidence/v5/routing/segments/); after the final registry change no new real calls were made."
+  ]
+}

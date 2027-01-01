@@ -32,13 +32,13 @@ export const DEFAULT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..
 export const DEFAULT_LIVE_PROFILE = process.env.V5_LIVE_PROFILE || join(homedir(), '.dsh', 'profiles', 'desktop');
 const LEDGER_REL = 'docs/v5/delivery-ledger.json';
 
-const GLM_MODEL = 'glm-5.3';
-const QWEN_MODEL = 'qwen3.8-flash';
-const DEEPSEEK_MODEL = 'deepseek-v4.1-flash-1214';
-export const EXPECTED_MODELS = Object.freeze({
-  'ai-steward': GLM_MODEL, 'dc-12': GLM_MODEL, 'dc-16-01': GLM_MODEL,
-  'dc-13': QWEN_MODEL, 'dc-14': QWEN_MODEL, 'dc-15': QWEN_MODEL, 'dc-17': QWEN_MODEL, 'dc-16-02': QWEN_MODEL,
-});
+// Routing expectation is no longer a hardcoded per-preset model table. The
+// registry (integrations/dsh-settings/model-registry.yaml) is the single source
+// of truth and the generated roster carries the resolved per-preset routing
+// (segment + tier + primary/fallback + per-preset segments) plus the registry
+// hash. checkPhase0() proves the roster is internally routing-consistent; the
+// routing-registry tests prove the roster/meta/presets all came from the same
+// registry bytes.
 // requirements §4.4: steward + dc-02 + dc-04 + dc-12 + dc-16 group (dc-16 + 16-01..04) + dc-01-01 = 10
 export const EXPECTED_ON_DUTY = Object.freeze(['ai-steward', 'dc-01-01', 'dc-02', 'dc-04', 'dc-12', 'dc-16', 'dc-16-01', 'dc-16-02', 'dc-16-03', 'dc-16-04']);
 
@@ -682,21 +682,54 @@ function checkPhase0(ctx, audit, live) {
     if (auditIds.length && (missingIds.length || extraIds.length)) {
       ctx.violation('PHASE0_ROSTER_IDS', `roster ids differ from audit: missing=[${missingIds.join(',')}] extra=[${extraIds.join(',')}]`, `${base}/roster.json`);
     }
-    // exact model bindings required by requirements §5.2
+    // Routing bindings: each row must carry the generator's resolved routing
+    // for its default segment, and must agree with the registry hash embedded
+    // in the roster. No per-preset model table is hardcoded here any more.
+    const registryRef = raw?.routing_registry;
+    const registryLinked = !!registryRef && /^[a-f0-9]{64}$/.test(String(registryRef.sha256 || '')) && registryRef.path === 'integrations/dsh-settings/model-registry.yaml';
+    if (!registryLinked) {
+      ctx.violation('PHASE0_ROUTING_REGISTRY_NOT_LINKED', 'roster.json does not carry routing_registry.sha256 + path for the model registry', `${base}/roster.json`);
+    }
     let matched = 0;
+    let deterministicRows = 0;
     const mismatches = [];
     for (const row of roster) {
       const id = row.id || row.presetId || row.preset_id;
-      const expected = EXPECTED_MODELS[id] || DEEPSEEK_MODEL;
+      const routing = row.routing && typeof row.routing === 'object' ? row.routing : null;
+      const segmentId = routing?.segment_id || routing?.segment || '';
+      const tier = routing?.tier || '';
+      const deterministic = routing?.deterministic === true;
       const rawModel = typeof row.model === 'string' ? row.model : (row.model?.model || row.model?.id || row.model?.name || row.bound_model || row.boundModel || '');
       const model = String(rawModel || '');
-      const ok = model.includes(expected) || (expected === GLM_MODEL && /glm[-_ ]?5\.3/i.test(model)) || (expected === QWEN_MODEL && /qwen.*flash/i.test(model)) || (expected === DEEPSEEK_MODEL && /deepseek/i.test(model) && /flash/i.test(model));
+      const provider = typeof row.model === 'object' && row.model ? String(row.model.provider || '') : '';
+      const segments = Array.isArray(routing?.segments) ? routing.segments : [];
+      const defaultSeg = segments.find((s) => s && s.id === segmentId);
+      const expectedModelText = deterministic ? '(deterministic · no model call)' : String(routing?.primary || '(missing primary)');
+      let ok = !!routing && typeof segmentId === 'string' && segmentId.length > 0 && typeof tier === 'string' && tier.length > 0 && !!defaultSeg && defaultSeg.default === true && defaultSeg.tier === tier && Array.isArray(routing.fallback) && typeof routing.allow_fallback === 'boolean';
+      if (ok) {
+        if (deterministic) {
+          ok = routing.primary === null && routing.allow_fallback === false && routing.fallback.length === 0 && model === '' && provider === '' && defaultSeg.primary === null;
+        } else {
+          // allow_fallback:false after an explicit no_fallback segment policy is
+          // legitimate (fallback array empty); otherwise a fallback chain must exist.
+          ok = typeof routing.primary === 'string' && routing.primary.length > 0 && model === routing.primary && provider.length > 0 && defaultSeg.primary === routing.primary && (routing.allow_fallback === false ? routing.fallback.length === 0 : routing.fallback.length > 0);
+        }
+      }
       if (ok) matched += 1;
-      else mismatches.push({ id, expected, actual: model || '(unbound)' });
+      else mismatches.push({ id, expected: expectedModelText, actual: model || '(unbound)', segment: segmentId || null, tier: tier || null });
+      if (deterministic) deterministicRows += 1;
     }
-    result.modelBindings = { expected: 35, matched, mismatches };
-    if (roster.length && mismatches.length) {
-      ctx.violation('PHASE0_MODEL_BINDING_MISMATCH', `${mismatches.length} preset(s) not bound per §5.2: ${mismatches.slice(0, 4).map((m) => `${m.id}:${m.actual || 'unbound'}≠${m.expected}`).join('; ')}`, `${base}/roster.json`);
+    const policyDefault = raw?.routing_policy?.default_segment_by_preset;
+    const defaultMapOk = policyDefault && typeof policyDefault === 'object' && roster.every((row) => {
+      const id = row.id || row.presetId || row.preset_id;
+      return (row.routing?.segment_id || row.routing?.segment) === policyDefault[id];
+    });
+    if (!defaultMapOk) {
+      ctx.violation('PHASE0_ROUTING_DEFAULT_MAPPING', 'roster rows do not match routing_policy.default_segment_by_preset', `${base}/roster.json`);
+    }
+    result.modelBindings = { expected: 35, matched, mismatches, deterministic: deterministicRows, registryLinked, defaultMapOk: !!defaultMapOk };
+    if (roster.length && (mismatches.length || !registryLinked || !defaultMapOk)) {
+      ctx.violation('PHASE0_MODEL_BINDING_MISMATCH', `${mismatches.length} preset(s) not bound per registry default segment${mismatches.length ? ': ' + mismatches.slice(0, 4).map((m) => `${m.id}:${m.actual || 'unbound'} (segment ${m.segment || '?'}, ${m.expected})`).join('; ') : ''}`, `${base}/roster.json`);
     }
     const actualDuty = roster
       .filter((r) => r.on_duty === true || r.onDuty === true || /^on[-_ ]?duty$/i.test(String(r.duty || r.on_duty || r.onDuty || '')))
@@ -896,7 +929,7 @@ function checkPhase0(ctx, audit, live) {
   result.liveMount.presetCount = live.presetCount;
 
   const core = ['docs/v5/phase0.md', 'roles/mapping.md', `${base}/presets.js`, `${base}/cordis.patch.yml`, `${base}/roster.json`, 'evidence/v5/phase0/presets-build.json', 'evidence/v5/phase0/static-verification.json', 'evidence/v5/phase0/live-mount.json'];
-  result.ok = core.every((f) => present[f]) && result.presetCount.roster === 35 && result.presetCount.patch === 35 && result.modelBindings.mismatches.length === 0 && result.onDuty.match && result.mapping.matchedIds === 35;
+  result.ok = core.every((f) => present[f]) && result.presetCount.roster === 35 && result.presetCount.patch === 35 && result.modelBindings.mismatches.length === 0 && result.modelBindings.registryLinked === true && result.modelBindings.defaultMapOk === true && result.onDuty.match && result.mapping.matchedIds === 35;
   result.complete = result.ok && live.allPresetsMounted && result.liveMount.runtimeVerified === true && result.liveMount.desktopRestarted === true && (!result.qwen || result.qwen.remainingStopOrders === 0) && (!result.stale || !(result.stale.staleRefs > 0 || result.stale.localPluginsRemaining > 0 || result.stale.corpsToolRefsRemaining > 0 || result.stale.qwenStopOrders > 0 || result.stale.oldSkillRefs > 0));
   result.staticOk = result.ok;
   return result;

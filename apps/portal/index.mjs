@@ -13,6 +13,7 @@ import { createDeliverables, DeliverablesError } from './deliverables.mjs';
 import { createDraftStore, DraftError, normalizeIdea } from '../../packages/creative-drafts/index.mjs';
 import { createV5Store } from './v5-store.mjs';
 import { V5Error } from './v5-errors.mjs';
+import { createRouting, handleRoutingApi } from './v5-routing.mjs';
 
 const PORTAL_DIR = fileURLToPath(new URL('../../portal/', import.meta.url));
 const ROOT_DIR = path.resolve(PORTAL_DIR, '..');
@@ -36,6 +37,8 @@ const STATIC_FILES = new Map([
   ['/steward/', { file: 'steward.html', type: 'text/html; charset=utf-8' }],
   ['/portal/v5.css', { file: 'v5.css', type: 'text/css; charset=utf-8' }],
   ['/portal/v5.js', { file: 'v5.js', type: 'text/javascript; charset=utf-8' }],
+  ['/portal/v5-routing.css', { file: 'v5-routing.css', type: 'text/css; charset=utf-8' }],
+  ['/portal/v5-routing.js', { file: 'v5-routing.js', type: 'text/javascript; charset=utf-8' }],
   ['/portal/steward.js', { file: 'steward.js', type: 'text/javascript; charset=utf-8' }],
 ]);
 
@@ -355,6 +358,11 @@ export function createPortalServer({
   orgRoot = undefined,
   worktreesRoot = undefined,
   v5Dir = process.env.ARMYWAN_V5_DIR || path.join(root, 'var', 'v5'),
+  routingRegistryPath = undefined,
+  routingPresetsPath = undefined,
+  routingRosterPath = undefined,
+  routingRebuildCmd = undefined,
+  routingTrialCmd = undefined,
   now = () => new Date(),
 } = {}) {
   if (!['127.0.0.1', '::1', 'localhost'].includes(host)) {
@@ -368,6 +376,14 @@ export function createPortalServer({
   const liveDeliverables = deliverablesReader ?? createDeliverables({ root, orgRoot, worktreesRoot, now });
   const creativeDrafts = createDraftStore({ dir: creativeDraftsDir, now });
   const v5 = createV5Store({ root, dir: v5Dir, now });
+  const routing = createRouting({
+    root, dir: v5Dir, dshHome, now,
+    registryPath: routingRegistryPath,
+    presetsPath: routingPresetsPath,
+    rosterPath: routingRosterPath,
+    rebuildCmd: routingRebuildCmd,
+    trialCmd: routingTrialCmd,
+  });
 
   const stateNow = () => collectPortalState({
     root, workOrdersDir, runtime: runtimeInfo, repository: repositoryInfo, now: now(),
@@ -456,6 +472,10 @@ export function createPortalServer({
           const composed = composeBrief(body.brief, preferences);
           const order = createManualWorkOrder({ brief: composed, root: workOrdersDir, createdAt: now() });
           sendJson(res, 201, { ok: true, order: publicOrder(order) });
+          return;
+        }
+        if (pathname === '/api/v5/routing' || pathname.startsWith('/api/v5/routing/')) {
+          await handleRoutingApi({ routing, req, res, method, pathname });
           return;
         }
         if (pathname === '/api/v5' || pathname.startsWith('/api/v5/')) {
@@ -614,7 +634,7 @@ export function createPortalServer({
   return {
     server, host, port, root, workOrdersDir, creativeDraftsDir, creativeDrafts, csrfToken,
     runtime: runtimeInfo, repository: repositoryInfo,
-    dshSettings, deliverables: liveDeliverables, v5, v5Dir,
+    dshSettings, deliverables: liveDeliverables, v5, v5Dir, routing,
   };
 }
 

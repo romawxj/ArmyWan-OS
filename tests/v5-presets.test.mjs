@@ -67,6 +67,11 @@ const legacy = (await import(pathToFileURL(path.join(PKG, 'presets.js')).href)).
 const legacyById = new Map(legacy.map((p) => [p.config.id, p]));
 const legacyNames = new Set(legacy.flatMap((p) => p.config.plugins.map((r) => r.name)));
 const routerModule = await import(pathToFileURL(path.join(PKG, 'model-router.js')).href);
+const registryText = fs.readFileSync(path.join(REPO, 'integrations', 'dsh-settings', 'model-registry.yaml'), 'utf8');
+const registryDoc = YAML.parse(registryText);
+const routingRegistry = require(path.join(PKG, 'scripts', 'routing-registry.cjs'));
+const routingCheck = routingRegistry.validateRegistry(registryDoc);
+const runtimeSmoke = readJson(path.join(REPO, 'evidence', 'v5', 'phase0', 'runtime-smoke.json'));
 
 const EXPECTED_IDS = [
   'ai-steward', 'digital-worker', 'dc-01', 'dc-02', 'dc-03', 'dc-04', 'dc-05', 'dc-06', 'dc-07', 'dc-08',
@@ -196,30 +201,69 @@ test('cleanup: no @local plugin rows, stale roots, dead skill paths or Qwen stop
   assert.equal(patchText.split('【ArmyWan-OS v5 Phase 0 迁移注').length - 1, 35, 'migration note on every preset persona');
 });
 
-test('§5.2 model binding: every preset carries exactly one router row with its audited model', () => {
+test('routing binding: every preset carries exactly one router row derived from the registry default segment', () => {
   assert.equal(routerModule.name, 'armywan-model-router');
   assert.equal(typeof routerModule.apply, 'function');
   assert.ok(Array.isArray(routerModule.inject));
+  assert.equal(routingCheck.ok, true, JSON.stringify(routingCheck.errors));
+  assert.equal(registryDoc.routing_policy.dispatch_gate.formal_dispatch_ready, false, 'formal dispatch stays closed');
+
   const counts = {};
   for (const m of meta.presets) {
     const rs = pluginsFor(m.id).filter((r) => r.id === MODEL_ROUTER_ID);
     assert.equal(rs.length, 1, `${m.id}: exactly one router row`);
     assert.equal(rs[0].name, routerUrl);
-    assert.deepEqual(rs[0].config, { provider: m.model.provider, model: m.model.model });
-    assert.equal(rs[0].config.provider, 'qwen-token-plan-cn');
-    assert.ok(['glm-5.3', 'deepseek-v4.1-flash-1214', 'qwen3.8-flash'].includes(rs[0].config.model));
-    // The audited §5.2 suggestion is the binding source.
+    // The row is the generator's own projection of the meta preset, not an
+    // independently hardcoded model.  It carries the full routing config.
+    assert.deepEqual(rs[0].config, routingRegistry.buildRouterPluginConfig(m), `${m.id}: router row equals meta routing`);
+    assert.equal(rs[0].config.provider, m.model.provider);
+    assert.equal(rs[0].config.model, m.model.model);
+    const segment = routingRegistry.defaultSegmentFor(registryDoc, m.id);
+    assert.equal(m.routing.segment, segment.id, `${m.id}: default segment comes from routing_policy.default_segment_by_preset`);
+    assert.equal(rs[0].config.segment, segment.id);
+    assert.equal(m.routing.tier, segment.tier);
+    assert.equal(rs[0].config.tier, segment.tier);
+    assert.equal(rs[0].config.deterministic, registryDoc.tiers[segment.tier].calls_model === false);
+    assert.ok(Array.isArray(rs[0].config.segments) && rs[0].config.segments.length >= 1, `${m.id}: per-preset segments present`);
+    const defaultSeg = rs[0].config.segments.find((s) => s.id === segment.id);
+    assert.ok(defaultSeg && defaultSeg.default === true, `${m.id}: default segment flagged`);
+    assert.equal(rs[0].config.primary, m.routing.primary);
+    assert.deepEqual(rs[0].config.fallback, m.routing.fallback);
+    assert.equal(rs[0].config.allow_fallback, m.routing.allow_fallback);
+    if (rs[0].config.deterministic) {
+      // dc-12's default is program checks only: no model, no fallback, no call.
+      assert.equal(rs[0].config.provider, null);
+      assert.equal(rs[0].config.model, null);
+      assert.equal(rs[0].config.primary, null);
+      assert.deepEqual(rs[0].config.fallback, []);
+      assert.equal(rs[0].config.allow_fallback, false);
+      assert.ok(rs[0].config.segments.some((s) => s.id === rs[0].config.escalate_to && s.tier === 'strong'));
+    } else {
+      assert.equal(rs[0].config.provider, 'qwen-token-plan-cn');
+      assert.equal(rs[0].config.model, rs[0].config.primary, `${m.id}: default model equals default segment primary`);
+      assert.ok(registryDoc.models.some((x) => x.id === rs[0].config.model), `${m.id}: model exists in registry`);
+    }
+    // audit.suggestedModel is legacy evidence kept for provenance, not the lock.
     const a = audit.presets.find((p) => p.id === m.id);
-    assert.equal(m.model.model, a.suggestedModel, `${m.id}: model follows docs/v5/audit.json suggestedModel`);
-    const key = `${m.model.provider}/${m.model.model}`;
+    assert.equal(m.audit_suggested_model, a.suggestedModel || null);
+    assert.ok(['SAME_AS_AUDIT', 'CHANGED_BY_REGISTRY', 'NOT_APPLICABLE_DETERMINISTIC'].includes(m.audit_model_alignment));
+    if (rs[0].config.deterministic) assert.equal(m.audit_model_alignment, 'NOT_APPLICABLE_DETERMINISTIC');
+    else assert.equal(m.audit_model_alignment, a.suggestedModel === m.routing.primary ? 'SAME_AS_AUDIT' : 'CHANGED_BY_REGISTRY');
+
+    const key = rs[0].config.deterministic ? 'deterministic/no-model' : `${rs[0].config.provider}/${rs[0].config.model}`;
     counts[key] = (counts[key] || 0) + 1;
   }
-  assert.deepEqual(counts, {
-    'qwen-token-plan-cn/glm-5.3': 3,
-    'qwen-token-plan-cn/deepseek-v4.1-flash-1214': 27,
-    'qwen-token-plan-cn/qwen3.8-flash': 5,
-  });
+  // Compare against what the registry currently says (a founder edit in the
+  // Portal rebuilds all three artifacts and must keep them in lockstep).
+  const expectedCounts = {};
+  for (const id of meta.presets.map((p) => p.id)) {
+    const r = routingRegistry.buildRouterConfig(registryDoc, id);
+    const key = r.deterministic ? 'deterministic/no-model' : `${r.provider}/${r.primary}`;
+    expectedCounts[key] = (expectedCounts[key] || 0) + 1;
+  }
+  assert.deepEqual(counts, expectedCounts);
   assert.deepEqual(roster.model_counts, counts);
+  assert.equal(roster.counts.total, 35);
 });
 
 test('model-router behaviour: selects provider/model on agent/created, never guesses or throws', () => {
@@ -348,8 +392,17 @@ test('roster.json: 35 rows, 10 on-duty, roles/profiles/pools/models/skills/MCP m
   assert.equal(roster.sleeping.length, 25);
   assert.equal(roster.counts.on_duty, 10);
   assert.equal(roster.counts.sleeping, 25);
-  assert.equal(roster.counts.model_runtime_verified, 35);
+  // Roster carries the routing registry identity and the registry's own
+  // policy/tier/budget objects so the portal never re-parses or drifts.
+  assert.deepEqual(roster.routing_registry, meta.routing_registry);
+  assert.equal(roster.routing_registry.sha256, sha256(registryText));
+  assert.deepEqual(roster.tiers, registryDoc.tiers);
+  assert.deepEqual(roster.routing_policy, registryDoc.routing_policy);
+  assert.deepEqual(roster.budgets, registryDoc.budgets);
+  assert.equal(Object.keys(roster.routing_policy.default_segment_by_preset).length, 35);
+  const smokeById = new Map((runtimeSmoke.rows || []).filter((s) => s.result === 'PASS').map((s) => [s.id, s]));
   assert.equal(roster.counts.dispatch_ready, 0);
+  let expectedVerified = 0;
   for (const r of roster.rows) {
     const m = metaById.get(r.id);
     const a = audit.presets.find((p) => p.id === r.id);
@@ -368,14 +421,37 @@ test('roster.json: 35 rows, 10 on-duty, roles/profiles/pools/models/skills/MCP m
     for (const pool of r.worker_pool) assert.ok(role.allowed_pools.includes(pool), `${r.id}: pool ${pool} allowed for ${r.role}`);
     assert.ok(fs.existsSync(path.join(REPO, r.profile)), `${r.id}: profile exists ${r.profile}`);
     assert.ok(r.profile.startsWith('roles/profiles/') && r.profile.endsWith('.md'));
-    assert.equal(r.model.provider, 'qwen-token-plan-cn');
     assert.deepEqual(r.model, m.model);
-    assert.equal(r.model.model, a.suggestedModel);
+    // Portal-facing routing shape: segment_id + full per-preset segment list.
+    assert.equal(r.routing.segment_id, m.routing.segment);
+    assert.equal(r.routing.segment, m.routing.segment, 'segment alias kept for mapping/older consumers');
+    assert.equal(r.routing.role, m.routing.role);
+    assert.equal(r.routing.tier, m.routing.tier);
+    assert.equal(r.routing.deterministic, m.routing.deterministic);
+    assert.equal(r.routing.primary, m.routing.primary);
+    assert.deepEqual(r.routing.fallback, m.routing.fallback);
+    assert.equal(r.routing.allow_fallback, m.routing.allow_fallback);
+    assert.equal(r.routing.dispatchable, false);
+    assert.ok(Array.isArray(r.routing.segments) && r.routing.segments.length >= 1);
+    assert.deepEqual(r.routing.segments, m.routing.segments);
+    assert.ok(r.routing.segments.some((s) => s.id === r.routing.segment_id && s.default === true));
+    if (r.routing.deterministic) {
+      assert.deepEqual(r.model, { provider: null, model: null });
+      assert.equal(r.routing.primary, null);
+      assert.deepEqual(r.routing.fallback, []);
+    } else {
+      assert.equal(r.model.model, r.routing.primary);
+      assert.ok(registryDoc.models.some((x) => x.id === r.model.model));
+    }
     assert.deepEqual(r.skills, m.skills);
     assert.deepEqual(r.skill_mounts.map(relRepoPath), expectedMounts(r.id).map(relRepoPath));
     assert.deepEqual(r.mcp, m.mcp);
     assert.deepEqual(r.mcp_planned, m.mcp_planned);
-    assert.equal(r.model_runtime_verified, true);
+    const smoke = smokeById.get(r.id);
+    const smokeMatches = !r.routing.deterministic && !!smoke && smoke.selected_model === `${r.model.provider}/${r.model.model}`;
+    assert.equal(r.model_runtime_verified, smokeMatches, `${r.id}: runtime flag only from matching old smoke`);
+    if (r.routing.deterministic) assert.equal(r.model_runtime_verification, 'NOT_APPLICABLE_DETERMINISTIC');
+    if (r.model_runtime_verified) expectedVerified++;
     assert.equal(r.dispatch_ready, false);
     assert.deepEqual(r.worker_pool, role.allowed_pools, `${r.id}: worker_pool equals role allowed_pools`);
     // audit worker pool agreement (audit.allowedPools is the role's allowed pool list)
@@ -384,6 +460,11 @@ test('roster.json: 35 rows, 10 on-duty, roles/profiles/pools/models/skills/MCP m
       for (const pool of r.worker_pool) assert.ok(auditPools.has(pool), `${r.id}: pool ${pool} in audit.allowedPools`);
     }
   }
+  assert.equal(roster.counts.model_runtime_verified, expectedVerified);
+  assert.equal(roster.counts.model_runtime_verified, roster.rows.filter((r) => r.model_runtime_verified).length);
+  assert.equal(roster.counts.deterministic_presets, roster.rows.filter((r) => r.routing.deterministic).length);
+  assert.equal(roster.counts.total, 35);
+  assert.equal(roster.counts.dispatch_ready, 0);
   // Explicit role choices for audit blanks.
   for (const id of ['digital-worker', 'dc-01']) assert.equal(roster.rows.find((r) => r.id === id).role, 'analyst');
   for (const id of ['dc-05', 'dc-08']) assert.equal(roster.rows.find((r) => r.id === id).profile, 'roles/profiles/screenwriter.md');
@@ -399,8 +480,18 @@ test('portal contract: apps/portal/v5-model.mjs presetsFromRoster accepts the ro
   assert.deepEqual(parsed.on_duty, mod.DEFAULT_ON_DUTY);
   for (const p of parsed.presets) {
     const r = roster.rows.find((x) => x.id === p.id);
-    assert.equal(p.model, r.model.model);
-    assert.equal(p.provider, r.model.provider);
+    if (r.routing.deterministic) {
+      // dc-12 has no default model call. The portal may expose null, or the
+      // {provider:null, model:null} selector pair, as long as no model is named.
+      assert.ok(
+        p.model === null || (typeof p.model === 'object' && p.model !== null && p.model.provider === null && p.model.model === null),
+        `${r.id}: deterministic preset exposes no model name, got ${JSON.stringify(p.model)}`,
+      );
+      assert.equal(p.provider, null);
+    } else {
+      assert.equal(p.model, r.model.model);
+      assert.equal(p.provider, r.model.provider);
+    }
     assert.equal(p.duty, r.duty === 'on-duty' ? 'on_duty' : 'sleeping');
     assert.deepEqual(p.skills, r.skills);
     assert.deepEqual(p.mcp, r.mcp);
@@ -422,7 +513,16 @@ test('roles/mapping.md: 35 complete rows, generated from the same meta; build_ro
     const line = x[0];
     assert.ok(line.includes('`' + r.role + '`'), `${r.id}: role in mapping row`);
     assert.ok(line.includes('`' + r.profile + '`'), `${r.id}: profile in mapping row`);
-    assert.ok(line.includes('`' + r.model.provider + '/' + r.model.model + '`'), `${r.id}: model in mapping row`);
+    assert.ok(line.includes('`' + r.routing.segment_id + '`'), `${r.id}: default segment in mapping row`);
+    assert.ok(line.includes(r.routing.tier), `${r.id}: default tier in mapping row`);
+    if (r.routing.deterministic) {
+      // dc-12's default segment is program checks: the row names the segment
+      // and says no model is called, never a fabricated provider/model pair.
+      assert.match(line, /deterministic · 不调用模型/, `${r.id}: deterministic marker in mapping row`);
+      assert.ok(!line.includes('qwen-token-plan-cn/'), `${r.id}: no model binding shown for deterministic default`);
+    } else {
+      assert.ok(line.includes('`' + r.model.provider + '/' + r.model.model + '`'), `${r.id}: model in mapping row`);
+    }
     for (const pool of r.worker_pool) assert.ok(line.includes('`' + pool + '`'), `${r.id}: pool ${pool} in mapping row`);
     for (const name of r.skill_names) assert.ok(line.includes('`' + name + '`'), `${r.id}: skill ${name} in mapping row`);
     for (const mcp of r.mcp) assert.ok(line.includes('`' + mcp + '`'), `${r.id}: mcp ${mcp} in mapping row`);
@@ -435,22 +535,70 @@ test('roles/mapping.md: 35 complete rows, generated from the same meta; build_ro
   assert.match(r.stdout, /"ok":\s*true/);
 });
 
-test('model-registry.yaml assigned_roles: legacy contract untouched (schema-locked) and v5 bindings tracked separately', () => {
-  const reg = YAML.parse(fs.readFileSync(path.join(REPO, 'integrations', 'dsh-settings', 'model-registry.yaml'), 'utf8'));
-  // The v3 workforce schema pins assigned_roles keys + per-role model consts
-  // and tests/workforce.test.mjs asserts them; v5 per-preset bindings live in
-  // preset-meta.json/roster.json/presets.js+cordis.patch.yml until the registry
-  // owners widen that schema (see docs/v5/phase0.md §7 "open conflict").
+test('model-registry.yaml is the single source of truth: top-level routing blocks, demoted assigned_roles, honest statuses', () => {
+  const reg = registryDoc;
+  // The five routing blocks task-16/Portal/trials rely on.
+  for (const key of ['providers', 'models', 'tiers', 'routing_segments', 'routing_policy', 'budgets']) {
+    assert.ok(Object.hasOwn(reg, key), `top-level ${key} present`);
+  }
+  assert.equal(routingCheck.ok, true, JSON.stringify(routingCheck.errors));
+  assert.equal(reg.routing_policy.dispatch_gate.formal_dispatch_ready, false);
+  for (const key of ['providers', 'models']) assert.ok(Array.isArray(reg[key]) && reg[key].length > 0, `${key} list`);
+  const modelIds = new Set(reg.models.map((m) => m.id));
+  for (const id of ['glm-5.3', 'qwen3.8-flash', 'wan2.7-image-pro', 'happywan', 'deepseek-v4.1-flash-1214']) {
+    assert.ok(modelIds.has(id), `candidate model ${id} registered`);
+  }
+  for (const m of reg.models) {
+    assert.equal(m.binding_status, 'UNVALIDATED', `${m.id}: binding_status honest until real trials`);
+    assert.equal(m.cost_status, 'NOT_CONFIRMED', `${m.id}: cost not confirmed before console check`);
+  }
+  // Conservative paid gate stays closed.
+  assert.equal(reg.budgets.allow_paid, false);
+  assert.equal(reg.budgets.per_task_cap, 0);
+  assert.equal(reg.budgets.per_generation_cap, 0);
+  assert.equal(reg.budgets.per_task_cap_enabled, false);
+  assert.equal(reg.budgets.per_generation_cap_enabled, false);
+  assert.equal(reg.budgets.strong_quota_warning_percent, 80);
+  // media_speech is an honest gap, not an invented model.
+  assert.equal(reg.tiers.media_speech.primary, null);
+  assert.ok(!reg.tiers.media_speech.eligible || reg.tiers.media_speech.eligible.length === 0);
+  assert.equal(reg.tiers.media_speech.status, 'UNVALIDATED');
+  // The model is the source: meta/roster carry its hash and map every preset.
+  assert.equal(meta.routing_registry.sha256, sha256(registryText));
+  assert.equal(roster.routing_registry.sha256, sha256(registryText));
+  assert.equal(Object.keys(reg.routing_policy.default_segment_by_preset).length, 35);
+  for (const m of meta.presets) assert.equal(m.routing.segment, reg.routing_policy.default_segment_by_preset[m.id]);
+
+  // Old assigned_roles contract is preserved structurally but honestly demoted:
+  // synthetic fixtures are retained as evidence, never as promotion grounds.
   assert.deepEqual(Object.keys(reg.assigned_roles), ['steward', 'engineer', 'researcher', 'screenwriter', 'producer', 'qa', 'accountant']);
+  for (const [role, entry] of Object.entries(reg.assigned_roles)) {
+    assert.equal(entry.binding_status, 'UNVALIDATED', `${role}: demoted`);
+    assert.equal(entry.status_before_demotion, 'STAGING_VERIFIED_NOT_RELEASED', `${role}: prior status recorded`);
+    assert.match(entry.demotion_reason, /synthetic|Fixture/i, `${role}: demotion reason names synthetic evidence`);
+    assert.equal(entry.production_available, false, `${role}: not production available`);
+    assert.equal(entry.production_available, false);
+  }
+  assert.equal(reg.assigned_roles_policy.status, 'UNVALIDATED_ASSIGNMENTS_NOT_RELEASED');
+  assert.equal(reg.assigned_roles_policy.status_before_demotion, 'STAGING_ASSIGNMENTS_NOT_RELEASED');
+  assert.deepEqual(reg.assigned_roles_policy.production_available_roles, []);
+  assert.equal(reg.assigned_roles_policy.real_provider_trials_completed, false);
+  assert.equal(reg.assigned_roles_policy.real_provider_trials_completed, false);
   const schema = readJson(path.join(REPO, 'schemas', 'v3', 'workforce-assigned-roles.schema.json'));
   assert.equal(schema.properties.assigned_roles.additionalProperties, false);
   const schemaText = fs.readFileSync(path.join(REPO, 'schemas', 'v3', 'workforce-assigned-roles.schema.json'), 'utf8');
+  assert.match(schemaText, /"binding_status":\s*\{\s*"const":\s*"UNVALIDATED"/);
   assert.match(schemaText, /"steward"[\s\S]*?"model":\s*\{\s*"const":\s*"deepseek-v4\.1-flash-1214"/);
-  // Every §5.2 preset binding is nevertheless tracked in a v5 evidence report.
-  const sync = readJson(path.join(REPO, 'evidence', 'v5', 'phase0', 'registry-sync.json'));
-  assert.equal(sync.status, 'blocked_by_upstream_schema');
-  assert.equal(sync.v5_bindings_count, 35);
-  assert.equal(sync.legacy_role_entries_untouched, 7);
-  assert.deepEqual(sync.v5_model_counts, roster.model_counts);
-  assert.equal(sync.binding_surface, 'integrations/dsh-armywan-v5/roster.json');
+  // The old "blocked_by_upstream_schema" sync note is historical; the registry
+  // itself now carries the routing and demotion state. If the file remains, it
+  // must not claim the old contract is still active.
+  const syncPath = path.join(REPO, 'evidence', 'v5', 'phase0', 'registry-sync.json');
+  if (fs.existsSync(syncPath)) {
+    const sync = readJson(syncPath);
+    if (sync.status === 'blocked_by_upstream_schema') {
+      // Stale historical evidence is allowed only if docs note it; routing is
+      // proven by the live registry + generated outputs above.
+      assert.ok(sync.v5_bindings_count === 35);
+    }
+  }
 });

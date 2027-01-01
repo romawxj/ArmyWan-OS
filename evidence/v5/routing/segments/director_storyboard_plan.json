@@ -1,0 +1,120 @@
+{
+  "schema": "armywan.v5.routing.segment_trial.v1",
+  "kind": "segment_trial",
+  "timestamp": "2027-01-01T08:14:33.833Z",
+  "segment": "director_storyboard_plan",
+  "role_key": "director",
+  "role_label": "DC-16-01 编导 · 分镜与制作方案",
+  "task": "分镜与制作方案",
+  "preset_ids": [
+    "dc-16-01"
+  ],
+  "tier": "strong",
+  "primary_model": "glm-5.3",
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "745816c473b52bf040567c88f1ce8b2ed81525698698d414f8e84d932d1bd659",
+    "registry_version": 3,
+    "generated_at": "2026-12-30T15:34:00+08:00",
+    "routing_segments": 20
+  },
+  "status": "completed",
+  "ok": true,
+  "real": true,
+  "call_performed": true,
+  "evidence_kind": "new_real_provider_call",
+  "source": "new_real_call",
+  "model": "glm-5.3",
+  "provider": "qwen-token-plan-cn",
+  "reason": "primary_passed_quality_validator",
+  "input_digest": "sha256:ba65bf925fae98261aab89e9526bccf028e4fbc8b9b289b1f77e1fcf42eec6b3",
+  "input_chars": 211,
+  "input_excerpt": "这是 ArmyWan 的真实岗位任务段路由试跑（段：DC-16-01 编导 · 分镜与制作方案；任务：分镜与制作方案）。\n不要调用任何工具。请只输出一个严格的 JSON 对象（不要 markdown 代码块，不要额外文字），确认你能承担该任务段并复述其任务：\n{\"ack\":true,\"segment\":\"director_storyboard_plan\",\"summary\":\"<不超过 40 个字的中文任务复述>\"}。",
+  "output_excerpt": "{\"ack\":true,\"segment\":\"director_storyboard_plan\",\"summary\":\"承担编导段任务，完成分镜设计与制作方案输出\"}",
+  "output_sha256": "ba8e5e39546c58f7356d95e49c1cf1d9c77443310feec4ad55a11f702c78fe82",
+  "duration_ms": 4281,
+  "usage": {
+    "input_tokens": 113,
+    "output_tokens": 371,
+    "total_tokens": 484,
+    "reasoning_tokens": 342,
+    "image_tokens": 0,
+    "cached_tokens": 0
+  },
+  "attempts": [
+    {
+      "stage": "primary",
+      "intended_model": "glm-5.3",
+      "requested_model": "glm-5.3",
+      "ok": true,
+      "http_status": 200,
+      "failure_class": null,
+      "error_excerpt": null,
+      "duration_ms": 4281,
+      "usage": {
+        "input_tokens": 113,
+        "output_tokens": 371,
+        "total_tokens": 484,
+        "reasoning_tokens": 342,
+        "image_tokens": null,
+        "cached_tokens": 0
+      },
+      "finish_reason": "stop",
+      "response_id": "chatcmpl-f54f4a1b-ba5e-9d3d-8dde-8ab1d4e837f8",
+      "output_sha256": "ba8e5e39546c58f7356d95e49c1cf1d9c77443310feec4ad55a11f702c78fe82",
+      "output_excerpt": "{\"ack\":true,\"segment\":\"director_storyboard_plan\",\"summary\":\"承担编导段任务，完成分镜设计与制作方案输出\"}",
+      "validation": {
+        "pass": true,
+        "signal": null,
+        "signals": [],
+        "errors": [],
+        "validator": "segment_ack_v1"
+      }
+    }
+  ],
+  "validator": "segment_ack_v1",
+  "validation": {
+    "pass": true,
+    "signal": null,
+    "signals": [],
+    "errors": [],
+    "validator": "segment_ack_v1"
+  },
+  "escalation_triggered": false,
+  "escalated": false,
+  "escalation_count": 0,
+  "max_escalations": 1,
+  "fallback_triggered": false,
+  "fallback_used": false,
+  "signals": [],
+  "validated_failures": [],
+  "cost_status": "NOT_CONFIRMED",
+  "cost": {
+    "currency": "CNY",
+    "billing_mode": "subscription_quota",
+    "provider_charge_amount": null,
+    "cost_status": "NOT_CONFIRMED",
+    "estimated": null,
+    "basis": "Token Plan subscription quota consumed; provider console billing/amount UNKNOWN (NOT_CONFIRMED)"
+  },
+  "budget_gate": {
+    "model_id": "glm-5.3",
+    "provider": "qwen-token-plan-cn",
+    "tier": "strong",
+    "billing_mode": "subscription_quota",
+    "cost_status": "NOT_CONFIRMED",
+    "media_kind": null,
+    "is_text": true,
+    "allow_paid": false,
+    "per_generation_cap": 0,
+    "per_task_cap": 0,
+    "currency": "CNY",
+    "paid_gate_reason": "所有模型 cost_status=NOT_CONFIRMED；预算门按付费档关闭（allow_paid=false），创始人书面批准前不发起按次付费调用。Portal 可编辑这些字段并留审批审计。",
+    "allowed": true,
+    "decision": "allow",
+    "reasons": [],
+    "reason": "subscription_quota_small_text_trial_allowed",
+    "detail": "billing_mode=subscription_quota; small text trial allowed under explicit token-plan instruction; cost_status=NOT_CONFIRMED (amount unconfirmed)"
+  },
+  "endpoint_host": "dashscope.aliyuncs.com"
+}

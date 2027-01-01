@@ -552,7 +552,9 @@ test('v5 delivery: founder layer shows only accepted result files; ledger layer 
   assert.equal(led.status, 'completed');
   assert.equal(led.annotations.length, 1);
   assert.equal(led.annotations[0].note, '标题再短一点');
-  assert.ok(led.steps.every((s) => s.owner_preset && s.owner_model));
+  // dc-12 (合规检查) now defaults to the deterministic qa_program_review
+  // segment: it names no model, so owner_model is null for that step.
+  assert.ok(led.steps.every((s) => s.owner_preset && (s.owner_model || s.owner_preset === 'dc-12')));
   assert.equal(led.artifacts.length, 5);
   assert.ok(led.artifacts.every((a) => /^[a-f0-9]{64}$/.test(a.sha256)));
   assert.ok(led.activity.length > 5);

@@ -13,10 +13,12 @@
   <link rel="stylesheet" href="portal/deliverables.css">
   <link rel="stylesheet" href="portal/cover-subtitle.css">
   <link rel="stylesheet" href="portal/v5.css">
+  <link rel="stylesheet" href="portal/v5-routing.css">
   <script src="portal/portal.js" defer></script>
   <script src="portal/dsh.js" defer></script>
   <script src="portal/deliverables.js" defer></script>
   <script src="portal/v5.js" defer></script>
+  <script src="portal/v5-routing.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -69,7 +71,8 @@
         <a class="nav-link" href="#desk" data-route="desk"><span class="nav-num">01</span><span class="nav-copy"><strong>任务台</strong><small>一句话开单</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
         <a class="nav-link" href="#legion" data-route="legion"><span class="nav-num">02</span><span class="nav-copy"><strong>军团</strong><small>35 个预设岗位</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
         <a class="nav-link" href="#settings" data-route="settings"><span class="nav-num">03</span><span class="nav-copy"><strong>设置</strong><small>预算 · 模型 · MCP</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
-        <a class="nav-link" href="#delivery" data-route="delivery"><span class="nav-num">04</span><span class="nav-copy"><strong>交付</strong><small>创始人层 / 内部台账</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#routing" data-route="routing"><span class="nav-num">04</span><span class="nav-copy"><strong>模型与配额</strong><small>主备模型 · 预算 · 试跑</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
+        <a class="nav-link" href="#delivery" data-route="delivery"><span class="nav-num">05</span><span class="nav-copy"><strong>交付</strong><small>创始人层 / 内部台账</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
         <a class="nav-link" href="/steward"><span class="nav-num">↗</span><span class="nav-copy"><strong>管家对话</strong><small>另一个入口</small></span><span class="nav-arrow" aria-hidden="true">→</span></a>
       </nav>
       <div class="rail-head">
@@ -918,12 +921,13 @@
         </section>
       </section>
 
-      <!-- V5 Phase 2 · 统一工作单：任务台 / 工作单 / 军团 / 设置 / 交付（由 portal/v5.js 渲染） -->
+      <!-- V5 Phase 2 · 统一工作单：任务台 / 工作单 / 军团 / 设置 / 交付 / 模型与配额（由 portal/v5.js 与 portal/v5-routing.js 渲染） -->
       <section class="view v5" id="view-desk" data-view="desk" aria-label="任务台" hidden></section>
       <section class="view v5" id="view-task" data-view="task" aria-label="工作单" hidden></section>
       <section class="view v5" id="view-legion" data-view="legion" aria-label="军团" hidden></section>
       <section class="view v5" id="view-settings" data-view="settings" aria-label="设置" hidden></section>
       <section class="view v5" id="view-delivery" data-view="delivery" aria-label="交付" hidden></section>
+      <section class="view v5" id="view-routing" data-view="routing" aria-label="模型与配额" hidden></section>
 
       <footer class="footer">
         <span><strong>ArmyWan OS</strong> · staging 审计快照 · 本地入口</span>

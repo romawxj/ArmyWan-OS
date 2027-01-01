@@ -1,0 +1,43 @@
+{
+  "schema": "armywan.v5.routing.trial.v1",
+  "kind": "tier_trial",
+  "status": "not_applicable_no_model",
+  "ok": false,
+  "real": false,
+  "call_performed": false,
+  "evidence_kind": "no_model_callable",
+  "source": "registry_no_model",
+  "timestamp": "2027-01-01T08:16:40.808Z",
+  "model": null,
+  "provider": null,
+  "tier": "media_speech",
+  "segment": null,
+  "reason": "primary_null_no_model",
+  "detail": "media_speech primary is null / UNVALIDATED: the registry defines no speech model, so no provider call is possible. TTS (if any) would be a separate provider decision; none is invented here.",
+  "input_digest": null,
+  "input_excerpt": null,
+  "output_excerpt": null,
+  "duration_ms": 0,
+  "usage": null,
+  "attempts": [],
+  "validation": null,
+  "escalation_triggered": false,
+  "fallback_triggered": false,
+  "cost_status": null,
+  "cost": {
+    "currency": "CNY",
+    "billing_mode": null,
+    "provider_charge_amount": null,
+    "cost_status": "NOT_APPLICABLE",
+    "estimated": null,
+    "basis": "no model call"
+  },
+  "budget_gate": null,
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "745816c473b52bf040567c88f1ce8b2ed81525698698d414f8e84d932d1bd659",
+    "registry_version": 3,
+    "generated_at": "2026-12-30T15:34:00+08:00",
+    "routing_segments": 20
+  }
+}

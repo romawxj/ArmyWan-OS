@@ -1,8 +1,8 @@
 {
   "schema": "armywan.v5.delivery-ledger.v1",
-  "generatedAt": "2027-01-01T07:35:15.183Z",
+  "generatedAt": "2027-01-01T09:20:45.241Z",
   "generator": "tools/check-v5-delivery.mjs",
-  "head": "3ffd951",
+  "head": "0b04e5e",
   "baselineHead": "fc9fbfd",
   "ok": true,
   "ledgerStatus": {
@@ -153,7 +153,10 @@
       "modelBindings": {
         "expected": 35,
         "matched": 35,
-        "mismatches": []
+        "mismatches": [],
+        "deterministic": 1,
+        "registryLinked": true,
+        "defaultMapOk": true
       },
       "onDuty": {
         "expected": [
@@ -655,6 +658,7 @@
         "apps/portal/v5-errors.mjs",
         "apps/portal/v5-legion.mjs",
         "apps/portal/v5-model.mjs",
+        "apps/portal/v5-routing.mjs",
         "apps/portal/v5-store.mjs"
       ],
       "stewardV5Modules": [
@@ -1633,7 +1637,7 @@
   "warnings": [
     {
       "code": "AUDIT_BASELINE_HEAD_DIFFERS",
-      "message": "audit baseline fc9fbfd vs current HEAD 3ffd951; audit counted the baseline, re-check deltas if the tree changed after it",
+      "message": "audit baseline fc9fbfd vs current HEAD 0b04e5e; audit counted the baseline, re-check deltas if the tree changed after it",
       "path": "docs/v5/audit.json"
     }
   ],
@@ -1709,7 +1713,7 @@
       "id": "secret-scan",
       "claim": "tracked v5 文件无 API key/secret 字面量",
       "status": "clean",
-      "evidence": "scan 414 files; findings=0"
+      "evidence": "scan 470 files; findings=0"
     },
     {
       "id": "conclusion",
@@ -1719,8 +1723,8 @@
     }
   ],
   "secretScan": {
-    "filesScanned": 414,
-    "binarySkipped": 66,
+    "filesScanned": 470,
+    "binarySkipped": 69,
     "tooLargeSkipped": 0,
     "findings": [],
     "source": "git tracked + untracked-not-ignored",
@@ -1928,6 +1932,7 @@
       "evidence/v5/audit/stale-refs.json",
       "evidence/v5/audit/tables.md",
       "evidence/v5/audit/upstream-table.md",
+      "evidence/v5/clean-clone/summary.json",
       "evidence/v5/ledger/README.md",
       "evidence/v5/ledger/check-run.json",
       "evidence/v5/phase0/build-checks.log",
@@ -2138,7 +2143,62 @@
       "tools/v5-openfilm-handshake.mjs",
       "tools/v5-research-drill.mjs",
       "tools/v5-shot-library-drill.mjs",
-      "evidence/v5/clean-clone/summary.json"
+      "apps/portal/v5-routing.mjs",
+      "docs/v5/model-routing-plan.md",
+      "docs/v5/model-routing-report.md",
+      "docs/v5/routing-billing.md",
+      "docs/v5/routing-portal.md",
+      "docs/v5/routing-provider-onboarding.md",
+      "docs/v5/routing-registry.md",
+      "docs/v5/routing-trials.md",
+      "evidence/v5/routing/billing/examples/happywan-plugin.draft.example.yaml",
+      "evidence/v5/routing/billing/examples/speech-overflow-channel.reserved.example.yaml",
+      "evidence/v5/routing/billing/sources.md",
+      "evidence/v5/routing/billing/summary.json",
+      "evidence/v5/routing/coverage.json",
+      "evidence/v5/routing/escalation/attempt1--both-truncated-at-low-max-tokens.json",
+      "evidence/v5/routing/escalation/attempt2--glm-truncated-at-4096-max-tokens.json",
+      "evidence/v5/routing/escalation/real-escalation.json",
+      "evidence/v5/routing/fallback/real-fallback.json",
+      "evidence/v5/routing/portal/capture-routing.mjs",
+      "evidence/v5/routing/portal/screens.json",
+      "evidence/v5/routing/preset-default-coverage.json",
+      "evidence/v5/routing/segments/accountant_analysis.json",
+      "evidence/v5/routing/segments/accountant_ledger.json",
+      "evidence/v5/routing/segments/batch_qa_rejudge.json",
+      "evidence/v5/routing/segments/batch_qa_report.json",
+      "evidence/v5/routing/segments/copywriter_draft.json",
+      "evidence/v5/routing/segments/copywriter_revise.json",
+      "evidence/v5/routing/segments/director_storyboard_plan.json",
+      "evidence/v5/routing/segments/engineer_code_change.json",
+      "evidence/v5/routing/segments/engineer_code_qa.json",
+      "evidence/v5/routing/segments/index.json",
+      "evidence/v5/routing/segments/producer_coordination.json",
+      "evidence/v5/routing/segments/producer_image.json",
+      "evidence/v5/routing/segments/producer_speech.json",
+      "evidence/v5/routing/segments/producer_video.json",
+      "evidence/v5/routing/segments/qa_program_review.json",
+      "evidence/v5/routing/segments/qa_semantic_review.json",
+      "evidence/v5/routing/segments/researcher_extract.json",
+      "evidence/v5/routing/segments/researcher_synthesis.json",
+      "evidence/v5/routing/segments/steward_planning.json",
+      "evidence/v5/routing/segments/steward_triage.json",
+      "evidence/v5/routing/segments/vision_review.json",
+      "evidence/v5/routing/trials/blocked--happywan--tier-media_video--20270101T081628276Z-5da6.json",
+      "evidence/v5/routing/trials/blocked--wan2.7-image-pro--tier-media_image--20270101T081014212Z-6270.json",
+      "evidence/v5/routing/trials/index.json",
+      "evidence/v5/routing/trials/no_model--media_speech--tier-media_speech.json",
+      "evidence/v5/routing/trials/trial--deepseek-v4.1-flash-1214--tier-cheap--20270101T080931622Z-7d7f.json",
+      "evidence/v5/routing/trials/trial--deepseek-v4.1-flash-1214--tier-cheap--20270101T081005733Z-b29f.json",
+      "evidence/v5/routing/trials/trial--glm-5.3--tier-strong--20270101T081007675Z-978e.json",
+      "evidence/v5/routing/trials/trial--qwen3.8-flash--tier-vision--20270101T081011549Z-06f7.json",
+      "integrations/dsh-armywan-v5/scripts/rebuild_from_registry.cjs",
+      "integrations/dsh-armywan-v5/scripts/routing-registry.cjs",
+      "tests/v5-portal-routing-fixture.mjs",
+      "tests/v5-portal-routing.test.mjs",
+      "tests/v5-routing-provider.test.mjs",
+      "tests/v5-routing-registry.test.mjs",
+      "tests/v5-routing-trials.test.mjs"
     ]
   },
   "finalRequirements": {
@@ -2170,25 +2230,25 @@
   "ledgerConsistency": {
     "present": true,
     "path": "docs/v5/delivery-ledger.json",
-    "previousGeneratedAt": "2027-01-01T07:16:13.435Z",
-    "previousHead": "fc9fbfd",
+    "previousGeneratedAt": "2027-01-01T07:35:15.183Z",
+    "previousHead": "3ffd951",
     "consistent": true,
     "staleUpgrades": []
   },
   "hashes": {
-    "docs/v5/requirements-v5.md": "27a551c5626337706db359dc736bc2eef936b12e9bebb96718df964e82e31829",
+    "docs/v5/requirements-v5.md": "ed63c71c2bc497beda893170ababac813abeadb0fb5d9b9feefc1f33f04ccc47",
     "docs/v5/audit.json": "eaa242df00c1ed9a359196667f81f65849dd1eb735dfb57a977eb4b2e4deb8fd",
     "docs/v5/audit-report.md": "1e5780622572220886f4cbdacd8f3035ea111726598d9b0e487ed65a71a01458",
-    "docs/v5/phase0.md": "e997ac70553e32f8268a429f24b3b43c4a4b066ba0b7b16198a1344e02572b14",
+    "docs/v5/phase0.md": "c17eec0f6d77dad4a1468496093bb84da1af06b55a968ec0a1c7fc8b5094c96c",
     "docs/v5/phase1.md": "fa3a76bce1e44d0c472117917072b5d6771861133a9126bfe1d15cbc06a20219",
     "docs/v5/phase2.md": "573c905f63596e07e0758460f005238604df37b65373f7700fb678c60d5127a3",
     "docs/v5/T1.md": "e75d368a614dd2667dfa4d71864127d9f4eca39534dc9251dd76c9aaf826e391",
     "docs/v5/T2.md": "b956e9e2a64c32a0121580e2a014bf3779f5b58796dc94b1db4dfba8fa6395eb",
     "docs/v5/T3.md": "e456bab03652c4e19694d4a3fff186235d2f49d87e31fb829639bdb1e5eb6819",
-    "integrations/dsh-armywan-v5/presets.js": "bd9e960a11fba01171b3ce7dfd7d6e23c13c94abcdb5fc38f0c9ba2acddbf01b",
-    "integrations/dsh-armywan-v5/cordis.patch.yml": "5c422f50f990e195fa5778fd807ef5a1936798e9d55b2981809010fb31174a1a",
-    "integrations/dsh-armywan-v5/roster.json": "1f46993a33f5d68084a71c706f11912c9b2a5fe94c645a24b948c8dcadc82c36",
-    "roles/mapping.md": "309a40516f60718d9cff1168da4610715785702acc7d1ec45f5c0205d308a683",
+    "integrations/dsh-armywan-v5/presets.js": "61885a95782c34c051ac2788baa3f70fd11319bb78953eb730fc507b9131844d",
+    "integrations/dsh-armywan-v5/cordis.patch.yml": "7b6aa9614a76385be239ca755a6bcafed152b23aa537a20e8d324962ef4fe7a2",
+    "integrations/dsh-armywan-v5/roster.json": "163a6c4e21bc1521315ed0b3a5f8d01e5c6c0b4a8c1cde0cda5c2d07503f2210",
+    "roles/mapping.md": "c4f49c3fffcda122fab2ac7e0c4873c704b11c7c2e05381745e927017574c487",
     "evidence/v5/phase1/capabilities-status.json": "da925da993ed8e23b4837776af4e711adb2632402948e8e6a783b99755ca4f74",
     "evidence/v5/T1/order.json": "cca3c1349036c26798fdcbcfe053a4e5c16a7cc599fdd45418553e226e819ba8",
     "evidence/v5/T2/order.json": "5c30a145014708783e48a20c2934f9dce6ae4ada887dfdbc3ead647a0557256c",
@@ -2196,7 +2256,7 @@
     "evidence/v5/T3/founder-acceptance.json": "a258f22b3a94a3b852444da41f4081cf03ac4cde07e58a4ffb77e1f49819f0ac",
     "evidence/v5/T1/founder-acceptance.json": "3393bf7dd08f0a21bd5388125ae55218703b16d94c0e85657e2c56371d1a72d8",
     "evidence/v5/T2/founder-acceptance.json": "352da9fad8526e12324d21a8b8819c8206e2994393896be410ffe92414d47989",
-    "tools/check-v5-delivery.mjs": "0921ce9179c4fe2674838291b62530a1b24ec202ea10ab7b57729dfc046371cf",
+    "tools/check-v5-delivery.mjs": "fda47dacab6798f68f97649ad87806152f7a8f1096a6902d8ef42c40783eda71",
     "tools/check-final-requirements.mjs": "0c6980802e34924248f41334f1bbf80dd18e20c5530c6583f801a3f935f4c03f",
     "tests/v5-delivery-ledger.test.mjs": "caa6d07fa32bfbb412f65b60494e18283c30c23e8c7185bc54aab126163739eb"
   },

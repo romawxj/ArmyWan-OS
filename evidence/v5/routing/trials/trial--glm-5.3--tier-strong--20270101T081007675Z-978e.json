@@ -1,0 +1,101 @@
+{
+  "schema": "armywan.v5.routing.trial.v1",
+  "kind": "tier_trial",
+  "status": "completed",
+  "ok": true,
+  "real": true,
+  "call_performed": true,
+  "evidence_kind": "new_real_provider_call",
+  "source": "new_real_call",
+  "timestamp": "2027-01-01T08:10:07.675Z",
+  "model": "glm-5.3",
+  "provider": "qwen-token-plan-cn",
+  "tier": "strong",
+  "segment": null,
+  "reason": "tier_trial",
+  "input_digest": "sha256:ad048bc7e7fb7987053a6bbcf5a28b14809370c255ed730931160b5a5d0c73ef",
+  "input_chars": 154,
+  "input_excerpt": "这是 ArmyWan 的真实模型路由试跑。不要调用任何工具，只输出一个严格的 JSON 对象（不要 markdown 代码块，不要额外文字）：{\"ok\":true,\"sum\":5,\"lang\":\"zh\",\"echo\":\"<一个 1 到 20 个字的中文短句>\"}。其中 sum 必须等于 2 加 3 的结果。",
+  "output_excerpt": "{\"ok\":true,\"sum\":5,\"lang\":\"zh\",\"echo\":\"路由测试成功\"}",
+  "output_sha256": "013887564a61eeb0c8d41284c727a5f0edb999cdad45308e03806715c00b011f",
+  "duration_ms": 3486,
+  "http_status": 200,
+  "response_id": "chatcmpl-021e2f07-7d6e-90cf-9d43-0eb33c80c497",
+  "model_returned": "glm-5.3",
+  "finish_reason": "stop",
+  "usage": {
+    "input_tokens": 90,
+    "output_tokens": 226,
+    "total_tokens": 316,
+    "reasoning_tokens": 206,
+    "image_tokens": null,
+    "cached_tokens": 0
+  },
+  "raw_usage": {
+    "prompt_tokens": 90,
+    "total_tokens": 316,
+    "completion_tokens": 226,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 206
+    }
+  },
+  "validation": {
+    "validator": "structured_probe_v1",
+    "pass": true,
+    "signal": null,
+    "signals": [],
+    "errors": []
+  },
+  "validator": "structured_probe_v1",
+  "escalation_triggered": false,
+  "cost_status": "NOT_CONFIRMED",
+  "cost": {
+    "currency": "CNY",
+    "billing_mode": "subscription_quota",
+    "provider_charge_amount": null,
+    "cost_status": "NOT_CONFIRMED",
+    "estimated": null,
+    "basis": "Token Plan subscription quota consumed; provider console billing/amount UNKNOWN (NOT_CONFIRMED)"
+  },
+  "budget_gate": {
+    "model_id": "glm-5.3",
+    "provider": "qwen-token-plan-cn",
+    "tier": "strong",
+    "billing_mode": "subscription_quota",
+    "cost_status": "NOT_CONFIRMED",
+    "media_kind": null,
+    "is_text": true,
+    "allow_paid": false,
+    "per_generation_cap": 0,
+    "per_task_cap": 0,
+    "currency": "CNY",
+    "paid_gate_reason": "所有模型 cost_status=NOT_CONFIRMED；预算门按付费档关闭（allow_paid=false），创始人书面批准前不发起按次付费调用。Portal 可编辑这些字段并留审批审计。",
+    "allowed": true,
+    "decision": "allow",
+    "reasons": [],
+    "reason": "subscription_quota_small_text_trial_allowed",
+    "detail": "billing_mode=subscription_quota; small text trial allowed under explicit token-plan instruction; cost_status=NOT_CONFIRMED (amount unconfirmed)"
+  },
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "745816c473b52bf040567c88f1ce8b2ed81525698698d414f8e84d932d1bd659",
+    "registry_version": 3,
+    "generated_at": "2026-12-30T15:34:00+08:00",
+    "routing_segments": 20
+  },
+  "credential": {
+    "env": "QWEN_TOKEN_PLAN_CN_API_KEY",
+    "source": "dsh-credential-store:QWEN_TOKEN_PLAN_CN_API_KEY"
+  },
+  "endpoint_host": "dashscope.aliyuncs.com",
+  "request": {
+    "max_tokens": 1024,
+    "temperature": 0,
+    "enable_thinking": true,
+    "message_chars": 154,
+    "image_supplied": false
+  }
+}

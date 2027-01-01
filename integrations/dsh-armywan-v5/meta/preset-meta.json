@@ -4,41 +4,170 @@
   "sources": [
     "docs/v5/audit.json",
     "roles/roles.yaml",
-    "docs/v5/requirements-v5.md"
+    "docs/v5/requirements-v5.md",
+    "integrations/dsh-settings/model-registry.yaml",
+    "docs/v5/model-routing-plan.md"
   ],
   "provider": "qwen-token-plan-cn",
+  "routing_registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "a169f7d8105852d7142f74fd1699de341463545edbc4394503b7a0bf81cd2694",
+    "registry_version": 3,
+    "schema": "armywan.model-registry.v1"
+  },
+  "tiers": {
+    "cheap": {
+      "label": "cheap 快档",
+      "purpose": "摘录、分流、分类、格式化、初稿、批量打标",
+      "primary": "deepseek-v4.1-flash-1214",
+      "fallback": [],
+      "eligible": [
+        "deepseek-v4.1-flash-1214"
+      ],
+      "requires": [
+        "text",
+        "structured_output"
+      ],
+      "gated": true,
+      "status": "UNVALIDATED",
+      "note": "长上下文优先（deepseek 1M）；计费未确认，保守按付费档受预算门限制。；全部模型 UNVALIDATED，暂不可正式派发。"
+    },
+    "strong": {
+      "label": "strong 强档",
+      "purpose": "拆单、判稿、定分镜、复杂推理、代码、终审",
+      "primary": "glm-5.3",
+      "fallback": [
+        "deepseek-v4.1-flash-1214"
+      ],
+      "eligible": [
+        "glm-5.3",
+        "deepseek-v4.1-flash-1214"
+      ],
+      "requires": [
+        "text",
+        "tool_call",
+        "structured_output"
+      ],
+      "gated": true,
+      "status": "UNVALIDATED",
+      "note": "fallback 为同层降级备用（plan §3 示例）；段可用 no_fallback 覆盖并写明理由。"
+    },
+    "vision": {
+      "label": "vision 看图档",
+      "purpose": "看校样、看图判读、图文一致性检查",
+      "primary": "qwen3.8-flash",
+      "fallback": [],
+      "eligible": [
+        "qwen3.8-flash"
+      ],
+      "requires": [
+        "image_input"
+      ],
+      "gated": true,
+      "status": "UNVALIDATED",
+      "note": "当前池中唯一支持图片输入的候选；无图输入时不派单。"
+    },
+    "media_image": {
+      "label": "media_image 生图档",
+      "purpose": "封面、产品图、配图生成",
+      "primary": "wan2.7-image-pro",
+      "fallback": [],
+      "eligible": [
+        "wan2.7-image-pro"
+      ],
+      "requires": [
+        "image_generation"
+      ],
+      "gated": true,
+      "status": "UNVALIDATED",
+      "billing_mode": "per_generation",
+      "note": "按次付费，过预算门；永远不做规划、判稿、验收。"
+    },
+    "media_video": {
+      "label": "media_video 生视频档",
+      "purpose": "分镜视频生成",
+      "primary": "happywan",
+      "fallback": [],
+      "eligible": [
+        "happywan"
+      ],
+      "requires": [
+        "video_generation"
+      ],
+      "gated": true,
+      "status": "UNVALIDATED",
+      "billing_mode": "per_generation",
+      "note": "按次付费，480P 档位以创始人书面批准为准；永远不做规划、判稿、验收。"
+    },
+    "media_speech": {
+      "label": "media_speech 语音档",
+      "purpose": "口播配音",
+      "primary": null,
+      "fallback": [],
+      "eligible": [],
+      "requires": [
+        "speech_generation"
+      ],
+      "gated": true,
+      "status": "UNVALIDATED",
+      "billing_mode": null,
+      "note": "语音档未定：无候选模型（null / UNVALIDATED），不得冒称已接入。"
+    },
+    "deterministic": {
+      "label": "deterministic 程序检查",
+      "purpose": "schema / 哈希 / 预算 / 程序复核，不调模型",
+      "primary": null,
+      "fallback": [],
+      "eligible": [],
+      "requires": [],
+      "gated": false,
+      "calls_model": false,
+      "status": "DETERMINISTIC_ONLY",
+      "note": "伪层级：只表示确定性程序复核，不选模型、不消耗配额。"
+    }
+  },
   "model_policy": {
-    "provider": "qwen-token-plan-cn",
-    "source": "docs/v5/requirements-v5.md#5.2 + docs/v5/audit.json presets[].suggestedModel",
-    "rules": [
-      {
-        "rule": "glm-5.3",
-        "ids": [
-          "ai-steward",
-          "dc-12",
-          "dc-16-01"
-        ],
-        "why": "管家/验收/编导：拆单判稿定分镜，错了整单返工"
-      },
-      {
-        "rule": "qwen3.8-flash",
-        "ids": [
-          "dc-13",
-          "dc-14",
-          "dc-15",
-          "dc-17",
-          "dc-16-02"
-        ],
-        "why": "看图岗；qwen3.8-flash 是 live profile 中唯一支持图片输入的模型"
-      },
-      {
-        "rule": "deepseek-v4.1-flash-1214",
-        "ids": [
-          "*"
-        ],
-        "why": "其余批量文本/校验岗（含 DC-16-04、DC-06-04）走快档"
-      }
-    ]
+    "source": "integrations/dsh-settings/model-registry.yaml",
+    "registry_sha256": "a169f7d8105852d7142f74fd1699de341463545edbc4394503b7a0bf81cd2694",
+    "registry_version": 3,
+    "plan": "docs/v5/model-routing-plan.md",
+    "default_segment_by_preset": {
+      "ai-steward": "steward_planning",
+      "digital-worker": "researcher_extract",
+      "dc-01": "researcher_extract",
+      "dc-02": "researcher_extract",
+      "dc-03": "accountant_ledger",
+      "dc-04": "researcher_extract",
+      "dc-05": "copywriter_draft",
+      "dc-06": "researcher_extract",
+      "dc-07": "researcher_extract",
+      "dc-08": "copywriter_draft",
+      "dc-09": "engineer_code_qa",
+      "dc-10": "engineer_code_qa",
+      "dc-12": "qa_program_review",
+      "dc-13": "vision_review",
+      "dc-14": "vision_review",
+      "dc-15": "vision_review",
+      "dc-16": "producer_coordination",
+      "dc-17": "vision_review",
+      "dc-01-01": "batch_qa_report",
+      "dc-02-01": "researcher_extract",
+      "dc-02-02": "researcher_extract",
+      "dc-04-01": "researcher_extract",
+      "dc-04-02": "producer_coordination",
+      "dc-06-01": "researcher_extract",
+      "dc-06-02": "copywriter_draft",
+      "dc-06-03": "researcher_extract",
+      "dc-06-04": "batch_qa_report",
+      "dc-10-01": "engineer_code_qa",
+      "dc-10-02": "engineer_code_qa",
+      "dc-10-03": "engineer_code_qa",
+      "dc-11": "producer_coordination",
+      "dc-16-01": "director_storyboard_plan",
+      "dc-16-02": "vision_review",
+      "dc-16-03": "producer_coordination",
+      "dc-16-04": "batch_qa_report"
+    }
   },
   "on_duty": [
     "ai-steward",
@@ -89,6 +218,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "glm-5.3"
       },
+      "deterministic": false,
+      "audit_suggested_model": "glm-5.3",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "on-duty",
       "group": "管家",
       "board": "dispatcher",
@@ -100,7 +232,56 @@
       ],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "steward",
+        "provider": "qwen-token-plan-cn",
+        "model": "glm-5.3",
+        "deterministic": false,
+        "segment": "steward_planning",
+        "tier": "strong",
+        "primary": "glm-5.3",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "steward_triage",
+            "tier": "cheap",
+            "default": false,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "intent_ambiguous",
+              "spending_involved",
+              "schema_invalid",
+              "low_confidence"
+            ],
+            "escalate_to": "steward_planning",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "steward_planning",
+            "tier": "strong",
+            "default": true,
+            "primary": "glm-5.3",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#steward_planning (tier strong; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -120,6 +301,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "通用",
       "board": "generalist",
@@ -127,7 +311,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": true,
       "profile_filled_from_audit_blank": true
     },
@@ -147,6 +385,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "人力与行政",
       "board": "people",
@@ -154,7 +395,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": true,
       "profile_filled_from_audit_blank": true
     },
@@ -174,6 +469,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "on-duty",
       "group": "产品",
       "board": "product",
@@ -181,7 +479,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -201,6 +553,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "财务",
       "board": "finance",
@@ -208,7 +563,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "accountant",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "accountant_ledger",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "variance_analysis_required",
+          "schema_invalid",
+          "low_confidence"
+        ],
+        "escalate_to": "accountant_analysis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "accountant_ledger",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "variance_analysis_required",
+              "schema_invalid",
+              "low_confidence"
+            ],
+            "escalate_to": "accountant_analysis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "accountant_analysis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#accountant_ledger (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -227,6 +636,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "on-duty",
       "group": "市场品牌",
       "board": "marketing",
@@ -234,7 +646,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -253,6 +719,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "销售",
       "board": "sales",
@@ -260,7 +729,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "copywriter",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "copywriter_draft",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "qa_failed",
+          "founder_rework",
+          "schema_invalid"
+        ],
+        "escalate_to": "copywriter_revise",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "copywriter_draft",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "qa_failed",
+              "founder_rework",
+              "schema_invalid"
+            ],
+            "escalate_to": "copywriter_revise",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "copywriter_revise",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#copywriter_draft (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": true
     },
@@ -280,6 +803,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "电商",
       "board": "ecommerce",
@@ -287,7 +813,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -307,6 +887,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "供应链",
       "board": "supply",
@@ -314,7 +897,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -333,6 +970,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "售后",
       "board": "service",
@@ -340,7 +980,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "copywriter",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "copywriter_draft",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "qa_failed",
+          "founder_rework",
+          "schema_invalid"
+        ],
+        "escalate_to": "copywriter_revise",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "copywriter_draft",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "qa_failed",
+              "founder_rework",
+              "schema_invalid"
+            ],
+            "escalate_to": "copywriter_revise",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "copywriter_revise",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#copywriter_draft (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": true
     },
@@ -360,6 +1054,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "硬件研发",
       "board": "hardware",
@@ -367,7 +1064,59 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "engineer",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "engineer_code_qa",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "code_change_required",
+          "schema_invalid"
+        ],
+        "escalate_to": "engineer_code_change",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "engineer_code_qa",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "code_change_required",
+              "schema_invalid"
+            ],
+            "escalate_to": "engineer_code_change",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "engineer_code_change",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#engineer_code_qa (tier cheap; default segment)",
       "role_filled_from_audit_blank": true,
       "profile_filled_from_audit_blank": false
     },
@@ -387,6 +1136,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "研发",
       "board": "engineering",
@@ -396,7 +1148,59 @@
       "mcp_planned": [
         "codebase-memory"
       ],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "engineer",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "engineer_code_qa",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "code_change_required",
+          "schema_invalid"
+        ],
+        "escalate_to": "engineer_code_change",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "engineer_code_qa",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "code_change_required",
+              "schema_invalid"
+            ],
+            "escalate_to": "engineer_code_change",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "engineer_code_change",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#engineer_code_qa (tier cheap; default segment)",
       "role_filled_from_audit_blank": true,
       "profile_filled_from_audit_blank": false
     },
@@ -413,9 +1217,12 @@
         "report-worker"
       ],
       "model": {
-        "provider": "qwen-token-plan-cn",
-        "model": "glm-5.3"
+        "provider": null,
+        "model": null
       },
+      "deterministic": true,
+      "audit_suggested_model": "glm-5.3",
+      "audit_model_alignment": "NOT_APPLICABLE_DETERMINISTIC",
       "duty": "on-duty",
       "group": "交付验收",
       "board": "acceptance",
@@ -423,7 +1230,59 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "qa",
+        "provider": null,
+        "model": null,
+        "deterministic": true,
+        "segment": "qa_program_review",
+        "tier": "deterministic",
+        "primary": null,
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "semantic_dispute",
+          "qa_overturn"
+        ],
+        "escalate_to": "qa_semantic_review",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "qa_program_review",
+            "tier": "deterministic",
+            "default": true,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "semantic_dispute",
+              "qa_overturn"
+            ],
+            "escalate_to": "qa_semantic_review",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": false
+          },
+          {
+            "id": "qa_semantic_review",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#qa_program_review (tier deterministic deterministic; default segment; no model call)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -444,6 +1303,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "qwen3.8-flash"
       },
+      "deterministic": false,
+      "audit_suggested_model": "qwen3.8-flash",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "设计",
       "board": "design",
@@ -451,7 +1313,77 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "vision",
+        "provider": "qwen-token-plan-cn",
+        "model": "qwen3.8-flash",
+        "deterministic": false,
+        "segment": "vision_review",
+        "tier": "vision",
+        "primary": "qwen3.8-flash",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "vision_review",
+            "tier": "vision",
+            "default": true,
+            "primary": "qwen3.8-flash",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_image",
+            "tier": "media_image",
+            "default": false,
+            "primary": "wan2.7-image-pro",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_video",
+            "tier": "media_video",
+            "default": false,
+            "primary": "happywan",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_speech",
+            "tier": "media_speech",
+            "default": false,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#vision_review (tier vision; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -472,6 +1404,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "qwen3.8-flash"
       },
+      "deterministic": false,
+      "audit_suggested_model": "qwen3.8-flash",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "图像生成",
       "board": "image",
@@ -483,7 +1418,77 @@
       ],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "vision",
+        "provider": "qwen-token-plan-cn",
+        "model": "qwen3.8-flash",
+        "deterministic": false,
+        "segment": "vision_review",
+        "tier": "vision",
+        "primary": "qwen3.8-flash",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "vision_review",
+            "tier": "vision",
+            "default": true,
+            "primary": "qwen3.8-flash",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_image",
+            "tier": "media_image",
+            "default": false,
+            "primary": "wan2.7-image-pro",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_video",
+            "tier": "media_video",
+            "default": false,
+            "primary": "happywan",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_speech",
+            "tier": "media_speech",
+            "default": false,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#vision_review (tier vision; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -504,6 +1509,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "qwen3.8-flash"
       },
+      "deterministic": false,
+      "audit_suggested_model": "qwen3.8-flash",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "版式设计",
       "board": "layout",
@@ -517,7 +1525,77 @@
       ],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "vision",
+        "provider": "qwen-token-plan-cn",
+        "model": "qwen3.8-flash",
+        "deterministic": false,
+        "segment": "vision_review",
+        "tier": "vision",
+        "primary": "qwen3.8-flash",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "vision_review",
+            "tier": "vision",
+            "default": true,
+            "primary": "qwen3.8-flash",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_image",
+            "tier": "media_image",
+            "default": false,
+            "primary": "wan2.7-image-pro",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_video",
+            "tier": "media_video",
+            "default": false,
+            "primary": "happywan",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_speech",
+            "tier": "media_speech",
+            "default": false,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#vision_review (tier vision; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -538,6 +1616,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "on-duty",
       "group": "视频制作",
       "board": "video",
@@ -547,7 +1628,77 @@
         "jianying"
       ],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "producer",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "producer_coordination",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "producer_coordination",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_image",
+            "tier": "media_image",
+            "default": false,
+            "primary": "wan2.7-image-pro",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_video",
+            "tier": "media_video",
+            "default": false,
+            "primary": "happywan",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_speech",
+            "tier": "media_speech",
+            "default": false,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#producer_coordination (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -568,6 +1719,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "qwen3.8-flash"
       },
+      "deterministic": false,
+      "audit_suggested_model": "qwen3.8-flash",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "款式设计",
       "board": "style",
@@ -575,7 +1729,77 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "vision",
+        "provider": "qwen-token-plan-cn",
+        "model": "qwen3.8-flash",
+        "deterministic": false,
+        "segment": "vision_review",
+        "tier": "vision",
+        "primary": "qwen3.8-flash",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "vision_review",
+            "tier": "vision",
+            "default": true,
+            "primary": "qwen3.8-flash",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_image",
+            "tier": "media_image",
+            "default": false,
+            "primary": "wan2.7-image-pro",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_video",
+            "tier": "media_video",
+            "default": false,
+            "primary": "happywan",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_speech",
+            "tier": "media_speech",
+            "default": false,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#vision_review (tier vision; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -595,6 +1819,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "on-duty",
       "group": "体验评审",
       "board": "review",
@@ -602,7 +1829,77 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "batch_qa",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "batch_qa_report",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "qa_overturn",
+          "schema_invalid",
+          "low_confidence"
+        ],
+        "escalate_to": "batch_qa_rejudge",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "qa_program_review",
+            "tier": "deterministic",
+            "default": false,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "semantic_dispute",
+              "qa_overturn"
+            ],
+            "escalate_to": "qa_semantic_review",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": false
+          },
+          {
+            "id": "batch_qa_report",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "qa_overturn",
+              "schema_invalid",
+              "low_confidence"
+            ],
+            "escalate_to": "batch_qa_rejudge",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "batch_qa_rejudge",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#batch_qa_report (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -622,6 +1919,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "产品",
       "board": "product",
@@ -629,7 +1929,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -649,6 +2003,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "产品",
       "board": "product",
@@ -656,7 +2013,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -675,6 +2086,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "市场品牌",
       "board": "research",
@@ -684,7 +2098,61 @@
       "mcp_planned": [
         "agent-reach"
       ],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -705,6 +2173,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "市场品牌",
       "board": "page-design",
@@ -716,7 +2187,77 @@
       ],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "producer",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "producer_coordination",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "producer_coordination",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_image",
+            "tier": "media_image",
+            "default": false,
+            "primary": "wan2.7-image-pro",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_video",
+            "tier": "media_video",
+            "default": false,
+            "primary": "happywan",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_speech",
+            "tier": "media_speech",
+            "default": false,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#producer_coordination (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -736,6 +2277,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "电商",
       "board": "ecommerce",
@@ -743,7 +2287,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -762,6 +2360,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "电商",
       "board": "content-ops",
@@ -773,7 +2374,61 @@
       ],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "copywriter",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "copywriter_draft",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "qa_failed",
+          "founder_rework",
+          "schema_invalid"
+        ],
+        "escalate_to": "copywriter_revise",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "copywriter_draft",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "qa_failed",
+              "founder_rework",
+              "schema_invalid"
+            ],
+            "escalate_to": "copywriter_revise",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "copywriter_revise",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#copywriter_draft (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -793,6 +2448,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "电商",
       "board": "campaign",
@@ -800,7 +2458,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "researcher",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "citation_missing",
+          "low_confidence",
+          "schema_invalid"
+        ],
+        "escalate_to": "researcher_synthesis",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "researcher_extract",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "citation_missing",
+              "low_confidence",
+              "schema_invalid"
+            ],
+            "escalate_to": "researcher_synthesis",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "researcher_synthesis",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#researcher_extract (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -820,6 +2532,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "电商",
       "board": "qa",
@@ -827,7 +2542,61 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "batch_qa",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "batch_qa_report",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "qa_overturn",
+          "schema_invalid",
+          "low_confidence"
+        ],
+        "escalate_to": "batch_qa_rejudge",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "batch_qa_report",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "qa_overturn",
+              "schema_invalid",
+              "low_confidence"
+            ],
+            "escalate_to": "batch_qa_rejudge",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "batch_qa_rejudge",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#batch_qa_report (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -847,6 +2616,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "研发",
       "board": "security",
@@ -856,7 +2628,59 @@
       "mcp_planned": [
         "codebase-memory"
       ],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "engineer",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "engineer_code_qa",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "code_change_required",
+          "schema_invalid"
+        ],
+        "escalate_to": "engineer_code_change",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "engineer_code_qa",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "code_change_required",
+              "schema_invalid"
+            ],
+            "escalate_to": "engineer_code_change",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "engineer_code_change",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#engineer_code_qa (tier cheap; default segment)",
       "role_filled_from_audit_blank": true,
       "profile_filled_from_audit_blank": false
     },
@@ -876,6 +2700,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "研发",
       "board": "platform",
@@ -885,7 +2712,59 @@
       "mcp_planned": [
         "codebase-memory"
       ],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "engineer",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "engineer_code_qa",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "code_change_required",
+          "schema_invalid"
+        ],
+        "escalate_to": "engineer_code_change",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "engineer_code_qa",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "code_change_required",
+              "schema_invalid"
+            ],
+            "escalate_to": "engineer_code_change",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "engineer_code_change",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#engineer_code_qa (tier cheap; default segment)",
       "role_filled_from_audit_blank": true,
       "profile_filled_from_audit_blank": false
     },
@@ -905,6 +2784,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "研发",
       "board": "frontend",
@@ -914,7 +2796,59 @@
       "mcp_planned": [
         "codebase-memory"
       ],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "engineer",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "engineer_code_qa",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "code_change_required",
+          "schema_invalid"
+        ],
+        "escalate_to": "engineer_code_change",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "engineer_code_qa",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "code_change_required",
+              "schema_invalid"
+            ],
+            "escalate_to": "engineer_code_change",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "engineer_code_change",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#engineer_code_qa (tier cheap; default segment)",
       "role_filled_from_audit_blank": true,
       "profile_filled_from_audit_blank": false
     },
@@ -935,6 +2869,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "sleeping",
       "group": "演示设计",
       "board": "deck",
@@ -942,7 +2879,77 @@
       "skill_names": [],
       "mcp": [],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "producer",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "producer_coordination",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "producer_coordination",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_image",
+            "tier": "media_image",
+            "default": false,
+            "primary": "wan2.7-image-pro",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_video",
+            "tier": "media_video",
+            "default": false,
+            "primary": "happywan",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_speech",
+            "tier": "media_speech",
+            "default": false,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#producer_coordination (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -961,6 +2968,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "glm-5.3"
       },
+      "deterministic": false,
+      "audit_suggested_model": "glm-5.3",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "on-duty",
       "group": "视频制作",
       "board": "director",
@@ -980,7 +2990,38 @@
       "mcp_planned": [
         "openfilm"
       ],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "director",
+        "provider": "qwen-token-plan-cn",
+        "model": "glm-5.3",
+        "deterministic": false,
+        "segment": "director_storyboard_plan",
+        "tier": "strong",
+        "primary": "glm-5.3",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "director_storyboard_plan",
+            "tier": "strong",
+            "default": true,
+            "primary": "glm-5.3",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#director_storyboard_plan (tier strong; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -1001,6 +3042,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "qwen3.8-flash"
       },
+      "deterministic": false,
+      "audit_suggested_model": "qwen3.8-flash",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "on-duty",
       "group": "视频制作",
       "board": "visual",
@@ -1018,7 +3062,77 @@
       "mcp_planned": [
         "openfilm"
       ],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "vision",
+        "provider": "qwen-token-plan-cn",
+        "model": "qwen3.8-flash",
+        "deterministic": false,
+        "segment": "vision_review",
+        "tier": "vision",
+        "primary": "qwen3.8-flash",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "vision_review",
+            "tier": "vision",
+            "default": true,
+            "primary": "qwen3.8-flash",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_image",
+            "tier": "media_image",
+            "default": false,
+            "primary": "wan2.7-image-pro",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_video",
+            "tier": "media_video",
+            "default": false,
+            "primary": "happywan",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_speech",
+            "tier": "media_speech",
+            "default": false,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#vision_review (tier vision; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -1039,6 +3153,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "on-duty",
       "group": "视频制作",
       "board": "audio",
@@ -1052,7 +3169,77 @@
         "jianying"
       ],
       "mcp_planned": [],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "producer",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "producer_coordination",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [],
+        "escalate_to": null,
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "producer_coordination",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_image",
+            "tier": "media_image",
+            "default": false,
+            "primary": "wan2.7-image-pro",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_video",
+            "tier": "media_video",
+            "default": false,
+            "primary": "happywan",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "producer_speech",
+            "tier": "media_speech",
+            "default": false,
+            "primary": null,
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#producer_coordination (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     },
@@ -1072,6 +3259,9 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "deterministic": false,
+      "audit_suggested_model": "deepseek-v4.1-flash-1214",
+      "audit_model_alignment": "SAME_AS_AUDIT",
       "duty": "on-duty",
       "group": "视频制作",
       "board": "qa",
@@ -1083,7 +3273,61 @@
       "mcp_planned": [
         "openfilm"
       ],
-      "model_source": "docs/v5/audit.json suggestedModel (§5.2)",
+      "routing": {
+        "role": "batch_qa",
+        "provider": "qwen-token-plan-cn",
+        "model": "deepseek-v4.1-flash-1214",
+        "deterministic": false,
+        "segment": "batch_qa_report",
+        "tier": "cheap",
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "fallback_bindings": [],
+        "allow_fallback": false,
+        "escalate_on": [
+          "qa_overturn",
+          "schema_invalid",
+          "low_confidence"
+        ],
+        "escalate_to": "batch_qa_rejudge",
+        "max_escalations": 1,
+        "dispatchable": false,
+        "segments": [
+          {
+            "id": "batch_qa_report",
+            "tier": "cheap",
+            "default": true,
+            "primary": "deepseek-v4.1-flash-1214",
+            "fallback": [],
+            "allow_fallback": false,
+            "escalate_on": [
+              "qa_overturn",
+              "schema_invalid",
+              "low_confidence"
+            ],
+            "escalate_to": "batch_qa_rejudge",
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          },
+          {
+            "id": "batch_qa_rejudge",
+            "tier": "strong",
+            "default": false,
+            "primary": "glm-5.3",
+            "fallback": [
+              "deepseek-v4.1-flash-1214"
+            ],
+            "allow_fallback": true,
+            "escalate_on": [],
+            "escalate_to": null,
+            "max_escalations": 1,
+            "dispatchable": false,
+            "gated": true
+          }
+        ]
+      },
+      "model_source": "registry:integrations/dsh-settings/model-registry.yaml#batch_qa_report (tier cheap; default segment)",
       "role_filled_from_audit_blank": false,
       "profile_filled_from_audit_blank": false
     }

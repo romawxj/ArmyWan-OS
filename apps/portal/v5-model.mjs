@@ -184,7 +184,10 @@ export function presetsFromRoster(roster) {
     name: row.name ?? row.id,
     group: row.group ?? groupOf(row.id),
     duty: row.duty === 'on-duty' || row.duty === 'on_duty' ? 'on_duty' : 'sleeping',
-    model: row.model?.model ?? row.model ?? null,
+    // The v3 roster describes a deterministic preset with a null model selector
+    // pair ({provider:null, model:null}) or a plain null. Keep it null in the
+    // portal so rendering never stringifies the pair to "[object Object]".
+    model: row.model?.model ?? (typeof row.model === 'string' ? row.model : null),
     provider: row.model?.provider ?? null,
     skills: Array.isArray(row.skills) ? row.skills : [],
     mcp: Array.isArray(row.mcp) ? row.mcp : [],

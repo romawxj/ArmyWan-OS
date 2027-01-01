@@ -1,0 +1,122 @@
+{
+  "schema": "armywan.v5.routing.segment_trial.v1",
+  "kind": "segment_trial",
+  "timestamp": "2027-01-01T08:14:45.187Z",
+  "segment": "copywriter_revise",
+  "role_key": "copywriter",
+  "role_label": "编剧/文本岗 · 强档改稿",
+  "task": "质检不过或创始人返工时的改稿",
+  "preset_ids": [
+    "dc-05",
+    "dc-08",
+    "dc-06-02"
+  ],
+  "tier": "strong",
+  "primary_model": "glm-5.3",
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "745816c473b52bf040567c88f1ce8b2ed81525698698d414f8e84d932d1bd659",
+    "registry_version": 3,
+    "generated_at": "2026-12-30T15:34:00+08:00",
+    "routing_segments": 20
+  },
+  "status": "completed",
+  "ok": true,
+  "real": true,
+  "call_performed": true,
+  "evidence_kind": "new_real_provider_call",
+  "source": "new_real_call",
+  "model": "glm-5.3",
+  "provider": "qwen-token-plan-cn",
+  "reason": "primary_passed_quality_validator",
+  "input_digest": "sha256:519bf03080a0fade17d8fbbdd2bebc015aa8157e6f19cd4ffc387ad861380e73",
+  "input_chars": 203,
+  "input_excerpt": "这是 ArmyWan 的真实岗位任务段路由试跑（段：编剧/文本岗 · 强档改稿；任务：质检不过或创始人返工时的改稿）。\n不要调用任何工具。请只输出一个严格的 JSON 对象（不要 markdown 代码块，不要额外文字），确认你能承担该任务段并复述其任务：\n{\"ack\":true,\"segment\":\"copywriter_revise\",\"summary\":\"<不超过 40 个字的中文任务复述>\"}。",
+  "output_excerpt": "{\"ack\":true,\"segment\":\"copywriter_revise\",\"summary\":\"质检未通过或创始人要求返工时，负责编剧文本稿件的修改完善。\"}",
+  "output_sha256": "e865d8a35c93d2bb264ba28abe6595fd264db99f6b7d3e2ecd09ceb2c4375723",
+  "duration_ms": 4853,
+  "usage": {
+    "input_tokens": 113,
+    "output_tokens": 456,
+    "total_tokens": 569,
+    "reasoning_tokens": 422,
+    "image_tokens": 0,
+    "cached_tokens": 0
+  },
+  "attempts": [
+    {
+      "stage": "primary",
+      "intended_model": "glm-5.3",
+      "requested_model": "glm-5.3",
+      "ok": true,
+      "http_status": 200,
+      "failure_class": null,
+      "error_excerpt": null,
+      "duration_ms": 4853,
+      "usage": {
+        "input_tokens": 113,
+        "output_tokens": 456,
+        "total_tokens": 569,
+        "reasoning_tokens": 422,
+        "image_tokens": null,
+        "cached_tokens": 0
+      },
+      "finish_reason": "stop",
+      "response_id": "chatcmpl-9eb69f4f-2b4b-90d3-b5b2-546fbae52b25",
+      "output_sha256": "e865d8a35c93d2bb264ba28abe6595fd264db99f6b7d3e2ecd09ceb2c4375723",
+      "output_excerpt": "{\"ack\":true,\"segment\":\"copywriter_revise\",\"summary\":\"质检未通过或创始人要求返工时，负责编剧文本稿件的修改完善。\"}",
+      "validation": {
+        "pass": true,
+        "signal": null,
+        "signals": [],
+        "errors": [],
+        "validator": "segment_ack_v1"
+      }
+    }
+  ],
+  "validator": "segment_ack_v1",
+  "validation": {
+    "pass": true,
+    "signal": null,
+    "signals": [],
+    "errors": [],
+    "validator": "segment_ack_v1"
+  },
+  "escalation_triggered": false,
+  "escalated": false,
+  "escalation_count": 0,
+  "max_escalations": 1,
+  "fallback_triggered": false,
+  "fallback_used": false,
+  "signals": [],
+  "validated_failures": [],
+  "cost_status": "NOT_CONFIRMED",
+  "cost": {
+    "currency": "CNY",
+    "billing_mode": "subscription_quota",
+    "provider_charge_amount": null,
+    "cost_status": "NOT_CONFIRMED",
+    "estimated": null,
+    "basis": "Token Plan subscription quota consumed; provider console billing/amount UNKNOWN (NOT_CONFIRMED)"
+  },
+  "budget_gate": {
+    "model_id": "glm-5.3",
+    "provider": "qwen-token-plan-cn",
+    "tier": "strong",
+    "billing_mode": "subscription_quota",
+    "cost_status": "NOT_CONFIRMED",
+    "media_kind": null,
+    "is_text": true,
+    "allow_paid": false,
+    "per_generation_cap": 0,
+    "per_task_cap": 0,
+    "currency": "CNY",
+    "paid_gate_reason": "所有模型 cost_status=NOT_CONFIRMED；预算门按付费档关闭（allow_paid=false），创始人书面批准前不发起按次付费调用。Portal 可编辑这些字段并留审批审计。",
+    "allowed": true,
+    "decision": "allow",
+    "reasons": [],
+    "reason": "subscription_quota_small_text_trial_allowed",
+    "detail": "billing_mode=subscription_quota; small text trial allowed under explicit token-plan instruction; cost_status=NOT_CONFIRMED (amount unconfirmed)"
+  },
+  "endpoint_host": "dashscope.aliyuncs.com"
+}

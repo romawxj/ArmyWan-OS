@@ -1,0 +1,123 @@
+{
+  "schema": "armywan.v5.routing.segment_trial.v1",
+  "kind": "segment_trial",
+  "timestamp": "2027-01-01T08:15:07.812Z",
+  "segment": "producer_coordination",
+  "role_key": "producer",
+  "role_label": "制片 · 本地免费通道编排与合成",
+  "task": "本地免费通道优先、素材编排与合成计划（不规划/不判稿/不验收）",
+  "preset_ids": [
+    "dc-11",
+    "dc-16",
+    "dc-16-03",
+    "dc-04-02"
+  ],
+  "tier": "cheap",
+  "primary_model": "deepseek-v4.1-flash-1214",
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "745816c473b52bf040567c88f1ce8b2ed81525698698d414f8e84d932d1bd659",
+    "registry_version": 3,
+    "generated_at": "2026-12-30T15:34:00+08:00",
+    "routing_segments": 20
+  },
+  "status": "completed",
+  "ok": true,
+  "real": true,
+  "call_performed": true,
+  "evidence_kind": "new_real_provider_call",
+  "source": "new_real_call",
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "qwen-token-plan-cn",
+  "reason": "primary_passed_quality_validator",
+  "input_digest": "sha256:f200d167a7de6ce97a5ea5a8a8662a3c51c4e8dcf4f87fa533bafd9f9920efd6",
+  "input_chars": 227,
+  "input_excerpt": "这是 ArmyWan 的真实岗位任务段路由试跑（段：制片 · 本地免费通道编排与合成；任务：本地免费通道优先、素材编排与合成计划（不规划/不判稿/不验收））。\n不要调用任何工具。请只输出一个严格的 JSON 对象（不要 markdown 代码块，不要额外文字），确认你能承担该任务段并复述其任务：\n{\"ack\":true,\"segment\":\"producer_coordination\",\"summary\":\"<不超过 40 个字的中文任务复述>\"}。",
+  "output_excerpt": "{\"ack\":true,\"segment\":\"producer_coordination\",\"summary\":\"承担本地免费通道优先、素材编排与合成计划，不规划、不判稿、不验收\"}",
+  "output_sha256": "3b46e0f60044664711e1bd5cc4710164a3a4306b457707e6e137584b30a59e99",
+  "duration_ms": 1355,
+  "usage": {
+    "input_tokens": 144,
+    "output_tokens": 274,
+    "total_tokens": 418,
+    "reasoning_tokens": 236,
+    "image_tokens": 0,
+    "cached_tokens": 0
+  },
+  "attempts": [
+    {
+      "stage": "primary",
+      "intended_model": "deepseek-v4.1-flash-1214",
+      "requested_model": "deepseek-v4.1-flash-1214",
+      "ok": true,
+      "http_status": 200,
+      "failure_class": null,
+      "error_excerpt": null,
+      "duration_ms": 1355,
+      "usage": {
+        "input_tokens": 144,
+        "output_tokens": 274,
+        "total_tokens": 418,
+        "reasoning_tokens": 236,
+        "image_tokens": 0,
+        "cached_tokens": 0
+      },
+      "finish_reason": "stop",
+      "response_id": "07df9b5a-85ac-96ed-ae87-de7de50f22f9",
+      "output_sha256": "3b46e0f60044664711e1bd5cc4710164a3a4306b457707e6e137584b30a59e99",
+      "output_excerpt": "{\"ack\":true,\"segment\":\"producer_coordination\",\"summary\":\"承担本地免费通道优先、素材编排与合成计划，不规划、不判稿、不验收\"}",
+      "validation": {
+        "pass": true,
+        "signal": null,
+        "signals": [],
+        "errors": [],
+        "validator": "segment_ack_v1"
+      }
+    }
+  ],
+  "validator": "segment_ack_v1",
+  "validation": {
+    "pass": true,
+    "signal": null,
+    "signals": [],
+    "errors": [],
+    "validator": "segment_ack_v1"
+  },
+  "escalation_triggered": false,
+  "escalated": false,
+  "escalation_count": 0,
+  "max_escalations": 1,
+  "fallback_triggered": false,
+  "fallback_used": false,
+  "signals": [],
+  "validated_failures": [],
+  "cost_status": "NOT_CONFIRMED",
+  "cost": {
+    "currency": "CNY",
+    "billing_mode": "subscription_quota",
+    "provider_charge_amount": null,
+    "cost_status": "NOT_CONFIRMED",
+    "estimated": null,
+    "basis": "Token Plan subscription quota consumed; provider console billing/amount UNKNOWN (NOT_CONFIRMED)"
+  },
+  "budget_gate": {
+    "model_id": "deepseek-v4.1-flash-1214",
+    "provider": "qwen-token-plan-cn",
+    "tier": "cheap",
+    "billing_mode": "subscription_quota",
+    "cost_status": "NOT_CONFIRMED",
+    "media_kind": null,
+    "is_text": true,
+    "allow_paid": false,
+    "per_generation_cap": 0,
+    "per_task_cap": 0,
+    "currency": "CNY",
+    "paid_gate_reason": "所有模型 cost_status=NOT_CONFIRMED；预算门按付费档关闭（allow_paid=false），创始人书面批准前不发起按次付费调用。Portal 可编辑这些字段并留审批审计。",
+    "allowed": true,
+    "decision": "allow",
+    "reasons": [],
+    "reason": "subscription_quota_small_text_trial_allowed",
+    "detail": "billing_mode=subscription_quota; small text trial allowed under explicit token-plan instruction; cost_status=NOT_CONFIRMED (amount unconfirmed)"
+  },
+  "endpoint_host": "dashscope.aliyuncs.com"
+}

@@ -1,0 +1,29 @@
+{
+  "captured_at": "2027-01-01T09:08:31.310Z",
+  "base": "http://127.0.0.1:4318",
+  "order": "V5-20270101-135811-5ea228",
+  "chrome": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "shots": [
+    {
+      "name": "routing",
+      "url": "http://127.0.0.1:4318/#routing",
+      "ok": true,
+      "bytes": 1054899,
+      "width": 1440,
+      "height": 5678,
+      "state": {
+        "href": "http://127.0.0.1:4318/#routing",
+        "hash": "#routing",
+        "title": "ArmyWan 管家 · 模型与配额",
+        "ready": "complete",
+        "v5view": "routing",
+        "activeViews": "view-routing",
+        "heading": "模型与配额",
+        "stewardSelected": null,
+        "scrollH": 5678,
+        "textLen": 7217
+      }
+    }
+  ],
+  "finished_at": "2027-01-01T09:08:35.024Z"
+}

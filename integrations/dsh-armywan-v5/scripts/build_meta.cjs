@@ -1,19 +1,28 @@
 #!/usr/bin/env node
 /**
- * build_meta.cjs — derive meta/preset-meta.json from the v5 audit + roles.yaml + §5.2 policy.
+ * build_meta.cjs — derive meta/preset-meta.json from the v5 audit + roles.yaml + model registry.
  *
  * Provenance:
  *   - docs/v5/audit.json  : the 35 legacy preset identities/orders/plugins + audit role hints
  *   - roles/roles.yaml    : the 8 canonical roles and their allowed worker pools
- *   - docs/v5/requirements-v5.md §4.4 / §5.2 / §6.4 (encoded below)
+ *   - docs/v5/requirements-v5.md §4.4 / §6.4 (encoded below)
+ *   - integrations/dsh-settings/model-registry.yaml : ONLY source of model routing
+ *     (providers / models / tiers / routing_segments / routing_policy / budgets).
+ *     docs/v5/model-routing-plan.md replaces v5 §5.2; this file has no model
+ *     names or per-preset model policy hardcoded.
  *
- * This file is NOT generated; it is the Phase 0 mapping decision record in code form.
- * It never invents a preset: ids, names, orders and audit fields all come from audit.json.
+ * This file is NOT generated; it is the mapping adapter from audit/roles/view metadata
+ * to the registry-driven routing. Preset ids, names, orders and audit fields all come
+ * from audit.json; the default segment (hence primary/fallback/tier) comes from the registry.
  */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 const YAML = require('yaml');
+const {
+  loadRegistry, validateRegistry, buildRouterConfig, buildDefaultSegmentMap,
+  registryIdentity, REGISTRY_REL, sha256,
+} = require('./routing-registry.cjs');
 
 const PKG = path.resolve(__dirname, '..');
 const REPO = path.resolve(PKG, '..', '..');
@@ -23,18 +32,15 @@ const AUDIT = JSON.parse(fs.readFileSync(path.join(REPO, 'docs', 'v5', 'audit.js
 
 const ROLE_POOLS = Object.fromEntries(ROLES.roles.map((r) => [r.id, r.allowed_pools]));
 
-// --- §5.2 model bindings over the EXISTING qwen-token-plan-cn pool (no new model ids) ---
-const PROVIDER = 'qwen-token-plan-cn';
-const DEFAULT_MODEL = 'deepseek-v4.1-flash-1214';
-const MODEL_POLICY = {
-  provider: PROVIDER,
-  source: 'docs/v5/requirements-v5.md#5.2 + docs/v5/audit.json presets[].suggestedModel',
-  rules: [
-    { rule: 'glm-5.3', ids: ['ai-steward', 'dc-12', 'dc-16-01'], why: '管家/验收/编导：拆单判稿定分镜，错了整单返工' },
-    { rule: 'qwen3.8-flash', ids: ['dc-13', 'dc-14', 'dc-15', 'dc-17', 'dc-16-02'], why: '看图岗；qwen3.8-flash 是 live profile 中唯一支持图片输入的模型' },
-    { rule: 'deepseek-v4.1-flash-1214', ids: ['*'], why: '其余批量文本/校验岗（含 DC-16-04、DC-06-04）走快档' },
-  ],
-};
+// --- routing comes from model-registry.yaml only (no model policy hardcoded here) ---
+const REG = loadRegistry();
+const REGISTRY = REG.registry;
+const REGISTRY_SHA = REG.sha256;
+const REGISTRY_CHECK = validateRegistry(REGISTRY);
+if (!REGISTRY_CHECK.ok) {
+  console.error(JSON.stringify({ ok: false, error: 'registry_invalid', errors: REGISTRY_CHECK.errors }, null, 2));
+  process.exit(1);
+}
 
 // --- audit blanks → canonical roles.yaml role + profiles/*.md (documented decision) ---
 // audit.contractRole '-' rows: digital-worker, dc-01, dc-09, dc-10, dc-10-01..03
@@ -110,8 +116,17 @@ const rows = AUDIT.presets.map((p) => {
   if (!profileId) throw new Error(`no profile for ${id}`);
   const profilePath = `roles/profiles/${profileId}.md`;
   if (!fs.existsSync(path.join(REPO, profilePath))) throw new Error(`profile missing: ${profilePath}`);
-  const model = p.suggestedModel || DEFAULT_MODEL;
-  if (!MODEL_POLICY.rules.some((r) => r.rule === model)) throw new Error(`model not in policy: ${model}`);
+  const routing = buildRouterConfig(REGISTRY, id);
+  const deterministic = routing.deterministic === true;
+  const model = { provider: routing.provider, model: routing.model };
+  // audit.suggestedModel is legacy Phase-0 evidence, not a lock: after the
+  // routing plan the registry is the single source of truth and the founder
+  // may change a tier/segment primary in the Portal (which edits the registry
+  // and calls rebuild_from_registry.cjs). Keep the audit value for provenance
+  // and record whether the current default still matches it.
+  const auditModelAlignment = deterministic
+    ? 'NOT_APPLICABLE_DETERMINISTIC'
+    : (p.suggestedModel && p.suggestedModel === routing.primary ? 'SAME_AS_AUDIT' : 'CHANGED_BY_REGISTRY');
   // audit allowedPools (when present) must agree with roles.yaml
   if (Array.isArray(p.allowedPools) && p.allowedPools.length && JSON.stringify(p.allowedPools) !== JSON.stringify(ROLE_POOLS[role])) {
     throw new Error(`audit allowedPools mismatch for ${id}: ${JSON.stringify(p.allowedPools)} vs roles.yaml[${role}]`);
@@ -126,7 +141,10 @@ const rows = AUDIT.presets.map((p) => {
     profile: profilePath,
     profile_id: profileId,
     worker_pool: ROLE_POOLS[role],
-    model: { provider: PROVIDER, model },
+    model,
+    deterministic,
+    audit_suggested_model: p.suggestedModel || null,
+    audit_model_alignment: auditModelAlignment,
     duty: ON_DUTY.includes(id) ? 'on-duty' : 'sleeping',
     group: view.group,
     board: view.board,
@@ -134,23 +152,53 @@ const rows = AUDIT.presets.map((p) => {
     skill_names: view.skills || [],
     mcp: MCP_MOUNTED[id] || [],
     mcp_planned: view.mcp_planned || [],
-    model_source: p.suggestedModel ? 'docs/v5/audit.json suggestedModel (§5.2)' : 'default §5.2 rule',
+    routing,
+    model_source: deterministic
+      ? `registry:${REGISTRY_REL}#${routing.segment} (tier ${routing.tier} deterministic; default segment; no model call)`
+      : `registry:${REGISTRY_REL}#${routing.segment} (tier ${routing.tier}; default segment)`,
     role_filled_from_audit_blank: !p.contractRole || p.contractRole === '-',
     profile_filled_from_audit_blank: !p.repoProfile || p.repoProfile === '-',
   };
 });
 
 if (rows.length !== 35) throw new Error(`expected 35 presets, got ${rows.length}`);
+const defaultProviders = [...new Set(rows.map((r) => r.model.provider).filter(Boolean))];
+if (defaultProviders.length !== 1) throw new Error(`default segment primaries span providers; meta.provider would be ambiguous: ${defaultProviders.join(', ')}`);
+const PROVIDER = defaultProviders[0];
 const out = {
   schema: 'armywan.preset-meta.v1',
   generated_by: 'integrations/dsh-armywan-v5/scripts/build_meta.cjs',
-  sources: ['docs/v5/audit.json', 'roles/roles.yaml', 'docs/v5/requirements-v5.md'],
+  sources: [
+    'docs/v5/audit.json',
+    'roles/roles.yaml',
+    'docs/v5/requirements-v5.md',
+    REGISTRY_REL,
+    'docs/v5/model-routing-plan.md',
+  ],
   provider: PROVIDER,
-  model_policy: MODEL_POLICY,
+  routing_registry: registryIdentity(REGISTRY, REGISTRY_SHA),
+  tiers: REGISTRY.tiers,
+  model_policy: {
+    source: REGISTRY_REL,
+    registry_sha256: REGISTRY_SHA,
+    registry_version: REGISTRY.registry_version,
+    plan: 'docs/v5/model-routing-plan.md',
+    default_segment_by_preset: buildDefaultSegmentMap(REGISTRY),
+  },
   on_duty: ON_DUTY,
   role_fill_decision: ROLE_FILL,
   profile_fill_decision: PROFILE_FILL,
   presets: rows,
 };
-fs.writeFileSync(path.join(PKG, 'meta', 'preset-meta.json'), JSON.stringify(out, null, 2) + '\n', 'utf8');
-console.log(JSON.stringify({ ok: true, presets: rows.length, on_duty: ON_DUTY.length, models: rows.reduce((a, r) => ((a[r.model.model] = (a[r.model.model] || 0) + 1), a), {}) }));
+const metaText = JSON.stringify(out, null, 2) + '\n';
+fs.writeFileSync(path.join(PKG, 'meta', 'preset-meta.json'), metaText, 'utf8');
+console.log(JSON.stringify({
+  ok: true,
+  presets: rows.length,
+  on_duty: ON_DUTY.length,
+  registry_sha256: REGISTRY_SHA,
+  meta_sha256: sha256(metaText),
+  default_segments: Object.keys(out.model_policy.default_segment_by_preset).length,
+  models: rows.reduce((a, r) => { if (r.model.model) a[r.model.model] = (a[r.model.model] || 0) + 1; return a; }, {}),
+  deterministic: rows.filter((r) => r.deterministic).map((r) => r.id),
+}));

@@ -1,0 +1,79 @@
+# RESERVED EXAMPLE ONLY — speech overflow channel placeholder (task-19 / RQ-323).
+# This is NOT a connected speech provider and NOT a registry entry. In the
+# model registry, tier media_speech and segment producer_speech remain
+# primary: null, eligible: [], gated: true, status: UNVALIDATED,
+# billing_mode: null. No speech call, trial, provider or price is represented
+# here. Use this shape only after a real capability/quota trigger and founder
+# approval, by copying the canonical template and following
+# docs/v5/routing-provider-onboarding.md.
+schema: armywan.routing-provider-onboarding.v1
+request_id: example-reserved-speech-overflow-001
+status: DRAFT
+trigger:
+  type: capability_gap
+  detail: "RESERVED PLACEHOLDER only: speech output tier is empty; no trigger is claimed and no evidence is recorded."
+  evidence_refs: []
+provider:
+  id: reserved-speech-provider-example
+  display_name: "Reserved speech overflow provider (placeholder, NOT connected)"
+  kind: dsh_plugin
+  plugin:
+    name: "@example/reserved-speech-provider"
+    version: "0.0.0"
+    mount: insert
+    default_model: reserved-speech-model-example
+  # Credential REFERENCE only. The real value would be entered by the founder in
+  # the DSH local credential store, never in Portal/repo/docs. The placeholder
+  # provider/plugin above does not exist and no such env var is configured.
+  api_key_env: EXAMPLE_SPEECH_PROVIDER_API_KEY
+  credential_store: dsh-local
+  default_model: reserved-speech-model-example
+  billing_mode: per_generation
+  cost_status: NOT_CONFIRMED
+  gated: true
+  quota:
+    total: null
+    reset_cycle: null
+    used_estimate: null
+    used_actual: null
+    status: NOT_CONFIRMED
+  notes: "RESERVED ONLY. A speech provider must pass the full six-step onboarding with real synthesized-audio capability and job trials; until then media_speech stays primary null/eligible []/gated true/UNVALIDATED/billing_mode null and no speech route exists."
+models:
+  - id: reserved-speech-model-example
+    display_name: "Reserved speech model (placeholder, NOT connected)"
+    modality: speech
+    capabilities:
+      - speech_generation
+    context_tokens: null
+    max_output_tokens: null
+    default_model: true
+    billing_mode: per_generation
+    cost_status: NOT_CONFIRMED
+    gated: true
+    # No speech price was retrieved or registered. Per-generation price is
+    # required before any STAGING_VERIFIED request; unknown billing is gated.
+    price_ref: null
+    status: UNVALIDATED
+    trials:
+      capability:
+        status: NOT_RUN
+        real_provider_call: false
+        provider_task_id: null
+        completed_at: null
+        evidence_paths: []
+      job:
+        status: NOT_RUN
+        real_provider_call: false
+        completed_at: null
+        evidence_paths: []
+        jobs_total: 0
+        jobs_passed: 0
+        criteria_ref: null
+        pass_rate: null
+approval:
+  founder_approved: false
+  paid_calls_approved: false
+  approved_ref: null
+# Onboarding never changes production/publish/paid/migration/live-switch flags.
+release_effect: NONE
+notes: "RESERVED EXAMPLE only. media_speech remains null/UNVALIDATED and is not connected. Do not register this placeholder as a provider/model; no speech billing recommendation applies until a real provider is onboarded."

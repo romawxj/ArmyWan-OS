@@ -1,0 +1,206 @@
+/* ArmyWan-OS v5 — 「模型与配额」 view (#routing) styles.
+ * Built on tokens.css / v5.css only; no external fonts, no CDN. Dark mode follows the
+ * tokens (color-scheme / :root[data-theme="dark"] variables in tokens.css). */
+
+.v5 .rt-head { display: flex; flex-direction: column; gap: 10px; }
+.v5 .rt-head h1 { margin: 0; }
+.v5 .rt-meta { gap: 8px; row-gap: 6px; }
+
+.v5 .rt-mono {
+  font-family: var(--font-mono);
+  font-size: .79rem;
+  letter-spacing: .005em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* --- consistency cards ------------------------------------------------ */
+.v5 .rt-cons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.v5 .rt-cons-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.v5 .rt-cons-card.ok { border-left-color: var(--good); }
+.v5 .rt-cons-card.bad { border-left-color: var(--danger); background: var(--danger-soft); }
+.v5 .rt-cons-top { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.v5 .rt-cons-dot { font-weight: 700; }
+.v5 .rt-cons-card.ok .rt-cons-dot { color: var(--good); }
+.v5 .rt-cons-card.bad .rt-cons-dot { color: var(--danger); }
+.v5 .rt-note { margin-top: 8px; }
+
+/* --- draft tier editors ----------------------------------------------- */
+.v5 .rt-tier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 14px;
+  align-items: start;
+}
+.v5 .rt-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 16px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.v5 .rt-tier legend { padding: 0 6px; font-weight: 700; }
+.v5 .rt-tier-name { font-weight: 700; }
+.v5 .rt-tier .v5-field { min-width: 0; }
+.v5 .rt-fb-list { display: flex; flex-direction: column; gap: 6px; }
+.v5 .rt-fb { align-items: flex-start; margin: 0; }
+.v5 .rt-fb > span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.v5 .rt-inline-warn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--danger-line);
+  background: var(--danger-soft);
+  color: var(--ink);
+}
+
+/* --- collapsible details / problem lists ------------------------------ */
+.v5 .rt-details {
+  padding: 8px 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+.v5 .rt-details > summary { cursor: pointer; font-weight: 600; }
+.v5 .rt-problems,
+.v5 .rt-proba,
+.v5 .rt-ro-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font-size: .82rem;
+}
+.v5 .rt-ro-tiers { margin-top: 10px; }
+
+/* --- before → after tables -------------------------------------------- */
+.v5 .rt-table td { vertical-align: top; }
+.v5 .rt-was {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--muted) 55%, transparent);
+}
+.v5 .rt-arrow { margin: 0 4px; color: var(--primary); font-weight: 700; }
+
+/* --- budgets ---------------------------------------------------------- */
+.v5 .rt-budget-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.v5 .rt-budget-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.v5 .rt-budget-paid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--warn, var(--line-strong));
+  border-radius: 12px;
+  background: var(--warn-soft);
+}
+
+/* --- trial result ----------------------------------------------------- */
+.v5 .rt-trial-result {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.v5 .rt-trial-result.good { border-left-color: var(--good); }
+.v5 .rt-trial-result.warn { border-left-color: var(--warn); }
+.v5 .rt-trial-result.bad { border-left-color: var(--danger); background: var(--danger-soft); }
+.v5 .rt-pre {
+  max-height: 280px;
+  margin: 8px 0 0;
+  padding: 10px;
+  overflow: auto;
+  border-radius: 10px;
+  background: var(--surface-3);
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* --- audit trail ------------------------------------------------------ */
+.v5 .rt-audit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v5 .rt-audit-item {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.v5 .rt-audit-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.v5 .rt-audit-body { font-size: .86rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.v5 .rt-audit-detail { margin-top: 4px; }
+
+/* --- chips ------------------------------------------------------------ */
+.v5 .rt-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: .74rem;
+  white-space: nowrap;
+}
+
+/* --- narrow screens --------------------------------------------------- */
+@media (max-width: 900px) {
+  .v5 .rt-cons-grid,
+  .v5 .rt-budget-grid { grid-template-columns: 1fr; }
+  .v5 .rt-tier-grid { grid-template-columns: 1fr; }
+}

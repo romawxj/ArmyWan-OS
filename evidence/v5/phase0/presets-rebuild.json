@@ -1,7 +1,7 @@
 {
   "schema": "armywan.v5.phase0.presets-rebuild.v1",
   "status": "ok",
-  "generated_at": "2027-01-01T06:09:29.769Z",
+  "generated_at": "2027-01-01T16:25:00+08:00",
   "legacy": {
     "commit": "e6cb164",
     "path": "corps-archive/plugins/dsh-digital-corps/presets.js",
@@ -10,9 +10,9 @@
   },
   "output": {
     "file": "integrations/dsh-armywan-v5/presets.js",
-    "bytes": 1116710,
+    "bytes": 1232026,
     "presets": 35,
-    "sha256": "bd9e960a11fba01171b3ce7dfd7d6e23c13c94abcdb5fc38f0c9ba2acddbf01b"
+    "sha256": "61885a95782c34c051ac2788baa3f70fd11319bb78953eb730fc507b9131844d"
   },
   "before": {
     "staleRoots": 149,
@@ -25,6 +25,93 @@
     "qwenStopOrders": 0,
     "localToolClaims": 0,
     "oldSkillRefs": 0
+  },
+  "prompt_hygiene": {
+    "fields": [
+      "config.description",
+      "config.plugins[].config.prefix"
+    ],
+    "model_mentions_before": 242,
+    "model_mentions_after": 0,
+    "before_per_preset": {
+      "ai-steward": 4,
+      "digital-worker": 7,
+      "dc-01": 5,
+      "dc-02": 5,
+      "dc-03": 5,
+      "dc-04": 5,
+      "dc-05": 5,
+      "dc-06": 5,
+      "dc-07": 5,
+      "dc-08": 5,
+      "dc-09": 5,
+      "dc-10": 5,
+      "dc-12": 5,
+      "dc-13": 10,
+      "dc-14": 13,
+      "dc-15": 10,
+      "dc-16": 16,
+      "dc-17": 10,
+      "dc-01-01": 5,
+      "dc-02-01": 5,
+      "dc-02-02": 5,
+      "dc-04-01": 5,
+      "dc-04-02": 5,
+      "dc-06-01": 5,
+      "dc-06-02": 5,
+      "dc-06-03": 5,
+      "dc-06-04": 5,
+      "dc-10-01": 5,
+      "dc-10-02": 5,
+      "dc-10-03": 5,
+      "dc-11": 5,
+      "dc-16-01": 13,
+      "dc-16-02": 13,
+      "dc-16-03": 13,
+      "dc-16-04": 13
+    },
+    "after_per_preset": {
+      "ai-steward": 0,
+      "digital-worker": 0,
+      "dc-01": 0,
+      "dc-02": 0,
+      "dc-03": 0,
+      "dc-04": 0,
+      "dc-05": 0,
+      "dc-06": 0,
+      "dc-07": 0,
+      "dc-08": 0,
+      "dc-09": 0,
+      "dc-10": 0,
+      "dc-12": 0,
+      "dc-13": 0,
+      "dc-14": 0,
+      "dc-15": 0,
+      "dc-16": 0,
+      "dc-17": 0,
+      "dc-01-01": 0,
+      "dc-02-01": 0,
+      "dc-02-02": 0,
+      "dc-04-01": 0,
+      "dc-04-02": 0,
+      "dc-06-01": 0,
+      "dc-06-02": 0,
+      "dc-06-03": 0,
+      "dc-06-04": 0,
+      "dc-10-01": 0,
+      "dc-10-02": 0,
+      "dc-10-03": 0,
+      "dc-11": 0,
+      "dc-16-01": 0,
+      "dc-16-02": 0,
+      "dc-16-03": 0,
+      "dc-16-04": 0
+    },
+    "scrub_rules": "HappyWan/happywan -> 视频模型, Qwen 图像生成 -> 图像生成, Qwen -> 通义, wan2.7-image-pro -> 媒体模型, DeepSeek/deepseek -> 深度求索, GLM -> 智谱; legacy 《HappyWan 制作约束》 -> 《视频制作约束》; removed the old duplicated \"模型绑定（§5.2）...\" paragraph"
+  },
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "a169f7d8105852d7142f74fd1699de341463545edbc4394503b7a0bf81cd2694"
   },
   "removed_local_rows": [
     {
@@ -101,7 +188,7 @@
     "local_rows": "removed @local/dsh-digital-corps rows (corps-dispatch, corps-review, corps-pxf); corps_* prose -> Chinese action names",
     "bundle_duplicate_rows": "removed legacy per-preset jianying mcp-client + jianying skill rows (5+5); reuse installed dsh-jianying-mcp bundle (audit D12)",
     "skills": "old org/skills + org/knowledge refs -> archived labels; per-role customSkillDirs from meta; includeDefaultRoots:false",
-    "model_router": "append armywan-model-router row; config {role, provider, model}; name sentinel armywan:model-router"
+    "model_router": "append one armywan-model-router row; config rendered from registry (role, provider, model, segment, tier, primary, fallback, escalate chain, segments); name sentinel armywan:model-router; prompt text contains one authoritative routing declaration and no model names"
   },
   "per_preset": [
     {
@@ -119,6 +206,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "glm-5.3"
       },
+      "routing": {
+        "segment": "steward_planning",
+        "tier": "strong",
+        "deterministic": false,
+        "primary": "glm-5.3",
+        "fallback": [],
+        "escalate_to": null
+      },
       "duty": "on-duty"
     },
     {
@@ -131,6 +226,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
       },
       "duty": "sleeping"
     },
@@ -145,6 +248,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
+      },
       "duty": "sleeping"
     },
     {
@@ -157,6 +268,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
       },
       "duty": "on-duty"
     },
@@ -171,6 +290,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "accountant_ledger",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "accountant_analysis"
+      },
       "duty": "sleeping"
     },
     {
@@ -183,6 +310,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
       },
       "duty": "on-duty"
     },
@@ -197,6 +332,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "copywriter_draft",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "copywriter_revise"
+      },
       "duty": "sleeping"
     },
     {
@@ -209,6 +352,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
       },
       "duty": "sleeping"
     },
@@ -223,6 +374,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
+      },
       "duty": "sleeping"
     },
     {
@@ -235,6 +394,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "copywriter_draft",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "copywriter_revise"
       },
       "duty": "sleeping"
     },
@@ -249,6 +416,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "engineer_code_qa",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "engineer_code_change"
+      },
       "duty": "sleeping"
     },
     {
@@ -262,6 +437,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "engineer_code_qa",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "engineer_code_change"
+      },
       "duty": "sleeping"
     },
     {
@@ -274,8 +457,16 @@
       "skill_dirs": [],
       "skill_filesystem_custom_rows": 1,
       "model": {
-        "provider": "qwen-token-plan-cn",
-        "model": "glm-5.3"
+        "provider": null,
+        "model": null
+      },
+      "routing": {
+        "segment": "qa_program_review",
+        "tier": "deterministic",
+        "deterministic": true,
+        "primary": null,
+        "fallback": [],
+        "escalate_to": "qa_semantic_review"
       },
       "duty": "on-duty"
     },
@@ -289,6 +480,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "qwen3.8-flash"
+      },
+      "routing": {
+        "segment": "vision_review",
+        "tier": "vision",
+        "deterministic": false,
+        "primary": "qwen3.8-flash",
+        "fallback": [],
+        "escalate_to": null
       },
       "duty": "sleeping"
     },
@@ -304,6 +503,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "qwen3.8-flash"
+      },
+      "routing": {
+        "segment": "vision_review",
+        "tier": "vision",
+        "deterministic": false,
+        "primary": "qwen3.8-flash",
+        "fallback": [],
+        "escalate_to": null
       },
       "duty": "sleeping"
     },
@@ -321,6 +528,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "qwen3.8-flash"
       },
+      "routing": {
+        "segment": "vision_review",
+        "tier": "vision",
+        "deterministic": false,
+        "primary": "qwen3.8-flash",
+        "fallback": [],
+        "escalate_to": null
+      },
       "duty": "sleeping"
     },
     {
@@ -337,6 +552,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "producer_coordination",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": null
+      },
       "duty": "on-duty"
     },
     {
@@ -349,6 +572,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "qwen3.8-flash"
+      },
+      "routing": {
+        "segment": "vision_review",
+        "tier": "vision",
+        "deterministic": false,
+        "primary": "qwen3.8-flash",
+        "fallback": [],
+        "escalate_to": null
       },
       "duty": "sleeping"
     },
@@ -365,6 +596,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "batch_qa_report",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "batch_qa_rejudge"
+      },
       "duty": "on-duty"
     },
     {
@@ -377,6 +616,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
       },
       "duty": "sleeping"
     },
@@ -391,6 +638,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
+      },
       "duty": "sleeping"
     },
     {
@@ -403,6 +658,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
       },
       "duty": "sleeping"
     },
@@ -419,6 +682,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "producer_coordination",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": null
+      },
       "duty": "sleeping"
     },
     {
@@ -431,6 +702,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
       },
       "duty": "sleeping"
     },
@@ -447,6 +726,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "copywriter_draft",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "copywriter_revise"
+      },
       "duty": "sleeping"
     },
     {
@@ -459,6 +746,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "researcher_extract",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "researcher_synthesis"
       },
       "duty": "sleeping"
     },
@@ -473,6 +768,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "batch_qa_report",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "batch_qa_rejudge"
+      },
       "duty": "sleeping"
     },
     {
@@ -485,6 +788,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "engineer_code_qa",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "engineer_code_change"
       },
       "duty": "sleeping"
     },
@@ -499,6 +810,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "engineer_code_qa",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "engineer_code_change"
+      },
       "duty": "sleeping"
     },
     {
@@ -512,6 +831,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "engineer_code_qa",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "engineer_code_change"
+      },
       "duty": "sleeping"
     },
     {
@@ -524,6 +851,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "producer_coordination",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": null
       },
       "duty": "sleeping"
     },
@@ -545,6 +880,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "glm-5.3"
       },
+      "routing": {
+        "segment": "director_storyboard_plan",
+        "tier": "strong",
+        "deterministic": false,
+        "primary": "glm-5.3",
+        "fallback": [],
+        "escalate_to": null
+      },
       "duty": "on-duty"
     },
     {
@@ -564,6 +907,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "qwen3.8-flash"
       },
+      "routing": {
+        "segment": "vision_review",
+        "tier": "vision",
+        "deterministic": false,
+        "primary": "qwen3.8-flash",
+        "fallback": [],
+        "escalate_to": null
+      },
       "duty": "on-duty"
     },
     {
@@ -582,6 +933,14 @@
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
       },
+      "routing": {
+        "segment": "producer_coordination",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": null
+      },
       "duty": "on-duty"
     },
     {
@@ -597,6 +956,14 @@
       "model": {
         "provider": "qwen-token-plan-cn",
         "model": "deepseek-v4.1-flash-1214"
+      },
+      "routing": {
+        "segment": "batch_qa_report",
+        "tier": "cheap",
+        "deterministic": false,
+        "primary": "deepseek-v4.1-flash-1214",
+        "fallback": [],
+        "escalate_to": "batch_qa_rejudge"
       },
       "duty": "on-duty"
     }
@@ -759,8 +1126,8 @@
       ],
       "skills": [],
       "model": {
-        "provider": "qwen-token-plan-cn",
-        "model": "glm-5.3"
+        "provider": null,
+        "model": null
       },
       "duty": "on-duty"
     },

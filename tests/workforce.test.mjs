@@ -265,6 +265,9 @@ describe('RQ-310 assigned_roles bindings and advisor default-off gating', () => 
       ['producer gets text-only capability', (r) => { r.assigned_roles.producer.required_capabilities = ['text']; }],
       ['researcher cheap extraction filled with a model', (r) => { r.assigned_roles.researcher.routing.cheap_extraction.model = 'deepseek-v4.1-flash-1214'; }],
       ['advisor default turned on in a role', (r) => { r.assigned_roles.steward.advisor_default = 'on'; }],
+      ['synthetic evidence promoted back to staging-verified', (r) => { r.assigned_roles.steward.binding_status = 'STAGING_VERIFIED_NOT_RELEASED'; }],
+      ['demotion provenance removed', (r) => { delete r.assigned_roles.engineer.status_before_demotion; }],
+      ['demotion reason emptied', (r) => { r.assigned_roles.qa.demotion_reason = ''; }],
     ];
     for (const [label, mutate] of mutations) {
       const candidate = clone(subset);
@@ -309,7 +312,7 @@ describe('RQ-310 assigned_roles bindings and advisor default-off gating', () => 
     }
     assert.deepEqual(raw.assigned_roles_policy.production_available_roles, []);
     assert.equal(raw.assigned_roles_policy.real_provider_trials_completed, false);
-    assert.equal(raw.assigned_roles_policy.status, 'STAGING_ASSIGNMENTS_NOT_RELEASED');
+    assert.equal(raw.assigned_roles_policy.status, 'UNVALIDATED_ASSIGNMENTS_NOT_RELEASED');
 
     // Force adversarial flags: UNVALIDATED status + production_available + policy allow-list.
     const forced = clone(raw);
@@ -368,7 +371,9 @@ describe('RQ-310 assigned_roles bindings and advisor default-off gating', () => 
     for (const role of REQUIRED_ROLE_IDS) {
       assert.equal(a[role].advisor_default, 'off', `${role} advisor_default`);
       assert.equal(a[role].production_available, false, `${role} production_available`);
-      assert.equal(a[role].binding_status, 'STAGING_VERIFIED_NOT_RELEASED', `${role} binding_status`);
+      assert.equal(a[role].binding_status, 'UNVALIDATED', `${role} binding_status`);
+      assert.equal(a[role].status_before_demotion, 'STAGING_VERIFIED_NOT_RELEASED', `${role} demotion provenance`);
+      assert.match(a[role].demotion_reason, /synthetic|Synthetic|fixture/i, `${role} demotion reason`);
     }
   });
 

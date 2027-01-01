@@ -29,6 +29,12 @@ const path = require('node:path');
 const os = require('node:os');
 const { pathToFileURL } = require('node:url');
 const { execFileSync } = require('node:child_process');
+const {
+  loadRegistry,
+  validateRegistry,
+  buildRouterPluginConfig,
+  findModelMentions,
+} = require('./routing-registry.cjs');
 
 const PKG = path.resolve(__dirname, '..');
 const REPO = path.resolve(PKG, '..', '..');
@@ -41,6 +47,11 @@ const ROUTER_ID = 'armywan-model-router';
 
 const meta = JSON.parse(fs.readFileSync(path.join(PKG, 'meta', 'preset-meta.json'), 'utf8'));
 const metaById = new Map(meta.presets.map((p) => [p.id, p]));
+const { registry: REGISTRY, sha256: REGISTRY_SHA256 } = loadRegistry();
+{
+  const v = validateRegistry(REGISTRY);
+  if (!v.ok) throw new Error('model-registry.yaml is invalid: ' + v.errors.slice(0, 10).join(' | '));
+}
 
 const SKILL_DIRS = {
   director: 'E:/ArmyWan/integrations/dsh-armywan-v5/skills/director-pipeline',
@@ -175,12 +186,115 @@ function mapStrings(value, fn) {
   return value;
 }
 
+// ---- prompt hygiene: no concrete model / vendor names in prompt text ------
+// Model names live only in configuration fields (armywan-model-router row,
+// meta/preset-meta.json, roster.json). The legacy prompt text also contained
+// media-model names ("HappyWan", "Qwen 图像生成", "wan2.7-image-pro") in tool
+// instructions; they are rewritten to role words so the generated prompt is
+// model-agnostic. Legacy skill title 《HappyWan 制作约束》 is archived, so its
+// neutral title 《视频制作约束》 is used.
+function scrubPromptModels(s) {
+  let t = String(s == null ? '' : s);
+  t = t.replace(/《HappyWan 制作约束》/g, '《视频制作约束》');
+  t = t.replace(/HappyWan 制作约束/g, '视频制作约束');
+  t = t.replace(
+    /qwen_video_generate（HappyWan happywan 视频生成，可带参考图\/视频\/音频）/g,
+    'qwen_video_generate（视频生成，可带参考图/视频/音频）',
+  );
+  t = t.replace(/qwen_image_generate（默认 wan2\.7-image-pro）/g, 'qwen_image_generate（默认媒体模型）');
+  t = t.replace(/qwen_video_generate（默认 HappyWan happywan；/g, 'qwen_video_generate（默认视频模型；');
+  t = t.replace(
+    /用 `qwen_video_generate` 时模型 `happywan` \+ 默认 480P/g,
+    '用 `qwen_video_generate` 时使用工具默认视频模型 + 默认 480P',
+  );
+  t = t.replace(/Happy Wan/g, '视频模型');
+  t = t.replace(/HappyWan/g, '视频模型');
+  t = t.replace(/Happywan/g, '视频模型');
+  t = t.replace(/happywan/g, '视频模型');
+  t = t.replace(/\s*视频模型\s*/g, '视频模型');
+  t = t.replace(/Qwen 图像生成/g, '图像生成');
+  t = t.replace(/Wan ?2\.7|wan2\.7/gi, '媒体模型');
+  t = t.replace(/Qwen/g, '通义');
+  t = t.replace(/DeepSeek|Deepseek|deepseek/g, '深度求索');
+  t = t.replace(/GLM/g, '智谱');
+  return t;
+}
+
+/** Fields treated as prompt text: preset description + persona prefix (and any prompt-ish config string). */
+function promptTexts(p) {
+  const out = [];
+  if (p && p.config && typeof p.config.description === 'string') out.push(p.config.description);
+  for (const r of (p && p.config && p.config.plugins) || []) {
+    if (r && r.config && typeof r.config.prefix === 'string') out.push(r.config.prefix);
+  }
+  return out;
+}
+function countPromptModelMentions(presets) {
+  let total = 0;
+  const perPreset = {};
+  for (const p of presets) {
+    let n = 0;
+    for (const text of promptTexts(p)) n += findModelMentions(text, REGISTRY).reduce((a, x) => a + x.count, 0);
+    perPreset[p.config.id] = n;
+    total += n;
+  }
+  return { total, perPreset };
+}
+
+/**
+ * One authoritative routing declaration per preset prompt. Tier definitions,
+ * escalation signals, the budget gate and the cross-billing approval rule are
+ * all rendered from model-registry.yaml; no concrete model name is written
+ * here. Actual provider/model choice is the armywan-model-router config row.
+ */
+function routingDeclaration(m) {
+  const r = m.routing || {};
+  const tiers = REGISTRY.tiers || {};
+  const budget = REGISTRY.budgets || {};
+  const tierOrder = ['cheap', 'strong', 'vision', 'deterministic', 'media_image', 'media_video', 'media_speech'];
+  const tierDefs = tierOrder
+    .filter((k) => tiers[k])
+    .map((k) => `${k}（${tiers[k].purpose || tiers[k].label || k}）`)
+    .join('；');
+  const tgt = r.escalate_to ? (REGISTRY.routing_segments || []).find((s) => s.id === r.escalate_to) : null;
+  const signals = (r.escalate_on || []).length ? r.escalate_on.join('、') : '无';
+  const target = tgt ? `${r.escalate_to}（${tgt.tier} 层）` : '无（失败即停，报创始人）';
+  const cap = (v, enabled) => (enabled ? String(v) : `未启用（现值 ${v}）`);
+  const defaultLine = r.deterministic
+    ? `\`${r.segment}\`（deterministic 层：只跑确定性程序复核，不调用模型）`
+    : `\`${r.segment}\`（${r.tier} 层）`;
+  const fallbackLine = r.allow_fallback
+    ? '同层备用链由 router 按注册表执行（只允许同层换 provider；跨计费边界仍须批准）。'
+    : '本段无自动备用链；升级目标之外失败即停，报创始人。';
+  return [
+    '【v5 路由声明（唯一权威；由 model-registry.yaml 生成；提示词不写具体模型名，实际 provider/model 以本预设 armywan-model-router 行的配置为准）】',
+    `- 层级定义：${tierDefs}。`,
+    `- 本预设默认段：${defaultLine}；升级信号：${signals}；升级目标：${target}；同一任务段最多自动升级 ${r.max_escalations} 次，仍不达标就停下报创始人，不得无限升级烧配额。`,
+    `- 备用与停止：${fallbackLine}`,
+    `- 预算门：allow_paid=${budget.allow_paid === true}；per_task_cap=${cap(budget.per_task_cap, budget.per_task_cap_enabled === true)}；per_generation_cap=${cap(budget.per_generation_cap, budget.per_generation_cap_enabled === true)}；强档配额预警线 ${budget.strong_quota_warning_percent}%；未知计费按付费处理，超限冻结待创始人批准。付费或计费未确认的调用（含媒体档）一律先报创始人逐次批准，禁止先调后补；跨计费边界（订阅配额↔按次付费、换 provider/账号/密钥）同样须逐次批准。`,
+    '- 换模型只改注册表并重建预设，不要在本提示词里写模型名或硬编码模型绑定。',
+  ].join('\n');
+}
+
+function tierOrigin(m) {
+  const r = m.routing || {};
+  const t = (REGISTRY.tiers || {})[r.tier] || {};
+  const tgt = r.escalate_to ? (REGISTRY.routing_segments || []).find((s) => s.id === r.escalate_to) : null;
+  let s = `｜v5 路由（tier 源：model-registry tiers）：默认段 \`${r.segment}\`，tier=${r.tier}（${t.label || r.tier}）`;
+  if (r.deterministic) s += '，程序复核不调用模型';
+  if (tgt) s += `；升级 \`${r.escalate_to}\`（tier=${tgt.tier}），最多 ${r.max_escalations} 次，信号 ${(r.escalate_on || []).join('/') || '无'}`;
+  else s += '；无自动升级目标';
+  s += '；预算门未开（付费/未确认计费需创始人逐次批准）';
+  return s;
+}
+
 function migrationNote(m) {
   return [
     '【ArmyWan-OS v5 Phase 0 迁移注（2026-01-01）】',
     `- 本预设由旧版军团预设（git ${LEGACY_COMMIT}）重建：旧机器上的私有路径已改为 E:/ArmyWan；旧本地派工/复核工具行已移除，旧命令名改为中文动作名（派工/结单/复核等），由 DSH 原生工具与管家编排承接，专业派工插件 Phase 1 再补。`,
-    '- 旧共享技能库目录与旧知识库目录已随 v5 归档、不再存在，文中相关引用仅作历史纪律说明；本岗位实际挂载技能以本预设 skill-filesystem.customSkillDirs 为准（见 E:/ArmyWan/roles/mapping.md）。《HappyWan 制作约束》= 旧视频导演技能规则摘要，原文件已归档。',
-    `- 模型绑定（§5.2）：armywan-model-router 在本预设 agent 创建时执行 agent.model.select({provider:'${m.model.provider}', model:'${m.model.model}'})（角色 ${m.role}；provider 均在 live profile 已注册）。`,
+    '- 旧共享技能库目录与旧知识库目录已随 v5 归档、不再存在，文中相关引用仅作历史纪律说明；本岗位实际挂载技能以本预设 skill-filesystem.customSkillDirs 为准（见 E:/ArmyWan/roles/mapping.md）。旧视频导演技能规则摘要（原文件已归档）。',
+    '',
+    routingDeclaration(m),
     '',
   ].join('\n');
 }
@@ -204,6 +318,7 @@ async function loadLegacyPresets() {
 async function main() {
   const legacy = await loadLegacyPresets();
   const before = stats(legacy);
+  const beforePromptMentions = countPromptModelMentions(legacy);
   const legacyIds = legacy.map((p) => p.config.id);
   const metaIds = meta.presets.map((p) => p.id);
   if (JSON.stringify(legacyIds) !== JSON.stringify(metaIds)) throw new Error(`meta ids/order != legacy ids/order\n${legacyIds}\n${metaIds}`);
@@ -219,6 +334,11 @@ async function main() {
     const dirs = skillDirsFor(m);
     // deep clone + text transforms
     let p = mapStrings(old, transformText);
+    // (0) prompt hygiene: no concrete model/vendor names in prompt text
+    if (typeof p.config.description === 'string') p.config.description = scrubPromptModels(p.config.description);
+    for (const r of p.config.plugins || []) {
+      if (r && r.config && typeof r.config.prefix === 'string') r.config.prefix = scrubPromptModels(r.config.prefix);
+    }
     const plugins = p.config.plugins;
     const idsBefore = plugins.map((r) => r.id || r.name);
 
@@ -265,13 +385,15 @@ async function main() {
     } else {
       throw new Error(`${id}: persona prefix not found`);
     }
+    // description states the tier origin so operators can see where routing comes from
+    p.config.description = `${p.config.description || ''}${tierOrigin(m)}`;
 
     // (d) append scoped model-router row (symbolic specifier rewritten by build_presets.cjs)
     if (p.config.plugins.some((r) => r.id === ROUTER_ID)) throw new Error(`${id}: router row already present`);
     p.config.plugins.push({
       id: ROUTER_ID,
       name: ROUTER_SENTINEL,
-      config: { role: m.role, provider: m.model.provider, model: m.model.model },
+      config: buildRouterPluginConfig(m),
     });
 
     out.push(p);
@@ -283,6 +405,14 @@ async function main() {
       skill_dirs: dirs,
       skill_filesystem_custom_rows: customRows,
       model: m.model,
+      routing: {
+        segment: m.routing.segment,
+        tier: m.routing.tier,
+        deterministic: m.routing.deterministic === true,
+        primary: m.routing.primary,
+        fallback: m.routing.fallback,
+        escalate_to: m.routing.escalate_to,
+      },
       duty: m.duty,
     });
   }
@@ -295,6 +425,11 @@ async function main() {
   });
 
   const after = stats(out);
+  const afterPromptMentions = countPromptModelMentions(out);
+  if (afterPromptMentions.total !== 0) {
+    const offenders = Object.entries(afterPromptMentions.perPreset).filter(([, n]) => n > 0).map(([id, n]) => `${id}=${n}`);
+    throw new Error('model names remain in prompt text after scrub: ' + offenders.join(', '));
+  }
 
   // hard guards: nothing stale may survive in the source
   const bad = [];
@@ -350,11 +485,21 @@ async function main() {
   const report = {
     schema: 'armywan.v5.phase0.presets-rebuild.v1',
     status: 'ok',
-    generated_at: new Date().toISOString(),
+    generated_at: REGISTRY.generated_at || null,
     legacy: { commit: LEGACY_COMMIT, path: LEGACY_REL, presets: legacy.length, presets_sha256: require('node:crypto').createHash('sha256').update(JSON.stringify(legacy)).digest('hex') },
     output: { file: 'integrations/dsh-armywan-v5/presets.js', bytes: fs.statSync(outFile).size, presets: out.length, sha256: require('node:crypto').createHash('sha256').update(fs.readFileSync(outFile)).digest('hex') },
     before: before.totals,
     after: after.totals,
+    prompt_hygiene: {
+      fields: ['config.description', 'config.plugins[].config.prefix'],
+      model_mentions_before: beforePromptMentions.total,
+      model_mentions_after: afterPromptMentions.total,
+      before_per_preset: beforePromptMentions.perPreset,
+      after_per_preset: afterPromptMentions.perPreset,
+      scrub_rules:
+        'HappyWan/happywan -> 视频模型, Qwen 图像生成 -> 图像生成, Qwen -> 通义, wan2.7-image-pro -> 媒体模型, DeepSeek/deepseek -> 深度求索, GLM -> 智谱; legacy 《HappyWan 制作约束》 -> 《视频制作约束》; removed the old duplicated "模型绑定（§5.2）..." paragraph',
+    },
+    registry: { path: 'integrations/dsh-settings/model-registry.yaml', sha256: REGISTRY_SHA256 },
     removed_local_rows: removedLocalRows,
     removed_bundle_duplicate_rows: removedBundleDuplicateRows,
     transforms: {
@@ -363,7 +508,8 @@ async function main() {
       local_rows: 'removed @local/dsh-digital-corps rows (corps-dispatch, corps-review, corps-pxf); corps_* prose -> Chinese action names',
       bundle_duplicate_rows: 'removed legacy per-preset jianying mcp-client + jianying skill rows (5+5); reuse installed dsh-jianying-mcp bundle (audit D12)',
       skills: 'old org/skills + org/knowledge refs -> archived labels; per-role customSkillDirs from meta; includeDefaultRoots:false',
-      model_router: 'append armywan-model-router row; config {role, provider, model}; name sentinel armywan:model-router',
+      model_router:
+        'append one armywan-model-router row; config rendered from registry (role, provider, model, segment, tier, primary, fallback, escalate chain, segments); name sentinel armywan:model-router; prompt text contains one authoritative routing declaration and no model names',
     },
     per_preset: rebuildRows,
     presets: out.map((p, i) => ({

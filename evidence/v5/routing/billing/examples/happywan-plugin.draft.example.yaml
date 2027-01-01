@@ -1,0 +1,76 @@
+# DRAFT EXAMPLE ONLY — happywan-style DSH plugin shape for adding wan2.7-image-pro
+# (task-19 / RQ-323). Placeholder request; NOT a connected provider, NOT a
+# registered model and NOT trial evidence. Copy the canonical template and
+# replace every placeholder before opening a real request:
+#   integrations/dsh-settings/provider-onboarding.template.yaml
+#   docs/v5/routing-provider-onboarding.md
+schema: armywan.routing-provider-onboarding.v1
+request_id: example-happywan-image-plugin-draft-001
+status: DRAFT
+trigger:
+  type: capability_gap
+  detail: "PLACEHOLDER only: image-cover generation gap for media_image; not a recorded real trigger."
+  evidence_refs: []
+provider:
+  id: happywan
+  display_name: "HappyWan DSH plugin (placeholder, not connected)"
+  kind: dsh_plugin
+  plugin:
+    name: "@dsh-gis/dsh-qwen-image-generate"
+    version: "1.8.0"
+    mount: insert
+    default_model: wan2.7-image-pro
+  # Credential REFERENCE only; the value belongs in the DSH local credential store.
+  api_key_env: QWEN_HAPPYWAN_API_KEY
+  credential_store: dsh-local
+  default_model: wan2.7-image-pro
+  billing_mode: per_generation
+  cost_status: NOT_CONFIRMED
+  gated: true
+  quota:
+    total: null
+    reset_cycle: null
+    used_estimate: null
+    used_actual: null
+    status: NOT_CONFIRMED
+  notes: "At check time QWEN_HAPPYWAN_API_KEY was declared in live config but absent from the local store, so image/video statically fall back to QWEN_TOKEN_PLAN_CN_API_KEY; this is an attribution risk, not billing evidence. Tier caps/gates belong to model-registry.yaml."
+models:
+  - id: wan2.7-image-pro
+    display_name: "Wan 2.7 image pro (placeholder plugin model)"
+    modality: image
+    capabilities:
+      - image_generation
+    context_tokens: null
+    max_output_tokens: null
+    default_model: true
+    billing_mode: per_generation
+    cost_status: NOT_CONFIRMED
+    gated: true
+    # null = not yet registered. Public list snapshot is evidence/v5/routing/billing/sources.md:
+    # Beijing 0.50 CNY per successful image, 50-image Beijing newcomer quota (90-day window);
+    # actual account discount/free-quota balance/charge unknown. Keep NOT_CONFIRMED.
+    price_ref: null
+    status: UNVALIDATED
+    trials:
+      capability:
+        status: NOT_RUN
+        real_provider_call: false
+        provider_task_id: null
+        completed_at: null
+        evidence_paths: []
+      job:
+        status: NOT_RUN
+        real_provider_call: false
+        completed_at: null
+        evidence_paths: []
+        jobs_total: 0
+        jobs_passed: 0
+        criteria_ref: null
+        pass_rate: null
+approval:
+  founder_approved: false
+  paid_calls_approved: false
+  approved_ref: null
+# Onboarding never changes production/publish/paid/migration/live-switch flags.
+release_effect: NONE
+notes: "DRAFT EXAMPLE only. No image generation trial was run by task-19; the model remains UNVALIDATED, per_generation and gated. Activating would require the six-step flow with real capability and job trials. Tier media_image stays gated/UNVALIDATED until the registry owner accepts evidence."

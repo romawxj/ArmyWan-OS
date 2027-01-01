@@ -28,3 +28,4 @@ coverage/
 # Temporary archive-import manifests and one-off inspection scripts.
 /.archive-import.json
 /.tmp-*
+/.scratch/

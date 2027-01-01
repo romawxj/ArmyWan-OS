@@ -226,6 +226,10 @@ export function createV5Store({
     const presets = legionApi.presets();
     const byModel = new Map();
     for (const p of presets) {
+      // Deterministic presets (for example dc-12) have no model binding at
+      // all; they are not a "未绑定" model group. Keep model_bindings.groups
+      // to actual model names.
+      if (p.model == null) continue;
       const key = p.model ?? '未绑定';
       if (!byModel.has(key)) byModel.set(key, { model: key, provider: p.provider ?? null, presets: [], vision: [], writing: [] });
       const row = byModel.get(key);

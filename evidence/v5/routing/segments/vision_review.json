@@ -1,0 +1,140 @@
+{
+  "schema": "armywan.v5.routing.segment_trial.v1",
+  "kind": "segment_trial",
+  "timestamp": "2027-01-01T08:15:01.148Z",
+  "segment": "vision_review",
+  "role_key": "vision",
+  "role_label": "看图岗 · 校样判读与图文核对",
+  "task": "校样判读、图文核对",
+  "preset_ids": [
+    "dc-13",
+    "dc-14",
+    "dc-15",
+    "dc-17",
+    "dc-16-02"
+  ],
+  "tier": "vision",
+  "primary_model": "qwen3.8-flash",
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "745816c473b52bf040567c88f1ce8b2ed81525698698d414f8e84d932d1bd659",
+    "registry_version": 3,
+    "generated_at": "2026-12-30T15:34:00+08:00",
+    "routing_segments": 20
+  },
+  "status": "completed",
+  "ok": true,
+  "real": true,
+  "call_performed": true,
+  "evidence_kind": "new_real_provider_call",
+  "source": "new_real_call",
+  "model": "qwen3.8-flash",
+  "provider": "qwen-token-plan-cn",
+  "reason": "primary_passed_quality_validator",
+  "input_digest": "sha256:4b9ef98d1b0d993155d70b40ed61c27d59b3bd416f63248563a7e424c8333c13",
+  "input_chars": 173,
+  "input_excerpt": "这是 ArmyWan 的看图档（vision）真实路由试跑。请读取这张本地校样图，不要调用工具。只输出一个严格的 JSON 对象（不要 markdown 代码块，不要额外文字）：{\"code\":\"<图片里的黑色文字>\",\"shape\":\"<红色图形的形状：circle|square|triangle>\",\"color\":\"<红色图形的颜色>\"}",
+  "input_image": {
+    "path": "evidence/v5/routing/fixtures/vision-proof-7429.png",
+    "sha256": "152e69fba78e1a593a70034b4b7870acdeae547eb722ffb068c34a2b0eafa4c9",
+    "bytes": 5302,
+    "mime": "image/png"
+  },
+  "output_excerpt": "{\"code\":\"ARMYWAN-7429\",\"shape\":\"circle\",\"color\":\"red\"}",
+  "output_sha256": "5d84dde90e6b186c2b22e1da2ca7c69cfb7ed471eee3e1eae57b3c8c7c280d53",
+  "duration_ms": 1317,
+  "usage": {
+    "input_tokens": 264,
+    "output_tokens": 69,
+    "total_tokens": 333,
+    "reasoning_tokens": 45,
+    "image_tokens": 122,
+    "cached_tokens": 256
+  },
+  "attempts": [
+    {
+      "stage": "primary",
+      "intended_model": "qwen3.8-flash",
+      "requested_model": "qwen3.8-flash",
+      "ok": true,
+      "http_status": 200,
+      "failure_class": null,
+      "error_excerpt": null,
+      "duration_ms": 1317,
+      "usage": {
+        "input_tokens": 264,
+        "output_tokens": 69,
+        "total_tokens": 333,
+        "reasoning_tokens": 45,
+        "image_tokens": 122,
+        "cached_tokens": 256
+      },
+      "finish_reason": "stop",
+      "response_id": "chatcmpl-7ea746c5-5519-9da5-a2fc-14752b88762e",
+      "output_sha256": "5d84dde90e6b186c2b22e1da2ca7c69cfb7ed471eee3e1eae57b3c8c7c280d53",
+      "output_excerpt": "{\"code\":\"ARMYWAN-7429\",\"shape\":\"circle\",\"color\":\"red\"}",
+      "validation": {
+        "pass": true,
+        "signal": null,
+        "signals": [],
+        "errors": [],
+        "validator": "vision_proof_v1",
+        "observed": {
+          "code": "ARMYWAN-7429",
+          "shape": "circle",
+          "color": "red"
+        }
+      }
+    }
+  ],
+  "validator": "vision_proof_v1",
+  "validation": {
+    "pass": true,
+    "signal": null,
+    "signals": [],
+    "errors": [],
+    "validator": "vision_proof_v1",
+    "observed": {
+      "code": "ARMYWAN-7429",
+      "shape": "circle",
+      "color": "red"
+    }
+  },
+  "escalation_triggered": false,
+  "escalated": false,
+  "escalation_count": 0,
+  "max_escalations": 1,
+  "fallback_triggered": false,
+  "fallback_used": false,
+  "signals": [],
+  "validated_failures": [],
+  "cost_status": "NOT_CONFIRMED",
+  "cost": {
+    "currency": "CNY",
+    "billing_mode": "subscription_quota",
+    "provider_charge_amount": null,
+    "cost_status": "NOT_CONFIRMED",
+    "estimated": null,
+    "basis": "Token Plan subscription quota consumed; provider console billing/amount UNKNOWN (NOT_CONFIRMED)"
+  },
+  "budget_gate": {
+    "model_id": "qwen3.8-flash",
+    "provider": "qwen-token-plan-cn",
+    "tier": "vision",
+    "billing_mode": "subscription_quota",
+    "cost_status": "NOT_CONFIRMED",
+    "media_kind": null,
+    "is_text": true,
+    "allow_paid": false,
+    "per_generation_cap": 0,
+    "per_task_cap": 0,
+    "currency": "CNY",
+    "paid_gate_reason": "所有模型 cost_status=NOT_CONFIRMED；预算门按付费档关闭（allow_paid=false），创始人书面批准前不发起按次付费调用。Portal 可编辑这些字段并留审批审计。",
+    "allowed": true,
+    "decision": "allow",
+    "reasons": [],
+    "reason": "subscription_quota_small_text_trial_allowed",
+    "detail": "billing_mode=subscription_quota; small text trial allowed under explicit token-plan instruction; cost_status=NOT_CONFIRMED (amount unconfirmed)"
+  },
+  "endpoint_host": "dashscope.aliyuncs.com"
+}

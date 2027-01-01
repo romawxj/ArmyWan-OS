@@ -64,6 +64,28 @@ node tools/check-v5-delivery.mjs --write
 
 ---
 
+## 2.1 模型路由与配额（registry v3）
+
+模型路由的唯一事实源是 `integrations/dsh-settings/model-registry.yaml`（provider / 5 models / 7 tiers / 20 routing_segments / routing_policy / budgets）。`presets.js`、`cordis.patch.yml`、`roster.json`、`roles/mapping.md` 是生成物，**不要手改**。
+
+```powershell
+# 读注册表与三处一致性（只读）
+node tools/check-v5-delivery.mjs --json
+# 改完 model-registry.yaml 后重建；连续两次应得到相同摘要
+node integrations/dsh-armywan-v5/scripts/rebuild_from_registry.cjs
+node integrations/dsh-armywan-v5/scripts/build_roster.cjs --check
+node integrations/dsh-armywan-v5/scripts/build_presets.cjs --check
+# 模型层测试
+node --test tests/v5-routing-registry.test.mjs tests/v5-routing-trials.test.mjs tests/v5-portal-routing.test.mjs tests/v5-provider-onboarding.test.mjs tests/v5-presets.test.mjs
+```
+
+- **Portal 入口**：`http://127.0.0.1:4318/#routing`（模型与配额）。保存草稿写 `var/v5/routing-draft.json`；确认后由后端调用 `rebuild_from_registry.cjs` 并写审批回执/审计；没有密钥输入、没有直接改注册表的按钮。见 [`routing-portal.md`](routing-portal.md)。
+- **诚实闸门**：当前 5 个模型全部 `UNVALIDATED` / `NOT_CONFIRMED` / `gated:true`，`allow_paid=false`、caps=0。`isModelDispatchable()` 对全部为 false；`dispatch_ready=0` 仍是预期，不是漏项。试跑只在一次性、经明确批准后发生；不要在未经创始人确认预算/计费时打开付费门。当前证据见 [`model-routing-report.md`](model-routing-report.md)、[`routing-trials.md`](routing-trials.md)、[`routing-billing.md`](routing-billing.md)。
+- **媒体未就绪**：`media_image` / `media_video` 被预算门挡住，`media_speech` 无模型；**不得**用别的模型顶替或写成功。凭据只从环境变量/本机 DSH 凭据库读取，不入仓、不进 Portal。
+- **未验证口径**：文本三档有真实调用，16/20 段真实通过、2 段 blocked、2 段无模型；预算与成本 `NOT_CONFIRMED`；正式派发仍 `production_dispatch_allowed=false`。任何新试跑需重新生成覆盖与注册表证据，并保留原来的审计记录。
+
+---
+
 ## 3. 三单与三门槛：什么才算"过"
 
 ### 3.1 三单（T1 / T2 / T3）

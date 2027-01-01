@@ -1,4 +1,10 @@
 执行 ArmyWan-OS 实干上线 v5（ArmyWan-DSH实干上线需求-v5.md 全部条款，本版替代 v4）。
+
+> **后续修订（2027-01-01）**：本文件 §5.2 的固定“角色 → 单一模型”表已由创始人批准的
+> [`model-routing-plan.md`](model-routing-plan.md) 取代：当前使用单一模型注册表 v3、分层/分段主备、
+> 升级与预算门。下面的原文保留为历史需求，当前执行与验收口径见
+> [`model-routing-report.md`](model-routing-report.md) 与 [`routing-registry.md`](routing-registry.md)。
+
 工作目录 E:\ArmyWan，Windows 主机，Node >=24.5.0，ffmpeg 已装。
 先按第 2、3 节完成新老军团审计对账，再按 Phase 0→3 施工。
 铁律：仓库落盘不等于 DSH 可用。每项能力必须同时做到"仓库有登记+

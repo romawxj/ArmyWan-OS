@@ -122,7 +122,8 @@ test('v5 HTTP: same order id via portal API and steward view; full lifecycle, bu
     assert.equal(created.views.portal, `/#task/${id}`);
     assert.equal(created.views.portal_api, `/api/v5/orders/${id}`);
     assert.equal(created.order.plan.steps.length, 4);
-    assert.ok(created.order.plan.steps.every((s) => s.owner_preset && s.owner_model));
+    // dc-12 (合规检查) is deterministic (qa_program_review) and names no model.
+    assert.ok(created.order.plan.steps.every((s) => s.owner_preset && (s.owner_model || s.owner_preset === 'dc-12')));
 
     // bad intent → structured V5Error
     const bad = await post('/api/v5/orders', { intent: 'x' });

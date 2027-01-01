@@ -163,14 +163,20 @@ GitHub 上的 [`verify`](.github/workflows/verify.yml) 工作流在 `windows-lat
 
 > v5 是 2027-01-01 在 v3 基础上按 [`docs/v5/requirements-v5.md`](docs/v5/requirements-v5.md) 交付的一轮：对账 → Phase 0 重建 35 个预设/绑模型/映射 → Phase 1 能力真挂载 → Phase 2 门户与管家对话双入口 → 三单验收。**v5 不改变上面 v3 的放行旗标与历史证据**；v5 自己的结论只认机器台账 [`docs/v5/delivery-ledger.json`](docs/v5/delivery-ledger.json) 与 [`docs/v5/final-report.md`](docs/v5/final-report.md)。重跑 `npm run v5:check` 会重新核对并刷新台账；台账的 `generatedAt` 与 `conclusion.verdict` 就是当时状态，别把旧报告当现状。
 >
-> **当前状态（以台账为准；本段为最近一次核对读数）**：**可试用**——三单技术证据 `realPass=3/3`（T1/T2/T3），但**创始人签字 T1/T2/T3 均 PENDING**、三单费用均"未确认"、§10 指标仅 2/6 达标，所以**不满足"可干活"**；35/35 预设已在独立 DSH SDK headless 进程中逐个跑过真实小任务（会话挂载、模型路由、技能目录均实测），但 **DSH 桌面主程序未重启**，MCP 握手与 Qwen 凭据/图像视频真调用仍未验证；对账 13 项中 3 项已收敛、2 项部分、5 项开放。逐条见 [`docs/v5/final-report.md`](docs/v5/final-report.md) 与台账 `orders`、`gaps`、`conclusion`。按规则：**三单全部真实通过、创始人验收签字齐全且 §10 指标达标才可能"可干活"**；合成样本、单边声称、文件存在都不算通过。重跑 `npm run v5:check` 后以新台账为准。
+> **当前状态（以台账为准；本段为最近一次核对读数）**：**可试用**——三单技术证据 `realPass=3/3`（T1/T2/T3），但**创始人签字 T1/T2/T3 均 PENDING**、三单费用均"未确认"、§10 指标仅 2/6 达标，所以**不满足"可干活"**；35/35 预设已在独立 DSH SDK headless 进程中逐个跑过真实小任务（会话挂载、模型路由、技能目录均实测；该次 smoke 是 registry v3 重路由前的旧固定绑定，见 [`docs/v5/model-routing-report.md`](docs/v5/model-routing-report.md)），但 **DSH 桌面主程序未重启**，MCP 握手与 Qwen 凭据/图像视频真调用仍未验证；对账 13 项中 3 项已收敛、2 项部分、5 项开放。逐条见 [`docs/v5/final-report.md`](docs/v5/final-report.md) 与台账 `orders`、`gaps`、`conclusion`。按规则：**三单全部真实通过、创始人验收签字齐全且 §10 指标达标才可能"可干活"**；合成样本、单边声称、文件存在都不算通过。重跑 `npm run v5:check` 后以新台账为准。
 
 ### 启动（约 30 秒）
 
 1. 需要 **Node.js ≥ 24.5.0**。在仓库根目录执行 `npm start`；它只监听本机回环地址并启动管家门户（默认 `http://127.0.0.1:4318`，会自动打开浏览器；没有自动打开就手动访问）。
-2. 常用入口：**任务台** `http://127.0.0.1:4318/#desk`、**管家对话** `http://127.0.0.1:4318/steward`、**军团（在岗/休眠/唤醒）** `#legion`、**设置** `#settings`、**交付** `#delivery`。
+2. 常用入口：**任务台** `http://127.0.0.1:4318/#desk`、**管家对话** `http://127.0.0.1:4318/steward`、**军团（在岗/休眠/唤醒）** `#legion`、**设置** `#settings`、**模型与配额** `#routing`、**交付** `#delivery`。
 3. 首次先到「设置」核对单笔预算上限（CNY）。首单建议先用不花钱或低成本的小任务走通；**模型价目未登记的步骤默认"冻结待批"**，批准计划时会被明确问一次。
 4. 说明：v5 的门户与管家对话页读写同一个本机工单库（`var/v5`，不入 Git）；不需要登录任何外部平台，也**不会自动对外发布**。
+
+### 模型与配额（`#routing`）——registry v3 单一事实源
+
+- 当前模型契约已由创始人批准的 [`docs/v5/model-routing-plan.md`](docs/v5/model-routing-plan.md) 接管旧 §5.2：**`integrations/dsh-settings/model-registry.yaml` 是唯一事实源**，登记 provider / 5 个模型 / 7 个 tier / 20 个职责段 / 升级与预算门。DSH 预设、`roster.json`、`roles/mapping.md` 由 `node integrations/dsh-armywan-v5/scripts/rebuild_from_registry.cjs` 从注册表重新生成，不对齐会报错；Portal 的 **`#routing` 模型与配额**页读取同一注册表，可以保存主备草稿、确认并重建（每次变更留审计），但没有密钥输入框。
+- **当前真实读数（2027-01-01）**：5 个模型全部 `UNVALIDATED` / `NOT_CONFIRMED` / `gated:true`，`allow_paid=false`、caps=0；真实试跑完成了 cheap、strong、vision 三档、16/20 个职责段，以及真实的 cheap→strong 质量升级与 404→同级 fallback 各一次；2 个媒体段被预算门挡下、2 段没有模型。**图像/视频/语音没有真实调用；计费形态未确认**（本地文本路由使用 legacy `sk-` 与 dashscope endpoint，不能当作已确认的 Token Plan 订阅）；**正式派发仍不可用**，`production_dispatch_allowed=false`。完整结果、证据与未过项见 [`docs/v5/model-routing-report.md`](docs/v5/model-routing-report.md)。
+- 维护入口：[`docs/v5/routing-registry.md`](docs/v5/routing-registry.md)（重建/校验命令）、[`routing-trials.md`](docs/v5/routing-trials.md)、[`routing-billing.md`](docs/v5/routing-billing.md)、[`routing-portal.md`](docs/v5/routing-portal.md)、[`routing-provider-onboarding.md`](docs/v5/routing-provider-onboarding.md)。凭据只经环境变量/本机 DSH 凭据库在本机使用，**不入仓、不进 Portal**；预算门默认失败关闭。
 
 ### 方式 A：对话式（管家对话页，`source=chat`）
 
@@ -187,7 +193,7 @@ GitHub 上的 [`verify`](.github/workflows/verify.yml) 工作流在 `windows-lat
 3. 点 **「交给管家 →」**：管家立刻给出计划、步骤、负责人、预算区间与验收标准，页面提示"已创建工单…等你批准计划与预算"。
 4. 之后同方式 A 的第 4–5 步：在同一张工单（左侧列表或「需要你确认」进入）里批准计划与预算 → （必要时）唤醒岗位 → 查看交付物/批注修订 → 验收。**门户与管家对话看到的是同一张单、同一个版本、同一份审批与验收记录**，这是 v5 的"双入口同一单"。
 
-> 这里的"对话式"是仓库自带、与门户共用同一工单库的 **管家对话页 `/steward`**，不是 DSH 桌面客户端的聊天窗。DSH 桌面端重建后的 35 个预设文件在 [`integrations/dsh-armywan-v5/`](integrations/dsh-armywan-v5/)。**本机 DSH profile 已装入 `@armywan/dsh-armywan-v5`**，只读探查可见 35/35 个 preset 定义、DSH Config 列出 40 条（5 内置 + 35 `preset-*`）；lead 另用独立 DSH SDK headless 进程对 **35/35** 预设逐个跑了真实小任务：会话 header 预设挂载 35/35、`model/selection` 与绑定模型 35/35 一致、技能目录 35/35 一致（共 7 个自定义技能；平均 8.34 秒/会话，总 291.9 秒）。证据：[`evidence/v5/phase0/runtime-smoke.json`](evidence/v5/phase0/runtime-smoke.json) 与 `runtime-smoke/records/`。**仍未验证（不冒充）**：**当前 DSH 桌面主程序没有重启**（`dsh_restarted=false`，`phase0.complete=false`）；MCP 握手与 Qwen 图像/视频真调用仍未做；少数预设回复把提示词里的旧技能名当作已挂载技能（已在 `qa_caveats` 记录，不能拿模型自述当挂载证据）；所有 `dispatch_ready` 仍为 `false`。别把"已安装"或"headless 通过"当成"桌面重启验收"；不要手改 live 预设，按 Phase 0 文档的安装/回滚步骤做（`ui-settings` 也保持审计时的关闭状态，除非创始人按 Phase 0 记录明确选择启用）。
+> 这里的"对话式"是仓库自带、与门户共用同一工单库的 **管家对话页 `/steward`**，不是 DSH 桌面客户端的聊天窗。DSH 桌面端重建后的 35 个预设文件在 [`integrations/dsh-armywan-v5/`](integrations/dsh-armywan-v5/)。**本机 DSH profile 已装入 `@armywan/dsh-armywan-v5`**，只读探查可见 35/35 个 preset 定义、DSH Config 列出 40 条（5 内置 + 35 `preset-*`）；lead 另用独立 DSH SDK headless 进程对 **35/35** 预设逐个跑了真实小任务：会话 header 预设挂载 35/35、`model/selection` 与当时旧绑定 35/35 一致、技能目录 35/35 一致（共 7 个自定义技能；平均 8.34 秒/会话，总 291.9 秒）。证据：[`evidence/v5/phase0/runtime-smoke.json`](evidence/v5/phase0/runtime-smoke.json) 与 `runtime-smoke/records/`。**该批 smoke 的模型读数属于 registry v3 重路由之前**；当前模型映射、真实试跑与未验证项见 [`docs/v5/model-routing-report.md`](docs/v5/model-routing-report.md)。**仍未验证（不冒充）**：**当前 DSH 桌面主程序没有重启**（`dsh_restarted=false`，`phase0.complete=false`）；MCP 握手与 Qwen 图像/视频真调用仍未做；少数预设回复把提示词里的旧技能名当作已挂载技能（已在 `qa_caveats` 记录，不能拿模型自述当挂载证据）；所有 `dispatch_ready` 仍为 `false`。别把"已安装"或"headless 通过"当成"桌面重启验收"；不要手改 live 预设，按 Phase 0 文档的安装/回滚步骤做（`ui-settings` 也保持审计时的关闭状态，除非创始人按 Phase 0 记录明确选择启用）。
 
 ### 首单数据包（必须）：`org/knowledge` 已退役，仓库/本机都无副本
 

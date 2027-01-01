@@ -2,6 +2,14 @@
 
 > 任务：共享任务 `task-8`（负责人：`v5-presets`）｜完成时间：2027-01-01 14:14（Asia/Shanghai）
 > 结论：**静态全绿 + live 安装成功 + Config 发现 40 条（5 内置 + 35 ArmyWan）+ 独立 DSH SDK headless 运行时 35/35 预设真实小任务通过**；**DSH 桌面主程序未重启（`dsh_restarted=false`）、MCP 握手、Qwen 图像/视频真调用尚未验证**。headless 实测结果不冒充桌面重启或 GUI 会话验收。
+>
+> **历史快照说明（2027-01-01 后续修订）**：本页是 Phase 0 时点的交付记录。其后创始人批准的
+> [`model-routing-plan.md`](model-routing-plan.md) 已取代旧 §5.2 固定绑定表：当前模型、层级、分段主备、
+> 升级与预算门以 `integrations/dsh-settings/model-registry.yaml`（registry v3）为准，并已重新生成
+> `integrations/dsh-armywan-v5/{presets.js,cordis.patch.yml,roster.json}` 与 `roles/mapping.md`。
+> 本页 §0、§3、§4 中的 3/27/5 旧模型计数、旧绑定表、“`model-registry.yaml` 未改”等是本页写作时点的历史记录，
+> **不再代表当前状态**；当前读数与验收见 [`model-routing-report.md`](model-routing-report.md) 与
+> [`routing-registry.md`](routing-registry.md)。历史证据仍保留，不用后续状态冒充 Phase 0 当时的实测。
 
 ## 0. 状态一览
 

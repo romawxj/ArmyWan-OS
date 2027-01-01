@@ -1,0 +1,116 @@
+{
+  "schema": "armywan.v5.routing.fallback.v1",
+  "kind": "fallback_drill",
+  "timestamp": "2027-01-01T08:16:11.244Z",
+  "status": "completed",
+  "ok": true,
+  "real": true,
+  "call_performed": true,
+  "evidence_kind": "new_real_provider_call",
+  "source": "new_real_call",
+  "model": "deepseek-v4.1-flash-1214",
+  "provider": "qwen-token-plan-cn",
+  "tier": "strong",
+  "segment": "researcher_synthesis",
+  "primary_model": "glm-5.3",
+  "fallback_model": "deepseek-v4.1-flash-1214",
+  "fallback_chain": [
+    "deepseek-v4.1-flash-1214"
+  ],
+  "fallback_triggered": true,
+  "fallback_used": true,
+  "escalation_triggered": false,
+  "reason": "primary_unavailable_fallback_succeeded",
+  "fault_injection": {
+    "type": "invalid_primary_model_name",
+    "original_primary": "glm-5.3",
+    "attempted_model": "glm-5.3--unavailable-probe",
+    "note": "same valid credential and endpoint; only the model name is deliberately invalid so the provider returns a real 404 model_not_found. No wrong key is used. Registry untouched; injection is per-call only."
+  },
+  "validator": "structured_probe_v1",
+  "input_digest": "sha256:ad048bc7e7fb7987053a6bbcf5a28b14809370c255ed730931160b5a5d0c73ef",
+  "input_chars": 154,
+  "input_excerpt": "这是 ArmyWan 的真实模型路由试跑。不要调用任何工具，只输出一个严格的 JSON 对象（不要 markdown 代码块，不要额外文字）：{\"ok\":true,\"sum\":5,\"lang\":\"zh\",\"echo\":\"<一个 1 到 20 个字的中文短句>\"}。其中 sum 必须等于 2 加 3 的结果。",
+  "output_excerpt": "{\"ok\":true,\"sum\":5,\"lang\":\"zh\",\"echo\":\"收到，试跑成功。\"}",
+  "output_sha256": "2cc079b440455dac64f562bb032a6c6ab0a7c6778cdddb9e758af3a376a6f1e8",
+  "duration_ms": 1557,
+  "usage": {
+    "input_tokens": 111,
+    "output_tokens": 113,
+    "total_tokens": 224,
+    "reasoning_tokens": 89,
+    "image_tokens": 0,
+    "cached_tokens": 64
+  },
+  "attempts": [
+    {
+      "stage": "primary",
+      "intended_model": "glm-5.3",
+      "requested_model": "glm-5.3--unavailable-probe",
+      "ok": false,
+      "http_status": 404,
+      "failure_class": "model_unavailable",
+      "error_excerpt": "{\"error\":{\"message\":\"Model not exist.\",\"id\":\"17dfcfaf-b331-964c-8e57-b6f192906a45\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}",
+      "duration_ms": 701,
+      "usage": null,
+      "finish_reason": null,
+      "response_id": null,
+      "output_sha256": null,
+      "output_excerpt": null,
+      "validation": null,
+      "fault_injected": {
+        "type": "invalid_primary_model_name",
+        "intended_model": "glm-5.3",
+        "attempted_model": "glm-5.3--unavailable-probe",
+        "credential_and_endpoint": "same valid credential + endpoint as the healthy call"
+      }
+    },
+    {
+      "stage": "fallback",
+      "intended_model": "deepseek-v4.1-flash-1214",
+      "requested_model": "deepseek-v4.1-flash-1214",
+      "ok": true,
+      "http_status": 200,
+      "failure_class": null,
+      "error_excerpt": null,
+      "duration_ms": 856,
+      "usage": {
+        "input_tokens": 111,
+        "output_tokens": 113,
+        "total_tokens": 224,
+        "reasoning_tokens": 89,
+        "image_tokens": 0,
+        "cached_tokens": 64
+      },
+      "finish_reason": "stop",
+      "response_id": "ef0fc429-103d-99c6-91fe-98f1512342ac",
+      "output_sha256": "2cc079b440455dac64f562bb032a6c6ab0a7c6778cdddb9e758af3a376a6f1e8",
+      "output_excerpt": "{\"ok\":true,\"sum\":5,\"lang\":\"zh\",\"echo\":\"收到，试跑成功。\"}",
+      "validation": {
+        "pass": true,
+        "signal": null,
+        "signals": [],
+        "errors": [],
+        "validator": "structured_probe_v1"
+      }
+    }
+  ],
+  "signals": [],
+  "validated_failures": [],
+  "cost_status": "NOT_CONFIRMED",
+  "cost": {
+    "currency": "CNY",
+    "billing_mode": "subscription_quota",
+    "provider_charge_amount": null,
+    "cost_status": "NOT_CONFIRMED",
+    "estimated": null,
+    "basis": "one failed provider request (404, not billed) + one Token Plan quota fallback call; provider console billing/amount UNKNOWN"
+  },
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "745816c473b52bf040567c88f1ce8b2ed81525698698d414f8e84d932d1bd659",
+    "registry_version": 3,
+    "generated_at": "2026-12-30T15:34:00+08:00",
+    "routing_segments": 20
+  }
+}

@@ -3,10 +3,13 @@
  *
  * The workforce layer is STAGING ONLY in this release: every role may resolve
  * to its staging model, but no role may be displayed as available and no model
- * may be released. Validated text roles use deepseek-v4.1-flash-1214 (real
- * staging requests verified); the producer role uses the validated media model
- * happywan for video only, with local/free-first routing and a budget gate.
- * UNVALIDATED models are never assigned and never shown as available.
+ * may be released. Since docs/v5/model-routing-plan.md §6 all seven role
+ * bindings are demoted to binding_status UNVALIDATED: the local synthetic
+ * trials are kept as fixtures only and never promote a binding. Historical
+ * runtime smoke facts stay on the model rows; formal dispatch requires the
+ * registry routing dispatch_ready gate. No role is shown as available, and
+ * media generation stays behind the paid budget gate with local/free-first
+ * routing.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -285,8 +288,16 @@ export function validateAssignedRoles(registry, {
       if (entry.production_available !== false) {
         push('PRODUCTION_AVAILABILITY_NOT_ALLOWED', `assigned_roles.${role}.production_available must stay false in RQ-310`, at('production_available'));
       }
-      if (!/NOT_RELEASED/i.test(String(entry.binding_status ?? ''))) {
-        push('BINDING_STATUS_NOT_STAGING', `assigned_roles.${role}.binding_status must explicitly say NOT_RELEASED`, at('binding_status'));
+      // model-routing-plan §6: synthetic trials cannot promote a binding.
+      // Every role must carry the demoted UNVALIDATED state plus provenance.
+      if (entry.binding_status !== 'UNVALIDATED') {
+        push('BINDING_STATUS_NOT_UNVALIDATED', `assigned_roles.${role}.binding_status must be UNVALIDATED until real per-role trials exist`, at('binding_status'));
+      }
+      if (entry.status_before_demotion !== 'STAGING_VERIFIED_NOT_RELEASED') {
+        push('BINDING_DEMOTION_PROVENANCE_MISSING', `assigned_roles.${role}.status_before_demotion must record STAGING_VERIFIED_NOT_RELEASED`, at('status_before_demotion'));
+      }
+      if (!isNonEmptyString(entry.demotion_reason) || entry.demotion_reason.length < 20) {
+        push('BINDING_DEMOTION_REASON_MISSING', `assigned_roles.${role}.demotion_reason must explain why synthetic evidence cannot promote the binding`, at('demotion_reason'));
       }
 
       // Profile binding: path must stay inside roles/profiles and match the role.

@@ -1,0 +1,460 @@
+{
+  "schema": "armywan.routing-billing-summary.v1",
+  "task": "RQ-323 routing-billing (task-19)",
+  "generated_at": "2027-01-01T16:20:00+08:00",
+  "scope": "Read-only inspection of the founder's live DSH desktop profile/plugin configuration and credential-store metadata (env names and key prefix class only), plus public official Qwen Token Plan / Alibaba Cloud Bailian pricing and API documentation. No provider call, no console login, no credential value, no invoice or account data was accessed by this check.",
+  "secrets_policy": {
+    "secret_values_read_into_report": false,
+    "secret_values_recorded": false,
+    "local_credential_store_inspection": "Parsed in memory only to list reference names and classify the leading key-family prefix. No value, suffix, hash or length was copied into this file or any task artifact.",
+    "console_screenshots": "None. No screenshot is fabricated or implied; public pages are cited by URL, not represented as account evidence.",
+    "portal_rule": "Portal stores only api_key_env names and a configured/not-configured flag; never pastes, shows or writes key values."
+  },
+  "evidence_standard": {
+    "rule": "Only dated account-level evidence from the signed-in provider console (or an official provider invoice/billing statement tied to the founder's account) may change billing_mode/cost_status from the conservative defaults. Everything else is a supporting signal at most.",
+    "may_change_cost_status": [
+      "Dated console screenshot/export showing the account or project, region, plan name, total/used/remaining Credits, period and reset date for a Token Plan.",
+      "Dated billing/invoice line from the provider tied to the account, with model, quantity, unit price or discount actually applied, and amount.",
+      "Provider-issued API response that is documented as authoritative for the specific ledger field (none is known for the endpoints here; do not assume one exists)."
+    ],
+    "not_sufficient": [
+      "A self-reported founder instruction or chat statement such as 'we bought the Token Plan', 'treat the key as subscription quota', or 'it is prepaid'. Record it only as an owner note; it does not establish the billing form.",
+      "The presence, name or prefix of a key, including a key whose name contains TOKEN_PLAN, or the mere existence of a configured api_key_env. A legacy sk- key is not Token Plan; a configured flag proves only that a credential reference exists.",
+      "A base URL or provider id containing 'token-plan' or 'qwen-token-plan-cn'. The live route is named qwen-token-plan-cn but points at dashscope.aliyuncs.com; names are not billing evidence.",
+      "Successful inference, a 200 response, a video/image file or provider task id. Runtime success proves reachability, not which billing bucket was charged or whether a subscription exists.",
+      "Public list pricing, official documentation, model catalog entries or plan marketing pages. They are not account-level state and may show list prices before discounts or free quotas.",
+      "A local manifest, ledger, token counter or self-computed estimate. These are ESTIMATE_ONLY and must never be labelled measured cost.",
+      "The staging happywan verification record. Its cost.amount is null and billing_status NOT_CONFIRMED; two successful tasks do not reveal actual charge or discount."
+    ],
+    "explicit_clarifications": {
+      "founder_self_report": "NOT sufficient. Founder is the only person who can read the console; their later statement may be recorded as owner_note/context, but cost_status stays NOT_CONFIRMED until a dated console artifact is attached under evidence/v5/routing/billing/console/.",
+      "current_key_not_proof": "NOT sufficient. A local sk-sp- prefix would suggest Token Plan key family but still would not prove an active subscription, quota, reset cycle or absence of paygo charges; the current legacy sk- class is positive evidence only that the stored key is not the documented Token Plan key family.",
+      "public_docs_not_account_evidence": "NOT sufficient for account-level fields; they establish only the provider's published rules and list prices, as separated in public_pricing."
+    },
+    "required_console_evidence_record": [
+      "artifact_path under evidence/v5/routing/billing/console/ (screenshot/export, redacted so no full API key or secret appears)",
+      "captured_at with timezone and captured_by role",
+      "account/project non-secret label, region, personal-or-team scope",
+      "which console page and which metric/field was read",
+      "observed values (plan tier, total Credits, used/remaining Credits, reset date, or billing line amount/unit price/discount)",
+      "explicit note of what remains unknown after reading it"
+    ],
+    "until_then": "provider quota stays status NOT_CONFIRMED (all totals null), every model stays cost_status NOT_CONFIRMED, registry budgets keep allow_paid=false and caps 0, unknown-cost calls are treated as paid and blocked, and any paid call still requires explicit per-call founder approval. Lifting the gate and confirming cost_status require the founder's explicit approval plus the console artifact."
+  },
+  "overall": {
+    "status": "NOT_CONFIRMED",
+    "billing_mode_source": {
+      "status": "NOT_CONFIRMED",
+      "qwen-token-plan-cn": "Registry label subscription_quota comes from plan §5 design intent only; no console/account evidence. Local static evidence (DashScope base URL + legacy sk- key prefix, not Token Plan sk-sp-) suggests pay-as-you-go is likely, but the actual billing form is UNKNOWN. billing_mode_source: NOT_CONFIRMED.",
+      "happywan": "per_generation is the registry/plan design label; public Beijing list pricing was retrieved, but actual account billing form/tariff/charges are UNKNOWN. billing_mode_source: NOT_CONFIRMED.",
+      "wan2.7-image-pro": "per_generation is the registry/plan design label; public Beijing list pricing was retrieved, but actual account billing form/tariff/charges are UNKNOWN. billing_mode_source: NOT_CONFIRMED."
+    },
+    "account_console_accessed": false,
+    "provider_calls_made_by_this_check": 0,
+    "headline": "No account-level billing form, quota, usage or invoice is confirmed. Locally the text route named qwen-token-plan-cn is wired to a pay-as-you-go-style DashScope endpoint with a legacy sk- credential, which does not match the official Token Plan endpoint/key requirements; treat it as paid and unverified. happywan and wan2.7-image-pro are per_generation and gated; public list prices exist, but actual charge/discount/quota remain NOT_CONFIRMED.",
+    "risk_level": "HIGH",
+    "risk_summary": [
+      "Billing form mismatch risk: the route labelled qwen-token-plan-cn uses base URL dashscope.aliyuncs.com and a credential whose prefix class is legacy sk-, while official Token Plan usage requires token-plan.maas.qianwenaiapi.com and a dedicated sk-sp- key. Official docs warn that wrong key/base URL produces pay-as-you-go charges that Credits cannot offset or refund.",
+      "Credential aliasing risk: QWEN_HAPPYWAN_API_KEY is absent from the desktop credential store and process env; static resolution order therefore falls through to QWEN_TOKEN_PLAN_CN_API_KEY. Text, image, video and vision may share one legacy sk- credential. This is a static inference; no runtime call was made by this task.",
+      "Plan-term risk: official team Token Plan material describes interactive use in compatible coding/agent tools and excludes automated scripts or application backends. Automated ArmyWan routing on a team plan needs founder/provider confirmation.",
+      "Endpoint compatibility risk: official HappyWan API docs require a workspace-specific {WorkspaceId}.{region}.maas.aliyuncs.com host, while the installed plugin and successful staging record use dashscope.aliyuncs.com. Staging success proves runtime reachability, not production compliance or billing."
+    ]
+  },
+  "local_dsh": {
+    "profile_name": "desktop",
+    "profile_root": "C:/Users/<user>/.dsh/profiles/desktop",
+    "files_inspected_read_only": [
+      "C:/Users/<user>/.dsh/profiles/desktop/cordis.patch.yml",
+      "C:/Users/<user>/.dsh/profiles/desktop/local-plugins/dsh-qwen-image-generate/package.json",
+      "C:/Users/<user>/.dsh/profiles/desktop/local-plugins/dsh-qwen-image-generate/README.md",
+      "C:/Users/<user>/.dsh/profiles/desktop/local-plugins/dsh-qwen-image-generate/src/config.js",
+      "C:/Users/<user>/.dsh/profiles/desktop/local-plugins/dsh-qwen-image-generate/src/http.js",
+      "C:/Users/<user>/.dsh/profiles/desktop/local-plugins/dsh-qwen-image-generate/src/tools/image.js",
+      "C:/Users/<user>/.dsh/profiles/desktop/local-plugins/dsh-qwen-image-generate/src/tools/video.js",
+      "C:/Users/<user>/.dsh/profiles/desktop/local-plugins/dsh-qwen-image-generate/src/tools/vision.js",
+      "C:/Users/<user>/.dsh/.credentials.yaml (environment-variable names and key prefix class only)"
+    ],
+    "config_has_billing_quota_fields": false,
+    "dsh_pi_ai_profile_fields_absent": [
+      "billing",
+      "billing_mode",
+      "quota",
+      "subscription",
+      "usage",
+      "cost",
+      "price",
+      "credits"
+    ],
+    "dsh_pi_ai_profile_fields_observed": [
+      "displayName",
+      "apiKeyEnv",
+      "api",
+      "baseURL",
+      "models",
+      "modelOverrides",
+      "compat",
+      "defaultContextWindow",
+      "defaultMaxTokens",
+      "defaultInput",
+      "headers",
+      "reasoning",
+      "thinkingBudgets",
+      "cacheRetention",
+      "transport",
+      "timeoutMs",
+      "streamIdleTimeoutMs",
+      "retryPolicy"
+    ],
+    "dsh_implication": "DSH's provider profile schema carries credential references and wiring only. It has no subscription/quota/usage/price field to read or write; billing form, quota totals, reset cycle, credits consumed and account identity must live in the ArmyWan registry/evidence and be confirmed from the provider console.",
+    "credential_resolution_model": {
+      "reference_pattern": "^[A-Za-z_][A-Za-z0-9_]*$ (env-var names only; values are resolved per request through ctx.credentials)",
+      "runtime_order": [
+        "stored credential reference",
+        "launch process environment",
+        "project .env",
+        "harness home .env"
+      ],
+      "observed_local_state": {
+        "credential_refs": [
+          {"name": "ANTHROPIC_API_KEY", "prefix_class": "legacy_sk", "looks_like_token_plan_sk_sp": false},
+          {"name": "QWEN_TOKEN_PLAN_API_KEY", "prefix_class": "legacy_sk", "looks_like_token_plan_sk_sp": false},
+          {"name": "QWEN_API_KEY", "prefix_class": "legacy_sk", "looks_like_token_plan_sk_sp": false},
+          {"name": "QWEN_TOKEN_PLAN_CN_API_KEY", "prefix_class": "legacy_sk", "looks_like_token_plan_sk_sp": false}
+        ],
+        "qwen_happywan_api_key_present": false,
+        "dashscope_api_key_present": false,
+        "store_records": "seven grant records (client/browser/deepseek-account/market-integration/host-auth); no provider API-key record",
+        "process_env_presence_for_checked_names": {
+          "QWEN_TOKEN_PLAN_CN_API_KEY": false,
+          "QWEN_HAPPYWAN_API_KEY": false,
+          "QWEN_API_KEY": false,
+          "QWEN_TOKEN_PLAN_API_KEY": false,
+          "DASHSCOPE_API_KEY": false
+        },
+        "dotenv_files_checked_absent": [
+          "E:/ArmyWan/.env",
+          "C:/Users/<user>/.dsh/.env",
+          "C:/Users/<user>/.dsh/profiles/desktop/.env"
+        ]
+      }
+    },
+    "plugin": {
+      "name": "@dsh-gis/dsh-qwen-image-generate",
+      "installed_version": "1.8.0",
+      "staging_verification_recorded_version": "1.7.0",
+      "version_drift_note": "Live plugin package.json is 1.8.0 while the 2026-12-30 happywan staging verification and registry evidence describe 1.7.0. Staging results must not be presented as a byte-for-byte verification of the installed 1.8.0 code until re-run or reconciled.",
+      "package_repository": "https://github.com/znlgis/dsh-qwen-image-generate",
+      "armywan_fork_note": "README describes an ArmyWan fork of upstream 1.7.0 (dated 2026-12-26) repointed from Token Plan to Bailian pay-as-you-go; three stated fork changes: endpoints/credential name, two add-on paygo video models, and video arg validation.",
+      "billing_fields_in_plugin": false,
+      "ledger_note": "README and manifest/ledger code cover generated files and pending tasks; the staging record confirms the tool result and local manifest contained no usage or charge amount.",
+      "live_config_declares": {
+        "apiKeyEnv": "QWEN_HAPPYWAN_API_KEY",
+        "image_base_url": "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+        "video_base_url": "https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+        "defaultModel": "wan2.7-image-pro",
+        "defaultVideoModel": "happywan",
+        "defaultVideoResolution": "480P",
+        "defaultVideoDurationSeconds": 5,
+        "defaultVisionModel": "qwen3.8-flash",
+        "visionApiKeyEnv": "QWEN_TOKEN_PLAN_CN_API_KEY",
+        "enabled": true
+      },
+      "credential_resolution_code": {
+        "image_call": "resolveAnyApiKey(ctx, [config.apiKeyEnv, ...config.apiKeyEnvAliases]) — src/tools/image.js:182",
+        "video_call": "resolveAnyApiKey(ctx, [config.apiKeyEnv, ...config.apiKeyEnvAliases]) — src/tools/video.js:177",
+        "vision_call": "resolveAnyApiKey(ctx, [config.visionApiKeyEnv, ...config.visionApiKeyEnvAliases]) — src/tools/vision.js:192",
+        "default_image_aliases": ["QWEN_TOKEN_PLAN_CN_API_KEY", "QWEN_API_KEY", "QWEN_TOKEN_PLAN_API_KEY"],
+        "default_vision_aliases": ["QWEN_TOKEN_PLAN_API_KEY", "QWEN_API_KEY", "QWEN_HAPPYWAN_API_KEY", "DASHSCOPE_API_KEY"],
+        "behavior": "Try each named credential reference in order through DSH credentials.resolve, then process.env; first non-blank value wins."
+      },
+      "static_effective_credential_inference": {
+        "image_video_env": "QWEN_TOKEN_PLAN_CN_API_KEY",
+        "vision_env": "QWEN_TOKEN_PLAN_CN_API_KEY",
+        "reason": "QWEN_HAPPYWAN_API_KEY is absent from the local credential store and process env; the first available image alias in the stored refs is QWEN_TOKEN_PLAN_CN_API_KEY (legacy sk- prefix class). Vision is configured directly to that name.",
+        "certainty": "STATIC_INFERENCE_NOT_RUNTIME_TESTED_BY_THIS_TASK"
+      }
+    }
+  },
+  "providers": [
+    {
+      "provider_id": "qwen-token-plan-cn",
+      "registry_provider_ref": "qwen-token-plan-cn",
+      "display_name": "Qwen Token Plan（文本）",
+      "kind": "DSH built-in pi-ai provider profile (live profile entry id llm-pi-ai)",
+      "api_configured": null,
+      "base_url_configured": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "official_token_plan_base_url": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+      "base_url_matches_official_token_plan": false,
+      "api_key_env_configured": "QWEN_TOKEN_PLAN_CN_API_KEY",
+      "credential_ref_present_in_local_store": true,
+      "credential_prefix_class": "legacy_sk",
+      "credential_is_official_token_plan_sk_sp": false,
+      "models_configured_in_dsh": [
+        {"id": "deepseek-v4.1-flash-1214", "display_name": "DeepSeek V4.1 Flash 1214"},
+        {"id": "glm-5.3", "display_name": "GLM-5.3"},
+        {"id": "qwen3.8-flash", "display_name": "Qwen3.8 Flash"}
+      ],
+      "default_dsh_model": "deepseek-v4.1-flash-1214",
+      "billing_mode_intended_in_registry": "subscription_quota",
+      "billing_mode_source": "NOT_CONFIRMED — registry/plan §5 design intent only; no console evidence. Local static evidence (DashScope host + legacy sk- key) suggests pay-as-you-go likely; actual billing form UNKNOWN.",
+      "billing_mode_evidence_status": "NOT_CONFIRMED",
+      "billing_mode_local_assessment": "PAY_AS_YOU_GO_LIKELY_OR_OTHER_NON_TOKEN_PLAN",
+      "cost_status": "NOT_CONFIRMED",
+      "quota": {
+        "total": null,
+        "used": null,
+        "remaining": null,
+        "reset_cycle": null,
+        "status": "UNKNOWN"
+      },
+      "official_route_name_note": "The official DSH integration guide names built-in personal route qwen-token-plan-individual-cn and team route qwen-token-plan-cn, with Token Plan domain token-plan.maas.qianwenaiapi.com and built-in catalog wiring. It says to delete api and baseURL overrides when using the built-in Token Plan provider. The live profile instead pins an explicit DashScope baseURL.",
+      "conclusion": "The registry label subscription_quota is an intention, not an established fact. The local route does not present the official Token Plan endpoint/key shape, so billing may be pay-as-you-go. Account console confirmation is required before claiming quota/credits."
+    },
+    {
+      "provider_id": "happywan",
+      "registry_provider_ref": "happywan",
+      "display_name": "HappyWan（生图/生视频，按次）",
+      "kind": "dsh_plugin (@dsh-gis/dsh-qwen-image-generate)",
+      "plugin_version": "1.8.0",
+      "api_key_env_declared": "QWEN_HAPPYWAN_API_KEY",
+      "declared_api_key_env_present_in_local_store": false,
+      "declared_api_key_env_present_in_process_env": false,
+      "image_alias_chain": ["QWEN_HAPPYWAN_API_KEY", "QWEN_TOKEN_PLAN_CN_API_KEY", "QWEN_API_KEY", "QWEN_TOKEN_PLAN_API_KEY"],
+      "vision_alias_chain": ["QWEN_TOKEN_PLAN_CN_API_KEY", "QWEN_TOKEN_PLAN_API_KEY", "QWEN_API_KEY", "QWEN_HAPPYWAN_API_KEY", "DASHSCOPE_API_KEY"],
+      "effective_env_static_inference": "QWEN_TOKEN_PLAN_CN_API_KEY (image, video and vision)",
+      "effective_credential_prefix_class": "legacy_sk",
+      "image_base_url": "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
+      "video_base_url": "https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+      "default_image_model": "wan2.7-image-pro",
+      "default_video_model": "happywan",
+      "vision_model": "qwen3.8-flash",
+      "default_video_resolution": "480P",
+      "default_video_duration_seconds": 5,
+      "billing_mode_intended_in_registry": "per_generation",
+      "billing_mode_source": "NOT_CONFIRMED — registry/plan design label only; no account tariff or console evidence. Public list prices retrieved; actual billing form/tariff UNKNOWN.",
+      "price_basis_public": {
+        "region": "cn-beijing",
+        "currency": "CNY",
+        "happywan_video": {
+          "input_video_per_second": {"480P": 0.30, "720P": 0.60, "1080P": 1.20},
+          "output_video_per_second": {"480P": 0.30, "720P": 0.60, "1080P": 1.20},
+          "free_quota": "none listed for any region",
+          "audio": "same price enabled or disabled"
+        },
+        "wan2.7_image_pro": {
+          "unit": "per successful generated image",
+          "list_unit_price": 0.50,
+          "free_quota": {"images": 50, "region": "cn-beijing only", "validity_days": 90, "validity_start": "activation / model release / approval, whichever is later", "status": "NOT_CONFIRMED for this account"}
+        }
+      },
+      "staging_cost_estimate": {
+        "verification_id": "HAPPYWAN-STAGING-20261230-01",
+        "tasks": 2,
+        "mode": "t2v and i2v (image first frame + text), both happywan 480P, requested 5 s",
+        "list_rate_cny_per_output_second": 0.30,
+        "estimate_cny": 3.00,
+        "formula": "2 tasks x 5 s x 0.30 CNY/s = 3.00 CNY (0 input-video seconds assumed for image first frame; requested duration used, actual files 5.041667 s, rounding unknown)",
+        "status": "ESTIMATE_ONLY_NOT_CONFIRMED",
+        "invoice_or_actual_charge": "UNKNOWN"
+      },
+      "cost_status": "NOT_CONFIRMED",
+      "quota": {"total": null, "used": null, "remaining": null, "reset_cycle": null, "status": "UNKNOWN"},
+      "conclusion": "per_generation is correct in shape and gated:true is required. Actual unit price after discount, free-quota consumption, quota and invoice are unconfirmed. The declared environment name is absent locally, so the plugin currently falls back to the shared legacy credential at static inspection."
+    }
+  ],
+  "public_pricing": {
+    "retrieved_at": "2027-01-01",
+    "currency": "CNY unless stated",
+    "status": "PUBLIC_LIST_PRICE_ONLY_NOT_ACCOUNT_BILL",
+    "caveat": "Official pages state they show list prices and that discounts/actual bills are in the console. Promotional prices may have ended; do not treat them as current or as this account's rate.",
+    "qwen_token_plan": {
+      "sources": [
+        "https://platform.qianwenai.com/docs/token-plan/overview",
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-usage-quota",
+        "https://platform.qianwenai.com/docs/token-plan/token-plan-faq",
+        "https://platform.qianwenai.com/docs/token-plan/personal/token-plan-personal-overview",
+        "https://platform.qianwenai.com/docs/token-plan/team/token-plan-team-overview"
+      ],
+      "billing_unit": "Credits (not tokens)",
+      "region": "华北2（北京）",
+      "service_domain": "token-plan.maas.qianwenaiapi.com",
+      "key_type": "Token Plan dedicated key, prefix sk-sp-; pay-as-you-go keys use sk-ws- (older sk-) and cannot deduct Token Plan subscription Credits",
+      "personal_plans": [
+        {"name": "Lite", "list_price_cny_per_month": 39, "credits_per_month": 20000, "promo_price_cny_per_month": 19.5},
+        {"name": "Essential", "list_price_cny_per_month": 79, "credits_per_month": 45000, "promo_price_cny_per_month": 39.5},
+        {"name": "Standard", "list_price_cny_per_month": 139, "credits_per_month": 80000},
+        {"name": "Pro", "list_price_cny_per_month": 312, "credits_per_month": 200000}
+      ],
+      "personal_topup": {"price_cny": 100, "credits": 20000, "max_held_topups": 5, "validity": "one month", "requires_active_plan": true, "refundable": false},
+      "team_seat_plans": [
+        {"name": "标准", "list_price_cny_per_seat_per_month": 150, "credits_per_month": 25000},
+        {"name": "高级", "list_price_cny_per_seat_per_month": 550, "credits_per_month": 100000},
+        {"name": "尊享", "list_price_cny_per_seat_per_month": 1298, "credits_per_month": 250000}
+      ],
+      "team_topup": {"price_cny": 5000, "credits": 625000, "shared_across_seats": true, "validity": "one month"},
+      "deduction_order": "Plan Credits first, then top-up Credits. When exhausted, calls are blocked; they do NOT automatically convert to pay-as-you-go. Unused plan Credits do not carry over. Reset is per subscription month/subscription date (not the 1st of the calendar month).",
+      "quota_visibility": "Workbench switch region to 华北2(北京) -> 用量分析 -> Token Plan, showing total Credits, used Credits and percent; personal and team pages are separate.",
+      "wrong_key_warning": "Official usage/quota page lists using the wrong API key or Base URL as a common cause of pay-as-you-go deduction (for example using paygo endpoint cn-beijing.maas.qianwenaiapi.com or a Coding Plan key instead of a Token Plan key/base URL). Paygo charges already incurred cannot be offset or refunded by Credits.",
+      "team_usage_restriction": "Official team overview states the plan is limited to interactive use in compatible AI coding/agent tools and must not be used for automated scripts or application backends. Treat as a compliance question for an automated ArmyWan route.",
+      "promotion_caveat": "Personal page displayed promotional prices and a limited-time night/idle discount; stated promo end 2027-01-01 00:00 UTC+8. List prices above are the non-promo prices; current discounts must be read in the console.",
+      "free_trial": "FAQ states Token Plan plans have no free trial credits."
+    },
+    "happywan": {
+      "sources": [
+        "https://help.aliyun.com/zh/model-studio/happywan",
+        "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference"
+      ],
+      "region": "cn-beijing",
+      "billing": "Both input video and generated output video are billed per second, by output-video resolution (SDR). Audio on or off is the same price.",
+      "list_prices_cny_per_second": {
+        "480P": {"input_video": 0.30, "output_video": 0.30},
+        "720P": {"input_video": 0.60, "output_video": 0.60},
+        "1080P": {"input_video": 1.20, "output_video": 1.20}
+      },
+      "free_quota": "none listed for any region on the pricing page",
+      "prime_variants_note": "happywan-prime/-prime-us prices differ (e.g. Beijing 480P 0.27/0.45, 720P 0.54/0.90, 1080P 1.08/1.80 CNY input/output per second); not used by the current registry.",
+      "official_endpoint_requirement": "HappyWan series can only be called through a workspace-specific domain https://{WorkspaceId}.{region}.maas.aliyuncs.com/...; official reference says dashscope.aliyuncs.com is not supported. Live plugin and staging verification use dashscope.aliyuncs.com and succeeded at staging scope; this remains a compatibility/production risk."
+    },
+    "wan2_7_image_pro": {
+      "sources": [
+        "https://help.aliyun.com/zh/model-studio/model-pricing",
+        "https://help.aliyun.com/zh/model-studio/wan-image-generation-and-editing-api-reference"
+      ],
+      "region": "cn-beijing",
+      "billing": "Billed per successfully generated image; failed/errored calls do not charge and do not consume the newcomer free quota. n multiplies the number of generated images.",
+      "list_price_cny_per_image": 0.50,
+      "sibling_wan2_7_image_list_price_cny_per_image": 0.20,
+      "free_quota": {"images": 50, "region": "cn-beijing only", "validity_days": 90, "start": "activation / model release / approval, whichever is later", "account_status": "NOT_CONFIRMED"},
+      "other_regions_note": "Pricing page lists other regions without free quota (e.g. Singapore wan2.7-image-pro 0.562065 CNY/image)."
+    }
+  },
+  "account_level": {
+    "status": "NOT_CONFIRMED",
+    "actual_billing_form": "UNKNOWN",
+    "actual_subscription_plan_or_tier": "UNKNOWN",
+    "actual_quota_total_credits": "UNKNOWN",
+    "actual_credits_used": "UNKNOWN",
+    "actual_credits_remaining": "UNKNOWN",
+    "actual_reset_cycle_or_renewal_date": "UNKNOWN",
+    "actual_token_plan_key_identity_for_env_name": "UNKNOWN (local prefix class is legacy sk-, which is not sk-sp-)",
+    "actual_paygo_charges_or_invoice": "UNKNOWN",
+    "actual_happywan_charge_and_discount": "UNKNOWN",
+    "actual_wan2_7_image_pro_generated_count_and_free_quota_balance": "UNKNOWN",
+    "what_counts_as_console_evidence": "Dated screenshot or export from the signed-in provider console showing account/project (non-secret), region, plan or key type, total/used Credits, reset date, or the specific billing line items. Never include a full API key. Store the artifact under evidence/v5/routing/billing/console/ and cite its path; then and only then can quota/cost fields move from NOT_CONFIRMED."
+  },
+  "founder_console_checks": [
+    {"id": "C1", "provider": "qwen-token-plan-cn", "where": "platform.qianwenai.com -> 工作台, region 华北2（北京） -> 订阅/Token Plan overview", "record": "Whether a Token Plan subscription exists for personal or team; plan tier; seats; current billing cycle/renewal or reset date; subscription ID (non-secret).", "why": "No account state is available to this task; the registry quota object is all null today."},
+    {"id": "C2", "provider": "qwen-token-plan-cn", "where": "platform.qianwenai.com/home/api-keys", "record": "Which key family the credential stored locally under QWEN_TOKEN_PLAN_CN_API_KEY belongs to (Token Plan sk-sp- vs paygo sk-ws-/legacy sk-). Prefer creating/using a dedicated Token Plan key if a Token Plan subscription is intended. Do not paste the value into chat, Portal, repo or evidence.", "why": "Local metadata shows a legacy sk- prefix class. The official docs say Token Plan needs the dedicated sk-sp- key; a legacy/paygo key cannot deduct subscription Credits."},
+    {"id": "C3", "provider": "qwen-token-plan-cn", "where": "https://platform.qianwenai.com/home/analytics/token-plan/individual (personal) or https://platform.qianwenai.com/home/analytics/token-plan/team (team)", "record": "Total Credits, used Credits, remaining/percent, period and reset date. If the page says no plan/zero quota, record that explicitly.", "why": "This is the authoritative subscription usage view. Do not substitute token counts from DSH/plugin manifests."},
+    {"id": "C4", "provider": "qwen-token-plan-cn", "where": "Alibaba Cloud / Qianwen platform billing or usage analysis filtered to pay-as-you-go, models deepseek-v4.1-flash-1214, glm-5.3, qwen3.8-flash, date range covering staging and trials", "record": "Whether any pay-as-you-go charges/credits were incurred, amounts, dates, invoice IDs, and whether unexpected charges exist.", "why": "Official docs warn wrong key/base URL causes paygo charges that cannot be offset/refunded. The live route uses a paygo-style host and legacy key."},
+    {"id": "C5", "provider": "qwen-token-plan-cn", "where": "DSH desktop profile (founder-controlled, not changed by this task)", "record": "Decide intended configuration: use official Token Plan built-in route qwen-token-plan-cn (team) / qwen-token-plan-individual-cn (personal) with Token Plan base URL and sk-sp- key and no api/baseURL override, OR keep current DashScope endpoint/legacy key and classify the route as paygo. Record the chosen endpoint/host in registry after approval.", "why": "The local route is named qwen-token-plan-cn but explicitly points at dashscope.aliyuncs.com. Name alone is not billing evidence."},
+    {"id": "C6", "provider": "happywan", "where": "Alibaba Cloud 费用与成本 -> 账单详情 / 百炼 Model Studio usage, filter model happywan around 2026-12-30 06:10-06:13 UTC (14:10-14:13 UTC+8), plus current month", "record": "Actual charges or credit deductions for the two 480P/5s staging tasks, unit price/discount applied, invoice/bill line, any free quota or coupon. Compare with list estimate ~3.00 CNY.", "why": "Staging record cost amount is null; actual invoice is unknown."},
+    {"id": "C7", "provider": "happywan", "where": "Bailian / Model Studio console credential and workspace settings", "record": "Whether to set a dedicated QWEN_HAPPYWAN_API_KEY in the local DSH credential store (not chat/repo/Portal). Confirm it belongs to the intended account/region and is accepted at the chosen endpoint. Also confirm whether the account expects the workspace-specific maas.aliyuncs.com host required by official docs.", "why": "QWEN_HAPPYWAN_API_KEY is absent locally; the plugin statically falls back to QWEN_TOKEN_PLAN_CN_API_KEY. A dedicated ref reduces cross-route sharing and makes billing attribution possible."},
+    {"id": "C8", "provider": "wan2.7-image-pro", "where": "Bailian / Model Studio console usage and free-quota view, region 华北2（北京）", "record": "Number of images generated on this account (paid and free), remaining free-quota images (50-image Beijing newcomer quota, 90-day window), actual unit price/discount and any image generation charges.", "why": "The registry's model is unvalidated and gated; no image count or free-quota consumption is known to this task, so no cost estimate can be computed."},
+    {"id": "C9", "provider": "qwen-token-plan-cn", "where": "Official plan terms as summarized in public docs", "record": "If the subscription is a team plan: confirm with the provider/founder that automated ArmyWan model routing is permitted. Official team material limits use to interactive AI coding/agent tools and excludes automated scripts/application backends.", "why": "Compliance risk independent of price."},
+    {"id": "C10", "provider": "qwen-token-plan-cn", "where": "After C1-C5, update registry via routing-registry owner", "record": "Write billing mode conclusion, quota total/reset/used_estimate/status, cost_status and cost_status_source; attach console evidence path. Move cost_status to CONFIRMED and lift gating only on explicit founder approval.", "why": "Plan §5: actual billing form must be written after console verification; until then cost_status NOT_CONFIRMED and budget treats calls as paid."}
+  ],
+  "recommended_registry_fields": {
+    "owner_note": "Recommendations only. This task's write scope excludes the registry; routing-registry owns integrations/dsh-settings/model-registry.yaml. Field names below mirror observed registry keys where possible; schema may require aliases or notes instead of new keys.",
+    "shared_rules": [
+      "Keep cost_status NOT_CONFIRMED and cost_status_source explicit until console evidence exists. No CONFIRMED claim from public docs or successful calls.",
+      "Record billing_mode_source as NOT_CONFIRMED / registry-intent-only for every provider until the console establishes the actual billing form; a registry label or plan example is not account evidence.",
+      "Do not fill quota total, reset_cycle or used_estimate with guesses; null + status NOT_CONFIRMED means unknown.",
+      "per_generation requires gated:true on provider, model, tier and segment. Also set gated:true on text models/providers whose billing is NOT_CONFIRMED so budget treats them as paid (plan §5).",
+      "Do not treat a successful provider call or plugin success status as a billing confirmation; provider responses/manifest contained no charge amount.",
+      "Never place an API key value in registry, Portal, docs or evidence; only api_key_env names (QWEN_TOKEN_PLAN_CN_API_KEY, QWEN_HAPPYWAN_API_KEY)."
+    ],
+    "qwen-token-plan-cn": {
+      "provider": {
+        "billing_mode_recommended_conservative": "per_generation",
+        "billing_mode_if_preserved_as_intended_label": "subscription_quota (only with billing_mode_status NOT_CONFIRMED; not a verified subscription)",
+        "billing_mode_status": "NOT_CONFIRMED",
+        "billing_mode_source": "NOT_CONFIRMED — registry/plan §5 intent only; no console evidence. Local static evidence suggests pay-as-you-go likely, actual form UNKNOWN.",
+        "cost_status": "NOT_CONFIRMED",
+        "cost_status_source_recommended": "Local DSH route qwen-token-plan-cn pins dashscope.aliyuncs.com and a legacy sk- credential; official Token Plan requires token-plan.maas.qianwenaiapi.com and an sk-sp- key. Billing form, Credits quota and usage are unconfirmed; treat as paid. Pending founder console verification (C1-C5).",
+        "gated": true,
+        "quota": {"total": null, "reset_cycle": null, "used_estimate": null, "status": "NOT_CONFIRMED"},
+        "api_key_env": "QWEN_TOKEN_PLAN_CN_API_KEY",
+        "endpoint_ref": "dsh-existing-config"
+      },
+      "models": ["deepseek-v4.1-flash-1214", "glm-5.3", "qwen3.8-flash"],
+      "model_price_ref": null,
+      "notes": "If billing_mode is changed to per_generation, price is unknown; keep gated:true and allow_paid:false. If leadership prefers keeping subscription_quota to express intent, add billing_mode_status/billing_mode_evidence NOT_CONFIRMED and gated:true. Never claim verified subscription quota before console evidence.",
+      "observed_registry_flag_mismatches": [
+        {"model": "qwen3.8-flash", "field": "configured_in_dsh_settings", "registry_value": false, "live_evidence": "present in llm-pi-ai models and used as plugin defaultVisionModel"},
+        {"model": "glm-5.3", "field": "configured_in_dsh_settings", "registry_value": false, "live_evidence": "present in llm-pi-ai models"}
+      ]
+    },
+    "happywan": {
+      "provider": {
+        "billing_mode": "per_generation",
+        "billing_mode_source": "NOT_CONFIRMED — registry/plan design label only; no account tariff/console evidence. Public list price retrieved; actual billing form UNKNOWN.",
+        "cost_status": "NOT_CONFIRMED",
+        "cost_status_source_recommended": "Actual charge/discount/quota not confirmed. Public Beijing list price for happywan: 0.30/0.60/1.20 CNY per video second at 480P/720P/1080P (input video and output video), no free quota listed; two staging calls at 480P/5s give a public-list estimate of about 3.00 CNY, not an invoice. Quota and actual usage unknown. Pending founder console verification (C6-C7).",
+        "gated": true,
+        "quota": {"total": null, "reset_cycle": null, "used_estimate": null, "status": "NOT_CONFIRMED"},
+        "api_key_env": "QWEN_HAPPYWAN_API_KEY",
+        "api_key_env_status": "declared but absent in local store; effective static fallback is QWEN_TOKEN_PLAN_CN_API_KEY",
+        "endpoint_ref": "dsh-plugin-config"
+      },
+      "model": {
+        "id": "happywan",
+        "billing_mode": "per_generation",
+        "cost_status": "NOT_CONFIRMED",
+        "gated": true,
+        "price_ref": "evidence/v5/routing/billing/sources.md",
+        "price_ref_kind": "public_list_price_not_account_tariff",
+        "price_snapshot": {"currency": "CNY", "unit": "per_output_video_second", "region": "cn-beijing", "output": {"480P": 0.30, "720P": 0.60, "1080P": 1.20}, "input_video_per_second": {"480P": 0.30, "720P": 0.60, "1080P": 1.20}, "free_quota": "none listed", "retrieved_at": "2027-01-01"}
+      },
+      "notes": "Registry gated:true is correct. Keep staging cost_record actual/estimated null and NOT_CONFIRMED; if adding an estimate label, use 3.00 CNY public-list estimate, not actual charge. Consider recording declared-vs-effective credential alias for attribution."
+    },
+    "wan2.7-image-pro": {
+      "model": {
+        "id": "wan2.7-image-pro",
+        "billing_mode": "per_generation",
+        "billing_mode_source": "NOT_CONFIRMED — registry/plan design label only; no account tariff/console evidence. Public Beijing list price retrieved; actual billing form/tariff UNKNOWN.",
+        "cost_status": "NOT_CONFIRMED",
+        "gated": true,
+        "price_ref": "evidence/v5/routing/billing/sources.md",
+        "price_ref_kind": "public_list_price_not_account_tariff",
+        "price_snapshot": {"currency": "CNY", "unit": "per_successful_image", "region": "cn-beijing", "list_unit_price": 0.50, "free_quota": {"images": 50, "region": "cn-beijing", "validity_days": 90, "status": "NOT_CONFIRMED"}, "retrieved_at": "2027-01-01"}
+      },
+      "notes": "No verified paid image-generation count exists, so do not invent an estimate. Keep gated:true and allow_paid:false. configured_in_dsh_settings: live plugin config has defaultModel wan2.7-image-pro, so false in registry is stale if that flag means wired in DSH settings.",
+      "observed_registry_flag_mismatch": {"field": "configured_in_dsh_settings", "registry_value": false, "live_evidence": "plugin config defaultModel is wan2.7-image-pro; plugin is enabled/inserted in live profile"}
+    },
+    "media_speech": {
+      "registry_state_observed": "tier media_speech: primary null, eligible [], gated true, status UNVALIDATED, billing_mode null; routing segment producer_speech primary null, gated true, UNVALIDATED. No speech provider onboarded.",
+      "recommendation": "Leave media_speech reserved and UNVALIDATED/null until a speech provider passes the six-step onboarding with real trials. Do not register a placeholder provider/model as connected; no speech billing recommendation applies yet."
+    }
+  },
+  "cost_status_language": {
+    "qwen-token-plan-cn": "NOT_CONFIRMED — local route uses a paygo-style DashScope host and legacy sk- credential; Token Plan subscription/quota not verified; treat as paid until founder confirms plan, key family, endpoint and console usage.",
+    "happywan": "NOT_CONFIRMED — public Beijing list price 0.30 CNY/sec at 480P; two staging tasks are a ~3.00 CNY list estimate, not an invoice; actual discount, charge and quota unknown; per_generation gated:true.",
+    "wan2.7-image-pro": "NOT_CONFIRMED — public Beijing list price 0.50 CNY/image, 50-image Beijing newcomer quota (90-day window) applicability unknown; actual generated count, charge and quota balance unknown; per_generation gated:true.",
+    "forbidden_phrases_without_console_evidence": ["verified billing", "quota confirmed", "charged 3.00 CNY", "free", "subscription active", "invoice total"]
+  },
+  "mismatches_observed_at_check_time": [
+    {"where": "live DSH qwen-token-plan-cn -> baseURL", "observed": "https://dashscope.aliyuncs.com/compatible-mode/v1", "expected_for_token_plan": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1", "impact": "Billing form may be paygo, not Token Plan Credits."},
+    {"where": "live DSH QWEN_TOKEN_PLAN_CN_API_KEY credential prefix class", "observed": "legacy sk-", "expected_for_token_plan": "sk-sp-", "impact": "Token Plan usage cannot be assumed; official docs warn paygo charges and no offset/refund."},
+    {"where": "live plugin QWEN_HAPPYWAN_API_KEY", "observed": "declared in config but absent from local credential store and env; static fallback to QWEN_TOKEN_PLAN_CN_API_KEY", "impact": "Media/text share a legacy credential; billing attribution unclear; set dedicated ref if approved."},
+    {"where": "registry happywan models[].price_ref and wan2.7-image-pro models[].price_ref", "observed": "null", "recommended": "reference public list-price evidence with snapshot, while keeping cost_status NOT_CONFIRMED", "impact": "Budget estimates have no price basis yet."},
+    {"where": "registry configured_in_dsh_settings for wan2.7-image-pro / qwen3.8-flash", "observed": "false", "live": "wan2.7-image-pro is plugin defaultModel; qwen3.8-flash is in llm-pi-ai models and defaultVisionModel", "impact": "Status flag understates actual DSH wiring; not billing evidence."},
+    {"where": "live plugin version vs staging verification", "observed": "live 1.8.0 vs verification.json plugin 1.7.0", "impact": "Staging evidence not a byte-identical verification of installed plugin."},
+    {"where": "official HappyWan docs vs installed plugin/staging", "observed": "official requires workspace maas.aliyuncs.com host; plugin uses dashscope.aliyuncs.com and staging passed", "impact": "Production compatibility/compliance risk, not a billing proof."}
+  ],
+  "artifacts": {
+    "this_summary": "evidence/v5/routing/billing/summary.json",
+    "sources": "evidence/v5/routing/billing/sources.md",
+    "billing_report": "docs/v5/routing-billing.md",
+    "onboarding_guide": "docs/v5/routing-provider-onboarding.md",
+    "template_yaml": "integrations/dsh-settings/provider-onboarding.template.yaml",
+    "template_schema": "schemas/v5/provider-onboarding.template.json",
+    "validator": "tools/validate-routing-provider.mjs",
+    "tests": "tests/v5-routing-provider.test.mjs",
+    "examples_happywan_plugin_draft": "evidence/v5/routing/billing/examples/happywan-plugin.draft.example.yaml",
+    "examples_speech_overflow_reserved_draft": "evidence/v5/routing/billing/examples/speech-overflow-channel.reserved.example.yaml",
+    "plan": "docs/v5/model-routing-plan.md",
+    "registry_owner": "integrations/dsh-settings/model-registry.yaml (not edited by this task)"
+  }
+}

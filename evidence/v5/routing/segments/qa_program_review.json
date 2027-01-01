@@ -1,0 +1,47 @@
+{
+  "schema": "armywan.v5.routing.segment_trial.v1",
+  "kind": "segment_trial",
+  "timestamp": "2027-01-01T08:14:28.523Z",
+  "segment": "qa_program_review",
+  "role_key": "qa",
+  "role_label": "验收 · 程序复核（不调模型）",
+  "task": "程序复核：schema / 哈希 / 预算 / 格式检查",
+  "preset_ids": [
+    "dc-12",
+    "dc-01-01"
+  ],
+  "tier": "deterministic",
+  "primary_model": null,
+  "registry": {
+    "path": "integrations/dsh-settings/model-registry.yaml",
+    "sha256": "745816c473b52bf040567c88f1ce8b2ed81525698698d414f8e84d932d1bd659",
+    "registry_version": 3,
+    "generated_at": "2026-12-30T15:34:00+08:00",
+    "routing_segments": 20
+  },
+  "status": "not_applicable_no_model",
+  "ok": false,
+  "real": false,
+  "call_performed": false,
+  "evidence_kind": "no_model_callable",
+  "model": null,
+  "provider": null,
+  "reason": "deterministic_segment_no_model",
+  "detail": "deterministic pseudo-tier: schema/hash/budget/program review runs in code and calls no model by design",
+  "input_digest": null,
+  "output_excerpt": null,
+  "duration_ms": 0,
+  "usage": null,
+  "attempts": [],
+  "escalation_triggered": false,
+  "fallback_triggered": false,
+  "cost_status": null,
+  "cost": {
+    "currency": "CNY",
+    "billing_mode": null,
+    "provider_charge_amount": null,
+    "cost_status": "NOT_APPLICABLE",
+    "estimated": null,
+    "basis": "no model call"
+  }
+}

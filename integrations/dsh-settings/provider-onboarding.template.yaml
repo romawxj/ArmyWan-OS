@@ -1,0 +1,100 @@
+# ArmyWan v5 — provider onboarding request TEMPLATE (task-19 / RQ-323)
+#
+# PLACEHOLDER ONLY: this file is not a live provider, is not connected to any
+# account and is not a model-registry entry. Copy it to a new request under
+# evidence/v5/routing/billing/requests/ (or the owner's chosen evidence path),
+# replace every "example" value and follow docs/v5/routing-provider-onboarding.md.
+#
+# Rules enforced by tools/validate-routing-provider.mjs:
+#   * never put a key value here — only an environment-variable name. Set the
+#     real value in the DSH local credential store; Portal never accepts keys.
+#   * a provider that bills per_generation must stay gated:true and needs a
+#     recorded price_ref before it can be STAGING_VERIFIED for routing.
+#   * STAGING_VERIFIED requires real capability + job trials with existing,
+#     non-synthetic evidence. A DRAFT/UNVALIDATED placeholder never promotes.
+#   * onboarding never changes the five release flags; release_effect is NONE.
+#   * OpenAI-compatible providers must declare an OpenAI api protocol, an HTTPS
+#     base_url and compat.supports_developer_role; text/vision context and
+#     output limits must be filled before verification.
+#
+# Shape for a happywan-style DSH plugin (image/video) is shown in the guide:
+# kind: dsh_plugin with a plugin block instead of api/base_url/compat.
+# DRAFT examples (not connected, not trial evidence):
+#   evidence/v5/routing/billing/examples/happywan-plugin.draft.example.yaml
+#   evidence/v5/routing/billing/examples/speech-overflow-channel.reserved.example.yaml
+# The speech example is RESERVED ONLY: media_speech stays null/UNVALIDATED.
+schema: armywan.routing-provider-onboarding.v1
+request_id: example-openai-compatible-001
+status: DRAFT
+trigger:
+  type: capability_gap
+  detail: "PLACEHOLDER: name the concrete gap (capability, quality, quota or speed) and which tier/role it blocks."
+  evidence_refs: []
+provider:
+  id: example-openai-compatible
+  display_name: "Example OpenAI-compatible provider (placeholder)"
+  kind: openai_compatible
+  # DSH llm-pi-ai `api`: openai-completions | openai-responses
+  api: openai-completions
+  # HTTPS OpenAI-compatible endpoint; replace with the provider's documented URL.
+  base_url: https://api.example.invalid/v1
+  # Credential REFERENCE only. Store the actual value in the DSH local
+  # credential store under this name; never paste it here or in Portal.
+  api_key_env: EXAMPLE_PROVIDER_API_KEY
+  credential_store: dsh-local
+  default_model: example-text-model
+  # Unknown billing is treated as paid. per_generation must stay gated.
+  billing_mode: per_generation
+  cost_status: NOT_CONFIRMED
+  gated: true
+  compat:
+    # DSH compat flag. The official Qwen Token Plan custom-provider example
+    # sets supportsDeveloperRole:false; set per provider documentation.
+    supports_developer_role: false
+  quota:
+    total: null
+    reset_cycle: null
+    used_estimate: null
+    used_actual: null
+    status: NOT_CONFIRMED
+models:
+  - id: example-text-model
+    display_name: "Example text model (placeholder)"
+    modality: text
+    capabilities:
+      - text
+      - structured_output
+      - tool_call
+    # Fill with the provider's published values before verification.
+    context_tokens: null
+    max_output_tokens: null
+    default_model: true
+    billing_mode: per_generation
+    cost_status: NOT_CONFIRMED
+    gated: true
+    # null = unregistered. Use an https:// official price URL or evidence/...
+    price_ref: null
+    status: UNVALIDATED
+    trials:
+      capability:
+        status: NOT_RUN
+        real_provider_call: false
+        provider_task_id: null
+        completed_at: null
+        evidence_paths: []
+      job:
+        status: NOT_RUN
+        real_provider_call: false
+        completed_at: null
+        evidence_paths: []
+        jobs_total: 0
+        jobs_passed: 0
+        criteria_ref: null
+        pass_rate: null
+approval:
+  founder_approved: false
+  paid_calls_approved: false
+  approved_ref: null
+# Onboarding never changes production/publish/paid/migration/live-switch flags.
+release_effect: NONE
+notes: "Template only — every identifier, host and number is a placeholder. No real provider, credential or trial evidence is represented here."

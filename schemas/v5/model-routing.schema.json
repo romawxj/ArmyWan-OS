@@ -1,0 +1,271 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://armywan.local/schemas/v5/model-routing.schema.json",
+  "title": "ArmyWan v5 model routing registry",
+  "description": "Structural contract for integrations/dsh-settings/model-registry.yaml (routing layer). Semantic invariants (tier consistency, preset coverage, honesty gates, budgets) are enforced by integrations/dsh-armywan-v5/scripts/routing-registry.cjs:validateRegistry; tests/v5-routing-registry.test.mjs runs both. Additional legacy model-registry keys are allowed for backward compatibility; the keys providers/models/tiers/routing_segments/routing_policy/budgets are the single source of truth for routing.",
+  "type": "object",
+  "required": [
+    "schema",
+    "registry_version",
+    "generated_at",
+    "providers",
+    "models",
+    "tiers",
+    "routing_segments",
+    "routing_policy",
+    "budgets"
+  ],
+  "properties": {
+    "schema": { "const": "armywan.model-registry.v1" },
+    "registry_version": { "type": "integer", "minimum": 3 },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "providers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/provider" }
+    },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/model" }
+    },
+    "tiers": {
+      "type": "object",
+      "required": ["cheap", "strong", "vision", "media_image", "media_video", "media_speech", "deterministic"],
+      "additionalProperties": { "$ref": "#/definitions/tier" }
+    },
+    "routing_segments": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/segment" }
+    },
+    "routing_policy": { "$ref": "#/definitions/routingPolicy" },
+    "budgets": { "$ref": "#/definitions/budgets" }
+  },
+  "definitions": {
+    "envName": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "provider": {
+      "type": "object",
+      "required": ["id", "billing_mode", "api_key_env", "endpoint_ref", "quota", "cost_status", "gated"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "billing_mode": { "enum": ["subscription_quota", "per_generation", "payg", "free", "unknown"] },
+        "api_key_env": { "$ref": "#/definitions/envName" },
+        "endpoint_ref": { "type": "string", "minLength": 1 },
+        "cost_status": { "enum": ["NOT_CONFIRMED", "CONFIRMED"] },
+        "quota": {
+          "type": "object",
+          "required": ["total", "used_estimate", "status"],
+          "properties": {
+            "total": { "type": ["number", "null"], "minimum": 0 },
+            "reset_cycle": { "type": ["string", "null"] },
+            "used_estimate": { "type": ["number", "null"], "minimum": 0 },
+            "status": { "type": "string", "minLength": 1 }
+          }
+        },
+        "gated": { "type": "boolean" }
+      },
+      "not": {
+        "anyOf": [
+          { "required": ["api_key"] },
+          { "required": ["token"] },
+          { "required": ["secret"] }
+        ]
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["id", "provider", "modalities", "capabilities", "tiers", "binding_status", "cost_status", "context_tokens", "price_ref", "gated"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "minLength": 1 },
+        "modalities": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "capabilities": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "tiers": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "binding_status": { "enum": ["UNVALIDATED", "STAGING_VERIFIED", "PRODUCTION_VERIFIED"] },
+        "verification_ref": { "type": ["string", "null"] },
+        "cost_status": { "enum": ["NOT_CONFIRMED", "CONFIRMED"] },
+        "context_tokens": { "type": ["integer", "null"], "minimum": 1 },
+        "price_ref": { "type": ["string", "null"] },
+        "gated": { "type": "boolean" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "cost_status": { "const": "NOT_CONFIRMED" } } },
+          "then": { "properties": { "price_ref": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "binding_status": { "enum": ["STAGING_VERIFIED", "PRODUCTION_VERIFIED"] } } },
+          "then": { "required": ["verification_ref"] }
+        }
+      ]
+    },
+    "tier": {
+      "type": "object",
+      "required": ["label", "purpose", "primary", "fallback", "eligible", "requires", "gated", "status"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string", "minLength": 1 },
+        "primary": { "type": ["string", "null"] },
+        "fallback": { "type": "array", "items": { "type": "string" } },
+        "eligible": { "type": "array", "items": { "type": "string" } },
+        "requires": { "type": "array", "items": { "type": "string" } },
+        "gated": { "type": "boolean" },
+        "status": { "type": "string", "minLength": 1 }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "required": [
+        "id", "role_key", "role_label", "preset_ids", "task", "tier", "primary", "fallback",
+        "allow_fallback", "fallback_policy", "escalate_on", "max_escalations", "escalate_to",
+        "default", "requires", "gated"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "role_key": { "type": "string", "minLength": 1 },
+        "role_label": { "type": "string", "minLength": 1 },
+        "preset_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "task": { "type": "string", "minLength": 1 },
+        "tier": { "type": "string", "minLength": 1 },
+        "primary": { "type": ["string", "null"] },
+        "fallback": { "type": "array", "items": { "type": "string" } },
+        "allow_fallback": { "type": "boolean" },
+        "fallback_policy": { "enum": ["tier_default", "no_fallback"] },
+        "tier_override_reason": { "type": "string", "minLength": 1 },
+        "escalate_on": { "type": "array", "items": { "type": "string" } },
+        "max_escalations": { "const": 1 },
+        "escalate_to": { "type": ["string", "null"] },
+        "default": { "type": "boolean" },
+        "requires": { "type": "array", "items": { "type": "string" } },
+        "gated": { "type": "boolean" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "fallback": { "maxItems": 0 } } },
+          "then": { "properties": { "allow_fallback": { "const": false } } },
+          "else": { "properties": { "allow_fallback": { "const": true } } }
+        },
+        {
+          "if": { "properties": { "fallback_policy": { "const": "no_fallback" } } },
+          "then": { "properties": { "fallback": { "maxItems": 0 }, "allow_fallback": { "const": false } } }
+        }
+      ]
+    },
+    "routingPolicy": {
+      "type": "object",
+      "required": [
+        "default_segment_by_preset",
+        "require_verified_for_dispatch",
+        "dispatchable_binding_statuses",
+        "unvalidated_models_may_dispatch",
+        "dispatch_gate",
+        "escalation",
+        "fallback",
+        "budget_gate",
+        "prompt_policy"
+      ],
+      "properties": {
+        "default_segment_by_preset": {
+          "type": "object",
+          "minProperties": 35,
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "require_verified_for_dispatch": { "const": true },
+        "unvalidated_models_may_dispatch": { "const": false },
+        "dispatchable_binding_statuses": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["STAGING_VERIFIED", "PRODUCTION_VERIFIED"] }
+        },
+        "dispatch_gate": {
+          "type": "object",
+          "required": ["status", "formal_dispatch_ready"],
+          "properties": {
+            "status": { "type": "string", "minLength": 1 },
+            "formal_dispatch_ready": { "type": "boolean" }
+          }
+        },
+        "escalation": {
+          "type": "object",
+          "required": ["signals", "max_per_segment"],
+          "properties": {
+            "signals": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "max_per_segment": { "const": 1 }
+          }
+        },
+        "fallback": {
+          "type": "object",
+          "required": ["on", "scope", "allow_cross_tier", "cross_billing_requires_approval"],
+          "properties": {
+            "on": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+            "scope": { "const": "same_tier_only" },
+            "allow_cross_tier": { "const": false },
+            "cross_billing_requires_approval": { "const": true }
+          }
+        },
+        "budget_gate": {
+          "type": "object",
+          "required": ["allow_paid", "paid_requires_founder_approval", "unknown_cost_treated_as_paid"],
+          "properties": {
+            "allow_paid": { "type": "boolean" },
+            "paid_requires_founder_approval": { "const": true },
+            "unknown_cost_treated_as_paid": { "const": true }
+          }
+        },
+        "prompt_policy": {
+          "type": "object",
+          "required": ["authoritative_declaration_only", "concrete_model_names_in_prompts"],
+          "properties": {
+            "authoritative_declaration_only": { "const": true },
+            "concrete_model_names_in_prompts": { "const": 0 }
+          }
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "required": [
+        "allow_paid", "per_task_cap", "per_generation_cap",
+        "per_task_cap_enabled", "per_generation_cap_enabled",
+        "strong_quota_warning_percent", "currency", "unknown_cost_policy", "over_cap_action"
+      ],
+      "properties": {
+        "allow_paid": { "type": "boolean" },
+        "per_task_cap": { "type": "number", "minimum": 0 },
+        "per_generation_cap": { "type": "number", "minimum": 0 },
+        "per_task_cap_enabled": { "type": "boolean" },
+        "per_generation_cap_enabled": { "type": "boolean" },
+        "strong_quota_warning_percent": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 },
+        "currency": { "type": "string", "minLength": 1 },
+        "unknown_cost_policy": { "type": "string", "minLength": 1 },
+        "over_cap_action": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "allow_paid": { "const": false } } },
+          "then": {
+            "properties": {
+              "per_task_cap": { "const": 0 },
+              "per_generation_cap": { "const": 0 },
+              "per_task_cap_enabled": { "const": false },
+              "per_generation_cap_enabled": { "const": false }
+            }
+          },
+          "else": {
+            "properties": {
+              "per_task_cap": { "exclusiveMinimum": 0 },
+              "per_generation_cap": { "exclusiveMinimum": 0 },
+              "per_task_cap_enabled": { "const": true },
+              "per_generation_cap_enabled": { "const": true }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
